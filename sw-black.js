@@ -1,4 +1,4 @@
-// Service worker das notificações da Elite Boardgamers (Web Push, sem app): Black de Verdade, notícias e resenhas.
+// Service worker das notificações da Elite Boardgamers (Web Push, sem app): Ofertas Elite, notícias e resenhas.
 // O serviço do site (api.eliteboardgamers.com.br) manda um push vazio; aqui buscamos os alertas ainda não mostrados
 // neste aparelho (cada um só recebe os temas que escolheu no sininho) e mostramos a notificação. Tocar abre a página.
 // Sem duplicata: a tag de cada notificação é o id do alerta, então um push repetido (nova tentativa do servidor)

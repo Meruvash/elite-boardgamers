@@ -1,12 +1,12 @@
 // Sininho de notificações da Elite Boardgamers, em todas as páginas (botão .sino-btn do cabeçalho, tools/layout.py).
-// A pessoa escolhe os temas (Black de Verdade, Notícias, Resenhas) e liga com um toque: Web Push do próprio
+// A pessoa escolhe os temas (Ofertas Elite, Notícias, Resenhas) e liga com um toque: Web Push do próprio
 // navegador, sem app e sem cadastro. Quando algo impede (iPhone fora da Tela de Início, app embutido, notificação
 // bloqueada), abre o guia com seta grande (guia-celular.js) mostrando onde tocar no navegador da pessoa.
 (() => {
   const API = "https://api.eliteboardgamers.com.br";
   const SW = "/sw-black.js";
   const TEMAS = [
-    ["black", "🔥 Black de Verdade", "jogo com desconto real de 20% ou mais"],
+    ["black", "🔥 Ofertas Elite", "jogo com desconto real de 20% ou mais"],
     ["noticias", "📰 Notícias", "as notas do dia, com fonte e opinião"],
     ["resenhas", "⭐ Resenhas", "cada resenha nova de jogo premiado"],
   ];
