@@ -5,6 +5,27 @@
  "total": 34,
  "lancados": [
   {
+   "id_jogo": 74779,
+   "nome": "Sentando a Pua",
+   "url": "https://ludopedia.com.br/jogo/sentando-a-pua",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/74779_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 86,
+    "nome": "Independente",
+    "url": "https://ludopedia.com.br/editora/86/Independente"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 13,
+   "url_topico": "https://ludopedia.com.br/topico/97494/-topico-oficial-sentando-a-pua",
+   "pode_criar_topico": false
+  },
+  {
    "id_jogo": 70028,
    "nome": "Cadê os porquinhos?",
    "url": "https://ludopedia.com.br/jogo/cade-os-porquinhos",
@@ -500,27 +521,6 @@
     "id": 10765,
     "nome": "Aithos Editora",
     "url": "https://ludopedia.com.br/editora/10765/Aithos Editora"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 87910,
-   "nome": "Fadenfroh",
-   "url": "https://ludopedia.com.br/jogo/fadenfroh",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/87910_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 3022,
-    "nome": "Geeks N' Orcs",
-    "url": "https://ludopedia.com.br/editora/3022/Geeks N' Orcs"
    },
    "status": {
     "id": 3,

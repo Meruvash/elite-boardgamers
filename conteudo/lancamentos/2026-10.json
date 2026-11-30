@@ -2,7 +2,7 @@
  "mes": "2026-10",
  "label": "Outubro de 2026",
  "titulo_previstos": "Previstos para outubro",
- "total": 51,
+ "total": 38,
  "lancados": [
   {
    "id_jogo": 66676,
@@ -23,6 +23,27 @@
    },
    "comentarios": 17,
    "url_topico": "https://ludopedia.com.br/topico/95647/-topico-oficial-vantage",
+   "pode_criar_topico": false
+  },
+  {
+   "id_jogo": 82348,
+   "nome": "Magical Athlete (2ª Edição)",
+   "url": "https://ludopedia.com.br/jogo/magical-athlete-2nd-edition",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/82348_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 6,
+   "url_topico": "https://ludopedia.com.br/topico/101448/-topico-oficial-magical-athlete-i",
    "pode_criar_topico": false
   },
   {
@@ -467,6 +488,27 @@
    "pode_criar_topico": true
   },
   {
+   "id_jogo": 89341,
+   "nome": "Matas Expostas",
+   "url": "https://ludopedia.com.br/jogo/matas-expostas",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/89341_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 86,
+    "nome": "Independente",
+    "url": "https://ludopedia.com.br/editora/86/Independente"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
    "id_jogo": 89334,
    "nome": "Mercado Bruxo",
    "url": "https://ludopedia.com.br/jogo/mercado-bruxo",
@@ -637,195 +679,6 @@
  ],
  "previstos": [
   {
-   "id_jogo": 940,
-   "nome": "Through the Desert",
-   "url": "https://ludopedia.com.br/jogo/through-the-desert",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/940_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 3525,
-    "nome": "Devir Brasil",
-    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 17,
-   "url_topico": "https://ludopedia.com.br/topico/101704/-topico-oficial-through-the-desert",
-   "pode_criar_topico": false
-  },
-  {
-   "id_jogo": 74779,
-   "nome": "Sentando a Pua",
-   "url": "https://ludopedia.com.br/jogo/sentando-a-pua",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/74779_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 86,
-    "nome": "Independente",
-    "url": "https://ludopedia.com.br/editora/86/Independente"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 13,
-   "url_topico": "https://ludopedia.com.br/topico/97494/-topico-oficial-sentando-a-pua",
-   "pode_criar_topico": false
-  },
-  {
-   "id_jogo": 52355,
-   "nome": "Speakeasy",
-   "url": "https://ludopedia.com.br/jogo/speakeasy",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/52355_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 4857,
-    "nome": "Mosaico Jogos",
-    "url": "https://ludopedia.com.br/editora/4857/Mosaico Jogos"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
-   },
-   "comentarios": 13,
-   "url_topico": "https://ludopedia.com.br/topico/96295/-topico-oficial-speakeasy",
-   "pode_criar_topico": false
-  },
-  {
-   "id_jogo": 82348,
-   "nome": "Magical Athlete (2ª Edição)",
-   "url": "https://ludopedia.com.br/jogo/magical-athlete-2nd-edition",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/82348_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 92,
-    "nome": "Asmodee (Galápagos)",
-    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
-   },
-   "comentarios": 6,
-   "url_topico": "https://ludopedia.com.br/topico/101448/-topico-oficial-magical-athlete-i",
-   "pode_criar_topico": false
-  },
-  {
-   "id_jogo": 56209,
-   "nome": "DANTE: Inferno ",
-   "url": "https://ludopedia.com.br/jogo/dante-inferno",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/56209_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 4307,
-    "nome": "Across the Board",
-    "url": "https://ludopedia.com.br/editora/4307/Across the Board"
-   },
-   "status": {
-    "id": 5,
-    "label": "Em Financiamento Coletivo",
-    "slug": "fc"
-   },
-   "comentarios": 4,
-   "url_topico": "https://ludopedia.com.br/topico/99069/-topico-oficial-dante-inferno",
-   "pode_criar_topico": false
-  },
-  {
-   "id_jogo": 88377,
-   "nome": "Battleforge Berserker: Baú de Guerra",
-   "url": "https://ludopedia.com.br/jogo/battleforge-berserker-warchest",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/88377_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 4184,
-    "nome": "Calamity Games",
-    "url": "https://ludopedia.com.br/editora/4184/Calamity Games"
-   },
-   "status": {
-    "id": 5,
-    "label": "Em Financiamento Coletivo",
-    "slug": "fc"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 79571,
-   "nome": "BattleForge: Berserker",
-   "url": "https://ludopedia.com.br/jogo/battleforge-berserker",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/79571_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 4184,
-    "nome": "Calamity Games",
-    "url": "https://ludopedia.com.br/editora/4184/Calamity Games"
-   },
-   "status": {
-    "id": 5,
-    "label": "Em Financiamento Coletivo",
-    "slug": "fc"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 82737,
-   "nome": "Battleforge: Berserker - Odin",
-   "url": "https://ludopedia.com.br/jogo/battleforge-berserker-odin",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/82737_t.jpg",
-   "fl_jogo_base": 0,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 4184,
-    "nome": "Calamity Games",
-    "url": "https://ludopedia.com.br/editora/4184/Calamity Games"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 77951,
-   "nome": "Cthulhu E Os Segredos Arcanos ",
-   "url": "https://ludopedia.com.br/jogo/cthulhu-e-os-segredos-arcanos",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/77951_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 86,
-    "nome": "Independente",
-    "url": "https://ludopedia.com.br/editora/86/Independente"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
    "id_jogo": 87147,
    "nome": "Dante: Inferno - Eternal",
    "url": "https://ludopedia.com.br/jogo/dante-inferno-eternal",
@@ -841,132 +694,6 @@
     "id": 5,
     "label": "Em Financiamento Coletivo",
     "slug": "fc"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 81399,
-   "nome": "Kickflow",
-   "url": "https://ludopedia.com.br/jogo/kickflow",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/81399_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 86,
-    "nome": "Independente",
-    "url": "https://ludopedia.com.br/editora/86/Independente"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 61866,
-   "nome": "Looot",
-   "url": "https://ludopedia.com.br/jogo/looot",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/61866_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 3525,
-    "nome": "Devir Brasil",
-    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 81700,
-   "nome": "Lunatar",
-   "url": "https://ludopedia.com.br/jogo/lunatar",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/81700_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 2,
-   "editora": {
-    "id": 3183,
-    "nome": "New Order Editora",
-    "url": "https://ludopedia.com.br/editora/3183/New Order Editora"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 89341,
-   "nome": "Matas Expostas",
-   "url": "https://ludopedia.com.br/jogo/matas-expostas",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/89341_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 86,
-    "nome": "Independente",
-    "url": "https://ludopedia.com.br/editora/86/Independente"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 79611,
-   "nome": "O Senhor dos Anéis: Inimigos da Terra-Média",
-   "url": "https://ludopedia.com.br/jogo/o-senhor-dos-aneis-inimigos-da-terra-media",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/79611_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 10737,
-    "nome": "D20 Culture",
-    "url": "https://ludopedia.com.br/editora/10737/D20 Culture"
-   },
-   "status": {
-    "id": 5,
-    "label": "Em Financiamento Coletivo",
-    "slug": "fc"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 36489,
-   "nome": "Por Northwood! (Um jogo de vaza solo)",
-   "url": "https://ludopedia.com.br/jogo/for-northwood-a-solo-trick-taking-game",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/36489_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 4857,
-    "nome": "Mosaico Jogos",
-    "url": "https://ludopedia.com.br/editora/4857/Mosaico Jogos"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
    },
    "comentarios": 0,
    "url_topico": null,

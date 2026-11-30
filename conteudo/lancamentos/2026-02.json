@@ -173,27 +173,6 @@
    "pode_criar_topico": true
   },
   {
-   "id_jogo": 85035,
-   "nome": "Boblas",
-   "url": "https://ludopedia.com.br/jogo/boblas",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/85035_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 86,
-    "nome": "Independente",
-    "url": "https://ludopedia.com.br/editora/86/Independente"
-   },
-   "status": {
-    "id": 1,
-    "label": "Lançado",
-    "slug": "lancado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
    "id_jogo": 77970,
    "nome": "Busão",
    "url": "https://ludopedia.com.br/jogo/busao",
@@ -1328,7 +1307,29 @@
    "pode_criar_topico": true
   }
  ],
- "previstos": [],
+ "previstos": [
+  {
+   "id_jogo": 85035,
+   "nome": "Boblas",
+   "url": "https://ludopedia.com.br/jogo/boblas",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/85035_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 86,
+    "nome": "Independente",
+    "url": "https://ludopedia.com.br/editora/86/Independente"
+   },
+   "status": {
+    "id": 6,
+    "label": "Em Desenvolvimento",
+    "slug": "desenvolvimento"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  }
+ ],
  "anterior": "2026-01",
  "proximo": "2026-03",
  "filtros": ""
