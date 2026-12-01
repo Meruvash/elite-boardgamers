@@ -1,0 +1,264 @@
+{
+ "mes": "2027-01",
+ "label": "Janeiro de 2027",
+ "titulo_previstos": "Previstos para janeiro",
+ "total": 12,
+ "lancados": [],
+ "previstos": [
+  {
+   "id_jogo": 79643,
+   "nome": "Endeavor: Deep Sea - Águas Desconhecidas",
+   "url": "https://ludopedia.com.br/jogo/endeavor-deep-sea-uncharted-waters",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/79643_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 6011,
+    "nome": "Ludofun",
+    "url": "https://ludopedia.com.br/editora/6011/Ludofun"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 7,
+   "url_topico": "https://ludopedia.com.br/topico/102633/-topico-oficial-endeavor-deep-sea-aguas-desconhecidas",
+   "pode_criar_topico": false
+  },
+  {
+   "id_jogo": 86004,
+   "nome": "Acuarella",
+   "url": "https://ludopedia.com.br/jogo/acuarella",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/86004_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 11298,
+    "nome": "Forjamundo Editora",
+    "url": "https://ludopedia.com.br/editora/11298/Forjamundo Editora"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 40962,
+   "nome": "Arborea",
+   "url": "https://ludopedia.com.br/jogo/arborea",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/40962_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 9768,
+    "nome": "Solara",
+    "url": "https://ludopedia.com.br/editora/9768/Solara"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 86942,
+   "nome": "Arborea Rewild",
+   "url": "https://ludopedia.com.br/jogo/arborea-rewild",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/86942_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 9768,
+    "nome": "Solara",
+    "url": "https://ludopedia.com.br/editora/9768/Solara"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 64685,
+   "nome": "DC Super Heroes United",
+   "url": "https://ludopedia.com.br/jogo/dc-super-heroes-united",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/64685_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 3525,
+    "nome": "Devir Brasil",
+    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
+   },
+   "status": {
+    "id": 4,
+    "label": "Em Pré Venda",
+    "slug": "pre-venda"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 77025,
+   "nome": "DC Super Heroes United: Batman Silêncio",
+   "url": "https://ludopedia.com.br/jogo/dc-super-heroes-united-hush",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/77025_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 3525,
+    "nome": "Devir Brasil",
+    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 87910,
+   "nome": "Fadenfroh",
+   "url": "https://ludopedia.com.br/jogo/fadenfroh",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/87910_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 3022,
+    "nome": "Geeks N' Orcs",
+    "url": "https://ludopedia.com.br/editora/3022/Geeks N' Orcs"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 63763,
+   "nome": "Hegemonia: Lidere Sua Classe À Vitória",
+   "url": "https://ludopedia.com.br/jogo/hegemony-lead-your-class-to-victory",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/63763_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4857,
+    "nome": "Mosaico Jogos",
+    "url": "https://ludopedia.com.br/editora/4857/Mosaico Jogos"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 81700,
+   "nome": "Lunatar",
+   "url": "https://ludopedia.com.br/jogo/lunatar",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/81700_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 2,
+   "editora": {
+    "id": 3183,
+    "nome": "New Order Editora",
+    "url": "https://ludopedia.com.br/editora/3183/New Order Editora"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 85328,
+   "nome": "Night at the Zoo",
+   "url": "https://ludopedia.com.br/jogo/night-at-the-zoo",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/85328_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4183,
+    "nome": "Bucaneiros Jogos",
+    "url": "https://ludopedia.com.br/editora/4183/Bucaneiros Jogos"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 87649,
+   "nome": "Night at the Zoo: Latecomers",
+   "url": "https://ludopedia.com.br/jogo/night-at-the-zoo-latecomers",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/87649_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4183,
+    "nome": "Bucaneiros Jogos",
+    "url": "https://ludopedia.com.br/editora/4183/Bucaneiros Jogos"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 33837,
+   "nome": "Pathfinder 2ª Edição - Miniaturas do Bestiário",
+   "url": "https://ludopedia.com.br/jogo/pathfinder-roleplaying-game-2nd-edition-bestiary-pawn-box",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/33837_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 2,
+   "editora": {
+    "id": 3183,
+    "nome": "New Order Editora",
+    "url": "https://ludopedia.com.br/editora/3183/New Order Editora"
+   },
+   "status": {
+    "id": 5,
+    "label": "Em Financiamento Coletivo",
+    "slug": "fc"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  }
+ ],
+ "anterior": "2026-12",
+ "proximo": "2027-02",
+ "filtros": ""
+}

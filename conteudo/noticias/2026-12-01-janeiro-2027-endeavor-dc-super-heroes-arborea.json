@@ -1,0 +1,123 @@
+{
+ "slug": "janeiro-2027-endeavor-dc-super-heroes-arborea",
+ "data": "2026-12-01",
+ "categoria": "Lançamento",
+ "jogo": "Endeavor: Deep Sea - Águas Desconhecidas",
+ "editora": "Ludofun",
+ "titulo": "Janeiro de 2027 abre com expansão de Endeavor, DC Super Heroes United e Arborea",
+ "titulo_seo": "Lançamentos de janeiro de 2027: Endeavor, DC e Arborea",
+ "selo": "Informativo",
+ "lide": "O nosso calendário de lançamentos abriu janeiro de 2027 em 1º de dezembro com 12 títulos. Entre eles estão a expansão Águas Desconhecidas, de Endeavor: Deep Sea, pela Ludofun, que estava prevista para novembro; DC Super Heroes United, em pré-venda pela Devir Brasil; e Arborea, pela Solara.",
+ "por_que_importa": "Janeiro costuma ser o mês em que a estante descansa e o cartão de crédito tenta se recuperar da Black Friday. Este ano não vai dar. A expansão de Endeavor escorregou de novembro para janeiro, o que é ruim para quem esperava e ótimo para quem ainda está pagando a parcela do jogo base.",
+ "numeros": [
+  [
+   "12",
+   "títulos previstos para janeiro de 2027 em 01/12/2026",
+   "Ludopedia, calendário de lançamentos"
+  ],
+  [
+   "1 a 5",
+   "jogadores em Endeavor: Deep Sea, de Carl de Visser e Jarratt Gray",
+   "Ludopedia"
+  ],
+  [
+   "1 a 5",
+   "jogadores em Arborea, de Dani Garcia, partidas de cerca de 120 minutos",
+   "Ludopedia"
+  ],
+  [
+   "novembro → janeiro",
+   "nova previsão da expansão Águas Desconhecidas",
+   "Ludopedia, calendário de lançamentos"
+  ]
+ ],
+ "corpo": [
+  "Águas Desconhecidas é a expansão de Endeavor: Deep Sea, jogo de exploração do fundo do mar que resenhamos e que funciona como competitivo, cooperativo ou solo. Em 28 de outubro, o nosso calendário a previa para novembro; agora ela aparece em janeiro, ainda como anunciada pela Ludofun.",
+  "Também estão em janeiro DC Super Heroes United, cooperativo com heróis da DC, em pré-venda pela Devir Brasil, e Batman Silêncio, a caixa independente da mesma série, ainda como anunciada. A Solara traz Arborea, de Dani Garcia, e Arborea Rewild, versão para 1 ou 2 pessoas. Completam a lista Fadenfroh, de Alexander Pfister e Jordy Adan, pela Geeks N' Orcs, que estava prevista para novembro; Night at the Zoo e a expansão Latecomers, pela Bucaneiros Jogos; e Acuarella, pela Forjamundo Editora."
+ ],
+ "no_brasil": "Todos os títulos são edições nacionais, previstos para janeiro de 2027 segundo o nosso calendário de lançamentos em 01/12/2026. Só DC Super Heroes United aparece em pré-venda; os demais ainda estão como anunciados, sem preço confirmado pelas editoras. Datas de lançamento costumam mudar.",
+ "critica": [
+  {
+   "fonte": "Elite Boardgamers",
+   "texto": "Na nossa resenha, Endeavor: Deep Sea funciona como competitivo, cooperativo ou solo, com exploração do fundo do mar em partidas de 60 a 120 minutos.",
+   "citacao": false
+  }
+ ],
+ "para_quem": [
+  "Já tem Endeavor: Deep Sea e quer mais oceano antes de enjoar do mesmo mapa",
+  "Joga cooperativo com quem prefere bater em vilão de quadrinho a calcular ponto de vitória"
+ ],
+ "nao_e_para": [
+  "Quer comprar agora: quase tudo ainda está como anunciado, sem preço nem data exata"
+ ],
+ "veredito": "Informativo. A gente anota a expansão de Endeavor como a mais interessante da lista para quem já tem o jogo, e DC Super Heroes United como a única com pré-venda aberta. O resto é para acompanhar: em calendário de lançamento, janeiro tem o hábito de virar março.",
+ "fontes": [
+  {
+   "nome": "Ludopedia: calendário de lançamentos de janeiro de 2027",
+   "url": "https://ludopedia.com.br/lancamentos?mes=2027-01",
+   "data": "01/12/2026"
+  },
+  {
+   "nome": "Ludopedia: Endeavor: Deep Sea - Águas Desconhecidas",
+   "url": "https://ludopedia.com.br/jogo/endeavor-deep-sea-uncharted-waters",
+   "data": "01/12/2026"
+  },
+  {
+   "nome": "Ludopedia: DC Super Heroes United",
+   "url": "https://ludopedia.com.br/jogo/dc-super-heroes-united",
+   "data": "01/12/2026"
+  },
+  {
+   "nome": "Ludopedia: Arborea",
+   "url": "https://ludopedia.com.br/jogo/arborea",
+   "data": "01/12/2026"
+  },
+  {
+   "nome": "Devir Brasil: Salve o mundo em DC Super Heroes United",
+   "url": "https://devir.com.br/salve-o-mundo-em-dc-super-heroes-united/",
+   "data": "01/12/2026"
+  }
+ ],
+ "imagem": {
+  "arquivo": "capas/79643.jpg",
+  "credito": "Capa via Ludopedia"
+ },
+ "ids_ludopedia": [
+  79643,
+  64685,
+  77025,
+  40962,
+  86942,
+  87910,
+  85328,
+  87649,
+  86004
+ ],
+ "jogos": [
+  {
+   "nome": "Endeavor: Deep Sea",
+   "resenha": "endeavor-deep-sea"
+  }
+ ],
+ "crivo": {
+  "pontos": 7,
+  "criterios": [
+   "Lançamentos confirmados no Brasil (4)",
+   "Jogo com resenha nossa: Endeavor: Deep Sea (3)"
+  ]
+ },
+ "verificacao_nacional": [
+  {
+   "jogo": "Endeavor: Deep Sea - Águas Desconhecidas",
+   "resultado": "edição nacional",
+   "data": "01/12/2026",
+   "fontes": [
+    "https://ludopedia.com.br/jogo/endeavor-deep-sea-uncharted-waters",
+    "https://ludopedia.com.br/lancamentos?mes=2027-01"
+   ],
+   "obs": "Ludofun, anunciada para janeiro de 2027"
+  }
+ ],
+ "manchete": true,
+ "publicado_em": "2026-12-01T09:49:59+00:00"
+}

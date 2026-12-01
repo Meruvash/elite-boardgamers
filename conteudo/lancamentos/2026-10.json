@@ -2,7 +2,7 @@
  "mes": "2026-10",
  "label": "Outubro de 2026",
  "titulo_previstos": "Previstos para outubro",
- "total": 38,
+ "total": 40,
  "lancados": [
   {
    "id_jogo": 66676,
@@ -129,6 +129,27 @@
    "comentarios": 0,
    "url_topico": "https://ludopedia.com.br/topico/102853/-topico-oficial-alebrijes",
    "pode_criar_topico": false
+  },
+  {
+   "id_jogo": 87524,
+   "nome": "Arkham Horror: The Roleplaying Game - Core Rulebook",
+   "url": "https://ludopedia.com.br/jogo/arkham-horror-the-roleplaying-game-core-rulebook",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/87524_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 2,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
   },
   {
    "id_jogo": 86740,
@@ -582,6 +603,27 @@
     "id": 9979,
     "nome": "MagicLeaf Games",
     "url": "https://ludopedia.com.br/editora/9979/MagicLeaf Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 89958,
+   "nome": "Slay The Spire - Kit de moedas (Moedas&Co)",
+   "url": "https://ludopedia.com.br/jogo/slay-the-spire-kit-de-moedas-moedas-co",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/89958_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 5774,
+    "nome": "Moedas & Co.",
+    "url": "https://ludopedia.com.br/editora/5774/Moedas & Co."
    },
    "status": {
     "id": 1,

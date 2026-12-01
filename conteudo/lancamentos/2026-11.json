@@ -2,7 +2,7 @@
  "mes": "2026-11",
  "label": "Novembro de 2026",
  "titulo_previstos": "Previstos para novembro",
- "total": 34,
+ "total": 35,
  "lancados": [
   {
    "id_jogo": 74779,
@@ -99,6 +99,27 @@
     "id": 11181,
     "nome": "MeepleHive 3D",
     "url": "https://ludopedia.com.br/editora/11181/MeepleHive 3D"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 89974,
+   "nome": "Conversas de Mesa: Perguntas Filosóficas",
+   "url": "https://ludopedia.com.br/jogo/conversas-de-mesa-perguntas-filosoficas",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/89974_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 86,
+    "nome": "Independente",
+    "url": "https://ludopedia.com.br/editora/86/Independente"
    },
    "status": {
     "id": 1,

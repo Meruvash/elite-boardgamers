@@ -2,7 +2,7 @@
  "mes": "2026-01",
  "label": "Janeiro de 2026",
  "titulo_previstos": "Previstos para janeiro",
- "total": 74,
+ "total": 75,
  "lancados": [
   {
    "id_jogo": 84040,
@@ -1380,6 +1380,27 @@
     "id": 11333,
     "nome": "Hollanda Games",
     "url": "https://ludopedia.com.br/editora/11333/Hollanda Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 89959,
+   "nome": "Supercards Criaturas Mágicas",
+   "url": "https://ludopedia.com.br/jogo/supercards-criaturas-magicas",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/89959_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 9834,
+    "nome": "GGB Plast Brinquedos",
+    "url": "https://ludopedia.com.br/editora/9834/GGB Plast Brinquedos"
    },
    "status": {
     "id": 1,

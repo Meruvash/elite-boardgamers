@@ -2,7 +2,7 @@
  "mes": "2026-09",
  "label": "Setembro de 2026",
  "titulo_previstos": "Previstos para setembro",
- "total": 44,
+ "total": 45,
  "lancados": [
   {
    "id_jogo": 84662,
@@ -267,6 +267,27 @@
     "id": 4307,
     "nome": "Across the Board",
     "url": "https://ludopedia.com.br/editora/4307/Across the Board"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 86658,
+   "nome": "Daggerheart - Bestiário do Medo",
+   "url": "https://ludopedia.com.br/jogo/daggerheart-bestiario-do-medo",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/86658_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 2,
+   "editora": {
+    "id": 3355,
+    "nome": "Jambô Editora",
+    "url": "https://ludopedia.com.br/editora/3355/Jambô Editora"
    },
    "status": {
     "id": 1,
