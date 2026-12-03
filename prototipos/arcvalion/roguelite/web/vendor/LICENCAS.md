@@ -27,7 +27,7 @@ Todos da Kenney, CC0 (domínio público; crédito opcional, damos mesmo assim). 
 | Interface Sounds 1.0 (11/02/2020; substitui o "UI Audio", que só está no kenney.nl) | https://opengameart.org/content/interface-sounds | `License.txt`: "Creative Commons Zero, CC0 … personal, educational and commercial projects" | click_001, confirmation_002, confirmation_004, error_006, glass_001 |
 | RPG Sounds | https://opengameart.org/content/50-rpg-sound-effects | `License.txt`: "License (CC0) … personal and commercial projects" | knifeSlice, knifeSlice2, chop, drawKnife1, metalPot2, handleCoins, bookFlip1 |
 
-Os 18 sons foram normalizados (pico em −1 dB), juntados num só arquivo (`sprite.ogg` 100 KB e `sprite.m4a` 116 KB, o mesmo áudio) e marcados em `sprite.json` (nome: [início ms, duração ms]). Um arquivo só = uma requisição no iPhone. Sons que faltam (morte, vitória, derrota, golpe que cresce com o dano) saem do ZzFX, gerados por código.
+Os 18 sons foram normalizados (pico em −1 dB), juntados num só arquivo (`sprite.ogg` 100 KB e `sprite.mp3`, o mesmo áudio) e marcados em `sprite.json` (nome: [início ms, duração ms]). Um arquivo só = uma requisição no iPhone. Sons que faltam (morte, vitória, derrota, golpe que cresce com o dano) saem do ZzFX, gerados por código.
 
 ## Avaliado e não usado
 
