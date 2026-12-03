@@ -157,6 +157,29 @@ Leitura:
 - O que não entrou: deixar comprar dados à vontade (1 Crédito cada, até 6) e contar 1 acerto por dado acima do maior do Vulto deu 76% para a cidade e 45% para quem duela, contra 9% do Firme. Sem compra de dados (com a vitória valendo 2 acertos), o Duelo cai para 23%. Comprar até 2 dados, ou ganhar +1 dado pela Muralha, deixou o Duelo na frente (35 a 36% contra 27 a 30% do Firme).
 - O Vulto rola pelo nível: o Vulto forte é mais perigoso no Duelo. Testei o Vulto rolar pelo Ataque (que cresce quando ele avança), mas só com a vitória valendo 2 acertos, e a cidade ficou fácil demais (56 a 67%). Com a vitória valendo 1, essa versão ainda não foi testada.
 
+## Análise do Posto (SDR, Closer, Hunter), 03/12/2026
+
+Pedido do autor: os nomes não combinam com o jogo; ver se o Posto é útil. Hoje o Posto sobe quando as Brumas acabam e dá +1 dado, +1 carta no limite da mão, acesso aos Ofícios do nível e +2 de Vida ao Rei-Cinza.
+
+| Teste (solo, Normal, robô Firme) | Vitórias |
+| --- | --- |
+| Como está (o robô recruta Ofício sempre que pode) | 36% |
+| Posto nunca sobe | 10% |
+| Sobe, mas sem o +1 dado | 15% |
+| Sobe, mas sem o +1 na mão | 4% |
+| Sobe, e ninguém recruta Ofício | 78% |
+| Recruta Ofício só com Crédito sobrando para 1 Muralha | 51% |
+| Ofício entra no descarte e tira do baralho a sua carta mais fraca | 75% |
+
+Com 3 jogadores (Normal), o Posto **nunca sobe**: cada jogador explora em 2 de cada 3 rodadas e o Rei-Cinza entra antes de as 7 cartas das Brumas acabarem. Todo o equilíbrio de Firme, Ousado e Duelo com 3 jogadores foi medido com 2 dados.
+
+Leitura:
+- O crescimento é útil e necessário no solo: sem mão maior, o robô quase não vence. Mas não é escolha: 97% das partidas solo terminam no último Posto. É um relógio automático, não uma decisão.
+- Com 3 jogadores, o Posto é conteúdo morto, e os Ofícios nunca aparecem.
+- Recrutar Ofício como está **atrapalha**: cada Ofício põe nas Brumas um Vulto de nível 2 ou 3 e come o Crédito da Muralha. Quem nunca recruta vence mais. Fazer o Ofício entrar no descarte e tirar do baralho a carta mais fraca quase o neutraliza (75% contra 78%), mas ainda não compensa.
+- Subir de Posto por Vultos vencidos funciona com 3 jogadores, mas premia quem já lidera: a virada cai de 30% para 25%.
+- "Metade dos dados arredondada para baixo" (Firme) fica fraca com 3 dados (3 dados = 1 acerto): com Posto 1, o Ousado sobe para 50% e o Firme cai para 27%. Qualquer mudança no número de dados exige recalibrar os estilos.
+
 ## Em teste: atrapalhar o vizinho (3 ou mais jogadores)
 
 Aprovado para teste pelo autor em 03/12/2026. Referências: o conflito do Duna: Imperium – Uprising (recompensa por colocação, rodada de cartas de combate, Aliança que se rouba), Munchkin (mandar monstro para a luta do outro), Cutthroat Caverns e Castle Panic (luta em conjunto, ponto para quem mata), Dominion (Bruxa e Fosso). Fontes no documento do jogo.

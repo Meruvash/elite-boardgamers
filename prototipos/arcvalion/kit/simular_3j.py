@@ -25,18 +25,21 @@ ROTA = E('ROTA', 0)   # 1 = o primeiro jogador muda a cada rodada
 MORIGEM = E('MORIGEM', 0)   # 0 = o Vulto mandado sai da mão (ameaça nova); 1 = desvia um Vulto do Campo do próprio Distrito
 ESTILO = os.environ.get('ESTILO', 'D,D,D').split(',')   # por jogador: D = dados como hoje; F = Firme (sem dados); O = Ousado (dados com Façanha e Revés)
 FTAB = [int(x) for x in os.environ.get('FTAB', '1,1,2').split(',')]   # Firme: pontos garantidos por Posto (SDR, Closer, Hunter)
-OREVMODO = os.environ.get('OREVMODO', 'um')
-INSIST = E('INSIST', 0)
-ORPRES = E('ORPRES', 0)
-INSMIN = E('INSMIN', 1)
-FACHIT = E('FACHIT', 1)
+OREVMODO = os.environ.get('OREVMODO', 'um')   # Revés: 'um' = cada 1 natural custa Vida; 'zero' = nenhum acerto custa Vida
+INSIST = E('INSIST', 0)   # Ousado: pode rolar de novo os dados que erraram; se nenhum acertar, Revés
+ORPRES = E('ORPRES', 0)   # Revés também custa este Prestígio
+INSMIN = E('INSMIN', 1)   # o robô Ousado só insiste com pelo menos este número de dados errados
+FACHIT = E('FACHIT', 1)   # Façanha: o 20 natural vale este número de acertos a mais
 # Duelo (estilo U, inspirado na batalha do Andromeda's Edge): o Vulto rola d20 iguais ao nível; vence o maior dado único
 UCRED, UMAX, UMIRA, UCONS, UREV = E('UCRED', 1), E('UMAX', 6), E('UMIRA', 5), E('UCONS', 1), E('UREV', 1)
-UREI = E('UREI', 3)
+UREI = E('UREI', 3)   # dados do Rei-Cinza no Duelo
 UK = os.environ.get('UK', 'nv')   # dados do Vulto no Duelo: 'nv' (nível), 'atk' (Ataque, cresce quando ele avança) ou 'nv1' (nível + 1)
-UFAC1 = E('UFAC1', 0)
-UMUR = E('UMUR', 0)   # +1 dado no Duelo quando o Vulto está no seu Distrito e você tem Muralha erguida   # Façanha só uma vez: vencer com um 20 natural
-UGAN, UPRECO, UCOMPRA = E('UGAN', 0), E('UPRECO', 1), E('UCOMPRA', 9)   # UGAN>0: vencer o Duelo vale UGAN acertos fixos; preço do dado comprado; máximo de dados comprados   # dados do Rei-Cinza no Duelo   # Façanha: o 20 natural vale este número de acertos a mais   # o robô Ousado só insiste com pelo menos este número de dados errados   # Revés também custa este Prestígio   # Ousado: pode rolar de novo os dados que erraram; se nenhum acertar, Revés   # Revés: 'um' = cada 1 natural custa Vida; 'zero' = nenhum acerto custa Vida
+UFAC1 = E('UFAC1', 0)   # Façanha só uma vez: vencer com um 20 natural
+UMUR = E('UMUR', 0)   # +1 dado no Duelo quando o Vulto está no seu Distrito e você tem Muralha erguida
+OFI = E('OFI', 1)   # 0 = ninguém recruta Ofício
+PINI, PS = E('PINI', 0), E('PS', 1)   # Posto inicial; PS=0: não sobe pelo fim das Brumas
+PVIT = [int(x) for x in os.environ.get('PVIT', '').split(',') if x]   # sobe de Posto ao vencer este número de Vultos
+UGAN, UPRECO, UCOMPRA = E('UGAN', 0), E('UPRECO', 1), E('UCOMPRA', 9)   # UGAN>0: vencer o Duelo vale UGAN acertos fixos; preço do dado comprado; máximo de dados comprados
 OPRES, OREVES = E('OPRES', 1), E('OREVES', 1)   # Ousado: Prestígio por 20 natural; Vida perdida se nenhum dado acertar
 MCARTA = E('MCARTA', 0)   # cartas da mão descartadas para desviar
 MPREMIO = os.environ.get('MPREMIO', 'nv')   # prêmio de quem mandou: 'nv' (nível do Vulto) ou um número fixo
@@ -67,7 +70,7 @@ def jogo():
         ini = [carta(f, v) for f, v in K.INICIAIS]; R.shuffle(ini)
         ofi = {1: [carta(f, v) for f, v in K.CLOSER], 2: [carta(f, v) for f, v in K.HUNTER]}
         for l in ofi.values(): R.shuffle(l)
-        J.append(dict(mao=ini[:3], brumas=ini[3:], desc=[], posto=0, cr=0, vida=10, pres=0, vit=0, ofi=ofi, esp=0))
+        J.append(dict(mao=ini[:3], brumas=ini[3:], desc=[], posto=PINI, cr=0, vida=10, pres=0, vit=0, ofi=ofi, esp=0))
     integ = [INTEG] * N; mur = [0] * N                     # Muralhas (2 Crédito cada, até 2 por Distrito; cada uma tira 2 de dano)
     estrada = [[[], [], []] for _ in range(N)]           # por Distrito: Campo, Muralha, Portão
     acamp = [[] for _ in range(N)]
@@ -149,6 +152,7 @@ def jogo():
         jg = J[primeiro]
         jg['pres'] += a['nv'] + (1 if a['mandou'] is not None and a['mandou'] != primeiro else 0)
         jg['cr'] += a['nv']; jg['vit'] += 1; jg['esp'] += 1
+        if jg['vit'] in PVIT: jg['posto'] = min(2, jg['posto'] + 1)
         J[matador]['mao'].append(a['c'])                 # a carta volta para a mão de quem venceu
         if DISPUTA and len(ordem) > 1: J[ordem[1]]['pres'] += 1
 
@@ -208,7 +212,7 @@ def jogo():
                 if not feito: break
                 if j['vida'] <= 0: return fim(J, False, rodada, mandados, lider6, derrubou, 'mercador caiu')
             # recrutar Ofício
-            if j['posto'] >= 1 and j['ofi'][min(j['posto'], 2)] and j['cr'] >= 2 + j['posto']:
+            if OFI and j['posto'] >= 1 and j['ofi'][min(j['posto'], 2)] and j['cr'] >= 2 + j['posto']:
                 j['cr'] -= 2 + j['posto']; j['brumas'].append(j['ofi'][min(j['posto'], 2)].pop())
             while j['cr'] >= 2 and mur[p] < 2: j['cr'] -= 2; mur[p] += 1
             if j['esp'] >= 4: j['esp'] -= 4; j['vida'] = min(10, j['vida'] + 3)
@@ -248,7 +252,7 @@ def jogo():
                 if not j['brumas'] and j['desc']:
                     R.shuffle(j['desc']); k = max(0, 4 + j['posto'] + 1 - len(j['mao']))
                     j['mao'] += j['desc'][:k]; del j['desc'][:k]
-                    j['brumas'] = j['desc'][:]; j['desc'] = []; j['posto'] = min(2, j['posto'] + 1)
+                    j['brumas'] = j['desc'][:]; j['desc'] = []; j['posto'] = min(2, j['posto'] + PS)
                 if j['brumas']: novos.append(novo_vulto(j['brumas'].pop(0), d))
             estrada[d] = [novos, estrada[d][0], estrada[d][1]]
         if rodada == 6: lider6 = max(range(N), key=lambda i: J[i]['pres'])
@@ -266,7 +270,7 @@ def fim(J, venceu, rodada, mandados, lider6, derrubou, motivo=''):
     desempate = [R.random() for _ in range(N)]          # empate de Prestígio: sorteio (no jogo: critério de desempate)
     ordem = sorted(range(N), key=lambda i: (-pres[i], desempate[i]))
     return dict(v=venceu, r=rodada, motivo=motivo, mandados=mandados, vencedor=ordem[0], lider6=lider6,
-                difer=pres[ordem[0]] - pres[ordem[1]], derrubou=derrubou, estilo=ESTILO[ordem[0]])
+                difer=pres[ordem[0]] - pres[ordem[1]], derrubou=derrubou, estilo=ESTILO[ordem[0]], postos=[j['posto'] for j in J], ofis=sum(10 - len(j['ofi'][1]) - len(j['ofi'][2]) for j in J))
 
 
 res = [jogo() for _ in range(3000)]
@@ -280,6 +284,7 @@ if v:
 print('Vencedor por jogador (quando a cidade vence):', {k: f'{c / max(1, len(v)):.0%}' for k, c in sorted(Counter(x['vencedor'] for x in v).items())})
 if len(set(ESTILO)) > 1 and v:
     print('Vitória por estilo (por jogador desse estilo):', {e: f"{sum(1 for x in v if x['estilo'] == e) / len(v) / ESTILO.count(e):.0%}" for e in sorted(set(ESTILO))})
+print('Posto no fim (0/1/2):', Counter(p for x in res for p in x['postos']), '| Ofícios recrutados por partida:', round(st.mean(x['ofis'] for x in res), 2))
 print('Vultos mandados por partida:', round(st.mean(x['mandados'] for x in res), 2))
 print('Derrotas:', Counter(x['motivo'] for x in res if not x['v']))
 print(f"Partidas com Distrito derrubado por Vulto mandado: {sum(1 for x in res if x['derrubou']) / len(res):.0%}")

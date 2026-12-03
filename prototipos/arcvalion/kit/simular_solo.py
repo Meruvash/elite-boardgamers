@@ -18,14 +18,15 @@ def jogo():
   ini=[carta(f,v) for f,v in K.INICIAIS];R.shuffle(ini)
   ofi={1:[carta(f,v) for f,v in K.CLOSER],2:[carta(f,v) for f,v in K.HUNTER]}
   for l in ofi.values():R.shuffle(l)
-  mao=ini[:MAO0];brumas=ini[MAO0:];desc=[];posto=0;cr=0;vida=10;esp=0;integ=[INTEGS]*4;cinza=0;rel=0
+  recr=[0]
+  mao=ini[:MAO0];brumas=ini[MAO0:];desc=[];posto=PINI;cr=0;vida=10;esp=0;integ=[INTEGS]*4;cinza=0;rel=0
   estrada=[[],[],[]]  # Campo, Muralha, Portão: listas de Vultos vivos {c,need,prog,fort}
   acamp=[];rei=None;rodadas=0;vitorias=0;bal=[0]*4;mur=[0]*4
   def nv(c):v=c['v'];return dict(c=c,need=(v['vida'] if v['pal'] is None else sum(v['pal'].values())),path=('E' if v['pal'] is None else 'P'),atk=v['atk'],prog=0,dist=R.randrange(4))
   while rodadas<24:
     rodadas+=1;acoes=3
     # crescimento
-    lim=(4+posto) if REFILP else REFIL
+    lim=(4+posto*PM) if REFILP else REFIL
     if lim and len(mao)<lim and desc:
       R.shuffle(desc);k=lim-len(mao);mao+=desc[:k];del desc[:k]
     if len(mao)<=2 and desc: R.shuffle(desc);mao+=desc[:REC];del desc[:REC]
@@ -51,7 +52,7 @@ def jogo():
         ops=[c for c in mao if FR[c['fr']][0]=='E' and FR[c['fr']][2]<=acoes]
       if not ops:return False
       c=max(ops,key=lambda c:FR[c['fr']][1]);_,val,cost,_r=FR[c['fr']];acoes-=cost;mao.remove(c);desc.append(c)
-      nd=2+posto;falta=alvo['need']-alvo['prog']-val-((nd//2) if ESTILO=='F' else (0.6 if ESTILO=='U' else 0.35*nd))
+      nd=2+posto*PD;falta=alvo['need']-alvo['prog']-val-((nd//2) if ESTILO=='F' else (0.6 if ESTILO=='U' else 0.35*nd))
       ref=sorted([x for x in mao if FR[x['fr']][0] not in('-',)],key=lambda x:FR[x['fr']][3],reverse=True)
       soma=0;nref=0
       for x in ref[:2]:
@@ -106,7 +107,7 @@ def jogo():
         if r:
           for l in estrada+[acamp]:
             if a in l:l.remove(a)
-          mao.append(a['c']);vitorias+=1;SOLTV[0]+=1 if a.get('solto') else 0;esp+=SESP if a.get('solto') else 0;esp+=2 if a['path']=='P' else 1
+          mao.append(a['c']);vitorias+=1;posto=min(2,posto+1) if vitorias in PVIT else posto;SOLTV[0]+=1 if a.get('solto') else 0;esp+=SESP if a.get('solto') else 0;esp+=2 if a['path']=='P' else 1
           v=a['c']['v'];cr+=int(v['esp'][1])
         break
       if not feito:break
@@ -114,7 +115,14 @@ def jogo():
         if not CAIVOLTA:return dict(v=0,r=rodadas,motivo='mercador caiu',posto=posto,vit=vitorias,rei=bool(rei))
         desc+=mao;mao=[];vida=5;acoes=0;break
     # recrutar
-    if posto>=1 and ofi[min(posto,2)] and cr>=2+posto: cr-=2+posto;brumas.append(ofi[min(posto,2)].pop())
+    if PO and posto>=1 and ofi[min(posto,2)] and cr>=2+posto and recr[0]<POMAX and (not POMUR or cr>=2+posto+2*POMUR):
+      cr-=2+posto;(desc if PODESC else brumas).append(ofi[min(posto,2)].pop());recr[0]+=1
+      if POTROCA:
+        novo=(desc if PODESC else brumas)[-1]
+        pool=[(l,c) for l in (desc,brumas) for c in l if c is not novo]
+        if pool:
+          l,c=min(pool,key=lambda lc:FR[lc[1]['fr']][1]+FR[lc[1]['fr']][3])
+          l.remove(c)
     if TORRES:
       while True:
         livres=[i for i in range(4) if integ[i]>0 and bal[i]+mur[i]<2]
@@ -163,8 +171,8 @@ def jogo():
         if desc:
           R.shuffle(desc)
           if KEEP:
-            k=max(0,4+posto+1-len(mao));mao+=desc[:k];del desc[:k]
-          brumas=desc[:];desc=[];posto=min(2,posto+1)
+            k=max(0,4+posto*PM+1-len(mao));mao+=desc[:k];del desc[:k]
+          brumas=desc[:];desc=[];posto=min(2,posto+PS)
           if not brumas:break
         else:break
       x=nv(brumas.pop(0));x['dist']=dw;novos.append(x)
@@ -179,6 +187,7 @@ def jogo():
       rei=dict(need=12+2*cinza+2*posto,prog=0,atk=4+cinza,path='E')
   return dict(v=0,r=rodadas,motivo='não terminou em 24 rodadas',posto=posto)
 ESTILO=os.environ.get('ESTILO','D');VERM=int(os.environ.get('VERM','2'));INTEGS=int(os.environ.get('INTEG','3'));OREV=int(os.environ.get('OREV','1'));OESP=int(os.environ.get('OESP','1'));INSMIN=int(os.environ.get('INSMIN','2'))  # D dados de hoje; F Firme (metade dos dados, sem rolar); O Ousado (20 = Façanha: +Esperança; Insistir; Revés: -Vida)
+PD,PM,PO,PS=(int(os.environ.get(k,'1')) for k in ('PD','PM','PO','PS'));POTROCA=int(os.environ.get('POTROCA','0'));POMAX=int(os.environ.get('POMAX','99'));POMUR=int(os.environ.get('POMUR','0'));PODESC=int(os.environ.get('PODESC','0'));PINI=int(os.environ.get('PINI','0'));PVIT=[int(x) for x in os.environ.get('PVIT','').split(',') if x]  # Posto inicial; subir de Posto por Vultos vencidos (em vez de pelo fim das Brumas)  # Ofício substitui a carta mais fraca; máximo de Ofícios  # o Posto dá: dados, mão, Ofícios; PS=0: o Posto nunca sobe
 TRACE=os.environ.get('TRACE')=='1';SOLT=[0];SOLTV=[0]
 if TRACE:print(jogo());print(jogo());sys.exit()
 res=[jogo() for _ in range(3000)]
