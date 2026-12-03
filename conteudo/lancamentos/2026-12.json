@@ -2,7 +2,7 @@
  "mes": "2026-12",
  "label": "Dezembro de 2026",
  "titulo_previstos": "Previstos para dezembro",
- "total": 15,
+ "total": 17,
  "lancados": [
   {
    "id_jogo": 82854,
@@ -196,6 +196,27 @@
    "pode_criar_topico": true
   },
   {
+   "id_jogo": 74420,
+   "nome": "Fantasy Realms: Greek Legends",
+   "url": "https://ludopedia.com.br/jogo/fantasy-realms-greek-legends",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/74420_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 4,
+    "label": "Em Pré Venda",
+    "slug": "pre-venda"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
    "id_jogo": 88508,
    "nome": "Mares de Pesca",
    "url": "https://ludopedia.com.br/jogo/mares-de-pesca",
@@ -232,6 +253,27 @@
     "id": 6,
     "label": "Em Desenvolvimento",
     "slug": "desenvolvimento"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 59130,
+   "nome": "Molly House",
+   "url": "https://ludopedia.com.br/jogo/molly-house",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/59130_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 4,
+    "label": "Em Pré Venda",
+    "slug": "pre-venda"
    },
    "comentarios": 0,
    "url_topico": null,

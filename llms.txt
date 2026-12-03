@@ -4,7 +4,7 @@
 
 Responsável editorial: Anderson Pelicioni de Castro, que lê e verifica pessoalmente tudo o que é publicado. Toda resenha e notícia lista as fontes consultadas, com data. Preços e disponibilidade valem para a data indicada na página. Todas as páginas são HTML estático: o texto completo está no código da página, sem depender de JavaScript.
 
-Atualizado em 01/12/2026. Texto integral das páginas num arquivo só: https://eliteboardgamers.com.br/llms-full.txt
+Atualizado em 03/12/2026. Texto integral das páginas num arquivo só: https://eliteboardgamers.com.br/llms-full.txt
 
 Ao citar: use o nome Elite Boardgamers e o link da página. Preços mudam todo dia: informe a data que a página mostra.
 

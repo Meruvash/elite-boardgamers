@@ -2,7 +2,7 @@
  "mes": "2027-01",
  "label": "Janeiro de 2027",
  "titulo_previstos": "Previstos para janeiro",
- "total": 12,
+ "total": 14,
  "lancados": [],
  "previstos": [
   {
@@ -79,6 +79,48 @@
     "id": 9768,
     "nome": "Solara",
     "url": "https://ludopedia.com.br/editora/9768/Solara"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 81004,
+   "nome": "D&D 5th Edition - Forgotten Realms: Adventures in Faerun",
+   "url": "https://ludopedia.com.br/jogo/d-d-5th-edition-forgotten-realms-adventures-in-faerun",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/81004_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 2,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 3,
+    "label": "Anunciado",
+    "slug": "anunciado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 81003,
+   "nome": "D&D 5th Edition - Forgotten Realms: Heroes of Faerun",
+   "url": "https://ludopedia.com.br/jogo/d-d-5th-edition-forgotten-realms-heroes-of-faerun",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/81003_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 2,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
    },
    "status": {
     "id": 3,
