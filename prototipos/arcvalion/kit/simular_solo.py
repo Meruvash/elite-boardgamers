@@ -1,0 +1,152 @@
+# Simulação grosseira de uma partida SOLO do kit do Teste 1, com um robô guloso.
+# Simplificações (otimistas para o jogador): alcance ignorado, Palavra conta ícones no total (sem tipo nem portão),
+# sem torres, sem melhorias, sem Chamar das Brumas. (Pessimistas): o robô não compra melhoria nem torre.
+import random,statistics as st,sys
+import cartas as K,os
+CAIVOLTA=os.environ.get('CAIVOLTA','0')=='1';TORRES=os.environ.get('TORRES','0')=='1';REFIL=int(os.environ.get('REFIL','0'));FIM=os.environ.get('FIM','1')=='1';GUARDA=os.environ.get('GUARDA','toda');REIA=int(os.environ.get('REIA','1'));VULTOS=os.environ.get('VULTOS','fila');REC=int(os.environ.get('REC','2'));BOT=os.environ.get('BOT','portao');ESPP=os.environ.get('ESPP','0')=='1';MAO0=int(os.environ.get('MAO0','3'))
+R=random.Random(int(sys.argv[1]) if len(sys.argv)>1 else 7)
+# valor de cada frente: (caminho, valor, custo, reforço)
+FR={'Golpe de Guarda':('E',2,1,1),'Investida':('E',4,2,2),'Carroças em Barricada':('E',1,1,1),'Trégua Armada':('E',1,1,1),
+'Palavra Mansa':('P',1.35,1,1),'O Espelho do Amanhã':('P',2,1,1),'Proposta Selada':('P',2,2,2),'Ouvir nas Tavernas':('P',1,1,1),
+'Bolsa de Viagem':('$',2,0,1),'Vício: Medo de Insistir':('-',0,1,0),
+'Lâmina de Aluguel':('E',3,1,1),'Grito de Guerra':('E',4,2,2),'Escudo da Muralha':('E',1,1,1),'Conversa ao Pé do Fogo':('P',3,1,1),
+'A Promessa Cumprida':('P',4,2,2),'Mapa das Brumas':('P',2,1,1),'Golpe do Caçador':('E',4,1,2),'Carga ao Portão':('E',5,2,2),
+'A Palavra do Caçador':('P',4,1,1),'Aperto de Mão no Portão':('P',4,2,2)}
+def carta(fr,vu):return dict(fr=fr['nome'],v=vu)
+def jogo():
+  ini=[carta(f,v) for f,v in K.INICIAIS];R.shuffle(ini)
+  ofi={1:[carta(f,v) for f,v in K.CLOSER],2:[carta(f,v) for f,v in K.HUNTER]}
+  for l in ofi.values():R.shuffle(l)
+  mao=ini[:MAO0];brumas=ini[MAO0:];desc=[];posto=0;cr=0;vida=10;esp=0;integ=[3]*4;cinza=0;rel=0
+  estrada=[[],[],[]]  # Campo, Muralha, Portão: listas de Vultos vivos {c,need,prog,fort}
+  acamp=[];rei=None;rodadas=0;vitorias=0;bal=[0]*4;mur=[0]*4
+  def nv(c):v=c['v'];return dict(c=c,need=(v['vida'] if v['pal'] is None else sum(v['pal'].values())),path=('E' if v['pal'] is None else 'P'),atk=v['atk'],prog=0,dist=R.randrange(4))
+  while rodadas<20:
+    rodadas+=1;acoes=3
+    # crescimento
+    if REFIL and len(mao)<REFIL and desc:
+      R.shuffle(desc);k=REFIL-len(mao);mao+=desc[:k];del desc[:k]
+    if len(mao)<=2 and desc: R.shuffle(desc);mao+=desc[:REC];del desc[:REC]
+    else: cr+=2
+    alvos=lambda:[x for x in estrada[2]+estrada[1]+estrada[0]+acamp]
+    def tentar(alvo,boss=False):
+      nonlocal acoes,vida,cr,esp,mao,desc
+      path='E' if boss else alvo['path']
+      ops=[c for c in mao if FR[c['fr']][0]==path and FR[c['fr']][2]<=acoes]
+      if not ops and ESPP and path=='P':
+        v=alvo['c']['v'];alvo['path']=path='E';alvo['need']=v['vida']+alvo.get('fortn',0)*2
+        ops=[c for c in mao if FR[c['fr']][0]=='E' and FR[c['fr']][2]<=acoes]
+      if not ops:return False
+      c=max(ops,key=lambda c:FR[c['fr']][1]);_,val,cost,_r=FR[c['fr']];acoes-=cost;mao.remove(c);desc.append(c)
+      falta=alvo['need']-alvo['prog']-val-0.35*(2+posto)
+      ref=sorted([x for x in mao if FR[x['fr']][0] not in('-',)],key=lambda x:FR[x['fr']][3],reverse=True)
+      soma=0
+      for x in ref[:2]:
+        if falta-soma<=0.3:break
+        soma+=FR[x['fr']][3];mao.remove(x);desc.append(x)
+      ganho=val+soma+sum(R.random()<0.35 for _ in range(2+posto))
+      alvo['prog']+=ganho
+      if alvo['prog']>=alvo['need']:return True
+      if path=='E':vida-=alvo['atk']
+      return None
+    # bolsa
+    for c in [c for c in mao if FR[c['fr']][0]=='$']:mao.remove(c);desc.append(c);cr+=2
+    # combate
+    guard=0
+    while acoes>0 and guard<10:
+      guard+=1
+      bloq=alvos() if GUARDA=='toda' else (acamp if GUARDA=='acamp' else [])
+      if rei and not bloq:
+        r=tentar(rei,True)
+        if r:return dict(v=1,r=rodadas,posto=posto,vida=vida,vit=vitorias)
+        if r is False:break
+        continue
+      al=alvos()
+      if not al:break
+      al.sort(key=(lambda x:(x not in estrada[2],x['need']-x['prog'])) if BOT=='portao' else (lambda x:x['need']-x['prog']))
+      feito=False
+      for a in al:
+        r=tentar(a)
+        if r is False:continue
+        feito=True
+        if r:
+          for l in estrada+[acamp]:
+            if a in l:l.remove(a)
+          mao.append(a['c']);vitorias+=1;esp+=2 if a['path']=='P' else 1
+          v=a['c']['v'];cr+=int(v['esp'][1])
+        break
+      if not feito:break
+      if vida<=0:
+        if not CAIVOLTA:return dict(v=0,r=rodadas,motivo='mercador caiu',posto=posto,vit=vitorias,rei=bool(rei))
+        desc+=mao;mao=[];vida=5;acoes=0;break
+    # recrutar
+    if posto>=1 and ofi[min(posto,2)] and cr>=2+posto: cr-=2+posto;brumas.append(ofi[min(posto,2)].pop())
+    if TORRES:
+      while True:
+        livres=[i for i in range(4) if integ[i]>0 and bal[i]+mur[i]<2]
+        if not livres:break
+        alvo_d=[x['dist'] for x in estrada[0]+estrada[1]]
+        i=next((d for d in alvo_d if d in livres),R.choice(livres))
+        if cr>=3 and bal[i]<=mur[i]:cr-=3;bal[i]+=1
+        elif cr>=2:cr-=2;mur[i]+=1
+        else:break
+    if esp>=4:
+      esp-=4;e=R.randrange(3)
+      if e==0 and estrada[1]:[x.update(need=x['need']-2) for x in estrada[1] if x['path']=='E']
+      elif e==1:
+        vivos=[i for i in range(4) if integ[i]>0]
+        if vivos:i=min(vivos,key=lambda i:integ[i]);integ[i]=min(3,integ[i]+2)
+      else:vida=min(10,vida+3)
+    # invasão
+    if TORRES:
+      for i in range(4):
+        for _ in range(bal[i]):
+          ok=[x for x in estrada[0]+estrada[1] if x['dist']==i and x['path']=='E' and x['need']-x['prog']>1]
+          if ok:ok[0]['prog']+=min(2,ok[0]['need']-ok[0]['prog']-1)
+    if rei:
+      if rodadas%REIA==0:
+        d=max(range(4),key=lambda i:integ[i])
+        if integ[d]>0:
+          integ[d]-=max(0,rei['atk']-1-(2*mur[d] if TORRES else 0))
+          if integ[d]<=0:integ[d]=0;cinza+=1
+    ataque={}
+    if estrada[2]:
+      d0=estrada[2][0]['dist'];ataque[d0]=sum(x['atk'] for x in estrada[2]+acamp if x['dist']==d0)
+    for d,a in ataque.items():
+      if integ[d]>0:
+        dano=max(0,a-1-(2*mur[d] if TORRES else 0));integ[d]-=dano
+        if integ[d]<=0:integ[d]=0;cinza+=1
+        vida-=1 if dano>0 and R.random()<0.25 else 0
+    acamp+=estrada[2]
+    for x in estrada[1]:
+      x['need']+=2 if x['path']=='E' else 1;x['atk']+=1;x['fortn']=x.get('fortn',0)+1
+    novos=[];dw=R.randrange(4)
+    n=1+(1 if rel>=6 else 0)
+    if rei and FIM:n=0
+    for _ in range(n):
+      if not brumas:
+        if desc: brumas=desc[:];desc=[];R.shuffle(brumas);posto=min(2,posto+1)
+        else:break
+      x=nv(brumas.pop(0));x['dist']=dw;novos.append(x)
+    estrada=[novos,estrada[0],estrada[1]]
+    rel+=1
+    if TRACE:print(f'r{rodadas} posto={posto} vida={vida} mao={len(mao)} desc={len(desc)} brumas={len(brumas)} estrada={[len(l) for l in estrada]} acamp={len(acamp)} integ={integ} cinza={cinza} vit={vitorias} rei={rei and (rei["need"]-rei["prog"])}')
+    if sum(1 for i in integ if i<=0)>=3:return dict(v=0,r=rodadas,motivo='3 Distritos caíram',posto=posto,vit=vitorias,rei=bool(rei))
+    if vida<=0:
+      if not CAIVOLTA:return dict(v=0,r=rodadas,motivo='mercador caiu',posto=posto,vit=vitorias,rei=bool(rei))
+      desc+=mao;mao=[];vida=5
+    if not rei and (rel>=8 or cinza>=3):
+      rei=dict(need=12+2*cinza+2*posto,prog=0,atk=4+cinza,path='E')
+  return dict(v=0,r=rodadas,motivo='não terminou em 20 rodadas',posto=posto)
+TRACE=os.environ.get('TRACE')=='1'
+if TRACE:print(jogo());print(jogo());sys.exit()
+res=[jogo() for _ in range(3000)]
+v=[x for x in res if x['v']];print(f"Vitórias: {len(v)/len(res):.0%}")
+if v:print("Rodadas até vencer (mediana e faixa):",st.median(x['r'] for x in v),min(x['r'] for x in v),max(x['r'] for x in v))
+from collections import Counter
+print("Derrotas:",Counter(x['motivo'] for x in res if not x['v']))
+print("Posto ao fim:",Counter(['SDR','Closer','Hunter'][x['posto']] for x in res))
+
+print('Rodada média da derrota:',st.mean(x['r'] for x in res if not x['v']))
+print('Vultos vencidos por partida (média):',st.mean(x.get('vit',0) for x in res))
+print('Derrotas com o chefe já em campo:',sum(1 for x in res if not x['v'] and x.get('rei')))

@@ -1,0 +1,20 @@
+### FIM=0
+Vitórias: 0%
+Derrotas: Counter({'3 Distritos caíram': 2513, 'mercador caiu': 487})
+Posto ao fim: Counter({'Closer': 2264, 'SDR': 427, 'Hunter': 309})
+### FIM=1
+Vitórias: 0%
+Derrotas: Counter({'3 Distritos caíram': 2584, 'mercador caiu': 416})
+Posto ao fim: Counter({'Closer': 2508, 'SDR': 359, 'Hunter': 133})
+### FIM=1 TORRES=1 REFIL=4 GUARDA=acamp CAIVOLTA=1
+Vitórias: 1%
+Rodadas até vencer (mediana e faixa): 16 13 20
+Derrotas: Counter({'3 Distritos caíram': 2008, 'não terminou em 20 rodadas': 955})
+### FIM=1 TORRES=1 REFIL=5 GUARDA=acamp CAIVOLTA=1
+Vitórias: 8%
+Rodadas até vencer (mediana e faixa): 16 10 20
+Derrotas: Counter({'3 Distritos caíram': 1960, 'não terminou em 20 rodadas': 797})
+### FIM=1 TORRES=1 REFIL=5 GUARDA=acamp CAIVOLTA=1 REIA=2
+Vitórias: 15%
+Rodadas até vencer (mediana e faixa): 17.0 10 20
+Derrotas: Counter({'não terminou em 20 rodadas': 1436, '3 Distritos caíram': 1120})

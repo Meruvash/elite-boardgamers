@@ -1,0 +1,130 @@
+# Arcvalion, kit do Teste 1 (solo, cerca de 20 a 40 min). Fonte única das cartas.
+# Números: tabela "Os Vultos por nível" (escala de dez/2026) + modificadores de família.
+# Criatura: Vida+1, Ataque+1, sem Palavra, sempre 1 Espólio. Pessoa: Espada com Vida+2 e custa 1 Prestígio.
+# Habilidade forte: o Vulto perde 1 de Vida para pagar.
+TAB={'1f':(6,1,5),'1F':(7,2,6),'2f':(8,2,7),'2F':(9,3,8),'3f':(10,3,9),'3F':(11,4,10)}
+REC={'1':'+1 Crédito','2':'+2 Crédito','3':'+3 Crédito'}
+def criatura(nome,nv,habil='',forte=False,extra=''):
+    v,a,_=TAB[nv];v+=1;a+=1
+    if forte:v-=1
+    esp=REC[nv[0]]+' e 1 Espólio'+(' raro' if nv[0]=='3' else '')
+    if nv in('2F',):esp+=', +1 Esperança'
+    if nv=='3F':esp+=', +1 Prestígio'
+    return dict(fam='Criatura da Cinza',nome=nome,nv=nv,vida=v,atk=a,pal=None,habil=habil,esp=esp+extra)
+def pessoa(nome,nv,pal,obj,tipo,social,caido,habil=''):
+    v,a,p=TAB[nv];assert sum(pal.values())==p,(nome,pal,p)
+    assert max(pal.values())*2<=p and (pal.get('V',0)==0 or pal.get('U',0)>0),nome
+    esp=REC[nv[0]]+(', +1 Esperança' if nv=='2F' else '')+(', +1 Prestígio' if nv=='3F' else '')
+    return dict(fam='Pessoa',nome=nome,nv=nv,vida=v+2,atk=a,pal=pal,obj=obj,tipo=tipo,social=social+' e 1 Aliado',esp=esp,caido=caido,caido_atk=a+1,habil=habil)
+
+# ---------- Lado do mercador ----------
+# campos: nome, custo (ações), vel (R/L), elem, alcance, efeito, apoio (custo, texto), ardil (custo, texto)
+INICIAIS=[
+ (dict(nome='Golpe de Guarda',custo=1,vel='R',elem='E',alc='Aqui',ef='<b>Espada +2</b> contra 1 Vulto. Se ele tiver Fortificação, remova 1 em vez de somar.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada')),
+  criatura('Batedor de Cinza','1f')),
+ (dict(nome='Investida',custo=2,vel='L',elem='EE',alc='Vizinho',ef='Mova-se para um Distrito vizinho. <b>Espada +4</b> contra 1 Vulto lá. Se vencer, +1 Esperança.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada')),
+  pessoa('Saqueador de Celeiro','1F',dict(C=2,V=2,U=2),'Meus filhos comem o que eu levo.','Preço','+1 Esperança','Saqueador Cinzento')),
+ (dict(nome='Carroças em Barricada',custo=1,vel='R',elem='E',alc='Aqui',ef='O Distrito ganha <b>+2 Defesa</b> até o fim da rodada. Se nenhum Vulto o devastar, +1 Esperança.',ap=(1,'+1 Espada e +2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque')),
+  pessoa('Mercenário sem Soldo','1F',dict(C=1,V=3,U=2),'Sem soldo, sem espada.','Preço','+1 Crédito','Mercenário da Cinza')),
+ (dict(nome='Trégua Armada',custo=1,vel='L',elem='EC',alc='Aqui',ef='Troque o caminho de 1 Vulto (Espada ↔ Palavra) <b>sem perder o progresso</b>. Depois, +1 no caminho novo.',ap=(1,'Falhou: sem penalidade'),ar=(1,'Falhou: zera o progresso')),
+  criatura('Sentinela de Cinza','1F')),
+ (dict(nome='Palavra Mansa',custo=1,vel='R',elem='C',alc='Aqui',ef='<b>Palavra: +1 Confiança ou +1 Urgência</b> em 1 Vulto. No primeiro avanço nele, role 1 dado a mais.',ap=(1,'+1 Confiança ou Urgência'),ar=(1,'−1 ícone')),
+  criatura('Lobo da Fumaça','1f')),
+ (dict(nome='O Espelho do Amanhã',custo=1,vel='L',elem='UU',alc='Vizinho',ef='<b>Palavra: +2 Urgência</b> em 1 Vulto. Se a Urgência completar, ele <b>não devasta</b> nesta rodada.',ap=(1,'+1 Urgência'),ar=(1,'−1 Urgência')),
+  pessoa('Desertor Assustado','1f',dict(C=2,V=1,U=2),'Ninguém vai me proteger lá dentro.','Confiança','Olhe as 3 próximas cartas das suas Brumas','Desertor Cinzento')),
+ (dict(nome='Proposta Selada',custo=2,vel='L',elem='MM',alc='Vizinho',ef='<b>Palavra: +2 Valor</b> em 1 Vulto. <b>Portão:</b> só conta com a Urgência cheia. Se vencer, +2 Crédito.',ap=(2,'+2 Valor'),ar=(1,'Desvio: leva o Crédito')),
+  pessoa('Cobrador dos Lenmark','1F',dict(C=2,V=2,U=2),'Dívida é dívida. Quem paga a minha?','Preço','A próxima melhoria custa 1 Crédito a menos','Cobrador da Cinza')),
+ (dict(nome='Ouvir nas Tavernas',custo=1,vel='R',elem='CU',alc='Qualquer',ef='Olhe as 3 próximas cartas das suas Brumas e reordene <b>ou</b> olhe a próxima Invasão. +1 Confiança em 1 Vulto.',ap=(1,'+2 dados'),ar=(1,'−2 dados')),
+  pessoa('Contrabandista','1f',dict(C=2,V=2,U=1),'O que eu ganho ficando do seu lado?','Preço','Olhe a próxima carta de Invasão','Contrabandista Cinzento')),
+ (dict(nome='Bolsa de Viagem',custo=0,vel='R',elem='M',alc='—',ef='Ganhe <b>2 Crédito</b>. Se jogar outra carta com Moeda nesta rodada, +1 Crédito.',ap=(0,'Pague 2 Crédito: +2 dados'),ar=(1,'Desvio: leva o Prestígio')),
+  pessoa('Arauto do Rei-Cinza','1f',dict(C=2,V=1,U=2),'O Rei-Cinza já venceu. Eu só cheguei antes.','Autoridade','+1 Esperança','Voz do Rei-Cinza')),
+ (dict(nome='Vício: Medo de Insistir',custo=1,vel='L',elem='U',alc='—',ef='<i>Na mão:</i> ao rolar para Urgência, role 1 dado a menos. <i>Jogada:</i> descarte-a e conte 1 Ampulheta.',ap=None,ar=(0,'−1 dado (o medo contagia)')),
+  criatura('Sombra do Medo','1f')),
+]
+CLOSER=[
+ (dict(nome='Lâmina de Aluguel',custo=1,vel='R',elem='EE',alc='Aqui',ef='<b>Espada +3</b> contra 1 Vulto.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada')),
+  criatura('Serpente do Poço','2f','Quem falhar contra ela descarta 1 carta da mão (ela sussurra).',forte=True)),
+ (dict(nome='Grito de Guerra',custo=2,vel='L',elem='EE',alc='Vizinho',ef='<b>Espada +4</b> contra 1 Vulto. Se vencer, cada outro Vulto no mesmo Distrito perde 1 Fortificação.',ap=(2,'+2 Espada'),ar=(1,'O Vulto ganha +2 Ataque')),
+  criatura('Enxame de Gafanhotos','2F','<b>Devastar:</b> cada mercador perde 1 Crédito (come a colheita).',forte=True)),
+ (dict(nome='Escudo da Muralha',custo=1,vel='R',elem='E',alc='Aqui',ef='O Distrito ganha <b>+3 Defesa</b> até o fim da rodada e você recupera 2 de Vida.',ap=(1,'+1 Espada e +2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque')),
+  criatura('Gigante de Cinza','2F','Um SDR que o vencer ganha +2 Prestígio (o menor derruba o maior).')),
+ (dict(nome='Conversa ao Pé do Fogo',custo=1,vel='R',elem='CC',alc='Aqui',ef='<b>Palavra: +2 Confiança e +1 Urgência</b> em 1 Vulto.',ap=(1,'+1 Confiança'),ar=(1,'−1 ícone')),
+  pessoa('Coletor dos Lenmark','2f',dict(C=3,V=2,U=2),'Quanto você ganha nisso?','Preço','+2 Crédito','Usurário Cinzento')),
+ (dict(nome='A Promessa Cumprida',custo=2,vel='L',elem='MU',alc='Vizinho',ef='<b>Palavra: +2 Urgência e +2 Valor</b> em 1 Vulto. A Urgência conta primeiro (portão).',ap=(2,'+2 Valor'),ar=(1,'Desvio: leva o Crédito')),
+  pessoa('Filho que Partiu','2f',dict(C=3,V=1,U=3),'Meu pai não vai me receber.','Confiança','+1 Esperança e todos no Distrito recuperam 2 de Vida','Filho Perdido')),
+ (dict(nome='Mapa das Brumas',custo=1,vel='R',elem='CU',alc='Qualquer',ef='Olhe as 3 próximas cartas das suas Brumas e ponha 1 no fundo. Depois, <b>+1 Confiança e +1 Urgência</b> em 1 Vulto.',ap=(1,'+2 dados'),ar=(1,'−2 dados')),
+  pessoa('Sargento Druvar Faminto','2F',dict(C=3,V=2,U=3),'A tropa não come promessa.','Prazo','+1 Defesa permanente num Distrito','Saqueador Druvar')),
+]
+HUNTER=[
+ (dict(nome='Golpe do Caçador',custo=1,vel='R',elem='EE',alc='Vizinho',ef='Remova 1 Fortificação do Vulto. Depois, <b>Espada +4</b> contra ele.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada')),
+  criatura('Cavaleiro Sem Rosto','3f','<b>Devastar:</b> o Relógio avança 1.',forte=True)),
+ (dict(nome='Carga ao Portão',custo=2,vel='L',elem='EEM',alc='Qualquer',ef='<b>Espada +5</b> contra 1 Vulto no Portão ou Acampado. Se vencer, o Distrito recupera 1 de Integridade.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada')),
+  criatura('Serpe Alada','3F','Voa: ataca qualquer Distrito, e as torres não a alcançam na estrada.',forte=True)),
+ (dict(nome='A Palavra do Caçador',custo=1,vel='L',elem='CUM',alc='Vizinho',ef='<b>Palavra: +2 Confiança, +1 Urgência e +1 Valor</b> em 1 Vulto (portão no Valor).',ap=(1,'+1 ícone à escolha'),ar=(1,'−1 ícone')),
+  pessoa('Capitã dos Mercenários','3f',dict(C=3,V=3,U=3),'Quem paga mais leva a minha espada.','Preço','+1 Defesa em 2 Distritos até o fim da onda','Senhora da Guerra')),
+ (dict(nome='Aperto de Mão no Portão',custo=2,vel='L',elem='UUM',alc='Qualquer',ef='<b>Palavra: +2 Urgência e +2 Valor</b> em 1 Vulto. Se completar, +1 Esperança.',ap=(2,'+2 ícones à escolha'),ar=(1,'Desvio: leva o Prestígio')),
+  pessoa('Cavaleiro Exilado','3F',dict(C=4,V=3,U=3),'Já traí um rei. Por que você confiaria em mim?','Confiança','Vira companheiro: +1 Espada em toda carta sua enquanto ele estiver na mão','Cavaleiro da Cinza')),
+]
+# Reserva: os outros Vultos já escritos, reescalados (para trocar versos depois do teste)
+RESERVA=[
+ criatura('Cão de Cinza','1f','Matilha: entra na estrada junto com o próximo Vulto.',forte=True),
+ criatura('Corvo Agourento','1f','Ao chegar, dá 1 Suspeita a um mercador no Distrito.',forte=True),
+ criatura('Lobo das Brumas','1F','Rápido: anda 2 casas na estrada.',forte=True),
+ pessoa('Desertor de Cinza','1f',dict(C=2,V=1,U=2),'Se eu voltar, me enforcam.','Confiança','Olhe os 3 próximos Vultos das Brumas','Carrasco de Cinza'),
+ pessoa('Viúva do Moinho','1f',dict(C=2,V=1,U=2),'Ninguém veio quando o moinho queimou.','Confiança','+1 Esperança','Carpideira das Brumas'),
+ pessoa('Menino da Ponte','1F',dict(C=2,V=2,U=2),'Vocês só aparecem quando querem alguma coisa.','Confiança','Pegue 1 carta do descarte e ganhe 1 Crédito','Ladrão das Brumas'),
+ criatura('O Vigia dos Mil Olhos','3F','Mil olhos: enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas. <b>Devastar:</b> o Relógio avança 1.',forte=True),
+]
+INVASAO=[
+ ('Fumaça no Celeiro','Celeiro',''),('Fome no Celeiro','Celeiro','Ao devastar, o Celeiro perde 1 de Integridade a mais.'),
+ ('Saque no Mercado','Mercado',''),('Boatos no Mercado','Mercado','Os Vultos desta onda chegam com 1 Fortificação.'),
+ ('Brasas na Forja','Forja',''),('Fornalha Apagada','Forja','Enquanto esta onda estiver na estrada, as torres da Forja não disparam.'),
+ ('Escadas na Muralha','Muralha',''),('Aríete na Muralha','Muralha','No Devastar, cada Vulto desta onda tem +1 de Ataque.'),
+]
+DISTRITOS=[
+ ('Celeiro','Quem começa a rodada aqui recupera 1 de Vida no Crescimento.',1,True),
+ ('Mercado','Uma vez por rodada, a melhoria comprada por quem está aqui custa 1 Crédito a menos.',1,True),
+ ('Forja','A primeira tentativa de Espada da rodada feita aqui ganha +1 Espada.',1,True),
+ ('Muralha','Defesa 2 em vez de 1.',2,True),
+ ('Porto','Quem está aqui e escolhe Investir ganha 3 Crédito em vez de 2.',1,False),
+ ('Templo','Uma vez por rodada, vencer um Vulto pela Palavra aqui dá +1 Esperança.',1,False),
+ ('Cais','Quem está aqui pode olhar a próxima carta de Invasão a qualquer momento.',1,False),
+ ('Banco','Recrutar um Ofício aqui custa 1 Crédito a menos.',1,False),
+]
+ESPERANCA=[
+ ('Degelo','Pule o próximo Explorar.'),
+ ('Água Correndo','Tire todas as Fortificações de 1 onda.'),
+ ('Pássaro na Janela','1 Distrito recupera 2 de Integridade (nunca acima do máximo; Distrito caído não volta).'),
+ ('Broto na Neve','Cada mercador recupera 3 de Vida e pega 1 carta do descarte para a mão.'),
+ ('Pegadas na Neve','Olhe as 3 próximas cartas de Invasão e ponha na ordem que quiser.'),
+ ('Sino ao Longe','A onda que está no Portão volta para a Muralha.'),
+]
+# melhorias: nome, tipo, custo em Crédito, frente (cerca de 2 pontos), verso no Vulto (cerca de 1 ponto)
+PRECEITOS=[
+ ('A Porta Aberta','Lei 8',2,'+1 Confiança. Ao jogar a carta, olhe a próxima carta das suas Brumas.','+1 Confiança'),
+ ('O Fio de Ariadne','Lei 9',3,'+1 Confiança e +1 dado nas tentativas de Palavra.','+1 Confiança'),
+ ('O Peso do Silêncio','Lei 12',2,'+1 Urgência e +1 dado nas tentativas de Palavra.','+1 Urgência'),
+ ('O Sinal Verde','Lei 13',2,'+1 Coração. Depois de rolar, se falhar, não ganha Suspeita.','+1 Urgência'),
+ ('A Sombra do Vizinho','Lei 19',3,'+1 Urgência. Se a Urgência do Vulto completar, +1 Esperança.','+1 Urgência'),
+ ('O Caminho Desenhado','Lei 20',3,'+1 Valor e +1 Urgência.','+1 Valor'),
+ ('O Alívio Vendido','Lei 21',4,'+2 Valor (portão: só com a Urgência cheia).','+1 Valor'),
+ ('A Acusação Honesta','Lei 23',3,'+1 Confiança, ou +2 se a objeção do Vulto for de Confiança.','+1 Confiança'),
+]
+ESPOLIOS=[
+ ('Lâmina do Ferreiro','espada',3,'+1 Espada e +1 elemento Espada.','+1 Vida'),
+ ('Lâmina Dentada','espada · raro',4,'+2 Espada contra Vulto sem Fortificação.','+1 Ataque'),
+ ('Escudo de Carvalho','escudo',2,'Ao falhar na Espada, +2 Defesa contra o Ataque do Vulto.','+1 Vida'),
+ ('Escudo de Ferro Batido','escudo · raro',3,'+1 Espada e +1 Defesa ao falhar.','+1 Ataque'),
+ ('Elmo Rachado','elmo',2,'+1 dado nas tentativas de Espada.','+1 Vida'),
+ ('Elmo de Vigia','elmo · raro',3,'+1 Espada. Ao jogar a carta, olhe a próxima Invasão.','+1 Ataque'),
+ ('Couraça Amassada','couraça',3,'Ao falhar na Espada, tome 2 de dano a menos.','+1 Vida'),
+ ('Botas de Estrada','calçado',2,'O Alcance desta carta sobe um passo (Aqui → Vizinho → Qualquer).','+1 Ataque'),
+ ('Cinto de Couro Cru','cinto',2,'Quando esta carta for usada como Reforço, soma 1 a mais.','+1 Vida'),
+ ('Cinto de Fivela de Bronze','cinto · raro',3,'+1 Crédito toda vez que você jogar esta carta.','+1 Vida'),
+]
+REI=dict(nome='O Rei-Cinza',vida='12 por jogador, +2 por Cinza, +2 por Posto acima de SDR',atk='4, +1 por Cinza',
+ regras=['Entra quando o Relógio enche ou quando há 3 de Cinza sobre ele.',
+  '<b>Guarda:</b> não pode ser atacado enquanto houver Vulto Acampado ou onda na estrada.',
+  '<b>Ação:</b> depois de cada Invasão, devasta o Distrito com mais Integridade (Ataque menos Defesa).',
+  '<b>Espada:</b> cai quando a Vida zera. O progresso fica de uma rodada para a outra.',
+  '<b>Palavra (rendição):</b> Confiança 3, Valor 4 e Urgência 4 por jogador. Quem conseguir ganha 5 Prestígio.'])
