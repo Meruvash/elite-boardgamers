@@ -1,0 +1,1506 @@
+{
+ "cartas": {
+  "golpe_de_guarda": {
+   "nome": "Golpe de Guarda",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "golpe_de_guarda_vulto"
+  },
+  "golpe_de_guarda_vulto": {
+   "nome": "Batedor de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "golpe_de_guarda"
+  },
+  "investida": {
+   "nome": "Investida",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "investida_vulto"
+  },
+  "investida_vulto": {
+   "nome": "Saqueador de Celeiro",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6868,
+     0.8491,
+     0.7294,
+     0.8774
+    ]
+   },
+   "frente": "investida"
+  },
+  "carrocas_em_barricada": {
+   "nome": "Carroças em Barricada",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "carrocas_em_barricada_vulto"
+  },
+  "carrocas_em_barricada_vulto": {
+   "nome": "Mercenário sem Soldo",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.6051,
+     0.8491,
+     0.6478,
+     0.8774
+    ],
+    "U": [
+     0.6801,
+     0.8491,
+     0.7228,
+     0.8774
+    ]
+   },
+   "frente": "carrocas_em_barricada"
+  },
+  "tregua_armada": {
+   "nome": "Trégua Armada",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "tregua_armada_vulto"
+  },
+  "tregua_armada_vulto": {
+   "nome": "Sentinela de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "tregua_armada"
+  },
+  "palavra_mansa": {
+   "nome": "Palavra Mansa",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "palavra_mansa_vulto"
+  },
+  "palavra_mansa_vulto": {
+   "nome": "Lobo da Fumaça",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "palavra_mansa"
+  },
+  "o_espelho_do_amanha": {
+   "nome": "O Espelho do Amanhã",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "o_espelho_do_amanha_vulto"
+  },
+  "o_espelho_do_amanha_vulto": {
+   "nome": "Desertor Assustado",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8452,
+     0.5787,
+     0.8735
+    ],
+    "V": [
+     0.611,
+     0.8452,
+     0.6537,
+     0.8735
+    ],
+    "U": [
+     0.6801,
+     0.8452,
+     0.7228,
+     0.8735
+    ]
+   },
+   "frente": "o_espelho_do_amanha"
+  },
+  "proposta_selada": {
+   "nome": "Proposta Selada",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "proposta_selada_vulto"
+  },
+  "proposta_selada_vulto": {
+   "nome": "Cobrador dos Lenmark",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8452,
+     0.5787,
+     0.8735
+    ],
+    "V": [
+     0.611,
+     0.8452,
+     0.6537,
+     0.8735
+    ],
+    "U": [
+     0.6868,
+     0.8452,
+     0.7294,
+     0.8735
+    ]
+   },
+   "frente": "proposta_selada"
+  },
+  "ouvir_nas_tavernas": {
+   "nome": "Ouvir nas Tavernas",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "ouvir_nas_tavernas_vulto"
+  },
+  "ouvir_nas_tavernas_vulto": {
+   "nome": "Contrabandista",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8511,
+     0.5787,
+     0.8794
+    ],
+    "V": [
+     0.611,
+     0.8511,
+     0.6537,
+     0.8794
+    ],
+    "U": [
+     0.6868,
+     0.8511,
+     0.7294,
+     0.8794
+    ]
+   },
+   "frente": "ouvir_nas_tavernas"
+  },
+  "bolsa_de_viagem": {
+   "nome": "Bolsa de Viagem",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "bolsa_de_viagem_vulto"
+  },
+  "bolsa_de_viagem_vulto": {
+   "nome": "Arauto do Rei-Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6801,
+     0.8491,
+     0.7228,
+     0.8774
+    ]
+   },
+   "frente": "bolsa_de_viagem"
+  },
+  "vicio_medo_de_insistir": {
+   "nome": "Vício: Medo de Insistir",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "vicio_medo_de_insistir_vulto"
+  },
+  "vicio_medo_de_insistir_vulto": {
+   "nome": "Sombra do Medo",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "vicio_medo_de_insistir"
+  },
+  "lamina_de_aluguel": {
+   "nome": "Lâmina de Aluguel",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "lamina_de_aluguel_vulto"
+  },
+  "lamina_de_aluguel_vulto": {
+   "nome": "Serpente do Poço",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "lamina_de_aluguel"
+  },
+  "grito_de_guerra": {
+   "nome": "Grito de Guerra",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "grito_de_guerra_vulto"
+  },
+  "grito_de_guerra_vulto": {
+   "nome": "Enxame de Gafanhotos",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "grito_de_guerra"
+  },
+  "escudo_da_muralha": {
+   "nome": "Escudo da Muralha",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "escudo_da_muralha_vulto"
+  },
+  "escudo_da_muralha_vulto": {
+   "nome": "Gigante de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "escudo_da_muralha"
+  },
+  "conversa_ao_pe_do_fogo": {
+   "nome": "Conversa ao Pé do Fogo",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "conversa_ao_pe_do_fogo_vulto"
+  },
+  "conversa_ao_pe_do_fogo_vulto": {
+   "nome": "Coletor dos Lenmark",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "conversa_ao_pe_do_fogo"
+  },
+  "a_promessa_cumprida": {
+   "nome": "A Promessa Cumprida",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "a_promessa_cumprida_vulto"
+  },
+  "a_promessa_cumprida_vulto": {
+   "nome": "Filho que Partiu",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8452,
+     0.5787,
+     0.8735
+    ],
+    "V": [
+     0.611,
+     0.8452,
+     0.6537,
+     0.8735
+    ],
+    "U": [
+     0.6801,
+     0.8452,
+     0.7228,
+     0.8735
+    ]
+   },
+   "frente": "a_promessa_cumprida"
+  },
+  "mapa_das_brumas": {
+   "nome": "Mapa das Brumas",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "mapa_das_brumas_vulto"
+  },
+  "mapa_das_brumas_vulto": {
+   "nome": "Sargento Druvar Faminto",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8521,
+     0.5787,
+     0.8804
+    ],
+    "V": [
+     0.611,
+     0.8521,
+     0.6537,
+     0.8804
+    ],
+    "U": [
+     0.686,
+     0.8521,
+     0.7287,
+     0.8804
+    ]
+   },
+   "frente": "mapa_das_brumas"
+  },
+  "golpe_do_cacador": {
+   "nome": "Golpe do Caçador",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "golpe_do_cacador_vulto"
+  },
+  "golpe_do_cacador_vulto": {
+   "nome": "Cavaleiro Sem Rosto",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "golpe_do_cacador"
+  },
+  "carga_ao_portao": {
+   "nome": "Carga ao Portão",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "carga_ao_portao_vulto"
+  },
+  "carga_ao_portao_vulto": {
+   "nome": "Serpe Alada",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 5,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "carga_ao_portao"
+  },
+  "a_palavra_do_cacador": {
+   "nome": "A Palavra do Caçador",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "a_palavra_do_cacador_vulto"
+  },
+  "a_palavra_do_cacador_vulto": {
+   "nome": "Capitã dos Mercenários",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 12,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8452,
+     0.5787,
+     0.8735
+    ],
+    "V": [
+     0.611,
+     0.8452,
+     0.6537,
+     0.8735
+    ],
+    "U": [
+     0.686,
+     0.8452,
+     0.7287,
+     0.8735
+    ]
+   },
+   "frente": "a_palavra_do_cacador"
+  },
+  "aperto_de_mao_no_portao": {
+   "nome": "Aperto de Mão no Portão",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "aperto_de_mao_no_portao_vulto"
+  },
+  "aperto_de_mao_no_portao_vulto": {
+   "nome": "Cavaleiro Exilado",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 13,
+   "ataque_base": 4,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8452,
+     0.5787,
+     0.8735
+    ],
+    "V": [
+     0.6132,
+     0.8452,
+     0.6559,
+     0.8735
+    ],
+    "U": [
+     0.689,
+     0.8452,
+     0.7316,
+     0.8735
+    ]
+   },
+   "frente": "aperto_de_mao_no_portao"
+  },
+  "rei_cinza": {
+   "nome": "O Rei-Cinza",
+   "lado": "vulto",
+   "vida_base": null,
+   "ataque_base": null,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {}
+  }
+ },
+ "melhorias": {
+  "lamina_do_ferreiro": {
+   "nome": "Lâmina do Ferreiro",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 3,
+   "texto": "+1 Espada nesta carta.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "lamina_dentada": {
+   "nome": "Lâmina Dentada",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 4,
+   "texto": "+2 Espada nesta carta. Raro.",
+   "vulto_ganha": "+1 Ataque"
+  },
+  "escudo_de_carvalho": {
+   "nome": "Escudo de Carvalho",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 2,
+   "texto": "Ao falhar na Espada, +2 Defesa contra o golpe do Vulto.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "escudo_de_ferro_batido": {
+   "nome": "Escudo de Ferro Batido",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 3,
+   "texto": "+1 Espada e, ao falhar, +1 Defesa. Raro.",
+   "vulto_ganha": "+1 Ataque"
+  },
+  "elmo_rachado": {
+   "nome": "Elmo Rachado",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 2,
+   "texto": "+1 dado nas tentativas de Espada com esta carta.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "elmo_de_vigia": {
+   "nome": "Elmo de Vigia",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 3,
+   "texto": "+1 Espada. Ao jogar, olhe a próxima carta de Invasão. Raro.",
+   "vulto_ganha": "+1 Ataque"
+  },
+  "couraca_amassada": {
+   "nome": "Couraça Amassada",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 3,
+   "texto": "Ao falhar na Espada, +3 Defesa contra o golpe do Vulto.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "botas_de_estrada": {
+   "nome": "Botas de Estrada",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 2,
+   "texto": "O Alcance sobe um passo: Aqui, Vizinho, Qualquer.",
+   "vulto_ganha": "+1 Ataque"
+  },
+  "cinto_de_couro_cru": {
+   "nome": "Cinto de Couro Cru",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 2,
+   "texto": "Quando esta carta for Reforço, soma 1 a mais.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "cinto_de_fivela_de_bronze": {
+   "nome": "Cinto de Fivela de Bronze",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 3,
+   "texto": "+1 Crédito toda vez que você jogar esta carta. Raro.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "a_porta_aberta": {
+   "nome": "A Porta Aberta",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 2,
+   "texto": "+1 Confiança. Ao jogar, olhe a próxima carta das suas Brumas. (Guia, Lei 8)",
+   "vulto_ganha": "+1 Confiança"
+  },
+  "o_fio_de_ariadne": {
+   "nome": "O Fio de Ariadne",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 3,
+   "texto": "+1 Confiança e +1 dado nas tentativas de Palavra. (Guia, Lei 9)",
+   "vulto_ganha": "+1 Confiança"
+  },
+  "o_peso_do_silencio": {
+   "nome": "O Peso do Silêncio",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 2,
+   "texto": "+1 Urgência e +1 dado nas tentativas de Palavra. (Guia, Lei 12)",
+   "vulto_ganha": "+1 Urgência"
+  },
+  "o_sinal_verde": {
+   "nome": "O Sinal Verde",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 2,
+   "texto": "+1 ícone da Palavra, do tipo que você escolher. (Guia, Lei 13)",
+   "vulto_ganha": "+1 Urgência"
+  },
+  "a_sombra_do_vizinho": {
+   "nome": "A Sombra do Vizinho",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 3,
+   "texto": "+2 Urgência. (Guia, Lei 19)",
+   "vulto_ganha": "+1 Urgência"
+  },
+  "o_caminho_desenhado": {
+   "nome": "O Caminho Desenhado",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 3,
+   "texto": "+1 Valor e +1 Urgência. (Guia, Lei 20)",
+   "vulto_ganha": "+1 Valor"
+  },
+  "o_alivio_vendido": {
+   "nome": "O Alívio Vendido",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 3,
+   "texto": "+2 Valor. O Valor só conta com a Urgência cheia. (Guia, Lei 21)",
+   "vulto_ganha": "+1 Valor"
+  },
+  "a_acusacao_honesta": {
+   "nome": "A Acusação Honesta",
+   "tipo": "Preceito",
+   "encaixe": "inf",
+   "custo": 3,
+   "texto": "+2 Confiança. (Guia, Lei 23)",
+   "vulto_ganha": "+1 Confiança"
+  }
+ },
+ "nota": "Caixas em fração da carta [x0, y0, x1, y1], proporção 1360×2048 (63×95 mm). Os entalhes dos encaixes saem furados (transparentes): a melhoria é uma imagem do mesmo tamanho da carta, posta ATRÁS dela, e a aba aparece pelo entalhe (frente da melhoria atrás da frente da carta, verso atrás do verso). No verso de Vulto, os círculos de Vida e Ataque saem vazios: o jogo escreve os números vivos. \"palavra\" traz a caixa de cada ícone (C Confiança, V Valor, U Urgência), com a quantidade pedida já impressa ao lado; \"marcas\" é a faixa livre para progresso e Fortificação."
+}
