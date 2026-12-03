@@ -14,10 +14,15 @@ from collections import Counter
 import cartas as K
 
 E = lambda k, d: int(os.environ.get(k, d))
-MANDA, DISPUTA, ESTAND, SOLTA, REL = E('MANDA', 0), E('DISPUTA', 0), E('ESTANDARTE', 0), E('SOLTA', 0), E('REL', 8)
-INTEG, QUEDA, REIV = E('INTEG', 3), E('QUEDA', 2), E('REIV', 24)
-ONDA = E('ONDA', 3)
-MLIM, MDANO = E('MLIM', 0), E('MDANO', 1)   # freios: 1 Vulto mandado vivo por jogador; Vulto mandado ataca o Distrito (1) ou só saqueia Prestígio (0)   # quantos jogadores exploram por rodada (3 = todos; 2 = dois, em rodízio; 1 = um, em rodízio)   # calibração da partida-base
+MANDA, DISPUTA, ESTAND, SOLTA = E('MANDA', 0), E('DISPUTA', 0), E('ESTANDARTE', 0), E('SOLTA', 0)
+REL = E('REL', 8)   # rodada em que o Rei-Cinza entra (versão equilibrada para 3 jogadores: 7)
+INTEG, QUEDA, REIV = E('INTEG', 3), E('QUEDA', 2), E('REIV', 24)   # calibração da partida-base
+ONDA = E('ONDA', 3)   # quantos jogadores exploram por rodada (3 = todos; 1 = um, em rodízio)
+MLIM, MDANO = E('MLIM', 0), E('MDANO', 1)   # freios: 1 Vulto mandado vivo por jogador; Vulto mandado ataca o Distrito (1) ou só saqueia (0)
+QUEM = [int(x) for x in os.environ.get('QUEM', '0,1,2').split(',')]   # quais jogadores usam Mandar o Vulto
+DCUSTO = E('DCUSTO', 0)   # ações a mais para atacar Vulto no Distrito de outro jogador
+ROTA = E('ROTA', 0)   # 1 = o primeiro jogador muda a cada rodada
+MPREMIO = os.environ.get('MPREMIO', 'nv')   # prêmio de quem mandou: 'nv' (nível do Vulto) ou um número fixo
 N = 3
 R = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 7)
 FR = {'Golpe de Guarda': ('E', 2, 1, 1), 'Investida': ('E', 4, 2, 2), 'Carroças em Barricada': ('E', 1, 1, 1),
@@ -49,6 +54,7 @@ def jogo():
     integ = [INTEG] * N; mur = [0] * N                     # Muralhas (2 Crédito cada, até 2 por Distrito; cada uma tira 2 de dano)
     estrada = [[[], [], []] for _ in range(N)]           # por Distrito: Campo, Muralha, Portão
     acamp = [[] for _ in range(N)]
+    desl = R.randrange(N)                               # sorteia quem começa e quem explora primeiro
     rei = None; rodada = 0; mandados = 0; lider6 = None; derrubou = 0
     vivos = lambda d: estrada[d][0] + estrada[d][1] + estrada[d][2] + acamp[d]
 
@@ -88,7 +94,7 @@ def jogo():
 
     while rodada < 24:
         rodada += 1
-        for p in range(N):
+        for p in ([(rodada + desl + k) % N for k in range(N)] if ROTA else [(desl + k) % N for k in range(N)]):
             j = J[p]; acoes = 3; d = p; j['cr'] += 2           # crescimento: +2 Crédito, como no solo
             for c in [c for c in j['mao'] if FR[c['fr']][0] == '$']: j['mao'].remove(c); j['desc'].append(c); j['cr'] += 2
             # Soltar o Vulto no próprio Distrito
@@ -101,7 +107,7 @@ def jogo():
                         if j['desc']: R.shuffle(j['desc']); j['mao'].append(j['desc'].pop())
             # Mandar o Vulto no Distrito de quem tem Prestígio igual ou maior (custa 1 ação)
             meu_vivo = any(x['mandou'] == p and x['dist'] != p for q in range(N) for x in vivos(q))
-            if MANDA and not rei and j['mao'] and acoes >= 2 and not (MLIM and meu_vivo):
+            if MANDA and p in QUEM and not rei and j['mao'] and acoes >= 2 and not (MLIM and meu_vivo):
                 alvos = [q for q in range(N) if q != p and J[q]['pres'] >= j['pres'] and integ[q] > 0]
                 cidade_ok = sum(1 for i in integ if i <= 0) == 0 and sum(len(vivos(q)) for q in range(N)) <= 5
                 if alvos and (MANDA == 2 or (cidade_ok and max(J[q]['pres'] for q in alvos) > j['pres'])):
@@ -123,7 +129,9 @@ def jogo():
                     outros = sorted([x for q in range(N) if q != d for x in vivos(q)], key=lambda x: x['need'] - x['prog'])
                 feito = False
                 for a in meus + outros:
-                    r, cost = tentar(p, j, a, acoes)
+                    extra = DCUSTO if a['dist'] != d else 0
+                    if acoes - extra < 1: continue
+                    r, cost = tentar(p, j, a, acoes - extra); cost += extra if r is not None else 0
                     if r is None: continue
                     acoes -= cost; feito = True
                     if r: vencido(a, p)
@@ -160,9 +168,9 @@ def jogo():
         for d in range(N):
             for x in vivos(d):
                 x['idade'] += 1
-                if x['mandou'] is not None and x['mandou'] != d and x['idade'] == 2: J[x['mandou']]['pres'] += x['nv']
+                if x['mandou'] is not None and x['mandou'] != d and x['idade'] == 2: J[x['mandou']]['pres'] += (x['nv'] if MPREMIO == 'nv' else int(MPREMIO))
         # nova onda: cada jogador explora 1 Vulto das próprias Brumas
-        quem = [(rodada + k) % N for k in range(ONDA)]
+        quem = [(rodada + desl + k) % N for k in range(ONDA)]
         for d in range(N):
             j = J[d]; novos = []
             if not rei and d in quem:
@@ -184,7 +192,8 @@ def fim(J, venceu, rodada, mandados, lider6, derrubou, motivo=''):
     if ESTAND:
         m = max(j['vit'] for j in J); ganh = [i for i in range(N) if J[i]['vit'] == m]
         if len(ganh) == 1: pres[ganh[0]] += 2
-    ordem = sorted(range(N), key=lambda i: -pres[i])
+    desempate = [R.random() for _ in range(N)]          # empate de Prestígio: sorteio (no jogo: critério de desempate)
+    ordem = sorted(range(N), key=lambda i: (-pres[i], desempate[i]))
     return dict(v=venceu, r=rodada, motivo=motivo, mandados=mandados, vencedor=ordem[0], lider6=lider6,
                 difer=pres[ordem[0]] - pres[ordem[1]], derrubou=derrubou)
 
@@ -197,6 +206,7 @@ if v:
     vir = [x for x in v if x['lider6'] is not None]
     print(f"Virada (quem liderava na rodada 6 não venceu): {sum(1 for x in vir if x['vencedor'] != x['lider6']) / max(1, len(vir)):.0%}")
     print('Diferença de Prestígio entre 1º e 2º (mediana):', st.median(x['difer'] for x in v))
+print('Vencedor por jogador (quando a cidade vence):', {k: f'{c / max(1, len(v)):.0%}' for k, c in sorted(Counter(x['vencedor'] for x in v).items())})
 print('Vultos mandados por partida:', round(st.mean(x['mandados'] for x in res), 2))
 print('Derrotas:', Counter(x['motivo'] for x in res if not x['v']))
 print(f"Partidas com Distrito derrubado por Vulto mandado: {sum(1 for x in res if x['derrubou']) / len(res):.0%}")

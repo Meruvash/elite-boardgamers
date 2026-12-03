@@ -96,10 +96,12 @@ Comando: `SOLTA=1 SPREMIO=2 SESP=2` somado ao comando do pacote (`BOT=barato ESP
 
 Aprovado para teste pelo autor em 03/12/2026. Referências: o conflito do Duna: Imperium – Uprising (recompensa por colocação, rodada de cartas de combate, Aliança que se rouba), Munchkin (mandar monstro para a luta do outro), Cutthroat Caverns e Castle Panic (luta em conjunto, ponto para quem mata), Dominion (Bruxa e Fosso). Fontes no documento do jogo.
 
-1. **Mandar o Vulto.** Uma vez por turno, gaste 1 ação: vire uma carta da mão para o lado do Vulto e ponha no Campo do Distrito de um jogador com Prestígio igual ou maior que o seu. Se o Vulto estiver vivo no fim da rodada seguinte, você ganha Prestígio igual ao nível dele. Se o dono do Distrito vencê-lo, ele leva a Recompensa e mais 1 de Prestígio. Freio: só 1 Vulto mandado seu vivo por vez. Não vale com o Rei-Cinza em campo.
+1. **Mandar o Vulto.** Uma vez por turno, gaste 1 ação: vire uma carta da mão para o lado do Vulto e ponha no Campo do Distrito de um jogador com Prestígio igual ou maior que o seu. O Vulto mandado não ataca o Distrito: ele só saqueia. Se estiver vivo no fim da rodada seguinte, você ganha 2 de Prestígio. Se o dono do Distrito vencê-lo, ele leva a Recompensa e mais 1 de Prestígio. Freio: só 1 Vulto mandado seu vivo por vez. Não vale com o Rei-Cinza em campo.
 2. **Disputa.** Qualquer jogador ataca Vulto em qualquer Distrito. Quem tirou mais pontos dele leva a Recompensa; o 2º, se tirou algum, leva 1 de Prestígio.
 3. **Hora do Ardil.** Antes de resolver uma Disputa ou um Vulto mandado, cada envolvido, na ordem, joga um Ardil ou passa, até todos passarem seguidos. (Não simulado.)
 4. **Estandarte do Defensor.** Quem venceu mais Vultos tem o Estandarte: 2 de Prestígio no fim. Quem passar à frente toma.
+5. **Primeiro jogador gira.** A cada rodada, o primeiro jogador passa para a esquerda.
+6. **Rei-Cinza mais cedo.** Com 3 ou mais jogadores, o Rei-Cinza entra na 7ª rodada (no solo continua na 8ª).
 
 Simulação de 3 robôs (`simular_3j.py`, 3000 partidas por linha, duas sementes; base: 1 jogador explora por rodada, em rodízio, Muralhas a 2 Crédito). "Virada" = quem liderava na 6ª rodada não venceu.
 
@@ -120,6 +122,26 @@ Leitura:
 - Sem freio, o Vulto mandado derruba Distrito em 4 de cada 5 partidas: vira briga, não jogo. O freio "1 vivo por vez" segura a cidade; o "só saqueia" quase zera os Distritos derrubados pela sabotagem.
 - Quem manda Vulto sem parar afunda a cidade: 0% de vitória. A derrota coletiva pune o abuso, como no Cutthroat Caverns e no Castle Panic.
 - A duração fica em 15 a 16 rodadas, um pouco acima da meta de 12 a 15.
+
+### Versão equilibrada (03/12/2026)
+
+Metas: cidade vence 45 a 55%, partida de 12 a 15 rodadas, virada em 30 a 40%, sabotagem derruba Distrito em menos de 10% das partidas, nenhum assento e nenhuma estratégia dominante. Duas sementes, 3000 partidas cada; todos com Soltar o Vulto, Disputa, Estandarte, Mandar com os dois freios e primeiro jogador girando.
+
+| Ajuste | Cidade vence | Rodadas | Virada | Derrubado por Vulto mandado | Vitórias por assento |
+| --- | --- | --- | --- | --- | --- |
+| Prêmio = nível do Vulto, Rei-Cinza na 8ª | 48% | 15 | 30% | 7% | 33/35/32 |
+| Prêmio fixo de 2 | 45% | 15 | 35% | 9% | 35/33/32 |
+| **Prêmio fixo de 2 e Rei-Cinza na 7ª (recomendada)** | **52 a 54%** | **14** | **34 a 35%** | **6%** | **34/33/33** |
+| Recomendada, sem ninguém mandar Vulto | 90 a 92% | 10 | 26 a 27% | 0% | 33/34/33 |
+| Recomendada, só o 1º jogador manda, com prudência | 83% | 11 | 32% | 1% | 36/35/29 |
+| Recomendada, só o 1º jogador manda sem parar | 72% | 12 | 28 a 30% | 3 a 4% | **20**/48 a 51/29 a 31 |
+
+Leitura:
+- A versão recomendada cumpre todas as metas. Sem o primeiro jogador girando, o assento 1 ganhava até 55% das vezes; com o giro, cada assento fica perto de 33%.
+- Prêmio fixo de 2 (em vez do nível do Vulto) aumenta as viradas: quem está atrás recupera sem depender de ter o Vulto mais forte na mão.
+- O Rei-Cinza na 7ª encurta a partida em uma rodada e compensa a pressão extra do Mandar.
+- Sabotar com prudência dá uma vantagem pequena (36% contra 33%), e mandar sem parar é punido: quem faz isso cai para 20% de vitórias e entrega o jogo ao vizinho. A sabotagem é uma ferramenta, não a estratégia vencedora.
+- Sem ninguém mandar Vulto, a cidade fica fácil demais (90%). O Mandar faz parte do equilíbrio: tirar a regra exige outro ajuste de dificuldade.
 
 Limites: robôs simples, Prestígio só por nível de Vulto vencido, sem Ardil, sem Casas, sem melhorias. Os números comparam regras entre si; não preveem a mesa.
 
