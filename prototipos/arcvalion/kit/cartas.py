@@ -92,7 +92,7 @@ OFERTA=[
  (dict(nome='Ameaça Velada',custo=1,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto. Se você já jogou uma carta de Palavra neste turno, <b>Espada +2 a mais</b>.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
    efx=dict(cam='E',E=2,se_jogou='palavra',E_mais=2)),
   pessoa('Menino da Ponte','1F',dict(C=2,V=2,U=2),'Vocês só aparecem quando querem alguma coisa.','Confiança','Pegue 1 carta do descarte e ganhe 1 Crédito','Ladrão das Brumas')),
- (dict(nome='Fôlego',custo=0,vel='R',elem='EU',alc='Aqui',rar='comum',molde='mercador',ef='<b>Espada +1</b> contra 1 Vulto. <b>Ganhe 1 ação.</b> <b>Esgota.</b>',ap=(0,'+1 Espada'),ar=(0,'−1 dado'),
+ (dict(nome='Fôlego',custo=0,vel='R',elem='EU',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +1</b> contra 1 Vulto. <b>Ganhe 1 ação.</b> <b>Esgota.</b>',ap=(0,'+1 Espada'),ar=(0,'−1 dado'),
    efx=dict(cam='E',E=1,acao=1,esgota=True)),
   criatura('Fogo-Fátuo','1f','Engana: quem falhar contra ele tem 1 ação a menos no próximo turno.',forte=True)),
  (dict(nome='Troco Miúdo',custo=0,vel='R',elem='MM',alc='Aqui',rar='comum',molde='palavra',ef='<b>Palavra: +1 Valor</b> em 1 Vulto. Ganhe <b>1 Crédito</b>.',ap=(0,'Pague 1 Crédito: +1 dado'),ar=(0,'Desvio: leva 1 Crédito'),
