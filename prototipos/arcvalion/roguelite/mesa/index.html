@@ -211,7 +211,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   let OPT = { estilo: 'dados', distrito: 1, ritmo: true, seed: (Date.now() % 1e6) | 0 };
   let J = null, JU = { tela: null, sel: null, alvo: null };  // Jornada (roguelite por cima)
   const JR = window.JORNADA;
-  try { const o = JSON.parse(localStorage.getItem('arc_mesa_opt') || 'null'); if (o) OPT = { ...OPT, ...o, seed: OPT.seed }; } catch (e) {}
+  try { const o = JSON.parse(localStorage.getItem('arc_mesa_opt') || 'null'); if (o) OPT = { ...OPT, ...o, ritmo: true, seed: OPT.seed }; } catch (e) {}
 
   // ---------- cartas ----------
   function cartaHTML(inst, cls = '', extra = '', tam = 'mao') {
@@ -330,7 +330,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     else if (f === 'carta') h = cartaFolhaHTML();
     else if (f === 'resultado' || f === 'relatorio') h = resultadoHTML();
     else if (f === 'vulto') h = vultoFolhaHTML();
-    else if (f === 'recompensa') h = `<h2>Recompensa: uma carta nova</h2><p>Escolha 1 para o seu baralho. Ela entra no descarte e volta à mão no fim da rodada. O Vulto dela vem no verso.</p>
+    else if (f === 'recompensa') h = `<h2>Estrada limpa!</h2><p>Você venceu todos os Vultos da mesa. Recompensa: escolha 1 carta nova para o seu baralho. Ela entra no descarte e volta à mão no fim da rodada. O Vulto dela vem no verso.</p>
       <div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${(P.recompensa || []).map((id, i) => cartaHTML({ id, mel: { sup: null, inf: null }, uid: 2000 + i }, U.rec === id ? 'on' : '', `data-rec="${id}"`, 'jogo')).join('')}</div>
       ${U.rec ? `<p style="font-size:14px"><b>${esc(C[U.rec].nome)}</b> (${C[U.rec].custo} ação, ${C[U.rec].vel === 'R' ? 'Rápida' : 'Lenta'}): ${semTag(C[U.rec].ef)}<br><small style="color:var(--creme2)">Apoio: ${esc(C[U.rec].ap ? C[U.rec].ap[1] : '—')} · Verso: ${esc(C[U.rec].vulto.nome)}</small></p>` : ''}
       <div class="acoesf fixa"><button class="btn sec" id="rec-pular">Pular</button><button class="btn" id="rec-levar" ${U.rec ? '' : 'disabled'}>Levar</button></div>`;
@@ -500,13 +500,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
   // ---------- título ----------
   function titulo() {
-    $.innerHTML = `<div class="titulo"><h1>ARCVALION</h1><p><b>Teste 1 · solo.</b> As regras do jogo de mesa (kit do Teste 1 e o pacote das 4 regras aprovadas), para playtest.</p>
+    $.innerHTML = `<div class="titulo"><h1>ARCVALION</h1><p><b>Solo.</b> Vença os Vultos, recupere as cartas do verso deles e segure Valderren até o Rei-Cinza cair.</p>
       <div class="opc"><div class="rot"><span>Estilo da tentativa</span></div>
         <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.estilo === 'dados' ? 'on' : ''}" data-est="dados"><b>Dados</b><small>Rola os d20 da Vigília.</small></button>
         <button class="op ${OPT.estilo === 'firme' ? 'on' : ''}" data-est="firme"><b>Firme</b><small>Em teste: metade dos dados vira acerto, sem rolar.</small></button></div>
-        <div class="rot"><span>Regras</span></div>
-        <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.ritmo ? 'on' : ''}" data-rit="1"><b>Ritmo roguelite</b><small>Monstros desde a 1ª rodada, mão de 5, Combo e carta nova a cada vitória.</small></button>
-        <button class="op ${OPT.ritmo ? '' : 'on'}" data-rit="0"><b>Regras do kit</b><small>O Teste 1 da mesa, sem mudança.</small></button></div>
         <div class="rot"><span>Distrito inicial</span></div>
         <div class="opc" style="grid-template-columns:repeat(4,1fr);margin:0">${M.REGRAS.distritosTeste.map((id, i) => `<button class="op ${OPT.distrito === i ? 'on' : ''}" data-di="${i}"><b style="font-size:14px">${esc(M.D.distritos.find(d => d.id === id).nome)}</b></button>`).join('')}</div></div>
       <button class="btn" id="jornada" style="min-width:240px">Começar a Jornada</button>
@@ -515,7 +512,6 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <small style="color:var(--creme2)">Semente ${OPT.seed} · Regras: SISTEMA_DO_JOGO.md v0.2 · cartas de kit/cartas.py</small></div>`;
     $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); });
     $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); });
-    $.querySelectorAll('[data-rit]').forEach(b => b.onclick = () => { OPT.ritmo = b.dataset.rit === '1'; titulo(); });
     $.querySelector('#jornada').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} J = JR.novaJornada(OPT.seed, OPT.estilo, OPT.ritmo); JU = { tela: 'trecho', sel: null, alvo: null }; render(); };
     $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida(OPT); U.folha = 'crescimento'; render(); };
   }

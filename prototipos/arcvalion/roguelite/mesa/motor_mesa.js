@@ -368,11 +368,12 @@
     if (ef.vitCred) { P.credito += ef.vitCred; txt.push(`+${ef.vitCred} Crédito (${CARTA[inst.id].nome}).`); }
     if (ef.vitInteg && al.dist != null) { const d = P.dist[al.dist]; if (!d.caido) { d.integ = Math.min(d.integMax, d.integ + 1); txt.push(`${d.nome} recupera 1 de Integridade.`); } }
     if (ef.vitTiraFort && al.dist != null) vultosNaMesa(P).filter(x => x.dist === al.dist && x.v.fort).forEach(x => { x.v.fort--; });
-    // Ritmo roguelite: vencer um Vulto oferece 1 de 3 Ofícios novos para o baralho (como a recompensa de carta do Slay the Spire).
-    if (P.ritmo && REGRAS.ritmo.recompensa) {
+    // Vencer o Vulto devolve a carta do verso dele para a mão (a regra do jogo, acima).
+    // Ritmo roguelite: limpar a mesa (nenhum Vulto na estrada nem Acampado) dá a recompensa: 1 de 3 cartas novas.
+    if (P.ritmo && REGRAS.ritmo.recompensa && !vultosNaMesa(P).length) {
       const pool = [...P.oficios[1], ...P.oficios[2]];
       const of = embaralhar(pool.slice(), P.r).slice(0, REGRAS.ritmo.recompensa);
-      if (of.length) { P.recompensa = of; txt.push('Escolha uma carta nova para o baralho.'); }
+      if (of.length) { P.recompensa = of; txt.push('Estrada limpa: nenhum Vulto na mesa. Escolha uma carta nova como recompensa.'); }
     }
     pas.push({ t: 'vence', txt: txt.join(' ') }); registrar(P, txt.join(' '), 'vence');
   }
