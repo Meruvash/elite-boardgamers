@@ -26,11 +26,12 @@ def apagar_dobradicas(a, faixas, de_baixo=(), x0=1240):
     return a
 
 
-def recortar(img, lado):
+def recortar(img, lado, raio=72):
     """Fura os dois entalhes (transparentes) e desenha o filete dourado."""
     img = img.convert('RGBA')
-    m = Image.new('L', img.size, 255)
+    m = Image.new('L', img.size, 0)
     d = ImageDraw.Draw(m)
+    d.rounded_rectangle((0, 0, img.width - 1, img.height - 1), raio, fill=255)   # cantos arredondados transparentes
     for y0, y1 in SLOTS.values():
         d.polygon(poligono(lado, y0, y1), fill=0)
     alfa = np.minimum(np.array(img.split()[3]), np.array(m))
