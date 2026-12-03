@@ -146,3 +146,30 @@ ECONOMIA=[
  ('Mercado','Sem a Casa, compre 1 matéria-prima por 3 Crédito. Desconto só vale no tipo certo, como o aço e o titânio do Terraforming Mars.'),
  ('Teste 2 (solo)','Entram 3 Casas sorteadas. Você começa com o selo de 1 delas. As outras 2 fecham vencendo o líder (Pessoa de nível 2) pela Palavra.'),
 ]
+
+# ---------- Melhorias no modelo do Unstoppable (encaixe por entalhe) ----------
+# Cada melhoria entra num encaixe só: Espólio no superior, Preceito no inferior. No entalhe cabe só ícone e número.
+# fr = o que aparece na frente (lista de [número, ícone]); vu = o que o Vulto ganha (V Vida, A Ataque, C/M/U ícone da Palavra).
+# Ícones: E Espada, C Confiança, M Valor, U Urgência, T Estrela (qualquer ícone da Palavra), D dado, S Defesa, R Alcance, O olhar, G Crédito
+MELHORIAS=[
+ dict(nome='Lâmina do Ferreiro',tipo='Espólio',enc='sup',custo=3,fr=[['+1','E']],cor='E',texto='+1 Espada nesta carta.',vu='V'),
+ dict(nome='Lâmina Dentada',tipo='Espólio',enc='sup',custo=4,fr=[['+2','E']],cor='E',texto='+2 Espada nesta carta. Raro.',vu='A'),
+ dict(nome='Escudo de Carvalho',tipo='Espólio',enc='sup',custo=2,fr=[['+2','S']],cor='S',texto='Ao falhar na Espada, +2 Defesa contra o golpe do Vulto.',vu='V'),
+ dict(nome='Escudo de Ferro Batido',tipo='Espólio',enc='sup',custo=3,fr=[['+1','E'],['+1','S']],cor='S',texto='+1 Espada e, ao falhar, +1 Defesa. Raro.',vu='A'),
+ dict(nome='Elmo Rachado',tipo='Espólio',enc='sup',custo=2,fr=[['+1','D']],cor='D',texto='+1 dado nas tentativas de Espada com esta carta.',vu='V'),
+ dict(nome='Elmo de Vigia',tipo='Espólio',enc='sup',custo=3,fr=[['+1','E'],['','O']],cor='D',texto='+1 Espada. Ao jogar, olhe a próxima carta de Invasão. Raro.',vu='A'),
+ dict(nome='Couraça Amassada',tipo='Espólio',enc='sup',custo=3,fr=[['+3','S']],cor='S',texto='Ao falhar na Espada, +3 Defesa contra o golpe do Vulto.',vu='V'),
+ dict(nome='Botas de Estrada',tipo='Espólio',enc='sup',custo=2,fr=[['+1','R']],cor='R',texto='O Alcance sobe um passo: Aqui, Vizinho, Qualquer.',vu='A'),
+ dict(nome='Cinto de Couro Cru',tipo='Espólio',enc='sup',custo=2,fr=[['+1','F']],cor='F',texto='Quando esta carta for Reforço, soma 1 a mais.',vu='V',rot='reforço'),
+ dict(nome='Cinto de Fivela de Bronze',tipo='Espólio',enc='sup',custo=3,fr=[['+1','G']],cor='G',texto='+1 Crédito toda vez que você jogar esta carta. Raro.',vu='V'),
+ dict(nome='A Porta Aberta',tipo='Preceito',enc='inf',custo=2,fr=[['+1','C'],['','O']],cor='C',texto='+1 Confiança. Ao jogar, olhe a próxima carta das suas Brumas. (Guia, Lei 8)',vu='C'),
+ dict(nome='O Fio de Ariadne',tipo='Preceito',enc='inf',custo=3,fr=[['+1','C'],['+1','D']],cor='C',texto='+1 Confiança e +1 dado nas tentativas de Palavra. (Guia, Lei 9)',vu='C'),
+ dict(nome='O Peso do Silêncio',tipo='Preceito',enc='inf',custo=2,fr=[['+1','U'],['+1','D']],cor='U',texto='+1 Urgência e +1 dado nas tentativas de Palavra. (Guia, Lei 12)',vu='U'),
+ dict(nome='O Sinal Verde',tipo='Preceito',enc='inf',custo=2,fr=[['+1','T']],cor='T',texto='+1 ícone da Palavra, do tipo que você escolher. (Guia, Lei 13)',vu='U'),
+ dict(nome='A Sombra do Vizinho',tipo='Preceito',enc='inf',custo=3,fr=[['+2','U']],cor='U',texto='+2 Urgência. (Guia, Lei 19)',vu='U'),
+ dict(nome='O Caminho Desenhado',tipo='Preceito',enc='inf',custo=3,fr=[['+1','M'],['+1','U']],cor='M',texto='+1 Valor e +1 Urgência. (Guia, Lei 20)',vu='M'),
+ dict(nome='O Alívio Vendido',tipo='Preceito',enc='inf',custo=3,fr=[['+2','M']],cor='M',texto='+2 Valor. O Valor só conta com a Urgência cheia. (Guia, Lei 21)',vu='M'),
+ dict(nome='A Acusação Honesta',tipo='Preceito',enc='inf',custo=3,fr=[['+2','C']],cor='C',texto='+2 Confiança. (Guia, Lei 23)',vu='C'),
+]
+VULTO_GANHA={'V':('+1 Vida','#6e1b1b'),'A':('+1 Ataque','#3a3027'),'C':('+1 Confiança','#2f7f99'),'M':('+1 Valor','#a07a1c'),'U':('+1 Urgência','#5e4890')}
+REGRA_ENCAIXE='Preceito no verso de uma Criatura (que não negocia) vale +1 Vida.'

@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}.card{position:relative;width:1360px;height:2048px;background:url(_c_vigia.png) 0 0/100% 100%;font-family:"Source Serif 4",serif;color:#1e1712}
+.a{position:absolute;display:flex;align-items:center;overflow:hidden}
+.big{justify-content:center;font:800 100px/1 "Barlow Condensed";color:#fff4dc;text-shadow:0 3px 0 #3a0808,0 0 12px rgba(0,0,0,.7)}
+.lac{padding-top:6px}.vid{padding-bottom:18px;font-size:96px}.atk{font-size:100px;color:#2a1a0c;text-shadow:0 2px 0 rgba(255,240,200,.55)}
+.lbl{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font:800 22px "Barlow Semi Condensed";letter-spacing:.14em}
+.nm{justify-content:center;font:700 70px/1 "Barlow Condensed";letter-spacing:.01em;white-space:nowrap;color:#2a1d10}
+.spd{flex-direction:column;justify-content:center;color:#fff;text-align:center;padding-right:24px;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+.spd b{font:800 40px/1 "Barlow Semi Condensed";letter-spacing:.1em}.spd i{font:italic 600 23px/1.1 "Barlow Semi Condensed"}
+.tipo{justify-content:space-between;padding:0 40px;font:italic 700 30px "Barlow Semi Condensed";letter-spacing:.06em;text-transform:uppercase;color:#e6c97a}
+.tipo em{font-style:normal;color:#f4ead2}
+.tx{display:block;padding:34px 60px;font:400 50px/1.22 "Source Serif 4"}
+.tx p{margin:0 0 20px}.tx b{font:800 .98em "Barlow Semi Condensed";letter-spacing:.02em;color:#7a1a12}
+.tx .fl{margin:6px 0 0;font-style:italic;color:#5a4632;font-size:42px;text-align:center}
+.hd{justify-content:space-between;padding:0 26px;font:800 30px "Barlow Semi Condensed";letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.bx{align-items:center;padding:14px 30px;font:400 40px/1.18 "Source Serif 4"}.bx b{font:800 .98em "Barlow Semi Condensed"}
+.ft{justify-content:space-between;padding:0 30px;font:600 24px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:#a99a83}
+</style></head><body><div class="card" id="c"></div>
+<script>
+const B={"arte": [80, 216, 1273, 1078], "nome": [240, 96, 1040, 196], "fita": [1050, 92, 1300, 200], "lacre": [70, 100, 250, 262], "vida": [96, 915, 256, 1112], "ataque": [1078, 912, 1268, 1102], "tipo": [86, 1126, 1278, 1184], "texto": [75, 1215, 1277, 1616], "h1": [80, 1654, 657, 1706], "h2": [719, 1655, 1254, 1705], "b1": [75, 1719, 658, 1866], "b2": [699, 1718, 1279, 1866], "rodape": [80, 1903, 1280, 1956]};
+const box=(k,c,h)=>{const[x0,y0,x1,y1]=B[k];return '<div class="a '+c+'" style="left:'+x0+'px;top:'+y0+'px;width:'+(x1-x0)+'px;height:'+(y1-y0)+'px">'+h+'</div>'};
+document.getElementById('c').innerHTML=
+ box('lacre','big lac','3')+box('nome','nm','O Vigia dos Mil Olhos')+
+ box('fita','spd','<b>FORTE</b><i>nível máximo</i>')+
+ box('vida','big vid','11')+box('ataque','big atk','5')+
+ box('tipo','tipo','<span>Vulto · Criatura da Cinza · Nível 3</span><span>Caminho: <em>só Espada</em></span>')+
+ box('texto','tx','<span style="float:left;width:'+(175+28-(B.texto[0]+60))+'px;height:'+(1480+12-(B.texto[1]+34))+'px"></span><p><b>Mil olhos:</b> enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas.</p><p><b>Devastar:</b> 5 de dano no Distrito e o Relógio avança&nbsp;1.</p><p class="fl">Ele não dorme. Não pisca. Lembra de tudo.</p>')+
+ box('h1','hd','<span>Recompensa</span>')+box('h2','hd','<span>Palavra</span>')+
+ box('b1','bx','<div><b>+3 Crédito</b> ou 1 Espólio raro, <b>+1&nbsp;Prestígio</b> e sempre 1 Espólio.</div>')+
+ box('b2','bx','<div>Não ouve. Não negocia. Nunca vira Aliado.</div>')+
+ box('rodape','ft','<span>Arcvalion · Vulto</span><span>Chefe · Nível máximo</span>');
+document.fonts.ready.then(()=>{document.querySelectorAll('.a').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);
+ while((e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)&&s>14){s-=2;e.style.fontSize=s+'px'}});window.PRONTO=true});
+</script></body></html>

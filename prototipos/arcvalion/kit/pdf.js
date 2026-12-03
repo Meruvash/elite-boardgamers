@@ -13,6 +13,6 @@ const SP = '/tmp/claude-0/-home-user/1bd268eb-ce9d-5160-9d7c-11fd64734d13/scratc
   console.log('cartas com texto estourando:', o.length, o);
   await p.pdf({path: __dirname + '/kit_teste1.pdf', format: 'A4', printBackground: true});
   const pgs = await p.$$('.pg');
-  for (const i of [0, 1, 4, 6]) if (pgs[i]) await pgs[i].screenshot({path: SP + 'kit_p' + i + '.png'});
+  for (const i of [0, 1, 6, 7]) if (pgs[i]) await pgs[i].screenshot({path: SP + 'kit_p' + i + '.png'});
   await b.close();
 })();

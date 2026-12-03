@@ -33,3 +33,15 @@ body{margin:0;font:9pt/1.25 'Source Serif 4',serif;color:#1e1712}
 .ep .hd{background:#a07a20}.rc .hd{background:#1a1a1a}.rc{background:#e6e0d6}
 .big{font:800 20pt 'Barlow Condensed';text-align:center;margin-top:5mm;color:#4a4a4a}
 .ca .hd{background:#5a3a6a}.ec .hd{background:#2b5a5a}
+.c{position:relative}
+.ent{position:absolute;width:8.1mm;height:10.3mm;display:flex;align-items:center;justify-content:center;text-align:center;font:800 6pt/1.05 'Barlow Semi Condensed';z-index:2}
+.ent.dir{right:0}.ent.esq{left:0}.ent.sup{top:22.3mm}.ent.inf{top:53.3mm}
+.ent.corte{border:.35mm dashed #7a1a12;background:repeating-linear-gradient(45deg,#f3e3d8 0 1.2mm,#fff 1.2mm 2.4mm);color:#7a1a12;text-transform:uppercase;letter-spacing:.04em}
+.ent.dir.corte{border-right:none}.ent.esq.corte{border-left:none}
+.ent.mod{color:#fff;font-size:8.5pt;flex-direction:column}
+.ent.E{background:#9a2a1c}.ent.C{background:#2f7f99}.ent.M{background:#a07a1c}.ent.U{background:#5e4890}.ent.D{background:#3a3a3a}.ent.S{background:#4a5a6a}
+.ent.R{background:#3e6a3e}.ent.G{background:#5a4020}.ent.T{background:#7a5a10}.ent.F{background:#3a3027}
+.ent.vV{background:#6e1b1b}.ent.vA{background:#3a3027}.ent.vC{background:#2f7f99}.ent.vM{background:#a07a1c}.ent.vU{background:#5e4890}
+.m .tx,.m .tp{padding-right:8.6mm}.v .tx.sm{padding-left:8.6mm}.v .cai{padding-left:8.6mm}
+.ml .tx{padding:0 9mm}.ml .hd{gap:2mm}
+.v .st{padding-left:8.6mm}

@@ -6,6 +6,10 @@ NV = {'1f': '1 fraco', '1F': '1 forte', '2f': '2 fraco', '2F': '2 forte', '3f': 
 SIMB = {'C': '♥', 'V': '◎', 'U': '⧗'}
 
 
+def ent(lado, enc, conteudo='', cls=''):
+    return f"<div class='ent {lado} {enc} {cls}'>{conteudo}</div>"
+
+
 def pal(p):
     return ' '.join(f'<span class="ic {k}">{SIMB[k]} {n}</span>' for k, n in p.items())
 
@@ -21,7 +25,8 @@ def frente(f, tag):
     return (f"<div class='c m'><div class='hd'><span class='lac'>{f['custo']}</span><span class='nm'>{f['nome']}</span>"
             f"<span class='vel {f['vel']}'>{vel}</span></div>"
             f"<div class='tp'>{tag} · {elem}<span>Alcance: {f['alc']}</span></div><div class='tx'>{f['ef']}</div>"
-            f"<div class='fxs'>{ap}{ar}</div><div class='ft'>Arcvalion · Teste 1</div></div>")
+            f"<div class='fxs'>{ap}{ar}</div><div class='ft'>Arcvalion · Teste 1</div>"
+            + ent('dir', 'sup', 'cortar', 'corte') + ent('dir', 'inf', 'cortar', 'corte') + "</div>")
 
 
 def vulto(v):
@@ -42,7 +47,8 @@ def vulto(v):
             f"<div class='st'><span class='vd'>{v['vida']}<small>VIDA</small></span>"
             f"<span class='at'>{v['atk']}<small>ATAQUE</small></span></div>"
             f"<div class='tx sm'><div class='es'><b>Espada</b> {esp}</div>{pw}{hb}</div>{cai}"
-            f"<div class='ft'>Vulto · verso</div></div>")
+            f"<div class='ft'>Vulto · verso</div>"
+            + ent('esq', 'sup', 'cortar', 'corte') + ent('esq', 'inf', 'cortar', 'corte') + "</div>")
 
 
 def simples(cls, titulo, tag, corpo, rod='Arcvalion · Teste 1'):
@@ -76,14 +82,38 @@ bloco('Cartas do mercador (20)', 'Frente e verso. Imprima frente e verso pela bo
       'A folha de verso já vem espelhada.')
 P.append(folhas([frente(f, t) for f, t, _ in mer], [vulto(v) for _, _, v in mer]))
 
-mel = ([simples('pr', n, f'Preceito · {lei} · {c} Crédito', f'<b>Na carta:</b> {fr}') for n, lei, c, fr, _ in K.PRECEITOS]
-       + [simples('eo', n, f'Espólio · {fam} · {c} Crédito', f'<b>Na carta:</b> {fr}') for n, fam, c, fr, _ in K.ESPOLIOS])
-melv = ([simples('pr', n, 'Preceito · face de trás', f'<b>No Vulto desta carta:</b> {vs}', 'Vale quando a carta volta às Brumas')
-         for n, _, _, _, vs in K.PRECEITOS]
-        + [simples('eo', n, 'Espólio · face de trás', f'<b>No Vulto desta carta:</b> {vs}', 'Vale quando a carta volta às Brumas')
-           for n, _, _, _, vs in K.ESPOLIOS])
-bloco('Melhorias (18)', 'No papel, a melhoria fica presa na carta com a face certa à mostra: frente quando a carta está na mão, '
-      'verso quando ela volta às Brumas.')
+SIMBK = {'E': '⚔', 'C': '♥', 'M': '◎', 'U': '⧗', 'T': '★', 'D': '⚄', 'S': '⛨', 'R': '↔', 'O': '👁', 'G': '¢', 'F': '+'}
+
+
+def ent(lado, enc, conteudo='', cls=''):
+    return f"<div class='ent {lado} {enc} {cls}'>{conteudo}</div>"
+
+
+def mel_frente(m):
+    outro = 'inf' if m['enc'] == 'sup' else 'sup'
+    mod = ' '.join(f"{n}{SIMBK[k]}" for n, k in m['fr'])
+    vtx = K.VULTO_GANHA[m['vu']][0]
+    cls = 'eo' if m['tipo'] == 'Espólio' else 'pr'
+    return (f"<div class='c ml {cls}'><div class='hd'><span class='nm s'>{m['nome']}</span><span class='lac'>{m['custo']}</span></div>"
+            f"<div class='tp'>{m['tipo']} · encaixe {'superior' if m['enc'] == 'sup' else 'inferior'}</div>"
+            f"<div class='tx'>{m['texto']}<p><i>Verso, para o Vulto: {vtx}.</i></p></div><div class='ft'>Custo em Crédito no canto</div>"
+            + ent('dir', m['enc'], mod, 'mod ' + m['cor']) + ent('dir', outro, 'cortar', 'corte') + '</div>')
+
+
+def mel_verso(m):
+    outro = 'inf' if m['enc'] == 'sup' else 'sup'
+    vtx = K.VULTO_GANHA[m['vu']][0]
+    cls = 'eo' if m['tipo'] == 'Espólio' else 'pr'
+    return (f"<div class='c ml {cls}'><div class='hd'><span class='nm s'>{m['nome']}</span></div><div class='tp'>Melhoria · verso</div>"
+            f"<div class='tx'>O Vulto desta carta ganha <b>{vtx}</b>.<p><i>{K.REGRA_ENCAIXE}</i></p></div><div class='ft'>Vale quando a carta volta às Brumas</div>"
+            + ent('esq', m['enc'], vtx.replace(' ', '<br>'), 'mod v' + m['vu']) + ent('esq', outro, 'cortar', 'corte') + '</div>')
+
+
+mel = [mel_frente(m) for m in K.MELHORIAS]
+melv = [mel_verso(m) for m in K.MELHORIAS]
+bloco('Melhorias (18)', 'Modelo do Unstoppable: a melhoria fica dentro do sleeve, entre a carta do mercador e a do Vulto, e aparece pelos '
+      'entalhes. Espólio no encaixe superior, Preceito no inferior, no máximo 1 de cada por carta. Recorte as áreas marcadas '
+      '"cortar" nas cartas do mercador, nos Vultos e nas melhorias.')
 P.append(folhas(mel, melv))
 
 inv = [simples('iv', n, f'Invasão · ataca: {d}', (t or 'Onda comum.') + f'<div class="big">{d}</div>') for n, d, t in K.INVASAO]
