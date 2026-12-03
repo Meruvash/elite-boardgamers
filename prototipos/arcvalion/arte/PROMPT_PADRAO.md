@@ -45,6 +45,22 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | Zmei (bestiário) | jade esfumaçado e aço frio |
 | Nuckelavee (bestiário) | verde-mar doentio e preto, veias amarelas |
 
+## Colorização rica (pedido do autor, 03/12/2026)
+
+As 15 artes do bestiário saíram chapadas, tudo num tom só. O autor aprovou a versão repintada e pediu que toda arte nova já venha assim. Por isso, todo prompt leva três coisas.
+
+1. A linha `Color palette: ...` no começo, como sempre.
+2. Logo depois da cena, a linha `Color details: ...`, que dá uma cor própria a cada parte do corpo e da cena. Pele, cabelo ou pelo, olhos, roupa, metal, arma, chão, céu e fonte de luz: cada um com o seu matiz. Exemplos aprovados:
+   - Vodianói: "skin olive green with yellow belly and dark green warty spots, eyes bulging yellow-orange, webbed hands with pink undersides, fish scales iridescent blue-green, drowned lanterns with warm amber glow".
+   - Zmei: "each head a slightly different hue (emerald, teal, bronze-green), wing membranes translucent amber-red, eyes molten orange".
+3. O bloco de colorização abaixo, colado sem mudar, antes do bloco de estilo.
+
+```text
+Rich, varied, multi-color palette: each part of the body and scene has its own distinct hue and value, never one flat tone. Color variation and warm/cool contrast inside each shape, colored rim light, subtle glows on eyes and light sources, atmospheric depth (cooler, lighter background, more saturated foreground), small bright color accents in the details. Keep the matte painted look with paper grain, no glossy digital rendering, no photorealism.
+```
+
+Se mesmo assim a arte sair chapada, não gere outra do zero. Mande a própria arte como base, num pedido de edição: "Keep exactly the same composition, creature, pose, characters, linework, black shadows and hand-drawn gouache style. Only recolor and enrich it: …" + `Color details` + o bloco de colorização. Os pedidos que funcionaram estão em `monstros/bestiario/prompts_cor/`.
+
 ## Imagens de referência (03/12/2026)
 
 - `referencias/referencia_traco_pb.jpg`: 6 artes aprovadas em preto e branco, sem brasões. Use como referência de estilo em toda ilustração: passa o traço, a granulação e o tipo de personagem sem puxar a cor.
@@ -53,7 +69,7 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 ## Como usar
 
 1. Escreva primeiro a cena: quem é, o que está fazendo, onde está, de que ângulo.
-2. Cole o bloco de estilo abaixo, sem mudar, logo depois da cena.
+2. Escreva a linha `Color details` (uma cor por parte) e cole o bloco de colorização rica; depois cole o bloco de estilo abaixo, sem mudar.
 3. Use as artes de `monstros/` como referência de estilo quando o gerador aceitar imagem de referência.
 4. Mostre o prompt e o custo ao autor antes de gastar crédito.
 
