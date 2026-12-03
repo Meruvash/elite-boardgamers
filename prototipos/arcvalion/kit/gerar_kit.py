@@ -125,7 +125,7 @@ rei = [simples('rc', K.REI['nome'], 'Chefe final',
                f"<b>Vida:</b> {K.REI['vida']}<br><b>Ataque:</b> {K.REI['atk']}" + ''.join(f'<p>{r}</p>' for r in K.REI['regras']))]
 bloco('Mesa (23)', 'Invasão (8), Distritos (8), Esperança (6) e Rei-Cinza (1). Um lado só.')
 P.append(folhas(inv + dis + esp + rei))
-bloco('Reserva (7)', 'Vultos reescalados para trocar versos depois do primeiro teste, com o Vigia dos Mil Olhos.')
+if K.RESERVA: bloco(f'Reserva ({len(K.RESERVA)})', 'Vultos reescalados para trocar versos depois do primeiro teste.')
 if K.RESERVA: P.append(folhas([vulto(v) for v in K.RESERVA]))
 
 cas = [simples('ca', f'{c} · {m}', f'Casa · selo de {sel} · {papel}', u) for c, sel, m, papel, u in K.CASAS]
