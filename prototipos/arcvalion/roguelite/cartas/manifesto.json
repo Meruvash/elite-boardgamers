@@ -1,0 +1,479 @@
+{
+ "heroi": {
+  "corte": {
+   "nome": "Corte",
+   "classe": "Lâmina"
+  },
+  "estocada": {
+   "nome": "Estocada",
+   "classe": "Lâmina"
+  },
+  "varrida": {
+   "nome": "Varrida",
+   "classe": "Lâmina"
+  },
+  "golpe_pesado": {
+   "nome": "Golpe Pesado",
+   "classe": "Lâmina"
+  },
+  "aparar": {
+   "nome": "Aparar",
+   "classe": "Lâmina"
+  },
+  "grito": {
+   "nome": "Grito de Guerra",
+   "classe": "Lâmina"
+  },
+  "investida": {
+   "nome": "Investida",
+   "classe": "Lâmina"
+  },
+  "lamina_dupla": {
+   "nome": "Lâmina Dupla",
+   "classe": "Lâmina"
+  },
+  "furia_rubra": {
+   "nome": "Fúria Rubra",
+   "classe": "Lâmina"
+  },
+  "escudo_carvalho": {
+   "nome": "Escudo de Carvalho",
+   "classe": "Lâmina"
+  },
+  "execucao": {
+   "nome": "Execução",
+   "classe": "Lâmina"
+  },
+  "palavra_mansa": {
+   "nome": "Palavra Mansa",
+   "classe": "Arauto"
+  },
+  "promessa": {
+   "nome": "Promessa",
+   "classe": "Arauto"
+  },
+  "prazo": {
+   "nome": "Prazo",
+   "classe": "Arauto"
+  },
+  "argumento": {
+   "nome": "Argumento",
+   "classe": "Arauto"
+  },
+  "escuta": {
+   "nome": "Escuta",
+   "classe": "Arauto"
+  },
+  "cajado": {
+   "nome": "Cajado",
+   "classe": "Arauto"
+  },
+  "juramento": {
+   "nome": "Juramento",
+   "classe": "Arauto"
+  },
+  "clamor": {
+   "nome": "Clamor",
+   "classe": "Arauto"
+  },
+  "abrigo": {
+   "nome": "Abrigo",
+   "classe": "Arauto"
+  },
+  "sermao": {
+   "nome": "Sermão",
+   "classe": "Arauto"
+  },
+  "eco": {
+   "nome": "Eco",
+   "classe": "Arauto"
+  },
+  "moeda": {
+   "nome": "Moeda",
+   "classe": "Mercador"
+  },
+  "contrato": {
+   "nome": "Contrato",
+   "classe": "Mercador"
+  },
+  "lamina_contratada": {
+   "nome": "Lâmina Contratada",
+   "classe": "Mercador"
+  },
+  "suborno": {
+   "nome": "Suborno",
+   "classe": "Mercador"
+  },
+  "bolsa_pesada": {
+   "nome": "Bolsa Pesada",
+   "classe": "Mercador"
+  },
+  "balcao_guarda": {
+   "nome": "Muralha Paga",
+   "classe": "Mercador"
+  },
+  "besta": {
+   "nome": "Besta de Repetição",
+   "classe": "Mercador"
+  },
+  "mercenario": {
+   "nome": "Mercenário",
+   "classe": "Mercador"
+  },
+  "pavio": {
+   "nome": "Barril de Pólvora",
+   "classe": "Mercador"
+  },
+  "escudeiro": {
+   "nome": "Escudeiro Pago",
+   "classe": "Mercador"
+  },
+  "agiota": {
+   "nome": "Agiota",
+   "classe": "Mercador"
+  },
+  "lucro": {
+   "nome": "Lucro Rápido",
+   "classe": "Mercador"
+  }
+ },
+ "vulto": {
+  "cinzento": {
+   "nome": "Cinzento",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "uivante": {
+   "nome": "Uivante",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "sentinela": {
+   "nome": "Sentinela Oca",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "brutamontes": {
+   "nome": "Brutamontes de Cinza",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "lobo_cinza": {
+   "nome": "Lobo de Cinza",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "vigia": {
+   "nome": "O Vigia dos Mil Olhos",
+   "nivel": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "kikimora": {
+   "nome": "Kikimora",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "rusalka": {
+   "nome": "Rusalka",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "estriga": {
+   "nome": "Estriga",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "cavalo_dagua": {
+   "nome": "Cavalo-d'Água",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "barrete_vermelho": {
+   "nome": "Barrete Vermelho",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "cao_negro": {
+   "nome": "Cão Negro",
+   "nivel": "Comum",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "senhora_do_meio_dia": {
+   "nome": "Senhora do Meio-Dia",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "leshy": {
+   "nome": "Leshy, Senhor da Mata",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "vodianoi": {
+   "nome": "Vodianói",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "besta_ladradora": {
+   "nome": "Besta Ladradora",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "gato_de_palug": {
+   "nome": "Gato de Palug",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "afanc": {
+   "nome": "Afanc",
+   "nivel": "Elite",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "twrch_trwyth": {
+   "nome": "Twrch Trwyth",
+   "nivel": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "zmei": {
+   "nome": "Zmei",
+   "nivel": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  },
+  "nuckelavee": {
+   "nome": "Nuckelavee",
+   "nivel": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ]
+  }
+ },
+ "nota": "Caixas em fração da carta [x0, y0, x1, y1]. As cartas de Vulto saem com os círculos de Vida e Ataque vazios: o jogo escreve os números vivos por cima. Proporção 1360×2048 (63×95 mm)."
+}
