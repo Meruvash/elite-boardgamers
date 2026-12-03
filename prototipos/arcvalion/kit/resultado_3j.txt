@@ -561,3 +561,144 @@ Vitória por estilo (por jogador desse estilo): {'F': '37%', 'O': '32%'}
 Vultos mandados por partida: 1.3
 Derrotas: Counter({'Distritos caíram': 1397, 'mercador caiu': 438, 'não terminou': 7})
 Partidas com Distrito derrubado por Vulto mandado: 16%
+
+# Duelo de d20 (estilo U, 03/12/2026), inspirado na batalha do Andromeda's Edge. Vulto rola d20 = nível; maior dado único vence; vencer = 1 acerto; 20 natural na vitória = +1 Prestígio; perder = -1 Prestígio e 1 carta de consolo; Mira = reforços (rola de novo dados ≤ 5×Mira); compra de 1 dado por 1 Crédito; máximo 6 dados. Normal (REL=9). Base: ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=U,U,U (semente 7)
+Cidade vence: 34%
+Rodadas (mediana): 15
+Virada (quem liderava na rodada 6 não venceu): 31%
+Diferença de Prestígio entre 1º e 2º (mediana): 4
+Vencedor por jogador (quando a cidade vence): {0: '37%', 1: '34%', 2: '30%'}
+Vultos mandados por partida: 4.22
+Derrotas: Counter({'Distritos caíram': 1203, 'mercador caiu': 765, 'não terminou': 1})
+Partidas com Distrito derrubado por Vulto mandado: 45%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=F,F,U (semente 7)
+Cidade vence: 39%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 31%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '36%', 1: '33%', 2: '31%'}
+Vitória por estilo (por jogador desse estilo): {'F': '35%', 'U': '31%'}
+Vultos mandados por partida: 4.09
+Derrotas: Counter({'Distritos caíram': 1336, 'mercador caiu': 488, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 43%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=F,U,U (semente 7)
+Cidade vence: 36%
+Rodadas (mediana): 15
+Virada (quem liderava na rodada 6 não venceu): 35%
+Diferença de Prestígio entre 1º e 2º (mediana): 4
+Vencedor por jogador (quando a cidade vence): {0: '37%', 1: '32%', 2: '31%'}
+Vitória por estilo (por jogador desse estilo): {'F': '37%', 'U': '32%'}
+Vultos mandados por partida: 4.12
+Derrotas: Counter({'Distritos caíram': 1292, 'mercador caiu': 620, 'não terminou': 1})
+Partidas com Distrito derrubado por Vulto mandado: 47%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=O,O,U (semente 7)
+Cidade vence: 34%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 31%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '35%', 1: '35%', 2: '30%'}
+Vitória por estilo (por jogador desse estilo): {'O': '35%', 'U': '30%'}
+Vultos mandados por partida: 4.0
+Derrotas: Counter({'Distritos caíram': 1393, 'mercador caiu': 592, 'não terminou': 5})
+Partidas com Distrito derrubado por Vulto mandado: 48%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=F,O,U (semente 7)
+Cidade vence: 37%
+Rodadas (mediana): 15
+Virada (quem liderava na rodada 6 não venceu): 30%
+Diferença de Prestígio entre 1º e 2º (mediana): 4
+Vencedor por jogador (quando a cidade vence): {0: '35%', 1: '32%', 2: '33%'}
+Vitória por estilo (por jogador desse estilo): {'F': '35%', 'O': '32%', 'U': '33%'}
+Vultos mandados por partida: 4.0
+Derrotas: Counter({'Distritos caíram': 1379, 'mercador caiu': 511, 'não terminou': 1})
+Partidas com Distrito derrubado por Vulto mandado: 46%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=U,U,U (semente 11)
+Cidade vence: 35%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 31%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '32%', 1: '34%', 2: '34%'}
+Vultos mandados por partida: 4.16
+Derrotas: Counter({'Distritos caíram': 1190, 'mercador caiu': 758, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 45%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=F,F,U (semente 11)
+Cidade vence: 37%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 32%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '35%', 1: '32%', 2: '33%'}
+Vitória por estilo (por jogador desse estilo): {'F': '34%', 'U': '33%'}
+Vultos mandados por partida: 4.02
+Derrotas: Counter({'Distritos caíram': 1365, 'mercador caiu': 513, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 43%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=F,U,U (semente 11)
+Cidade vence: 37%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 31%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '37%', 1: '30%', 2: '33%'}
+Vitória por estilo (por jogador desse estilo): {'F': '37%', 'U': '32%'}
+Vultos mandados por partida: 4.13
+Derrotas: Counter({'Distritos caíram': 1256, 'mercador caiu': 638})
+Partidas com Distrito derrubado por Vulto mandado: 45%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=O,O,U (semente 11)
+Cidade vence: 34%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 32%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '36%', 1: '34%', 2: '30%'}
+Vitória por estilo (por jogador desse estilo): {'O': '35%', 'U': '30%'}
+Vultos mandados por partida: 3.97
+Derrotas: Counter({'Distritos caíram': 1446, 'mercador caiu': 533, 'não terminou': 3})
+Partidas com Distrito derrubado por Vulto mandado: 48%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 ESTILO=F,O,U (semente 11)
+Cidade vence: 35%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 29%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '35%', 1: '33%', 2: '32%'}
+Vitória por estilo (por jogador desse estilo): {'F': '35%', 'O': '33%', 'U': '32%'}
+Vultos mandados por partida: 3.97
+Derrotas: Counter({'Distritos caíram': 1381, 'mercador caiu': 557, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 45%
+# Variantes que não entraram
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 UGAN=0 UCOMPRA=9 ESTILO=F,U,U (semente 7)
+Cidade vence: 76%
+Rodadas (mediana): 14
+Virada (quem liderava na rodada 6 não venceu): 30%
+Diferença de Prestígio entre 1º e 2º (mediana): 5
+Vencedor por jogador (quando a cidade vence): {0: '9%', 1: '46%', 2: '45%'}
+Vitória por estilo (por jogador desse estilo): {'F': '9%', 'U': '45%'}
+Vultos mandados por partida: 5.87
+Derrotas: Counter({'Distritos caíram': 506, 'mercador caiu': 191, 'não terminou': 8})
+Partidas com Distrito derrubado por Vulto mandado: 24%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 UCRED=0 UGAN=2 UK=atk ESTILO=F,U,U (semente 7)
+Cidade vence: 50%
+Rodadas (mediana): 14.0
+Virada (quem liderava na rodada 6 não venceu): 34%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '53%', 1: '23%', 2: '24%'}
+Vitória por estilo (por jogador desse estilo): {'F': '53%', 'U': '23%'}
+Vultos mandados por partida: 4.93
+Derrotas: Counter({'Distritos caíram': 807, 'mercador caiu': 679, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 35%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 UPRECO=1 UCOMPRA=2 ESTILO=F,U,U (semente 7)
+Cidade vence: 36%
+Rodadas (mediana): 15
+Virada (quem liderava na rodada 6 não venceu): 31%
+Diferença de Prestígio entre 1º e 2º (mediana): 4
+Vencedor por jogador (quando a cidade vence): {0: '27%', 1: '35%', 2: '37%'}
+Vitória por estilo (por jogador desse estilo): {'F': '27%', 'U': '36%'}
+Vultos mandados por partida: 4.08
+Derrotas: Counter({'Distritos caíram': 1321, 'mercador caiu': 596, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 45%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=9 FTAB=1,1,2 INSIST=1 OREVES=0 ORPRES=1 OPRES=1 INSMIN=2 FACHIT=0 UFAC1=1 UGAN=1 UK=nv UPRECO=1 UCOMPRA=1 UMUR=1 ESTILO=F,U,U (semente 7)
+Cidade vence: 37%
+Rodadas (mediana): 15.0
+Virada (quem liderava na rodada 6 não venceu): 30%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '30%', 1: '36%', 2: '34%'}
+Vitória por estilo (por jogador desse estilo): {'F': '30%', 'U': '35%'}
+Vultos mandados por partida: 4.25
+Derrotas: Counter({'Distritos caíram': 1271, 'mercador caiu': 607})
+Partidas com Distrito derrubado por Vulto mandado: 43%

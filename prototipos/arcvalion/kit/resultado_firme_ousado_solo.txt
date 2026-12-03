@@ -54,3 +54,41 @@ Rodadas até vencer (mediana e faixa): 15 12 20
 == VERM=8 ESTILO=O (semente 11)
 Vitórias: 22%
 Rodadas até vencer (mediana e faixa): 15 12 22
+
+# Duelo de d20 no solo (ESTILO=U). OREV=0: perder o Duelo não tira Vida extra (o contra-ataque normal da Espada já pesa); OREV=1 mostra a versão com Revés.
+== VERM=6 ESTILO=U OREV=0 (semente 7)
+Vitórias: 44%
+Rodadas até vencer (mediana e faixa): 14.0 11 24
+== VERM=6 ESTILO=U OREV=1 (semente 7)
+Vitórias: 28%
+Rodadas até vencer (mediana e faixa): 14.0 11 23
+== VERM=7 ESTILO=U OREV=0 (semente 7)
+Vitórias: 37%
+Rodadas até vencer (mediana e faixa): 14.0 11 23
+== VERM=7 ESTILO=U OREV=1 (semente 7)
+Vitórias: 23%
+Rodadas até vencer (mediana e faixa): 14.0 11 23
+== VERM=8 ESTILO=U OREV=0 (semente 7)
+Vitórias: 32%
+Rodadas até vencer (mediana e faixa): 15.0 11 23
+== VERM=8 ESTILO=U OREV=1 (semente 7)
+Vitórias: 21%
+Rodadas até vencer (mediana e faixa): 14.0 12 23
+== VERM=6 ESTILO=U OREV=0 (semente 11)
+Vitórias: 42%
+Rodadas até vencer (mediana e faixa): 14 11 22
+== VERM=6 ESTILO=U OREV=1 (semente 11)
+Vitórias: 28%
+Rodadas até vencer (mediana e faixa): 14.0 11 23
+== VERM=7 ESTILO=U OREV=0 (semente 11)
+Vitórias: 37%
+Rodadas até vencer (mediana e faixa): 14 11 22
+== VERM=7 ESTILO=U OREV=1 (semente 11)
+Vitórias: 25%
+Rodadas até vencer (mediana e faixa): 14.0 11 21
+== VERM=8 ESTILO=U OREV=0 (semente 11)
+Vitórias: 32%
+Rodadas até vencer (mediana e faixa): 15.0 12 23
+== VERM=8 ESTILO=U OREV=1 (semente 11)
+Vitórias: 21%
+Rodadas até vencer (mediana e faixa): 14 11 22

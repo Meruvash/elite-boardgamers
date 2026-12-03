@@ -127,6 +127,36 @@ Leitura:
 
 Falta conferir: cartas que só fazem sentido rolando (O Sinal Verde, "role 1 dado a mais" da Palavra Mansa) precisam de um efeito equivalente para quem joga Firme.
 
+## Em teste: Duelo de d20 (terceiro estilo, 03/12/2026)
+
+Pedido do autor: dados contra dados. O inimigo também rola, e quem tirar o maior número no d20 vence. Mais formas de rolar mais dados, inspiradas no Andromeda's Edge. Na batalha desse jogo, todos rolam ao mesmo tempo (até os inimigos) e vence o maior dado único; em empate, compara-se o próximo dado. Cada nave soma dados pelo valor de armas, cada desenvolvimento perto soma 1 dado, cada energia gasta soma 1 dado, e ninguém rola mais de 6. A "mira" faz rolar de novo os resultados baixos. E quem perde ganha alguma coisa (operação tática: 1 carta de tática ou recurso). Fonte: rulebook no RulesPal (rulespal.com/andromedas-edge/rulebook), lido em 03/12/2026.
+
+O Duelo é um terceiro jeito de atacar, ao lado do Firme e do Ousado. Antes da tentativa, o jogador anuncia o Duelo:
+
+1. **Seus dados:** os d20 do Posto (SDR 2, Closer 3, Hunter 4), mais as cartas e melhorias que dão "+1 dado" (e o Auxílio de outro jogador que dá "+2 dados"), mais **1 dado comprado por 1 Crédito** (uma vez por Duelo). Máximo de 6 dados.
+2. **Mira:** cada carta de Reforço jogada nesta tentativa dá 1 de Mira. Antes de comparar, role de novo, uma vez, cada dado seu que mostrar 5 × Mira ou menos (Mira 1: de 1 a 5; Mira 2: de 1 a 10).
+3. **O Vulto rola:** tantos d20 quanto o nível dele (1 a 3). O Rei-Cinza rola 3.
+4. **Compare o maior dado de cada lado.** Empate: compare o próximo. Se esgotar, vence quem tem mais dados; se ainda empatar, ninguém vence.
+5. **Venceu:** 1 acerto na trilha, somado à carta e aos Reforços. Se você venceu com um 20 natural, **Façanha**: +1 de Prestígio (no solo, +1 de Esperança).
+6. **Perdeu:** nenhum acerto e **Revés**, −1 de Prestígio (no solo não há Revés extra: o contra-ataque normal da Espada já pesa). **Consolo**, como no Andromeda's Edge: pegue 1 carta do seu descarte para a mão.
+
+3 jogadores, nível Normal (Rei-Cinza na 9ª), duas sementes de 3000 partidas:
+
+| Mesa | Cidade vence | Firme | Ousado | Duelo |
+| --- | --- | --- | --- | --- |
+| Todos no Duelo | 34 a 35% | – | – | 33% (cada) |
+| 2 Firme, 1 Duelo | 37 a 39% | 34 a 35% | – | 31 a 33% |
+| 1 Firme, 2 Duelo | 36 a 37% | 37% | – | 32% |
+| 2 Ousado, 1 Duelo | 34% | – | 35% | 30% |
+| 1 de cada | 35 a 37% | 35% | 32 a 33% | 32 a 33% |
+
+Solo, Duelo o jogo todo: Aprendiz 42 a 44%, **Normal 37%**, Pesadelo 32%.
+
+Leitura:
+- Os três estilos se misturam na mesma mesa sem quebrar a cidade (34 a 39% no Normal). O Duelo fica 2 a 5 pontos atrás do Firme: é o preço da emoção, e a mesa pode testar se vale um empurrão.
+- O que não entrou: deixar comprar dados à vontade (1 Crédito cada, até 6) e contar 1 acerto por dado acima do maior do Vulto deu 76% para a cidade e 45% para quem duela, contra 9% do Firme. Sem compra de dados (com a vitória valendo 2 acertos), o Duelo cai para 23%. Comprar até 2 dados, ou ganhar +1 dado pela Muralha, deixou o Duelo na frente (35 a 36% contra 27 a 30% do Firme).
+- O Vulto rola pelo nível: o Vulto forte é mais perigoso no Duelo. Testei o Vulto rolar pelo Ataque (que cresce quando ele avança), mas só com a vitória valendo 2 acertos, e a cidade ficou fácil demais (56 a 67%). Com a vitória valendo 1, essa versão ainda não foi testada.
+
 ## Em teste: atrapalhar o vizinho (3 ou mais jogadores)
 
 Aprovado para teste pelo autor em 03/12/2026. Referências: o conflito do Duna: Imperium – Uprising (recompensa por colocação, rodada de cartas de combate, Aliança que se rouba), Munchkin (mandar monstro para a luta do outro), Cutthroat Caverns e Castle Panic (luta em conjunto, ponto para quem mata), Dominion (Bruxa e Fosso). Fontes no documento do jogo.

@@ -29,7 +29,14 @@ OREVMODO = os.environ.get('OREVMODO', 'um')
 INSIST = E('INSIST', 0)
 ORPRES = E('ORPRES', 0)
 INSMIN = E('INSMIN', 1)
-FACHIT = E('FACHIT', 1)   # Façanha: o 20 natural vale este número de acertos a mais   # o robô Ousado só insiste com pelo menos este número de dados errados   # Revés também custa este Prestígio   # Ousado: pode rolar de novo os dados que erraram; se nenhum acertar, Revés   # Revés: 'um' = cada 1 natural custa Vida; 'zero' = nenhum acerto custa Vida
+FACHIT = E('FACHIT', 1)
+# Duelo (estilo U, inspirado na batalha do Andromeda's Edge): o Vulto rola d20 iguais ao nível; vence o maior dado único
+UCRED, UMAX, UMIRA, UCONS, UREV = E('UCRED', 1), E('UMAX', 6), E('UMIRA', 5), E('UCONS', 1), E('UREV', 1)
+UREI = E('UREI', 3)
+UK = os.environ.get('UK', 'nv')   # dados do Vulto no Duelo: 'nv' (nível), 'atk' (Ataque, cresce quando ele avança) ou 'nv1' (nível + 1)
+UFAC1 = E('UFAC1', 0)
+UMUR = E('UMUR', 0)   # +1 dado no Duelo quando o Vulto está no seu Distrito e você tem Muralha erguida   # Façanha só uma vez: vencer com um 20 natural
+UGAN, UPRECO, UCOMPRA = E('UGAN', 0), E('UPRECO', 1), E('UCOMPRA', 9)   # UGAN>0: vencer o Duelo vale UGAN acertos fixos; preço do dado comprado; máximo de dados comprados   # dados do Rei-Cinza no Duelo   # Façanha: o 20 natural vale este número de acertos a mais   # o robô Ousado só insiste com pelo menos este número de dados errados   # Revés também custa este Prestígio   # Ousado: pode rolar de novo os dados que erraram; se nenhum acertar, Revés   # Revés: 'um' = cada 1 natural custa Vida; 'zero' = nenhum acerto custa Vida
 OPRES, OREVES = E('OPRES', 1), E('OREVES', 1)   # Ousado: Prestígio por 20 natural; Vida perdida se nenhum dado acertar
 MCARTA = E('MCARTA', 0)   # cartas da mão descartadas para desviar
 MPREMIO = os.environ.get('MPREMIO', 'nv')   # prêmio de quem mandou: 'nv' (nível do Vulto) ou um número fixo
@@ -78,15 +85,39 @@ def jogo():
         c = max(ops, key=lambda c: FR[c['fr']][1]); _, val, cost, _ = FR[c['fr']]
         j['mao'].remove(c); j['desc'].append(c)
         nd = 2 + j['posto']; est = ESTILO[p]
-        bonus = FTAB[j['posto']] if est == 'F' else 0.35 * nd
+        bonus = FTAB[j['posto']] if est == 'F' else (0.6 * nd if est == 'U' else 0.35 * nd)
         falta = alvo['need'] - alvo['prog'] - val - bonus
         ref = sorted([x for x in j['mao'] if FR[x['fr']][0] != '-'], key=lambda x: FR[x['fr']][3], reverse=True)
-        soma = 0
+        soma = 0; nref = 0
         for x in ref[:2]:
             if falta - soma <= 0.3: break
-            soma += FR[x['fr']][3]; j['mao'].remove(x); j['desc'].append(x)
+            nref += 1; soma += FR[x['fr']][3]; j['mao'].remove(x); j['desc'].append(x)
         if est == 'F':
             dado = FTAB[j['posto']]
+        elif est == 'U':
+            extra = 0                                   # compra de dados: 1 Crédito por dado, até UMAX dados (guarda 2 para a Muralha)
+            if UCRED:
+                livre = j['cr'] - (2 if mur[p] < 2 else 0)
+                extra = max(0, min(livre // UPRECO, UMAX - nd, UCOMPRA)); j['cr'] -= extra * UPRECO
+            n = min(UMAX, nd + extra + (UMUR if (not boss and alvo['dist'] == p and mur[p] > 0) else 0))
+            mira = nref   # Mira = reforços jogados (0 a 2)
+            meu = [R.randint(1, 20) for _ in range(n)]
+            meu = [R.randint(1, 20) if x <= UMIRA * mira else x for x in meu]   # Mira: rola de novo uma vez os dados baixos
+            k = UREI if boss else (alvo['atk'] if UK == 'atk' else alvo['nv'] + (1 if UK == 'nv1' else 0))
+            dele = sorted((R.randint(1, 20) for _ in range(k)), reverse=True)
+            a, b = sorted(meu, reverse=True), dele
+            venceu = None
+            for x, y in zip(a, b):
+                if x != y: venceu = x > y; break
+            if venceu is None: venceu = len(a) > len(b) if len(a) != len(b) else None
+            j['pres'] += OPRES * ((1 if venceu and 20 in meu else 0) if UFAC1 else meu.count(20))
+            if venceu:
+                dado = UGAN if UGAN else sum(1 for x in meu if x > b[0])   # vitória: UGAN fixo, ou 1 acerto por dado acima do maior do Vulto
+            else:
+                dado = 0
+                if venceu is False:
+                    j['pres'] = max(0, j['pres'] - UREV)          # Revés
+                    if UCONS and j['desc']: R.shuffle(j['desc']); j['mao'].append(j['desc'].pop())   # consolo de quem perde: 1 carta
         else:
             rol = [R.randint(1, 20) for _ in range(nd)]
             dado = sum(1 for x in rol if x <= 7)   # 7 de 20 faces servem à trilha = 35% de acerto

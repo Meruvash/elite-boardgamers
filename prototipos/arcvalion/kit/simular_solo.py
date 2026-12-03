@@ -51,13 +51,26 @@ def jogo():
         ops=[c for c in mao if FR[c['fr']][0]=='E' and FR[c['fr']][2]<=acoes]
       if not ops:return False
       c=max(ops,key=lambda c:FR[c['fr']][1]);_,val,cost,_r=FR[c['fr']];acoes-=cost;mao.remove(c);desc.append(c)
-      nd=2+posto;falta=alvo['need']-alvo['prog']-val-((nd//2) if ESTILO=='F' else 0.35*nd)
+      nd=2+posto;falta=alvo['need']-alvo['prog']-val-((nd//2) if ESTILO=='F' else (0.6 if ESTILO=='U' else 0.35*nd))
       ref=sorted([x for x in mao if FR[x['fr']][0] not in('-',)],key=lambda x:FR[x['fr']][3],reverse=True)
-      soma=0
+      soma=0;nref=0
       for x in ref[:2]:
         if falta-soma<=0.3:break
-        soma+=FR[x['fr']][3];mao.remove(x);desc.append(x)
+        nref+=1;soma+=FR[x['fr']][3];mao.remove(x);desc.append(x)
       if ESTILO=='F':dado=nd//2
+      elif ESTILO=='U':   # Duelo: o Vulto rola d20 iguais ao nível (Rei-Cinza: 3); vence o maior dado único
+        extra=1 if cr>=1+(2 if min(mur)<2 else 0) else 0;cr-=extra
+        meu=[R.randint(1,20) for _ in range(min(6,nd+extra))];meu=[R.randint(1,20) if x<=5*nref else x for x in meu]
+        dele=sorted((R.randint(1,20) for _ in range(3 if boss else int(alvo['c']['v']['nv'][0]))),reverse=True);a=sorted(meu,reverse=True);venc=None
+        for x,y in zip(a,dele):
+          if x!=y:venc=x>y;break
+        if venc is None and len(a)!=len(dele):venc=len(a)>len(dele)
+        if venc:dado=1;esp+=OESP*(20 in meu)
+        else:
+          dado=0
+          if venc is False:
+            vida-=OREV
+            if desc:R.shuffle(desc);mao.append(desc.pop())
       else:
         rol=[R.randint(1,20) for _ in range(nd)];dado=sum(1 for x in rol if x<=7)
         if ESTILO=='O':
