@@ -18,11 +18,21 @@ Toda arte precisa servir também ao jogo impresso (decisão do editor). Tema rel
 A. **Javali** (cria do Twrch Trwyth): carta de inimigo, retrato 2:3 como as do bestiário. Hoje usa a arte do próprio Twrch Trwyth.
 B. **Pesadelo** (carta que a Kikimora põe no seu descarte; custo 1, não faz nada, some ao ser jogada): ilustração de carta quadrada como as do herói (`c_<id>.jpg`, 360×360). Hoje é um recorte da arte da Kikimora.
 
+## Molduras (o jogo já usa as do jogo físico; estas são as versões que faltam)
+
+Desde 03/12/2026 as cartas do jogo seguem o padrão do jogo físico. As molduras são montadas por `roguelite/arte_jogo/molduras.py` a partir de:
+- carta de ação: `arte/cartas/visual_codex/moldura_espada.png` (a vermelha). As de Guarda (azul), Palavra (verde) e Técnica (roxa) foram **recoloridas por código**, provisórias;
+- carta de Vulto: **recortada da carta pronta do Vigia dos Mil Olhos** (`arte/cartas/vigia_dos_mil_olhos.jpg`), com a arte furada e os textos apagados. Fica um leve borrão onde havia texto.
+
+C. **Moldura vazia de Vulto** em PNG, no mesmo padrão do Vigia (pentágono de nível, faixa do nome com selo, escudo da Vida e medalhão do Ataque vazios, faixa de tipo, quadro de regra, Recompensa e Palavra, rodapé), com a janela da arte em magenta, como a `moldura_espada.png`.
+D. **Molduras de ação próprias para Guarda, Palavra e Técnica** (ou Escudo, Palavra e Mercador, se for esse o padrão do impresso), no formato da `moldura_espada.png` (magenta na arte, verde nas abas). As finais `espada_c.png`, `palavra_c.png`, `mercador_c.png` e `vulto_c.png` citadas em `ferramentas/encaixes.py` não estão no repositório; se existirem, basta subir que o script usa.
+E. **Aba de melhoria cheia** (a ponta da carta de melhoria que aparece no encaixe), para quando o jogo tiver melhorias.
+
 ## Prioridade alta (menu e escolha de herói)
 
 1. **Retratos em pé dos 3 heróis** (Lâmina, Arauto, Mercador), proporção 3:4 (ex.: 900×1250), mesmo estilo das ilustrações atuais. Hoje o jogo recorta as artes deitadas (720×480) e perde metade da cena. Serve também para a carta de herói impressa.
 2. **Logotipo ARCVALION pintado/gravado** em PNG com fundo transparente (latão envelhecido, brasa por trás), mais a linha "A Estrada". Hoje o logo é fonte (Cinzel Decorative) com degradê.
-3. **Moldura de carta em PNG** (frente da carta, com janela da arte transparente), em 4 cores de tipo (Golpe, Guarda, Palavra, Técnica). A mesma moldura serve no impresso.
+3. ~~Moldura de carta~~: resolvido com a moldura do jogo físico (ver Molduras acima).
 
 ## Prioridade média (luta)
 

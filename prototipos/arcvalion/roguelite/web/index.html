@@ -114,27 +114,45 @@ details.regras b { color: var(--creme); }
 @keyframes vira { 40% { filter: brightness(2) hue-rotate(90deg) drop-shadow(0 0 20px var(--palavra)); } 100% { opacity: 0; transform: translateY(-30px); } }
 
 
-/* ---------- Vultos como cartas de pé na estrada ---------- */
-.vcarta { position: relative; display: block; width: 10em; height: 14em; font-size: min(calc(var(--s) * 5cqw), calc(var(--s) * 5.2cqh)); border-radius: .7em; text-align: center;
-  background: linear-gradient(#2a1a1c, #140c10); border: .2em solid #7a2a1f; box-shadow: 0 0 0 .08em #000, inset 0 0 0 .14em rgba(213,173,91,.35), 0 1.2em 1.8em rgba(0,0,0,.75);
-  filter: brightness(calc(.62 + .38 * var(--s))); animation: flutua 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); }
-.vulto.portao .vcarta { border-color: #b8432f; box-shadow: 0 0 0 .08em #000, inset 0 0 0 .14em rgba(213,173,91,.45), 0 0 1.4em rgba(255,80,40,.35), 0 1.2em 1.8em rgba(0,0,0,.75); }
-.vulto.chefe .vcarta { border-color: var(--latao); }
-@keyframes flutua { 50% { transform: translateY(-.22em) rotate(.35deg); } }
-.vcarta .va { position: absolute; left: .4em; right: .4em; top: .4em; height: 8.3em; border-radius: .5em .5em .15em .15em; background: #000 var(--img) center 30% / cover; box-shadow: inset 0 0 1.1em rgba(0,0,0,.85), inset 0 -.1em 0 #7a2a1f; }
-.vcarta .vn { position: absolute; left: .15em; right: .15em; top: 7.75em; height: 1.75em; display: grid; place-items: center; padding: 0 .3em; border-radius: .3em; background: linear-gradient(#4a1a14, #22100c); border: .08em solid var(--latao-2); box-shadow: 0 .2em .4em rgba(0,0,0,.6); }
-.vcarta .vn b { font-family: var(--f-num); font-weight: 800; font-size: 1.1em; text-transform: uppercase; letter-spacing: .03em; color: #ffe2c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.vcarta .vh { position: absolute; width: auto; left: .55em; right: .55em; top: 10em; height: 1.55em; border-radius: .8em; background: #1b0707; border: .08em solid #000; overflow: hidden; box-shadow: inset 0 .15em .3em rgba(0,0,0,.7); }
-.vcarta .vh i { position: absolute; inset: 0; right: auto; background: linear-gradient(#e2533f, #8e1d14); transition: width .45s cubic-bezier(.2,.8,.2,1); }
-.vcarta .vh span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; font-size: 1.05em; text-shadow: 0 1px 2px #000; }
-.vcarta .vs { position: absolute; left: .3em; right: .3em; top: 11.85em; display: flex; justify-content: center; flex-wrap: wrap; gap: .3em; font-family: var(--f-num); font-weight: 800; font-size: 1em; }
-.vcarta .vs span { display: inline-flex; align-items: center; gap: .12em; padding: .05em .4em; border-radius: .6em; background: rgba(0,0,0,.55); border: .06em solid rgba(255,255,255,.12); }
-.vcarta .vs .ok { color: var(--palavra); border-color: var(--palavra); }
-.vcarta .vs .rap { color: #ffd76a; }
+/* ---------- Vultos: a carta de Vulto do jogo físico (moldura do Vigia), de pé na estrada ---------- */
+.vcarta { position: relative; display: block; --vw: calc(var(--s) * min(66cqw, 71cqh / 1.507)); width: var(--vw); height: calc(var(--vw) * 1.507); font-size: calc(var(--vw) / 100); text-align: left; color: #2a1a10;
+  filter: brightness(calc(.6 + .4 * var(--s))) drop-shadow(0 2.5em 2.5em rgba(0,0,0,.75)); animation: flutua 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); }
+.vulto.portao .vcarta { filter: drop-shadow(0 0 4em rgba(255,80,40,.45)) drop-shadow(0 2.5em 2.5em rgba(0,0,0,.75)); }
+@keyframes flutua { 50% { transform: translateY(-.8em) rotate(.3deg); } }
+.vcarta .va { position: absolute; left: 5.4%; right: 6%; top: 10.2%; height: 43%; background: #000 var(--img) center 22% / cover; }
+.vcarta .vm { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.vcarta .vniv { position: absolute; left: 6.6%; top: 5.6%; width: 10%; text-align: center; font-family: var(--f-num); font-weight: 800; font-size: 9.5em; line-height: 1; color: #fff4dc; text-shadow: 0 .06em 0 #3a0a06; }
+.vcarta .vn { position: absolute; left: 20%; right: 23.5%; top: 4.7%; height: 5%; display: grid; place-items: center; }
+.vcarta .vn b { font-family: var(--f-num); font-weight: 800; font-size: 6.2em; line-height: 1; color: #2a1608; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.vcarta .vselo { position: absolute; left: 78.5%; right: 5.4%; top: 5%; height: 4%; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; font-size: 4.2em; letter-spacing: .08em; color: #fff4dc; text-transform: uppercase; }
+.vcarta .vvida { position: absolute; left: 5.4%; width: 14%; top: 46.5%; text-align: center; font-family: var(--f-num); font-weight: 800; font-size: 8.5em; line-height: 1; color: #fff4dc; text-shadow: 0 .06em 0 #000; }
+.vcarta .vvida small { display: block; font-size: .42em; color: #c9bfae; margin-top: .1em; }
+.vcarta .vatk { position: absolute; left: 79.5%; width: 14%; top: 46.4%; text-align: center; font-family: var(--f-num); font-weight: 800; font-size: 9.5em; line-height: 1; color: #3a2208; text-shadow: 0 .04em 0 rgba(255,230,160,.5); }
+.vcarta .vh { display: none; position: absolute; left: 21%; right: 21%; top: 51.2%; height: 1.4%; border-radius: 1em; background: #1b0707; box-shadow: 0 0 0 .3em rgba(0,0,0,.6); overflow: hidden; }
+.vcarta .vh i { position: absolute; inset: 0; right: auto; background: linear-gradient(#ff6a4f, #a8180e); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.vcarta .vh span { display: none; }
+.vcarta .vanel { position: absolute; left: 77.5em; top: 65.4em; width: 18em; height: 18em; border-radius: 50%; display: none; box-shadow: 0 0 0 .9em rgba(255,70,40,.95), 0 0 4em 1.5em rgba(255,40,20,.8); animation: anelatk 1.1s ease-in-out infinite; }
+.vulto.atk .vcarta .vanel { display: block; }
+.vulto.atk .vcarta .vatk { color: #fff4dc; text-shadow: 0 .05em 0 #3a0a06, 0 0 .3em #ff3a1a; }
+@keyframes anelatk { 50% { box-shadow: 0 0 0 .5em rgba(255,70,40,.7), 0 0 2.5em .8em rgba(255,40,20,.5); } }
+.vcarta .vtipo { position: absolute; left: 8.5%; right: 8.5%; top: 55.2%; height: 2.7%; display: flex; align-items: center; justify-content: space-between; gap: 1em; font-family: var(--f-num); font-weight: 700; font-style: italic; font-size: 3.6em; letter-spacing: .04em; text-transform: uppercase; color: #e6c57a; white-space: nowrap; }
+.vcarta .vtipo b { font-style: normal; color: #fff4dc; display: inline-flex; align-items: center; gap: .2em; }
+.vcarta .vtipo .ic { width: 1.2em; height: 1.2em; }
+.vcarta .vtx { position: absolute; left: 9.5%; right: 9%; top: 60%; height: 18%; display: flex; align-items: center; font-family: var(--f-txt); font-size: 4.9em; line-height: 1.22; color: #2a1a10; }
+.vcarta .vtx b { font-family: var(--f-num); font-weight: 800; color: #8a1a10; }
+.vcarta .vbar { position: absolute; top: 81.2%; height: 1.9%; display: flex; align-items: center; padding-left: 2.5%; font-family: var(--f-num); font-weight: 800; font-size: 3.6em; letter-spacing: .08em; color: #fff4dc; }
+.vcarta .vbar.r { left: 6.5%; width: 41%; } .vcarta .vbar.p { left: 51.6%; width: 42%; }
+.vcarta .vbox { position: absolute; top: 84%; height: 6.2%; display: flex; flex-wrap: wrap; align-items: center; gap: .2em 1.4em; padding: 0 2.6%; font-family: var(--f-txt); font-size: 4.2em; line-height: 1.15; color: #2a1a10; }
+.vcarta .vbox.r { left: 6.5%; width: 41%; } .vcarta .vbox.p { left: 51.6%; width: 42.5%; }
+.vcarta .vbox b { font-family: var(--f-num); font-weight: 800; }
+.vcarta .vbox .pk { display: inline-flex; align-items: center; gap: .15em; font-family: var(--f-num); font-weight: 800; }
+.vcarta .vbox .pk.ok { color: #1f7a5a; }
+.vcarta .vbox .ic { width: 1.25em; height: 1.25em; }
+.vcarta .vrod { position: absolute; left: 9%; right: 9%; top: 93%; height: 2%; display: flex; align-items: center; justify-content: space-between; font-family: var(--f-num); font-weight: 700; font-size: 2.9em; letter-spacing: .14em; text-transform: uppercase; color: #9a8e80; }
 .vulto.vc.hit .vcarta { animation: hitc .36s; }
-@keyframes hitc { 0% { filter: brightness(3) saturate(0); } 30% { transform: translateX(-.5em) rotate(-3deg); } 60% { transform: translateX(.4em) rotate(2deg); } }
+@keyframes hitc { 0% { filter: brightness(3) saturate(0); } 30% { transform: translateX(-4em) rotate(-3deg); } 60% { transform: translateX(3em) rotate(2deg); } }
 .vulto.vc.ataca .vcarta { animation: atacac .55s cubic-bezier(.3,0,.2,1); }
-@keyframes atacac { 35% { transform: scale(1.3) translateY(12%) rotate(-2deg); filter: brightness(1.3); } }
+@keyframes atacac { 35% { transform: scale(1.22) translateY(10%) rotate(-2deg); filter: brightness(1.3); } }
 .vulto.vc.vira .vcarta { animation: vira .7s forwards; }
 
 /* ---------- efeitos ---------- */
@@ -178,7 +196,7 @@ details.regras b { color: var(--creme); }
 
 /* ---------- mesa: mana, mão, botão ---------- */
 .luta { --cwm: min(38vw, 152px); }
-.mesa { position: relative; height: calc(var(--cwm) * 1.42 + 40px + env(safe-area-inset-bottom)); z-index: 30; }
+.mesa { position: relative; height: calc(var(--cwm) * 1.5 + 40px + env(safe-area-inset-bottom)); z-index: 30; }
 .orbe { position: relative; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
   background: radial-gradient(circle at 35% 30%, #d6c8ff, var(--mana) 35%, var(--mana-2) 75%, #160d33); border: 3px solid var(--latao); box-shadow: 0 0 0 2px #000, 0 0 22px rgba(138,108,240,.6); font-family: var(--f-num); font-weight: 800; }
 .orbe b { font-size: 2rem; line-height: .9; text-shadow: 0 2px 0 #1a0f40; }
@@ -201,39 +219,57 @@ details.regras b { color: var(--creme); }
 .jogar-sel[disabled] { filter: grayscale(.9) brightness(.6); }
 .jogar-sel small { display: block; font-family: var(--f-ui); font-weight: 600; font-size: 12px; letter-spacing: 0; color: #f0dcb8; }
 .cancelar-sel { position: absolute; left: 50%; z-index: 55; transform: translateX(-50%); min-height: 44px; padding: 0 16px; font-family: var(--f-ui); font-weight: 700; font-size: 14px; color: #cdbb98; }
-.carta .custo.mais { background: radial-gradient(circle at 35% 30%, #ffc8b0, #e2533f 40%, #6a130b); }
 .mao .carta.chega { animation: chega .45s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--k) * 70ms); }
 @keyframes chega { from { transform: translateX(-60vw) translateY(40px) rotate(-30deg); opacity: 0; } }
 .dica-jogar { position: absolute; left: 50%; top: 4px; padding: 3px 12px; border-radius: 999px; background: rgba(0,0,0,.7); transform: translateX(-50%); z-index: 55; font-family: var(--f-ui); font-weight: 700; font-size: .85rem; color: var(--ouro); text-shadow: 0 1px 3px #000; white-space: nowrap; }
 
-/* ---------- carta ---------- */
-.carta { --cw: 118px; width: var(--cw); height: calc(var(--cw) * 1.42); font-size: calc(var(--cw) / 10); position: relative; text-align: center; border-radius: .8em; color: var(--creme);
-  background: linear-gradient(#2a2028, #17111a); border: .18em solid var(--cor); box-shadow: 0 0 0 .08em #000, 0 .5em 1.2em rgba(0,0,0,.6), inset 0 0 0 .12em rgba(255,255,255,.06); }
-.carta[data-t="golpe"] { --cor: var(--c-golpe); } .carta[data-t="guarda"] { --cor: var(--c-guarda); } .carta[data-t="palavra"] { --cor: var(--c-palavra); } .carta[data-t="tecnica"] { --cor: var(--c-tecnica); }
-.carta .arte { position: absolute; left: .45em; right: .45em; top: .45em; height: 6.9em; border-radius: .55em .55em .2em .2em; background: #000 var(--img) center / cover; box-shadow: inset 0 0 1.2em rgba(0,0,0,.7), inset 0 -.1em 0 var(--cor); }
-.carta .custo { position: absolute; left: -.55em; top: -.55em; width: 2.7em; height: 2.7em; border-radius: 50%; display: grid; place-items: center; z-index: 2;
-  background: radial-gradient(circle at 35% 30%, #d6c8ff, var(--mana) 40%, var(--mana-2)); border: .17em solid var(--latao); box-shadow: 0 0 0 .08em #000, 0 .2em .4em rgba(0,0,0,.6); }
-.carta .custo b { font-family: var(--f-num); font-weight: 800; font-size: 1.85em; line-height: 1; color: #fff; text-shadow: 0 .08em 0 #1a0f40; }
-.carta .nm { position: absolute; left: .2em; right: .2em; top: 6.55em; padding: .22em .3em; border-radius: .3em; background: linear-gradient(#3a2c22, #1e1612); border: .08em solid var(--latao-2);
-  font-family: var(--f-num); font-weight: 800; font-size: 1.12em; line-height: 1.05; letter-spacing: .02em; text-transform: uppercase; color: #ffeccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 .2em .4em rgba(0,0,0,.6); }
-.carta .tp { position: absolute; left: 0; right: 0; top: 8.55em; font-family: var(--f-ui); font-weight: 700; font-size: .66em; letter-spacing: .16em; text-transform: uppercase; color: var(--cor); filter: brightness(1.5); }
-.carta .tx { position: absolute; left: .55em; right: .55em; top: 9.6em; bottom: .45em; display: grid; place-items: center; font-family: var(--f-txt); font-weight: 500; font-size: .84em; line-height: 1.18; color: #efe2c6; }
-.carta .marca { position: absolute; right: -.5em; top: -.5em; z-index: 2; min-width: 2.2em; height: 2.2em; padding: 0 .4em; border-radius: 1.1em; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; font-size: 1em; color: #1a1000; background: var(--ouro); border: .1em solid #000; }
+/* ---------- carta de ação do jogo físico (moldura de espada, uma cor por tipo) ---------- */
+.carta { --cw: 118px; width: var(--cw); height: calc(var(--cw) * 1.5); font-size: calc(var(--cw) / 100); position: relative; text-align: left; color: #2a1a10; border-radius: 4em;
+  filter: drop-shadow(0 2em 2.5em rgba(0,0,0,.6)); }
+.carta .arte { position: absolute; left: 14.6%; right: 15.1%; top: 13.2%; height: 36.4%; background: #000 var(--img) center 35% / cover; }
+.carta .mold { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.carta .custo { position: absolute; left: 3%; top: 6.6%; width: 14.5%; height: 9.7%; display: grid; place-items: center; z-index: 2; }
+.carta .custo b { font-family: var(--f-num); font-weight: 800; font-size: 11em; line-height: 1; color: #fff4dc; text-shadow: 0 .05em 0 #3a0a06, 0 0 .2em rgba(0,0,0,.5); }
+.carta .custo.mais b { color: #ffb08a; }
+.carta .nm { position: absolute; left: 21%; right: 18%; top: 6.9%; height: 4.4%; display: flex; align-items: center; font-family: var(--f-num); font-weight: 800; font-size: 6.6em; line-height: 1; color: #2a1608; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carta .enc { position: absolute; left: 6.1%; width: 6.9%; height: 5.1%; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; font-size: 4em; line-height: 1; color: #2a1608; }
+.carta .enc .ic { width: 1.75em; height: 1.75em; }
+.carta .enc span { position: relative; display: grid; place-items: center; }
+.carta .enc em { position: absolute; right: -.7em; bottom: -.75em; font-style: normal; font-size: 1.6em; color: #fff4dc; -webkit-text-stroke: .12em #2a1608; paint-order: stroke; }
+.carta .enc.e1 { top: 18.4%; } .carta .enc.e2 { top: 26.8%; } .carta .enc.e3 { top: 35.4%; }
+.carta .aba { position: absolute; left: 88%; width: 11%; height: 10.5%; display: grid; place-items: center; text-align: center; font-family: var(--f-num); font-weight: 700; font-size: 2.6em; line-height: 1.05; letter-spacing: .06em; text-transform: uppercase; color: rgba(224,178,90,.55); }
+.carta .aba.a1 { top: 25.1%; } .carta .aba.a2 { top: 57.4%; }
+.carta .aba.cheia { color: #fff4dc; font-size: 5em; background: linear-gradient(#a8261a, #5a0e08); border-radius: .3em; box-shadow: inset 0 0 0 .25em #e0b25a; }
+.carta .tp { position: absolute; left: 8.5%; right: 16.5%; top: 50.8%; height: 3.2%; display: flex; align-items: center; justify-content: space-between; font-family: var(--f-num); font-weight: 700; font-style: italic; font-size: 3.5em; letter-spacing: .05em; text-transform: uppercase; color: #e6c57a; white-space: nowrap; }
+.carta .tp b { font-style: normal; color: #fff4dc; }
+.carta .tx { position: absolute; left: 9%; right: 18.5%; top: 56.4%; height: 21.5%; display: flex; align-items: center; font-family: var(--f-txt); font-weight: 500; font-size: 6em; line-height: 1.2; color: #2a1a10; }
+.carta .tx b { font-family: var(--f-num); font-weight: 800; color: #8a1a10; }
+.carta .tx .ic { width: 1.1em; height: 1.1em; }
+.carta .bar { position: absolute; top: 80.2%; height: 2.2%; display: flex; align-items: center; justify-content: space-between; padding: 0 2%; font-family: var(--f-num); font-weight: 800; font-size: 3.5em; letter-spacing: .08em; text-transform: uppercase; color: #fff4dc; }
+.carta .bar.b1 { left: 6.3%; width: 42%; } .carta .bar.b2 { left: 51.4%; width: 42.3%; }
+.carta .box { position: absolute; top: 83.3%; height: 6.9%; display: flex; align-items: center; gap: .3em; padding: 0 2.4%; font-family: var(--f-txt); font-size: 5em; line-height: 1.1; color: #2a1a10; }
+.carta .box.x1 { left: 6.3%; width: 42%; } .carta .box.x2 { left: 51.4%; width: 42.3%; }
+.carta .box .ic { width: 1.15em; height: 1.15em; }
+.carta .rod { position: absolute; left: 7.5%; right: 7.5%; top: 92%; height: 2.3%; display: flex; align-items: center; justify-content: space-between; font-family: var(--f-num); font-weight: 700; font-size: 2.9em; letter-spacing: .14em; text-transform: uppercase; color: #9a8e80; }
+.carta .marca { position: absolute; right: -2%; top: -3%; z-index: 3; min-width: 18em; height: 18em; padding: 0 3em; border-radius: 9em; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; font-size: 1em; color: #1a1000; background: var(--ouro); border: 1em solid #000; }
+.carta .marca b { font-size: 11em; }
 .carta .marca.rep { background: #9fd0ff; }
-.carta.sobe { box-shadow: 0 0 0 .08em #000, 0 0 1.2em .2em rgba(255,200,80,.75); }
-.carta.repete { box-shadow: 0 0 0 .08em #000, 0 0 1.2em .2em rgba(120,190,255,.7); }
+.carta.sobe { filter: drop-shadow(0 0 4em rgba(255,200,80,.95)) drop-shadow(0 2em 2em rgba(0,0,0,.5)); }
+.carta.repete { filter: drop-shadow(0 0 4em rgba(120,190,255,.95)) drop-shadow(0 2em 2em rgba(0,0,0,.5)); }
 .carta.nao { filter: grayscale(.75) brightness(.55); }
-.carta .preco { position: absolute; left: 50%; bottom: -.9em; transform: translateX(-50%); z-index: 2; padding: .15em .7em; border-radius: 1em; font-family: var(--f-num); font-weight: 800; font-size: 1.1em; background: linear-gradient(#5a4520, #2a1f0c); border: .1em solid var(--latao); white-space: nowrap; }
+.carta .preco { position: absolute; left: 50%; bottom: -4%; transform: translateX(-50%); z-index: 3; padding: .1em .6em; border-radius: 1em; font-family: var(--f-num); font-weight: 800; font-size: 9em; color: #fff4dc; background: linear-gradient(#5a4520, #2a1f0c); border: .1em solid var(--latao); white-space: nowrap; }
 
 /* ---------- painéis: balcão, prêmio, fim ---------- */
-.veu { position: absolute; inset: 0; z-index: 70; background: rgba(8,5,10,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 20px 14px; animation: veu .25s ease-out; }
+.veu { position: absolute; inset: 0; z-index: 70; background: rgba(8,5,10,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); overflow-y: auto; animation: veu .25s ease-out; }
 @keyframes veu { from { opacity: 0; } }
+.ver-vulto .palco-zoom { width: min(84vw, 380px); height: min(64dvh, 570px); container-type: size; display: grid; place-items: center; }
+.ver-vulto .vcarta { --vw: min(100cqw, 100cqh / 1.507); filter: drop-shadow(0 2em 3em rgba(0,0,0,.8)); }
 .veu h2 { margin: 0; font-family: var(--f-tit); font-weight: 900; font-size: 1.7rem; color: var(--ouro); text-align: center; text-shadow: 0 2px 0 #000; }
 .veu p { margin: 0; max-width: 34em; text-align: center; font-family: var(--f-txt); font-size: .92rem; line-height: 1.4; color: var(--creme-2); }
-.oferta { display: flex; justify-content: center; gap: 10px; }
-.oferta .carta { --cw: min(31vw, 150px); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+.oferta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
+.oferta .carta { --cw: min(44vw, 30dvh / 1.5, 210px); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
 .oferta .carta.sel { transform: translateY(-8px) scale(1.06); box-shadow: 0 0 0 .1em #000, 0 0 1.6em .3em rgba(255,200,80,.8); }
-.oferta.balcao .carta { --cw: min(38vw, 160px); }
+.oferta.balcao .carta { --cw: min(45vw, 36dvh / 1.5, 220px); }
 .acoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .fim h1 { margin: 0; font-family: var(--f-tit); font-weight: 900; font-size: clamp(2.2rem, 10vw, 3rem); text-align: center; line-height: 1.05; }
 .fim.vitoria h1 { background: linear-gradient(#fff1c4, #e0aa45 60%, #9a6a22); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 #2a1608); }
@@ -458,18 +494,42 @@ details.regras b { color: var(--creme); }
   const TIPO = { golpe: 'Golpe', guarda: 'Guarda', palavra: 'Palavra', tecnica: 'Técnica' };
   const AMOSTRA = { lamina: ['golpe_pesado', 'furia_rubra', 'execucao'], arauto: ['palavra_mansa', 'juramento', 'clamor'], mercador: ['moeda', 'bolsa_pesada', 'mercenario'] };
   // Posições na estrada: a carta do Portão na frente, as de trás menores e mais altas (mais longe).
-  const POSC = [{ x: 50, y: 0, s: 1 }, { x: 18, y: 40, s: .56 }, { x: 82, y: 40, s: .56 }, { x: 34, y: 66, s: .4 }, { x: 66, y: 66, s: .4 }, { x: 50, y: 72, s: .34 }];
+  const POSC = [{ x: 50, y: 0, s: 1 }, { x: 19, y: 34, s: .6 }, { x: 81, y: 34, s: .6 }, { x: 32, y: 56, s: .44 }, { x: 68, y: 56, s: .44 }, { x: 50, y: 62, s: .38 }];
   let S = { tela: 'titulo', classe: 'lamina', modo: 'firme' }, P = null, alvo = 0, luta = 0, ocupado = false, sel = -1, chegou = true, balcaoAberto = false, premioSel = -1;
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fundo = '<div class="fundo"></div>';
 
   // ---------- carta ----------
+  // Carta de ação no padrão do jogo físico: custo no hexágono, 3 encaixes à esquerda, 2 abas de melhoria à direita,
+  // linha de tipo, texto, Sobe/Repete (o que a Cadência dá) e rodapé.
+  const CAD_TXT = { furia: v => `+${v} Fúria`, palavra: v => `+${v} Palavra`, credito: v => `+${v} ${IC('credito')}` };
+  function encaixes(d) {
+    const e = [];
+    if (d.tipo === 'golpe') { e.push(['espada', d.efeito === 'bolsa' ? '½' : d.forca]); if (d.vezes > 1) e.push(['espada', `×${d.vezes}`]); if (d.alvo === 'fila') e.push(['alcance', '']); }
+    if (d.tipo === 'guarda') e.push(['defesa', d.defesa]);
+    if (d.tipo === 'palavra') for (const k in d.icones) e.push([PAL_IC[k], d.icones[k]]);
+    if (d.credito) e.push(['credito', d.credito]);
+    if (d.compra) e.push(['carta', d.compra]);
+    if (d.tipo === 'tecnica' && !e.length) e.push(['acao', '']);
+    return e.slice(0, 3);
+  }
+  function textoRico(t) { return esc(t).replace(/^([^:.]{2,22}):/, '<b>$1:</b>'); }
   function carta(id, extra = '', attrs = '', st = '', marca = '', cu = null) {
     const d = A.CARTAS[id]; cu = cu == null ? d.custo : cu;
-    return `<button class="carta ${extra}" data-t="${d.tipo}" style="--img:url(img/c_${id}.jpg);${st}" ${attrs} aria-label="${esc(d.nome)}, custo ${d.custo}. ${esc(d.texto)}">
-      ${marca}<span class="arte"></span><span class="custo ${cu > d.custo ? 'mais' : ''}"><b>${cu}</b></span>
-      <span class="nm">${esc(d.nome)}</span><span class="tp">${TIPO[d.tipo]}</span><span class="tx">${esc(d.texto)}</span></button>`;
+    const cl = P ? P.classe : S.classe, C = A.CLASSES[cl];
+    const enc = encaixes(d);
+    const alvoTxt = d.tipo === 'golpe' ? (d.alvo === 'fila' ? 'Fila toda' : 'Portão') : d.tipo === 'palavra' ? 'Um Vulto' : 'Você';
+    return `<button class="carta ${extra}" data-t="${d.tipo}" style="--img:url(img/c_${id}.jpg);${st}" ${attrs} aria-label="${esc(d.nome)}, custo ${cu}. ${esc(d.texto)}">
+      ${marca}<span class="arte"></span><img class="mold" src="img/moldura_${d.tipo}.webp" alt="">
+      <span class="custo ${cu > d.custo ? 'mais' : ''}"><b>${cu}</b></span><span class="nm">${esc(d.nome)}</span>
+      ${[0, 1, 2].map(k => `<span class="enc e${k + 1}">${enc[k] ? `<span>${IC(enc[k][0])}<em>${enc[k][1]}</em></span>` : ''}</span>`).join('')}
+      <span class="aba a1">Me&shy;lho&shy;ria</span><span class="aba a2">Me&shy;lho&shy;ria</span>
+      <span class="tp"><span>${TIPO[d.tipo]} · ${esc(C.nome)}</span><span>Alvo: <b>${alvoTxt}</b></span></span>
+      <span class="tx"><span>${textoRico(d.texto)}</span></span>
+      <span class="bar b1"><span>Sobe</span><span>Cadência</span></span><span class="bar b2"><span>Repete</span><span>Cadência</span></span>
+      <span class="box x1">${CAD_TXT[C.cadencia](C.degrau)}</span><span class="box x2">+2 ${IC('defesa')}</span>
+      <span class="rod"><span>Arcvalion · ${esc(C.nome)}</span><span>${d.preco ? 'Balcão' : C.baralho.includes(id) ? 'Inicial' : 'Prêmio'}</span></span></button>`;
   }
 
   // ---------- animação da cena (GSAP) ----------
@@ -606,30 +666,39 @@ details.regras b { color: var(--creme); }
     const pal = v.pal ? Object.keys(v.pal).map(k => `<span class="${v.prog[k] >= v.pal[k] ? 'ok' : ''}">${IC(PAL_IC[k])}${v.prog[k]}/${v.pal[k]}</span>`).join('') : '';
     const intent = it ? `<span class="int">${IC('ataque')}${it.dano}${vz}${d.escudo ? ` <span class="esc">${IC('defesa')}${d.escudo}</span>` : ''}</span>`
       : `<span class="int calmo">espera${d.escudo ? ` · ${IC('defesa')}${d.escudo}` : ''}</span>`;
-    let q = POSC[Math.min(i, POSC.length - 1)];
-    if (n === 1) q = { x: 50, y: 0, s: d.chefe ? 1.12 : 1 };
-    if (n === 2 && i === 1) q = { x: 80, y: 40, s: .56 };
-    const stats = S.classe === 'arauto' && pal ? pal
-      : `<span>${IC('ataque')}${v.ataque}</span>${d.escudo ? `<span>${IC('defesa')}${d.escudo}</span>` : ''}${d.rapido ? '<span class="rap">Rápido</span>' : ''}${d.chefe ? '<span class="rap">Chefe</span>' : ''}`;
-    return `<button class="vulto vc ${i === 0 ? 'portao' : ''} ${d.chefe ? 'chefe' : ''} ${alvo === i && S.classe === 'arauto' ? 'alvo' : ''}" data-i="${i}" data-uid="${v.uid}" style="left:${q.x}%;bottom:${q.y}%;--s:${q.s};--i:${i};z-index:${20 - i}"
+    // o do Portão grande embaixo; a fila de trás em linha acima dele, como a estrada que some ao longe
+    let q = { x: 50, y: 0, s: n === 1 && d.chefe ? 1.08 : 1 };
+    if (i > 0) { const m = n - 1, k = i - 1, passo = m > 3 ? 21 : 27; q = { x: 50 + (k - (m - 1) / 2) * passo, y: 72.5, s: m > 3 ? .29 : m > 2 ? .35 : .4 }; }
+    const NIV = { comum: 1, cria: 1, elite: 2, chefe: 3 }, nv = NIV[d.nivel] || (d.chefe ? 3 : 1);
+    const selo = d.chefe ? 'Chefe' : d.nivel === 'elite' ? 'Elite' : d.rapido ? 'Rápido' : d.nivel === 'cria' ? 'Cria' : 'Comum';
+    const regra = d.regra ? textoRico(d.regra) : '';
+    const palav = v.pal ? Object.keys(v.pal).map(k => `<span class="pk ${v.prog[k] >= v.pal[k] ? 'ok' : ''}">${IC(PAL_IC[k])}${v.prog[k]}/${v.pal[k]}</span>`).join('') : 'Não negocia.';
+    const atk = (it ? it.dano : v.ataque) + (it && it.vezes > 1 ? `<small style="font-size:.5em">×${it.vezes}</small>` : '');
+    return `<button class="vulto vc ${it ? 'atk' : ''} ${i === 0 ? 'portao' : ''} ${d.chefe ? 'chefe' : ''} ${alvo === i && S.classe === 'arauto' ? 'alvo' : ''}" data-i="${i}" data-uid="${v.uid}" style="left:${q.x}%;bottom:${q.y}%;--s:${q.s};--i:${i};z-index:${20 - i}"
       aria-label="${esc(d.nome)}, vida ${v.vida}, ${it ? 'vai atacar ' + it.dano : 'espera'}">
-      <span class="spr">${intent}<span class="vcarta" style="--img:url(img/vulto_${d.arte || v.id}.jpg)"><span class="va"></span><span class="vn"><b>${esc(d.nome)}</b></span>
+      <span class="spr"><span class="vcarta" style="--img:url(img/vulto_${d.arte || v.id}.jpg)"><span class="va"></span><img class="vm" src="img/moldura_vulto.webp" alt="">
+      <span class="vniv">${nv}</span><span class="vn"><b>${esc(d.nome)}</b></span><span class="vselo">${selo}</span>
+      <span class="vvida"><b>${Math.max(0, v.vida)}</b><small>de ${v.vidaMax}</small></span><span class="vanel"></span><span class="vatk">${atk}</span>
       <span class="vh hp"><i style="width:${Math.max(0, 100 * v.vida / v.vidaMax)}%"></i><span>${Math.max(0, v.vida)}/${v.vidaMax}</span></span>
-      <span class="vs">${stats}</span></span></span></button>`;
+      <span class="vtipo"><span>Vulto · ${d.nivel === 'elite' ? 'Elite' : d.chefe ? 'Chefe' : 'Criatura'}${d.escudo ? ` · Escudo ${d.escudo}` : ''}</span><b>${d.rapido ? 'Ataca da 2ª fila' : ''}</b></span>
+      <span class="vtx"><span>${regra}</span></span>
+      <span class="vbar r">Recompensa</span><span class="vbar p">Palavra</span>
+      <span class="vbox r"><b>+${d.credito}</b> ${IC('credito')} Crédito</span><span class="vbox p">${palav}</span>
+      <span class="vrod"><span>Arcvalion · Vulto</span><span>${selo}</span></span></span></span></button>`;
   }
 
   function podeJogar(d, L) { return A.custo(P, d) <= L.mana && !(d.efeito === 'suborno' && (P.credito < 2 || L.fila.length < 2)); }
 
   function maoHTML(L) {
-    const W = $app.clientWidth, H = $app.clientHeight, cw = Math.min(W * .38, 152), ch = cw * 1.42;
+    const W = $app.clientWidth, H = $app.clientHeight, cw = Math.min(W * .38, 152), ch = cw * 1.5;
     const n = L.mao.length, passo = n > 1 ? Math.min(cw * .78, (W - cw - 16) / (n - 1)) : 0;
     const ss = Math.min(1.9, (W - 48) / cw, (H * .52) / ch), ys = -(H * .5 - (26 + ch / 2));
     return L.mao.map((c, i) => {
       const d = A.CARTAS[c.id], pode = podeJogar(d, L), m = i - (n - 1) / 2;
       let cl = pode ? '' : 'nao', marca = '';
       if (pode && L.cad.ultimo !== null) {
-        if (d.custo === L.cad.ultimo + 1) { cl = 'sobe'; marca = '<span class="marca">↑</span>'; }
-        else if (d.custo === L.cad.ultimo) { cl = 'repete'; marca = '<span class="marca rep">=</span>'; }
+        if (d.custo === L.cad.ultimo + 1) { cl = 'sobe'; marca = '<span class="marca"><b>↑</b></span>'; }
+        else if (d.custo === L.cad.ultimo) { cl = 'repete'; marca = '<span class="marca rep"><b>=</b></span>'; }
       }
       const st = `--x:${m * passo}px;--ys:${ys}px;--ss:${ss};--y:${Math.abs(m) ** 2 * 2}px;--r:${m * 2.5}deg;--z:${10 + i};--k:${i}`;
       return carta(c.id, `${cl} ${sel === i ? 'sel' : ''} ${chegou ? 'chega' : ''}`, `data-i="${i}"`, st, marca, A.custo(P, d));
@@ -671,7 +740,7 @@ details.regras b { color: var(--creme); }
               ${L.furiaProx ? `<span class="chip">+${L.furiaProx} Fúria</span>` : ''}</div></div>
           <div class="etapa"><b>${chefe ? 'Chefe' : `Luta ${luta + 1}/${P.estrada.length}`}</b>Turno ${L.turno}<br>${S.modo === 'ousado' ? 'Ousado' : 'Firme'}</div></div>
         ${P.aliados.length ? `<div class="faixa">${P.aliados.map(a => `<span class="aliado"><img src="img/vulto_${A.VULTOS[a.id].arte || a.id}.jpg" alt="">${esc(a.nome)} ${IC('vida')}${a.vida} ${IC('ataque')}${a.ataque}</span>`).join('')}</div>` : ''}
-        ${(() => { const vr = L.fila[alvo] || L.fila[0], V = vr && A.VULTOS[vr.id]; return V && V.regra ? `<div class="regra-chefe ${V.chefe ? '' : 'comum'}"><b>${esc(V.nome)}:</b> ${esc(V.regra)}</div>` : ''; })()}
+
       </div>
       <div class="meio"><div class="palco" id="palco">${L.fila.map((v, i) => vultoHTML(v, i, L.fila.length, intents)).join('')}
 </div>
@@ -685,7 +754,7 @@ details.regras b { color: var(--creme); }
               </div></div><div class="fx" id="fx"></div>
       ${balcaoAberto ? balcaoHTML(L) : ''}`;
     chegou = false;
-    $app.querySelectorAll('.vulto').forEach(b => b.onclick = () => { if (ocupado) return; alvo = +b.dataset.i; render(); });
+    $app.querySelectorAll('.vulto').forEach(b => b.onclick = () => { if (ocupado) return; const i = +b.dataset.i; if (alvo === i) return verVulto(b); alvo = i; Som.tocar('selecionar', .3); render(); });
     $app.querySelectorAll('.mao .carta').forEach(b => b.onclick = e => { e.stopPropagation(); tocarCarta(+b.dataset.i, b); });
     $app.querySelector('#mesa').addEventListener('click', e => { if (e.target.id === 'mesa' || e.target.id === 'mao') { if (sel >= 0) { sel = -1; render(); } } });
     $app.querySelector('#encerrar').onclick = encerrar;
@@ -699,6 +768,14 @@ details.regras b { color: var(--creme); }
     }
   }
 
+  // carta do Vulto grande no meio da tela, para ler a regra
+  function verVulto(b) {
+    const v = document.createElement('div'); v.className = 'veu ver-vulto';
+    const c = b.querySelector('.vcarta').cloneNode(true); c.style.setProperty('--s', 1); c.style.animation = 'none';
+    v.innerHTML = '<div class="palco-zoom"></div><button class="btn sec">Voltar</button>'; v.firstChild.appendChild(c);
+    $app.querySelector('#luta').appendChild(v); Som.tocar('selecionar', .4);
+    v.onclick = () => v.remove();
+  }
   function balcaoHTML(L) {
     return `<div class="veu"><h2>Balcão</h2><p>Você tem ${P.credito} ${IC('credito')}. A carta comprada vai para a mão e fica no seu baralho.</p>
       <div class="oferta balcao">${L.balcao.map((id, j) => carta(id, P.credito < A.CARTAS[id].preco ? 'nao' : '', `data-j="${j}"`).replace('</button>', `<span class="preco">${A.CARTAS[id].preco} ${IC('credito')}</span></button>`)).join('')}</div>
@@ -783,7 +860,7 @@ details.regras b { color: var(--creme); }
       if (perdeu > 0) {
         numero(c.x, c.y - c.r.height * .1, `−${Math.min(perdeu, v ? perdeu : a.vida)}`, maior >= 20 ? 'dano grande' : 'dano'); sacode(el2, 'hit');
         if (!v) setTimeout(() => { Som.zz('morte'); el2.classList.add('morre'); }, 250);
-        else { const hp = el2.querySelector('.hp i'), sp = el2.querySelector('.hp span'), vv = A.VULTOS[a.id]; hp.style.width = Math.max(0, 100 * v.vida / v.vidaMax) + '%'; sp.textContent = `${v.vida}/${v.vidaMax}`; }
+        else { const hp = el2.querySelector('.hp i'), sp = el2.querySelector('.hp span'), vv = A.VULTOS[a.id]; hp.style.width = Math.max(0, 100 * v.vida / v.vidaMax) + '%'; sp.textContent = `${v.vida}/${v.vidaMax}`; const vb = el2.querySelector('.vvida b'); if (vb) vb.textContent = v.vida; }
       }
     }
     if (gol.length && maior >= 15) sacode($app.querySelector('#luta'), 'treme');
