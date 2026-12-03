@@ -114,6 +114,31 @@ details.regras b { color: var(--creme); }
 .vulto.vira .spr > img { animation: vira .7s forwards; }
 @keyframes vira { 40% { filter: brightness(2) hue-rotate(90deg) drop-shadow(0 0 20px var(--palavra)); } 100% { opacity: 0; transform: translateY(-30px); } }
 
+
+/* ---------- Vultos como cartas de pé na estrada ---------- */
+.vulto.vc .spr { height: auto; }
+.vcarta { position: relative; display: block; width: 10em; height: 14em; font-size: min(calc(var(--s) * 5cqw), calc(var(--s) * 5.2cqh)); border-radius: .7em; text-align: center;
+  background: linear-gradient(#2a1a1c, #140c10); border: .2em solid #7a2a1f; box-shadow: 0 0 0 .08em #000, inset 0 0 0 .14em rgba(213,173,91,.35), 0 1.2em 1.8em rgba(0,0,0,.75);
+  filter: brightness(calc(.62 + .38 * var(--s))); animation: flutua 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); }
+.vulto.portao .vcarta { border-color: #b8432f; box-shadow: 0 0 0 .08em #000, inset 0 0 0 .14em rgba(213,173,91,.45), 0 0 1.4em rgba(255,80,40,.35), 0 1.2em 1.8em rgba(0,0,0,.75); }
+.vulto.chefe .vcarta { border-color: var(--latao); }
+@keyframes flutua { 50% { transform: translateY(-.22em) rotate(.35deg); } }
+.vcarta .va { position: absolute; left: .4em; right: .4em; top: .4em; height: 8.3em; border-radius: .5em .5em .15em .15em; background: #000 var(--img) center 30% / cover; box-shadow: inset 0 0 1.1em rgba(0,0,0,.85), inset 0 -.1em 0 #7a2a1f; }
+.vcarta .vn { position: absolute; left: .15em; right: .15em; top: 7.75em; height: 1.75em; display: grid; place-items: center; padding: 0 .3em; border-radius: .3em; background: linear-gradient(#4a1a14, #22100c); border: .08em solid var(--latao-2); box-shadow: 0 .2em .4em rgba(0,0,0,.6); }
+.vcarta .vn b { font-family: var(--f-num); font-weight: 800; font-size: 1.1em; text-transform: uppercase; letter-spacing: .03em; color: #ffe2c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.vcarta .vh { position: absolute; width: auto; left: .55em; right: .55em; top: 10em; height: 1.55em; border-radius: .8em; background: #1b0707; border: .08em solid #000; overflow: hidden; box-shadow: inset 0 .15em .3em rgba(0,0,0,.7); }
+.vcarta .vh i { position: absolute; inset: 0; right: auto; background: linear-gradient(#e2533f, #8e1d14); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.vcarta .vh span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; font-size: 1.05em; text-shadow: 0 1px 2px #000; }
+.vcarta .vs { position: absolute; left: .3em; right: .3em; top: 11.85em; display: flex; justify-content: center; flex-wrap: wrap; gap: .3em; font-family: var(--f-num); font-weight: 800; font-size: 1em; }
+.vcarta .vs span { display: inline-flex; align-items: center; gap: .12em; padding: .05em .4em; border-radius: .6em; background: rgba(0,0,0,.55); border: .06em solid rgba(255,255,255,.12); }
+.vcarta .vs .ok { color: var(--palavra); border-color: var(--palavra); }
+.vcarta .vs .rap { color: #ffd76a; }
+.vulto.vc.hit .vcarta { animation: hitc .36s; }
+@keyframes hitc { 0% { filter: brightness(3) saturate(0); } 30% { transform: translateX(-.5em) rotate(-3deg); } 60% { transform: translateX(.4em) rotate(2deg); } }
+.vulto.vc.ataca .vcarta { animation: atacac .55s cubic-bezier(.3,0,.2,1); }
+@keyframes atacac { 35% { transform: scale(1.3) translateY(12%) rotate(-2deg); filter: brightness(1.3); } }
+.vulto.vc.vira .vcarta { animation: vira .7s forwards; }
+
 /* ---------- efeitos ---------- */
 .fx { position: absolute; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
 .num { position: absolute; transform: translate(-50%, -50%); font-family: var(--f-num); font-weight: 800; font-size: 2.4rem; color: #fff; -webkit-text-stroke: 1.5px #000; text-shadow: 0 3px 0 #000; animation: sobe 1s cubic-bezier(.2,.8,.2,1) forwards; white-space: nowrap; }
@@ -224,8 +249,9 @@ details.regras b { color: var(--creme); }
   const TIPO = { golpe: 'Golpe', guarda: 'Guarda', palavra: 'Palavra', tecnica: 'Técnica' };
   const AMOSTRA = { lamina: ['golpe_pesado', 'furia_rubra', 'execucao'], arauto: ['palavra_mansa', 'juramento', 'clamor'], mercador: ['moeda', 'bolsa_pesada', 'mercenario'] };
   // Posições na estrada: o Vulto do Portão na frente, os de trás menores e mais altos (mais longe).
+  const POSC = [{ x: 50, y: 0, s: 1 }, { x: 16, y: 34, s: .54 }, { x: 84, y: 34, s: .54 }, { x: 35, y: 58, s: .38 }, { x: 65, y: 58, s: .38 }, { x: 50, y: 66, s: .32 }];
   const POS = [{ x: 50, y: 0, s: 1 }, { x: 20, y: 22, s: .62 }, { x: 80, y: 22, s: .62 }, { x: 37, y: 38, s: .45 }, { x: 63, y: 38, s: .45 }, { x: 50, y: 48, s: .36 }];
-  let S = { tela: 'menu', classe: 'lamina', modo: 'firme' }, P = null, alvo = 0, luta = 0, ocupado = false, sel = -1, chegou = true, balcaoAberto = false, premioSel = -1;
+  let S = { tela: 'menu', classe: 'lamina', modo: 'firme', visual: 'cartas' }, P = null, alvo = 0, luta = 0, ocupado = false, sel = -1, chegou = true, balcaoAberto = false, premioSel = -1;
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fundo = '<div class="fundo"></div>';
@@ -250,13 +276,17 @@ details.regras b { color: var(--creme); }
       <div class="modos">
         <button class="modo" data-m="firme" aria-pressed="${S.modo === 'firme'}"><b>Firme</b><small>Sem dados. Só estratégia.</small></button>
         <button class="modo" data-m="ousado" aria-pressed="${S.modo === 'ousado'}"><b>Ousado ${IC('dado')}</b><small>d20 em cada golpe.</small></button></div>
+      <div class="modos">
+        <button class="modo vis" data-v="cartas" aria-pressed="${S.visual === 'cartas'}"><b>Cartas</b><small>Você enfrenta cartas.</small></button>
+        <button class="modo vis" data-v="monstros" aria-pressed="${S.visual === 'monstros'}"><b>Monstros</b><small>Criaturas na estrada.</small></button></div>
       <details class="regras"><summary>Como se joga</summary>3 de mana por turno. Toque numa carta para ver, toque de novo para jogar. Golpe = <b>Força × Fúria</b>.
         <b>Cadência:</b> jogue o custo seguinte (0 → 1 → 2 → 3) para a crescente, que dá o poder da sua classe; repita o custo (1 → 1) para ganhar Defesa.
         Só o Vulto da frente ataca (o vermelho mostra quanto); os Rápidos atacam também da segunda posição. Toque num Vulto para mirar a Palavra.
         ${S.modo === 'ousado' ? '<br><b>Ousado:</b> 20 no dado dobra a Fúria; 16 a 19 dá +1; 1 a 4 tira 1.' : ''}</details>
       <button class="btn" id="comecar">Partir pela Estrada</button></div>`;
     $app.querySelectorAll('.heroi').forEach(b => b.onclick = () => { S.classe = b.dataset.k; menu(); });
-    $app.querySelectorAll('.modo').forEach(b => b.onclick = () => { S.modo = b.dataset.m; menu(); });
+    $app.querySelectorAll('.modo[data-m]').forEach(b => b.onclick = () => { S.modo = b.dataset.m; menu(); });
+    $app.querySelectorAll('.modo[data-v]').forEach(b => b.onclick = () => { S.visual = b.dataset.v; menu(); });
     $app.querySelector('#comecar').onclick = comecar;
   }
   function comecar() { P = A.novaPartida(S.classe, { seed: (Date.now() % 1e9) | 0, modo: S.modo }); luta = 0; novaLuta(); }
@@ -275,6 +305,18 @@ details.regras b { color: var(--creme); }
     const pal = v.pal ? Object.keys(v.pal).map(k => `<span class="${v.prog[k] >= v.pal[k] ? 'ok' : ''}">${IC(PAL_IC[k])}${v.prog[k]}/${v.pal[k]}</span>`).join('') : '';
     const intent = it ? `<span class="int">${IC('ataque')}${it.dano}${d.escudo ? ` <span class="esc">${IC('defesa')}${d.escudo}</span>` : ''}</span>`
       : `<span class="int calmo">espera${d.escudo ? ` · ${IC('defesa')}${d.escudo}` : ''}</span>`;
+    if (S.visual === 'cartas') {
+      let q = POSC[Math.min(i, POSC.length - 1)];
+      if (n === 1) q = { x: 50, y: 0, s: d.chefe ? 1.12 : 1 };
+      if (n === 2 && i === 1) q = { x: 82, y: 34, s: .54 };
+      const stats = S.classe === 'arauto' && pal ? pal
+        : `<span>${IC('ataque')}${v.ataque}</span>${d.escudo ? `<span>${IC('defesa')}${d.escudo}</span>` : ''}${d.rapido ? '<span class="rap">Rápido</span>' : ''}${d.chefe ? '<span class="rap">Chefe</span>' : ''}`;
+      return `<button class="vulto vc ${i === 0 ? 'portao' : ''} ${d.chefe ? 'chefe' : ''} ${alvo === i && S.classe === 'arauto' ? 'alvo' : ''}" data-i="${i}" data-uid="${v.uid}" style="left:${q.x}%;bottom:${q.y}%;--s:${q.s};--i:${i};z-index:${20 - i}"
+        aria-label="${esc(d.nome)}, vida ${v.vida}, ${it ? 'vai atacar ' + it.dano : 'espera'}">
+        <span class="spr">${intent}<span class="vcarta" style="--img:url(img/vulto_${v.id}.jpg)"><span class="va"></span><span class="vn"><b>${esc(d.nome)}</b></span>
+        <span class="vh hp"><i style="width:${Math.max(0, 100 * v.vida / v.vidaMax)}%"></i><span>${Math.max(0, v.vida)}/${v.vidaMax}</span></span>
+        <span class="vs">${stats}</span></span></span></button>`;
+    }
     return `<button class="vulto ${alvo === i && S.classe === 'arauto' ? 'alvo' : ''}" data-i="${i}" data-uid="${v.uid}" style="left:${p.x}%;bottom:${p.y}%;--s:${p.s};--i:${i};z-index:${20 - i}"
       aria-label="${esc(d.nome)}, vida ${v.vida}, ${it ? 'vai atacar ' + it.dano : 'espera'}">
       <span class="spr">${intent}<img src="img/sp_${v.id}.webp" alt="" draggable="false"></span>
@@ -286,7 +328,7 @@ details.regras b { color: var(--creme); }
   function podeJogar(d, L) { return d.custo <= L.mana && !(d.efeito === 'suborno' && (P.credito < 2 || L.fila.length < 2)); }
 
   function maoHTML(L) {
-    const n = L.mao.length, passo = n > 1 ? Math.min(72, (Math.min(innerWidth, 540) - 118 - 48) / (n - 1)) : 0;
+    const n = L.mao.length, passo = n > 1 ? Math.min(72, (Math.min(innerWidth, 540) - 118 - 64) / (n - 1)) : 0;
     return L.mao.map((c, i) => {
       const d = A.CARTAS[c.id], pode = podeJogar(d, L), m = i - (n - 1) / 2;
       let cl = pode ? '' : 'nao', marca = '';
