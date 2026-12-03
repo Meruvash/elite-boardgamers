@@ -675,7 +675,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       for (let i = 0; i < 7; i++) { const f = document.createElement('i'); f.className = 'faisca'; f.style.setProperty('--dx', `${(Math.random() - .5) * 60}px`); f.style.setProperty('--dy', `${-30 - Math.random() * 50}px`); f.style.animationDelay = `${i * 30}ms`; b.appendChild(f); setTimeout(() => f.remove(), 900); }
       if (U.brasaN % 8 === 0) { b.classList.add('apagado'); im.src = 'img/playmat/brinquedo_braseiro_apagado.webp'; setTimeout(() => { b.classList.remove('apagado'); im.src = 'img/playmat/brinquedo_braseiro_aceso.webp'; }, 4000); } });
     $.querySelector('#som')?.addEventListener('click', () => { Som.alterna(); render(); });
-    const veu = $.querySelector('.veu'); if (veu) { veu.onclick = e => { if (e.target === veu && !['fim', 'recompensa', 'bau', 'loja'].includes(U.folha)) fechar(); }; ligarFolha(); }
+    const veu = $.querySelector('.veu'); if (veu) { veu.onclick = e => { if (e.target === veu && !['fim', 'recompensa', 'bau', 'loja'].includes(U.folha)) fechar(); }; ligarFolha(); if (['fim', 'recompensa', 'bau', 'loja'].includes(U.folha)) botaoNoTopo(veu.querySelector('.folha')); }
   }
   function fechar() { U.folha = null; U.sel = null; U.rasc = null; U.res = null; render(); }
 
@@ -921,7 +921,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${L.mel.map(id => `<button class="cm ${sel && sel.id === id ? 'on' : ''}" data-lmel="${id}" aria-label="${esc(M.MEL[id].nome)}"><img src="cartas/mao/${id}_frente.webp" alt=""><span class="preco">${M.MEL[id].custo}</span></button>`).join('') || '<small>Esgotado.</small>'}</div>
       <div class="acoesf"><button class="btn sec" id="l-remover" ${L.removeu || cr < R.precoRemover ? 'disabled' : ''}>Tirar 1 carta do baralho (${R.precoRemover})</button></div>
       ${det}
-      <div class="acoesf fixa"><button class="btn" id="loja-sair">Seguir viagem</button></div>`;
+      <div class="acoesf fixa"><button class="btn" id="loja-sair">Voltar ao jogo</button></div>`;
   }
   function bauHTML() {
     const b = M.abrirBau(P); if (!b) return '';
@@ -1032,7 +1032,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (sel && sel.tipo === 'carta') { const c = C[sel.id]; h += `<p style="font-size:14px"><b>${esc(c.nome)}</b>: ${semTag(M.TEXTO_NOVO[sel.id] || c.ef)}</p><div class="acoesf"><button class="btn" id="d-lcomprar" ${DR.credito < DS.precoCarta(sel.id) ? 'disabled' : ''}>Comprar por ${DS.precoCarta(sel.id)}</button></div>`; }
       if (sel && sel.tipo === 'mel') { const m = M.MEL[sel.id]; h += `<p style="font-size:14px"><b>${esc(m.nome)}</b> · ${m.custo}: ${esc(m.texto)}</p>${DR.credito < m.custo ? '<p class="sub">Crédito insuficiente.</p>' : `<div class="rot"><span>Em qual carta?</span></div>${escolherCartaDoBaralho('data-dlenc', c => !c.mel[m.enc])}`}`; }
       if (sel && sel.tipo === 'remover') h += `<div class="rot"><span>Qual carta sai?</span></div>${escolherCartaDoBaralho('data-dlrem')}`;
-      h += '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>';
+      h += '<div class="acoesf fixa"><button class="btn" id="d-seguir">Voltar ao mapa</button></div>';
     } else if (tipo === 'santuario') {
       if (!n.feito) h += `<p class="sub lore">Uma fonte de água limpa, a única que você viu aqui embaixo. Alguém entalhou uma bigorna ao lado.</p>
         <div class="opc"><button class="op" id="d-descansar"><b>Descansar: +4 de Vida</b><small>Você tem ${DR.vida} de ${DR.vidaMax}.</small></button><button class="op" id="d-forjar"><b>Forjar: 1 melhoria de graça</b><small>Escolha 1 de 3 e encaixe numa carta.</small></button></div>`;
