@@ -66,3 +66,13 @@ As cartas do kit já chegaram (frentes, versos, Rei-Cinza e melhorias, commit 8f
 8. **Telas de vitória e de derrota** do Trecho, em pé.
 
 Formato: webp, com o manifesto e as caixas em fração, como em kit_web.
+
+## Playmat da luta, no estilo de mesa física (pedido de 03/12/2026, depois da pesquisa do Hearthstone em mesa/PESQUISA_HEARTHSTONE.md)
+
+Hoje a moldura é feita por código: madeira escura com friso de latão, e o sino e o braseiro são desenhos simples em SVG. O que falta:
+1. **Moldura da playmat em pé** (1170×2000, PNG com o miolo transparente): borda de madeira escura entalhada, com cantos de latão, e uma lanterna acesa num canto, que dá a luz quente. É só a borda, sem nada por cima da área de jogo.
+2. **Superfície da mesa** (1170×2000): couro ou feltro escuro e gasto, com a estrada pintada de leve. Pode reaproveitar o tabuleiro, escurecido no meio.
+3. **Brinquedos de canto** (256 px, fundo transparente, 2 ou 3 estados cada):
+   - sino da Muralha: parado, balançando e rachado;
+   - braseiro: aceso, faiscando e apagado;
+   - corvo no Portão: pousado e voando.
