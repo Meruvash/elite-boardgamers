@@ -23,15 +23,18 @@ def main(src, out):
     img = Image.open(src).convert('RGB'); a = np.array(img)
     fundo = verde(a); obj = ndimage.binary_closing(~fundo, iterations=6)
     lab, n = ndimage.label(obj)
-    caixas = [s for s in ndimage.find_objects(lab)]
-    area_min = (a.shape[0] * a.shape[1]) / 25 * 0.04
-    caixas = [s for s in caixas if (s[0].stop - s[0].start) * (s[1].stop - s[1].start) > area_min]
-    cy = lambda s: (s[0].start + s[0].stop) / 2
-    caixas.sort(key=cy); linhas = []
-    for s in caixas:                                   # agrupa em linhas pela altura do centro
-        if linhas and abs(cy(s) - np.mean([cy(x) for x in linhas[-1]])) < a.shape[0] / 10: linhas[-1].append(s)
-        else: linhas.append([s])
-    ordem = [s for l in linhas for s in sorted(l, key=lambda s: s[1].start)]
+    H, W = a.shape[:2]; COLS = ROWS = 5
+    area_min = H * W / 25 * 0.002                        # descarta sujeira
+    celulas = {}
+    for i, s in enumerate(ndimage.find_objects(lab)):
+        if s is None or (s[0].stop - s[0].start) * (s[1].stop - s[1].start) < area_min: continue
+        cy, cx = (s[0].start + s[0].stop) / 2, (s[1].start + s[1].stop) / 2
+        k = (int(cy * ROWS / H), int(cx * COLS / W))    # cada pedaço vai para a célula da grade onde está o centro
+        y0, y1, x0, x1 = s[0].start, s[0].stop, s[1].start, s[1].stop
+        if k in celulas:
+            a0 = celulas[k]; celulas[k] = (min(a0[0], y0), max(a0[1], y1), min(a0[2], x0), max(a0[3], x1))
+        else: celulas[k] = (y0, y1, x0, x1)
+    ordem = [(slice(c[0], c[1]), slice(c[2], c[3])) for k, c in sorted(celulas.items())]
     os.makedirs(out, exist_ok=True)
     rgba = np.dstack([a, np.where(fundo, 0, 255).astype(np.uint8)])
     g = rgba[..., 1].astype(int); m = (~fundo) & (g > rgba[..., 0] + 20) & (g > rgba[..., 2] + 20)
