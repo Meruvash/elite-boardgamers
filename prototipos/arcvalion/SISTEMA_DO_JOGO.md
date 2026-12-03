@@ -13,6 +13,32 @@ Arcvalion é um deck-builder de 1 a 6 jogadores em que cada mercador defende Val
 5. **Nenhuma partida igual à outra.** Cidade montada por sorteio, Vultos embaralhados, chefe e clientes variando.
 6. **Pouco atrito.** Uma camada de regra por vez, só entra o que aparecer nas decisões dos testadores.
 
+## Regras v0.3: Turno direto (decisão do autor, 03/12/2026)
+
+A rodada de 6 fases saiu: um turno agora é jogar cartas até acabarem as ações, e a Invasão roda sozinha. Vale para o jogo digital e para o físico. O digital é o playtest: o que funcionar no celular vem para a mesa, e o que não funcionar sai. Onde as seções abaixo contradizem esta, vale esta.
+
+**O turno, em 4 passos:**
+
+1. **Começo:** complete a mão até 5 cartas (do descarte; com as Brumas vazias, suba a Vigília). Você tem 3 ações.
+2. **Jogue:** escolha uma carta e o Vulto alvo, e role os d20. Carta de Espada luta, carta de Palavra negocia; o caminho é o da carta.
+3. **Combo:** cada carta já jogada no turno dá +1 na próxima tentativa, até +2.
+4. **Fim:** acabaram as ações, ou nenhuma carta da mão pode ser paga, e a Invasão roda (torres, Devastar, Construir, Explorar, a estrada anda). Próximo turno.
+
+**O que saiu da luta:**
+
+| Antes | Agora |
+| --- | --- |
+| Crescimento com 3 escolhas | Mão completa até 5, sem escolha |
+| Cartas Rápidas e Lentas | Tudo se joga antes da Invasão |
+| Reforço com cartas da mão | O Combo faz esse papel |
+| Mover o mercador, Alcance Aqui, Vizinho e Qualquer | Toda carta alcança qualquer Vulto da estrada |
+| Mercado, melhorias e torres no meio da rodada | Nas paradas entre lutas (no digital, as paradas da Jornada) |
+| Fase de Tempo e limiares de elementos | Saem |
+
+**O que fica:** a carta de duas faces e as Brumas, a Vigília, Espada ou Palavra com d20, as melhorias de preço duplo, a estrada com o Relógio de Guerra e o Rei-Cinza.
+
+**Em aberto:** com 2 ou mais jogadores na mesa, a Invasão roda depois do turno de todos (a testar); as 3 cartas da mão inicial; de onde sai o Espólio da criatura.
+
 ## A carta em sleeve de dois lados
 
 Cada carta do jogador é um sleeve com quatro camadas, no máximo, da frente para trás:
