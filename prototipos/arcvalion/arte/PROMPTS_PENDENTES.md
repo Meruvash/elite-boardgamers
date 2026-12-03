@@ -1,18 +1,8 @@
 # Prompts pendentes de arte
 
-Feitas: Lâmina de Aluguel (03/12/2026, `ilustracoes/lamina_de_aluguel.png`, carta em `cartas/encaixe/11_lamina.png`); Grito de Guerra (03/12/2026, `ilustracoes/grito_de_guerra.png`, carta em `cartas/encaixe/12_grito.png`).
+Feitas: Lâmina de Aluguel (03/12/2026, `ilustracoes/lamina_de_aluguel.png`, carta em `cartas/encaixe/11_lamina.png`); Grito de Guerra (03/12/2026, `ilustracoes/grito_de_guerra.png`, carta em `cartas/encaixe/12_grito.png`); Escudo da Muralha (03/12/2026, versão 2, `ilustracoes/escudo_da_muralha.png`, carta em `cartas/encaixe/13_escudo.png`).
 
 Gerados pelo Claude para o autor gerar a imagem e trazer de volta (regra em `PROMPT_PADRAO.md`, "Fluxo das ideias"). Cada bloco está pronto para colar. Proporção 3:2 (a mesma das artes que já estão nas cartas). Quando a imagem chegar, ela entra na carta e o item sai desta lista.
-
-## 3. Escudo da Muralha
-
-Onde entra: frente de mercador (Espada), deck Closer.
-
-Versão 2 (03/12/2026): a 1ª saiu vermelha e com o defensor parecido demais com um protagonista de mangá conhecido. Cor no começo do prompt e personagem com outro visual. Se usar as artes de referência, use só para o traço: elas puxam a cor para o vermelho e o marrom.
-
-```text
-Cold blue dawn scene. Color palette: dominated by slate blue, blue-grey stone and pale steel, with pale gold light on the shield rim and only two small orange torch flames as accents; no red, no crimson cape, no dominant brown. A broad-shouldered young defender with a round freckled face, short curly blond hair and a bandaged forearm, wearing a padded blue-grey quilted jacket and a plain round steel cap, no cape, bracing a huge battered tower shield painted slate blue with a plain iron rim and no emblem on top of a crumbling city wall, knees bent, as grey ash-creatures claw up the stones below; seen from the side, the wall cutting the image diagonally. Landscape 3:2 composition. Keep the main subject in the center-left; leave the right edge and the corners calm, because the card frame and the upgrade notch cover them. Original neo-expressionist graphic surrealism, premium tabletop card game illustration, sophisticated hand-crafted visual language combining expressive pen-and-ink drawing, angular geometric silhouettes, metaphysical surrealism, traditional gouache painting and editorial illustration. Bold solid black shadows, deliberate chiaroscuro, controlled irregular linework, selective cross-hatching, stylized anatomy, expressive gestures, asymmetrical composition, restrained mineral color palette, matte pigments, subtle localized paper grain, impossible architecture, symbolic visual storytelling, strong negative space, selective detail, sharp graphic readability at small print sizes. Visually coherent art direction, distinctive character design, intentional imperfections, sophisticated two-dimensional illustration. Avoid photorealism, glossy digital rendering, generic fantasy concept art, excessive ornamentation, airbrush gradients, artificial bloom, unnecessary particles, plastic textures, excessive symmetry, repetitive patterns, meaningless symbols, malformed anatomy, text, watermarks and signatures.
-```
 
 ## 4. Conversa ao Pé do Fogo
 
