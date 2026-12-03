@@ -41,3 +41,16 @@ Pesquisa feita em análises publicadas depois do lançamento, wikis de fãs e en
 9. Mapa com névoa (as Brumas): o mapa não vem todo revelado.
 10. Progresso sem farm: toda partida destrava algo pequeno; níveis de dificuldade no lugar do grind.
 11. Multiplayer, que nenhum dos dois tem: cooperativo de 1 a 4 com bots, e corrida com a mesma semente.
+
+## Feito em 03/12/2026 (etapas 0 e 1)
+
+- `motor.js`: as regras do roguelite (Cadência, Força × Fúria, Firme/Ousado, Vultos em fila, chefe com regra, prêmios e descanso). O mesmo arquivo roda no simulador e no jogo.
+- 3 classes assimétricas:
+  - Lâmina mata: Cadência crescente dá +2 Fúria por degrau, Ímpeto por Vulto morto e Sangue Quente (+2 Vida por morte).
+  - Arauto convence: completa a Palavra (Confiança, Valor, Urgência) e o Vulto vira Aliado que luta e segura golpes, de uma luta para a outra (até 4); a Cadência dá Palavra; fala com qualquer Vulto da fila.
+  - Mercador compra: Balcão no meio da luta, Suborno empurra o Vulto do Portão para o fim, Capital (+1 Fúria a cada 9 de Crédito), Bolsa Pesada (Força = metade do Crédito); a Cadência dá Crédito.
+- `bot.js` e `simular.js`: o bot testa as ordens de jogada do turno. Calibração (200 partidas por classe, 4 lutas):
+  - Firme: Lâmina 51%, Arauto 49%, Mercador 63%.
+  - Ousado: Lâmina 58%, Arauto 49%, Mercador 52%.
+  - O Mercador no Firme ainda está um pouco acima; o chefe é a luta que mais derruba.
+- `web/`: a tela para celular (publicada como artefato privado).

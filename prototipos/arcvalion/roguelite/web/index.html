@@ -1,0 +1,284 @@
+<title>Arcvalion: a Estrada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Mesa de taverna à noite: fundo de ardósia, latão envelhecido, carmim. Uma coluna para o celular, a fila dos Vultos em cima e a mão embaixo. */
+:root {
+  --ardosia: #15181c; --ardosia-2: #1e2329; --ardosia-3: #2a3038;
+  --pergaminho: #efe3c8; --tinta: #1f1710; --latao: #c9a24b; --latao-2: #8a6a2a;
+  --carmim: #9c2a20; --aco: #4d6a86; --verde: #2f7f6a; --ouro: #e2b84d; --texto: #ece4d4; --texto-2: #a99d88;
+  --f-tit: "Barlow Condensed", "Arial Narrow", sans-serif; --f-ui: "Barlow Semi Condensed", "Arial Narrow", sans-serif; --f-txt: "Source Serif 4", Georgia, serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: radial-gradient(120% 80% at 50% 0%, var(--ardosia-3), var(--ardosia) 70%) fixed var(--ardosia); color: var(--texto); font-family: var(--f-ui); -webkit-tap-highlight-color: transparent; }
+.app { max-width: 560px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 10px;
+  padding-block: 10px 16px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .carta:focus-visible, .vulto:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.ic { width: 1.25em; height: 1.25em; vertical-align: -.28em; object-fit: contain; }
+h1, h2 { font-family: var(--f-tit); font-weight: 800; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+
+/* menu */
+.topo h1 { font-size: 2.4rem; color: var(--ouro); }
+.topo p { margin: 2px 0 0; color: var(--texto-2); font-size: 1rem; }
+.herois { display: grid; gap: 10px; }
+.heroi { display: grid; grid-template-columns: 112px 1fr; gap: 12px; text-align: left; background: var(--ardosia-2); border: 2px solid var(--ardosia-3); border-radius: 14px; padding: 10px; }
+.heroi[aria-pressed="true"] { border-color: var(--latao); box-shadow: 0 0 0 3px rgba(201,162,75,.18); }
+.heroi > img { width: 112px; height: 112px; object-fit: cover; border-radius: 10px; }
+.heroi h2 { font-size: 1.5rem; }
+.heroi .poder { font-weight: 700; color: var(--ouro); font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; }
+.heroi p { margin: 4px 0 0; font-family: var(--f-txt); font-size: .86rem; line-height: 1.35; color: var(--texto); min-width: 0; }
+.modos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modo { background: var(--ardosia-2); border: 2px solid var(--ardosia-3); border-radius: 12px; padding: 10px; text-align: left; }
+.modo[aria-pressed="true"] { border-color: var(--latao); }
+.modo b { display: block; font-family: var(--f-tit); font-size: 1.25rem; }
+.modo span { font-family: var(--f-txt); font-size: .82rem; color: var(--texto-2); }
+.btn { background: linear-gradient(var(--carmim), #6d1a13); border: 2px solid var(--latao); border-radius: 12px; padding: 12px 18px; font-family: var(--f-tit); font-size: 1.35rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff4dc; }
+.btn.sec { background: var(--ardosia-2); border-color: var(--ardosia-3); color: var(--texto); }
+.regras { font-family: var(--f-txt); font-size: .86rem; color: var(--texto-2); line-height: 1.4; background: var(--ardosia-2); border-radius: 12px; padding: 10px 12px; }
+.regras b { color: var(--texto); }
+
+/* barra da luta */
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 1.05rem; font-weight: 700; }
+.barra .luta { font-family: var(--f-tit); font-size: 1.15rem; color: var(--ouro); margin-right: auto; }
+.vida-barra { flex-basis: 100%; height: 8px; border-radius: 6px; background: var(--ardosia-3); overflow: hidden; }
+.vida-barra i { display: block; height: 100%; background: linear-gradient(90deg, #6e1b1b, #c0392b); transition: width .3s; }
+.aliados { display: flex; gap: 6px; flex-wrap: wrap; }
+.aliado { font-size: .85rem; background: #1c3a33; border: 1px solid var(--verde); border-radius: 999px; padding: 2px 9px; }
+
+/* fila de Vultos */
+.regra-chefe { font-family: var(--f-txt); font-size: .82rem; color: #f0c9a0; background: #3a1d17; border-radius: 10px; padding: 6px 10px; }
+.fila { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+.vulto { flex: 0 0 auto; width: 31%; min-width: 104px; scroll-snap-align: start; position: relative; background: var(--ardosia-2); border: 2px solid var(--ardosia-3); border-radius: 12px; padding: 0; overflow: hidden; text-align: left; }
+.vulto.alvo { border-color: #4fb39a; box-shadow: 0 0 0 3px rgba(79,179,154,.25); }
+.vulto.portao { border-color: var(--carmim); }
+.vulto > img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.vulto .tag { position: absolute; top: 4px; left: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(0,0,0,.7); border-radius: 6px; padding: 1px 6px; }
+.vulto .int { position: absolute; top: 4px; right: 4px; background: var(--carmim); border-radius: 8px; padding: 1px 6px; font-weight: 800; font-size: .95rem; }
+.vulto .corpo { padding: 5px 7px 7px; display: grid; gap: 3px; }
+.vulto .nm { font-family: var(--f-tit); font-weight: 700; font-size: .98rem; line-height: 1.05; }
+.vulto .st { display: flex; justify-content: space-between; font-weight: 700; font-size: .95rem; }
+.hp { height: 5px; background: var(--ardosia-3); border-radius: 4px; overflow: hidden; }
+.hp i { display: block; height: 100%; background: #c0392b; }
+.pal { display: flex; gap: 6px; font-size: .82rem; font-weight: 700; }
+.pal span { display: inline-flex; align-items: center; gap: 2px; }
+.pal .ok { opacity: .45; }
+.vulto.hit { animation: hit .28s; }
+@keyframes hit { 30% { transform: translateX(-5px); filter: brightness(1.8); } 60% { transform: translateX(4px); } }
+
+/* placar da jogada (Força × Fúria) */
+.placar { min-height: 74px; background: var(--ardosia-2); border-radius: 12px; padding: 8px 12px; display: grid; gap: 2px; align-content: center; }
+.conta { font-family: var(--f-tit); font-size: 2rem; font-weight: 800; line-height: 1; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.conta .f { color: #e8d9b5; } .conta .x { color: var(--texto-2); font-size: 1.4rem; } .conta .fu { color: #ff8a5c; } .conta .igual { color: var(--ouro); }
+.conta.pop { animation: pop .35s; }
+@keyframes pop { 40% { transform: scale(1.12); } }
+.linhas { font-size: .9rem; color: var(--texto-2); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.linhas b { color: var(--texto); }
+.facanha { color: var(--ouro) !important; font-weight: 800; }
+
+/* recursos do turno */
+.turno { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-weight: 700; }
+.mana { display: flex; gap: 5px; }
+.mana i { width: 16px; height: 16px; border-radius: 50%; background: var(--ardosia-3); border: 2px solid #6b5bb5; }
+.mana i.on { background: #8d7bea; }
+.cad { font-size: .9rem; color: var(--texto-2); }
+.cad b { color: var(--ouro); }
+
+/* Balcão do Mercador */
+.balcao { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.balcao button { text-align: left; background: #2b2416; border: 1px dashed var(--latao); border-radius: 10px; padding: 6px 8px; font-size: .85rem; }
+.balcao button[disabled] { opacity: .45; }
+.balcao b { font-family: var(--f-tit); font-size: 1rem; display: block; }
+
+/* mão */
+.mao { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 6px; }
+.carta { flex: 0 0 auto; width: 132px; min-height: 172px; scroll-snap-align: start; background: var(--pergaminho); color: var(--tinta); border-radius: 12px; border: 3px solid var(--latao-2); padding: 8px 8px 10px; display: flex; flex-direction: column; gap: 4px; text-align: left; position: relative; transition: transform .12s; }
+.carta:active { transform: translateY(-4px) scale(1.02); }
+.carta[aria-disabled="true"] { filter: grayscale(.7) brightness(.7); }
+.carta .custo { position: absolute; top: -8px; left: -8px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-tit); font-weight: 800; font-size: 1.25rem; color: #fff4dc; background: #5e4890; border: 2px solid var(--latao); }
+.carta .nm { font-family: var(--f-tit); font-weight: 800; font-size: 1.08rem; line-height: 1.05; padding-left: 20px; min-height: 2.1em; }
+.carta .tp { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; border-radius: 5px; padding: 1px 6px; align-self: flex-start; }
+.carta .tx { font-family: var(--f-txt); font-size: .84rem; line-height: 1.25; }
+.carta .dica { margin-top: auto; font-size: .72rem; font-weight: 700; color: #7a1a12; }
+.tp.golpe { background: var(--carmim); } .tp.guarda { background: var(--aco); } .tp.palavra { background: var(--verde); } .tp.tecnica { background: var(--latao-2); }
+.acoes { display: flex; gap: 8px; }
+.acoes .btn { flex: 1; }
+.log { font-family: var(--f-txt); font-size: .8rem; color: var(--texto-2); min-height: 1.2em; }
+
+/* prêmio e fim */
+.premios { display: flex; gap: 8px; overflow-x: auto; }
+.tela-fim { text-align: center; display: grid; gap: 12px; padding-top: 30px; }
+.tela-fim h1 { font-size: 3rem; }
+.vitoria h1 { color: var(--ouro); } .derrota h1 { color: #e0604d; }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translate(3px, -2px); } 50% { transform: translate(-3px, 2px); } 75% { transform: translate(2px, 1px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="app" id="app"><p style="padding:20px">Carregando a Estrada…</p></div>
+
+<script src="motor.js"></script>
+<script>
+(function () {
+  const A = window.ARC, $app = document.getElementById('app');
+  const IC = n => `<img class="ic" src="img/ic_${n}.png" alt="">`;
+  const PAL_IC = { C: 'confianca', M: 'valor', U: 'urgencia' }, PAL_NM = { C: 'Confiança', M: 'Valor', U: 'Urgência' };
+  const TIPO = { golpe: 'Golpe', guarda: 'Guarda', palavra: 'Palavra', tecnica: 'Técnica' };
+  let S = { tela: 'menu', classe: 'lamina', modo: 'firme' }, P = null, alvo = 0, ultimo = null, luta = 0, ocupado = false;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  // ---------- menu ----------
+  function menu() {
+    const C = A.CLASSES;
+    $app.innerHTML = `
+      <header class="topo"><h1>Arcvalion: a Estrada</h1><p>Quatro lutas até o Vigia dos Mil Olhos. Escolha quem segura o Portão.</p></header>
+      <div class="herois">${Object.keys(C).map(k => `
+        <button class="heroi" data-k="${k}" aria-pressed="${S.classe === k}">
+          <img src="img/heroi_${k}.jpg" alt="">
+          <div style="min-width:0"><h2>${C[k].nome}</h2><div class="poder">${C[k].poder} · ${C[k].vida} ${IC('vida')}</div><p>${esc(C[k].resumo)}</p></div>
+        </button>`).join('')}</div>
+      <div class="modos">
+        <button class="modo" data-m="firme" aria-pressed="${S.modo === 'firme'}"><b>Firme</b><span>Sem dados. Só estratégia.</span></button>
+        <button class="modo" data-m="ousado" aria-pressed="${S.modo === 'ousado'}"><b>Ousado ${IC('dado')}</b><span>1d20 por golpe: 20 dobra a Fúria, 1 a 4 tira 1.</span></button>
+      </div>
+      <div class="regras"><b>Como joga:</b> 3 de mana por turno. Golpe = <b>Força × Fúria</b>.
+        <b>Cadência:</b> jogue o custo seguinte (0 → 1 → 2 → 3) para a Cadência crescente, que dá o poder da sua classe; repita o custo (1 → 1) para ganhar Defesa.
+        Só o Vulto do <b>Portão</b> ataca; os Rápidos atacam também da segunda posição. Toque num Vulto para mirar a Palavra.</div>
+      <button class="btn" id="comecar">Começar a partida</button>`;
+    $app.querySelectorAll('.heroi').forEach(b => b.onclick = () => { S.classe = b.dataset.k; menu(); });
+    $app.querySelectorAll('.modo').forEach(b => b.onclick = () => { S.modo = b.dataset.m; menu(); });
+    $app.querySelector('#comecar').onclick = comecar;
+  }
+
+  function comecar() {
+    P = A.novaPartida(S.classe, { seed: (Date.now() % 1e9) | 0, modo: S.modo }); luta = 0; novaLuta();
+  }
+  function novaLuta() { A.iniciarLuta(P, A.ENCONTROS[luta]); alvo = 0; ultimo = null; S.tela = 'luta'; render(); }
+
+  // ---------- luta ----------
+  function vultoHTML(v, i, intents) {
+    const d = A.VULTOS[v.id], it = intents.find(x => x.uid === v.uid);
+    const pal = v.pal ? Object.keys(v.pal).map(k => `<span class="${v.prog[k] >= v.pal[k] ? 'ok' : ''}">${IC(PAL_IC[k])}${v.prog[k]}/${v.pal[k]}</span>`).join('') : '<span>não negocia</span>';
+    const tag = i === 0 ? 'Portão' : (d.rapido ? 'Rápido' : `${i + 1}º`);
+    return `<button class="vulto ${i === 0 ? 'portao' : ''} ${alvo === i ? 'alvo' : ''}" data-i="${i}" data-uid="${v.uid}" aria-label="${esc(d.nome)}">
+      <img src="img/vulto_${v.id}.jpg" alt=""><span class="tag">${tag}</span>${it ? `<span class="int">${IC('ataque')}${it.dano}</span>` : ''}
+      <div class="corpo"><div class="nm">${esc(d.nome)}</div>
+      <div class="st"><span>${IC('vida')}${Math.max(0, v.vida)}</span><span>${IC('ataque')}${v.ataque}${d.escudo ? ' ' + IC('defesa') + d.escudo : ''}</span></div>
+      <div class="hp"><i style="width:${Math.max(0, 100 * v.vida / v.vidaMax)}%"></i></div>
+      ${S.classe === 'arauto' ? `<div class="pal">${pal}</div>` : ''}</div></button>`;
+  }
+
+  function cartaHTML(c, i, L) {
+    const d = A.CARTAS[c.id], pode = d.custo <= L.mana && !(d.efeito === 'suborno' && (P.credito < 2 || L.fila.length < 2));
+    let dica = '';
+    if (L.cad.ultimo !== null && pode) {
+      if (d.custo === L.cad.ultimo + 1) dica = '↑ Cadência crescente';
+      else if (d.custo === L.cad.ultimo) dica = '= Cadência repetida';
+    }
+    return `<button class="carta" data-i="${i}" aria-disabled="${!pode}">
+      <span class="custo">${d.custo}</span><div class="nm">${esc(d.nome)}</div>
+      <span class="tp ${d.tipo}">${TIPO[d.tipo]}</span><div class="tx">${esc(d.texto)}</div>${dica ? `<div class="dica">${dica}</div>` : ''}</button>`;
+  }
+
+  function placarHTML() {
+    if (!ultimo) return `<div class="linhas">Jogue uma carta. A conta da jogada aparece aqui.</div>`;
+    const g = ultimo.filter(p => p.t === 'golpe'), outros = [];
+    for (const p of ultimo) {
+      if (p.t === 'cad') outros.push(`<span><b>${p.txt}</b>${p.furia ? ` +${p.furia} Fúria` : ''}${p.palavra ? ` +${p.palavra} Palavra` : ''}${p.credito ? ` +${p.credito} ${IC('credito')}` : ''}${p.defesa ? ` +${p.defesa} ${IC('defesa')}` : ''}</span>`);
+      if (p.t === 'd20') outros.push(`<span class="${p.n === 20 ? 'facanha' : ''}">${IC(p.n === 20 ? 'facanha' : p.n <= 4 ? 'reves' : 'dado')} d20: <b>${p.n}</b>${p.n === 20 ? ' FAÇANHA! Fúria ×2' : p.n >= 16 ? ' +1 Fúria' : p.n <= 4 ? ' Revés: −1 Fúria' : ''}</span>`);
+      if (p.t === 'defesa') outros.push(`<span>+${p.v} ${IC('defesa')} Defesa</span>`);
+      if (p.t === 'palavra') outros.push(`<span>${Object.entries(p.ic).map(([k, n]) => `+${n} ${IC(PAL_IC[k])}`).join(' ')} em ${esc(p.alvo)}</span>`);
+      if (p.t === 'aliado') outros.push(`<span class="facanha">${esc(p.nome)} virou Aliado!</span>`);
+      if (p.t === 'morte') outros.push(`<span><b>${esc(p.nome)}</b> caiu</span>`);
+      if (p.t === 'credito') outros.push(`<span>+${p.v} ${IC('credito')}</span>`);
+      if (p.t === 'efeito') outros.push(`<span>${esc(p.txt)}</span>`);
+      if (p.t === 'aliado_ataca') outros.push(`<span>${esc(p.nome)} ataca: ${p.dano}</span>`);
+      if (p.t === 'dano') outros.push(`<span style="color:#e0604d"><b>Você sofreu ${p.v}</b></span>`);
+    }
+    const conta = g.length ? g.map(x => `<span class="f">${x.forca}</span><span class="x">×</span><span class="fu">${x.furia}</span><span class="igual">= ${x.dano}</span>`).join('<span class="x">·</span>') : '';
+    return `${conta ? `<div class="conta pop">${conta}</div>` : ''}<div class="linhas">${outros.join('')}</div>`;
+  }
+
+  function render() {
+    if (S.tela === 'menu') return menu();
+    if (S.tela === 'premio') return premio();
+    if (S.tela === 'fim') return fim();
+    const L = P.L, C = A.CLASSES[P.classe], intents = A.intencao(P), chefe = L.fila.find(v => A.VULTOS[v.id].chefe);
+    if (alvo >= L.fila.length) alvo = 0;
+    $app.innerHTML = `
+      <div class="barra"><span class="luta">${chefe ? 'Chefe' : 'Luta ' + (luta + 1)} de ${A.ENCONTROS.length} · turno ${L.turno}</span>
+        <span>${IC('vida')} ${P.vida}/${P.vidaMax}</span><span>${IC('defesa')} ${L.defesa}</span><span>${IC('credito')} ${P.credito}</span>
+        ${P.classe === 'lamina' ? `<span>${IC('ataque')} Ímpeto ${L.impeto}</span>` : ''}
+        <div class="vida-barra"><i style="width:${100 * Math.max(0, P.vida) / P.vidaMax}%"></i></div></div>
+      ${P.aliados.length ? `<div class="aliados">${P.aliados.map(a => `<span class="aliado">${esc(a.nome)} · ${IC('vida')}${a.vida} ${IC('ataque')}${a.ataque}</span>`).join('')}</div>` : ''}
+      ${chefe ? `<div class="regra-chefe">${esc(A.VULTOS[chefe.id].regra)}</div>` : ''}
+      <div class="fila" id="fila">${L.fila.map((v, i) => vultoHTML(v, i, intents)).join('')}</div>
+      <div class="placar" id="placar">${placarHTML()}</div>
+      <div class="turno"><div class="mana" aria-label="Mana ${L.mana} de ${L.manaMax}">${Array.from({ length: L.manaMax }, (_, i) => `<i class="${i < L.mana ? 'on' : ''}"></i>`).join('')}</div>
+        <span class="cad">Cadência: ${L.cad.ultimo === null ? 'comece com qualquer custo' : `último custo <b>${L.cad.ultimo}</b> · crescente <b>${L.cad.cresc}</b> · repetida <b>${L.cad.rep}</b>`}</span></div>
+      ${P.classe === 'mercador' ? `<div class="balcao">${L.balcao.map((id, j) => { const d = A.CARTAS[id]; return `<button data-j="${j}" ${P.credito < d.preco ? 'disabled' : ''}><b>${esc(d.nome)} · ${d.preco} ${IC('credito')}</b>${esc(d.texto)} (custo ${d.custo})</button>`; }).join('')}</div>` : ''}
+      <div class="mao" id="mao">${L.mao.map((c, i) => cartaHTML(c, i, L)).join('')}</div>
+      <div class="acoes"><button class="btn" id="encerrar">Encerrar turno</button></div>
+      <div class="log">Compra ${L.compra.length} · Descarte ${L.descarte.length} · ${C.nome} (${S.modo === 'ousado' ? 'Ousado' : 'Firme'})</div>`;
+    $app.querySelectorAll('.vulto').forEach(b => b.onclick = () => { alvo = +b.dataset.i; render(); });
+    $app.querySelectorAll('.carta').forEach(b => b.onclick = () => jogarCarta(+b.dataset.i, b));
+    $app.querySelectorAll('.balcao button').forEach(b => b.onclick = () => { if (A.comprarBalcao(P, +b.dataset.j)) render(); });
+    $app.querySelector('#encerrar').onclick = encerrar;
+  }
+
+  function sacudir(uids) {
+    uids.forEach(u => { const e = $app.querySelector(`.vulto[data-uid="${u}"]`); if (e) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); } });
+  }
+
+  function jogarCarta(i, el) {
+    const L = P.L, d = A.CARTAS[L.mao[i]?.id]; if (!d) return;
+    const antes = L.fila.map(v => ({ uid: v.uid, vida: v.vida }));
+    const passos = A.jogar(P, i, d.tipo === 'palavra' ? alvo : 0);
+    if (!passos) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
+    ultimo = passos; depois();
+    const feridos = antes.filter(a => { const v = P.L.fila.find(x => x.uid === a.uid); return v && v.vida < a.vida; }).map(a => a.uid);
+    sacudir(feridos);
+  }
+
+  function encerrar() {
+    const v0 = P.vida; ultimo = A.encerrarTurno(P);
+    depois();
+    if (P.vida < v0) { $app.classList.remove('shake'); void $app.offsetWidth; $app.classList.add('shake'); }
+  }
+
+  function depois() {
+    const L = P.L;
+    if (P.fim === 'derrota' || L.fim === 'derrota') { S.tela = 'fim'; S.res = 'derrota'; return render(); }
+    if (L.fim === 'vitoria') {
+      if (luta === A.ENCONTROS.length - 1) { S.tela = 'fim'; S.res = 'vitoria'; return render(); }
+      S.premios = A.oferecerPremios(P); S.tela = 'premio'; return render();
+    }
+    render();
+  }
+
+  // ---------- prêmio ----------
+  function premio() {
+    $app.innerHTML = `<header class="topo"><h1>Luta vencida</h1><p>Escolha uma carta para o seu baralho. Depois, você descansa: +30% de Vida e juros de 1 ${IC('credito')} a cada 5 guardados.</p></header>
+      <div class="premios">${S.premios.map((id, i) => cartaHTML({ id }, i, { mana: 9, cad: { ultimo: null }, fila: [1, 1] })).join('')}</div>
+      <button class="btn sec" id="pular">Não quero carta</button>`;
+    $app.querySelectorAll('.carta').forEach(b => b.onclick = () => seguir(S.premios[+b.dataset.i]));
+    $app.querySelector('#pular').onclick = () => seguir(null);
+  }
+  function seguir(id) { A.aceitarPremio(P, id); A.descansar(P); luta++; novaLuta(); }
+
+  // ---------- fim ----------
+  function fim() {
+    const v = S.res === 'vitoria';
+    $app.innerHTML = `<div class="tela-fim ${v ? 'vitoria' : 'derrota'}"><h1>${v ? 'O Portão resistiu' : 'O Portão caiu'}</h1>
+      <p>${v ? `O Vigia dos Mil Olhos tombou. ${A.CLASSES[P.classe].nome} terminou com ${P.vida} de Vida.` : `Você caiu na ${luta === A.ENCONTROS.length - 1 ? 'luta contra o chefe' : 'luta ' + (luta + 1)}.`}</p>
+      <p style="color:var(--texto-2)">${P.aliados.length ? `Aliados ao seu lado: ${P.aliados.map(a => esc(a.nome)).join(', ')}. ` : ''}Crédito guardado: ${P.credito}.</p>
+      <button class="btn" id="denovo">Jogar de novo</button><button class="btn sec" id="trocar">Trocar de herói</button></div>`;
+    $app.querySelector('#denovo').onclick = comecar;
+    $app.querySelector('#trocar').onclick = () => { S.tela = 'menu'; render(); };
+  }
+
+  render();
+})();
+</script>
