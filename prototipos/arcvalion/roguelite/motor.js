@@ -65,6 +65,8 @@
     escudeiro:  { nome: 'Escudeiro Pago', custo: 0, tipo: 'guarda', defesa: 6, preco: 3, texto: '+6 Defesa.' },
     agiota:     { nome: 'Agiota', custo: 0, tipo: 'tecnica', credito: 3, preco: 3, texto: '+3 Crédito.' },
     lucro:      { nome: 'Lucro Rápido', custo: 1, tipo: 'tecnica', credito: 1, compra: 2, preco: 3, texto: '+1 Crédito. Compre 2 cartas.' },
+    // posta pela Kikimora no seu descarte (só nesta luta)
+    pesadelo:   { nome: 'Pesadelo', custo: 1, tipo: 'tecnica', efeito: 'pesadelo', texto: 'Não faz nada. Some ao ser jogada.' },
   };
 
   // ---------- classes (heróis) ----------
@@ -104,6 +106,38 @@
     vigia:     { nome: 'O Vigia dos Mil Olhos', vida: 70, ataque: 7, fortifica: 1, palavra: null, chefe: true, invoca: 'cinzento', credito: 6,
                  regra: 'Mil Olhos: a cada 2 turnos chama um Cinzento para o fim da fila. Ganha +1 Ataque por turno.' },
   };
+  // Bestiário (BESTIARIO.md, 03/12/2026): criaturas do folclore. Vida e Ataque são a base, antes da ESCALA.
+  // Números das regras: os de comuns e elites que mexem com ataque ou dano passam pela ESCALA.ataque (escA);
+  // os dos chefes já são o valor final, como o Ataque deles.
+  Object.assign(VULTOS, {
+    kikimora:    { nome: 'Kikimora', nivel: 'comum', vida: 8, ataque: 2, palavra: { C: 2, U: 1 }, credito: 1, aoEntrar: 'pesadelo', regra: 'Ao entrar, põe 1 Pesadelo no seu descarte (custo 1, não faz nada, some ao ser jogado).' },
+    rusalka:     { nome: 'Rusalka', nivel: 'comum', vida: 7, ataque: 3, rapido: true, palavra: { C: 2, M: 1 }, credito: 1, ciranda: true, regra: 'Ciranda: seu primeiro Golpe de cada turno custa +1.' },
+    estriga:     { nome: 'Estriga', nivel: 'comum', vida: 10, ataque: 3, palavra: { U: 2, M: 1 }, credito: 1, almas: 5, regra: 'Duas almas: na primeira vez que cair, volta com 5 de Vida.' },
+    cavalo_dagua: { nome: "Cavalo-d'Água", nivel: 'comum', vida: 9, ataque: 3, palavra: { M: 2, C: 1 }, credito: 1, gruda: 2, regra: 'Pele que gruda: enquanto estiver no Portão, cada Guarda que você jogar dá 2 de Defesa a menos.' },
+    barrete_vermelho: { nome: 'Barrete Vermelho', nivel: 'comum', vida: 8, ataque: 3, palavra: { U: 2, C: 1 }, credito: 1, barrete: 1, regra: 'Barrete: +1 Ataque a cada turno em que não ferir você.' },
+    cao_negro:   { nome: 'Cão Negro', nivel: 'comum', vida: 8, ataque: 4, rapido: true, palavra: { C: 1, U: 2 }, credito: 1, pressagio: 1, regra: 'Presságio: enquanto estiver na fila, os outros Vultos têm +1 Ataque.' },
+    senhora_do_meio_dia: { nome: 'Senhora do Meio-Dia', nivel: 'elite', vida: 14, ataque: 4, palavra: { U: 3, M: 1 }, credito: 2, meiodia: 3, regra: 'Pergunta do meio-dia: se você encerrar o turno com mana sobrando, sofre +3.' },
+    leshy:       { nome: 'Leshy, Senhor da Mata', nivel: 'elite', vida: 18, ataque: 4, escudo: 2, palavra: { C: 3, M: 1 }, credito: 2, trilha: 2, regra: 'Trilha falsa: a cada 2 turnos, embaralha a ordem da fila.' },
+    vodianoi:    { nome: 'Vodianói', nivel: 'elite', vida: 20, ataque: 5, palavra: { M: 2, C: 2 }, credito: 2, afoga: 4, regra: 'Afoga: se você estiver com Defesa 0 quando ele atacar, sofre +4.' },
+    besta_ladradora: { nome: 'Besta Ladradora', nivel: 'elite', vida: 16, ataque: 4, rapido: true, palavra: { U: 3, C: 1 }, credito: 2, foge: 4, regra: 'Caçada sem fim: se não cair em 4 turnos, foge (luta vencida, sem prêmio).' },
+    gato_de_palug: { nome: 'Gato de Palug', nivel: 'elite', vida: 16, ataque: 3, palavra: { M: 3, U: 1 }, credito: 2, golpes: 2, regra: 'Garras: ataca 2 vezes por turno.' },
+    afanc:       { nome: 'Afanc', nivel: 'elite', vida: 18, ataque: 5, palavra: { C: 2, U: 2 }, credito: 2, invisivel: true, regra: 'Invisível: só pode receber Golpe depois que você jogar uma Técnica no turno.' },
+    twrch_trwyth: { nome: 'Twrch Trwyth, o Javali-Rei', nivel: 'chefe', chefe: true, vida: 70, ataque: 7, palavra: null, credito: 6, fuga: 'javali', regra: 'Fuga pelas terras: ao cair à metade da Vida, vai para o fim da fila e chama 2 Javalis.' },
+    javali:      { nome: 'Javali', nivel: 'cria', vida: 6, ataque: 3, palavra: { U: 1, M: 1 }, credito: 1, arte: 'twrch_trwyth', regra: 'Chamado pelo Javali-Rei.' },
+    zmei:        { nome: 'Zmei', nivel: 'chefe', chefe: true, vida: 65, ataque: 3, cabecas: 3, porCabeca: 20, palavra: null, credito: 6, regra: 'Três cabeças: ataca 3 vezes; a cada 20 de dano sofrido, perde uma cabeça (um ataque).' },
+    nuckelavee:  { nome: 'Nuckelavee', nivel: 'chefe', chefe: true, vida: 60, ataque: 6, bafo: 2, palavra: null, credito: 6, regra: 'Bafo negro: no fim de cada turno, 2 de dano que ignora Defesa.' },
+  });
+  const BESTIARIO = { comum: [], elite: [], chefe: [] };
+  for (const [id, v] of Object.entries(VULTOS)) if (BESTIARIO[v.nivel]) BESTIARIO[v.nivel].push(id);
+  // Estrada de cada partida (sorteada pela semente): 3 comuns; 2 comuns; 1 elite e 1 comum; 1 chefe.
+  const FORMATO = (typeof process !== 'undefined' && process.env && process.env.FMT) ? JSON.parse(process.env.FMT) : [['comum', 'comum'], ['comum', 'comum', 'comum'], ['elite', 'comum'], ['chefe']];
+  function montarEstrada(r) {
+    return FORMATO.map(f => {
+      const usados = [];
+      return f.map(nv => { const pool = BESTIARIO[nv].filter(id => !usados.includes(id)); const id = pool[Math.floor(r() * pool.length)]; usados.push(id); return id; });
+    });
+  }
+  // A estrada antiga (Vultos sem nome), guardada para comparar no simulador: node simular.js 200 firme antiga
   const ENCONTROS = [
     ['cinzento', 'cinzento', 'uivante'],
     ['sentinela', 'cinzento', 'uivante'],
@@ -114,13 +148,17 @@
   // ---------- estado ----------
   let UID = 1;
   function instCarta(id) { return { uid: UID++, id, mel: [null, null] }; }
-  const ESCALA = { vida: 5, ataque: 2.8, palavra: 3.5, chefe: 3.8 };  // calibrado no simulador (bot ~50% por classe)
-  function instVulto(id) { const v = VULTOS[id]; const fv = v.chefe ? ESCALA.chefe : ESCALA.vida, fa = v.chefe ? 1 : ESCALA.ataque; const vd = Math.round(v.vida * fv); return { uid: UID++, id, vida: vd, vidaMax: vd, ataque: Math.round(v.ataque * fa), pal: v.palavra ? Object.fromEntries(Object.entries(v.palavra).map(([k, n]) => [k, Math.round(n * ESCALA.palavra)])) : null, prog: { C: 0, M: 0, U: 0 } }; }
+  const ESCALA = { vida: 5, ataque: 2.8, palavra: 5, chefe: 3.8, chefeAtaque: 1.7 };  // recalibrado com o bestiário em 03/12/2026 (bot ~50% por classe)
+  function instVulto(id) { const v = VULTOS[id]; const fv = v.chefe ? ESCALA.chefe : ESCALA.vida, fa = v.chefe ? (v.nivel === 'chefe' ? ESCALA.chefeAtaque : 1) : ESCALA.ataque; const vd = Math.round(v.vida * fv); return { uid: UID++, id, vida: vd, vidaMax: vd, ataque: Math.round(v.ataque * fa), pal: v.palavra ? Object.fromEntries(Object.entries(v.palavra).map(([k, n]) => [k, Math.round(n * ESCALA.palavra)])) : null, prog: { C: 0, M: 0, U: 0 } }; }
+  const escA = n => Math.round(n * ESCALA.ataque);
+  const tem = (L, k) => L.fila.find(v => VULTOS[v.id][k]);
+  // custo real da carta agora (a Ciranda da Rusalka encarece o primeiro Golpe do turno)
+  function custo(P, d) { const L = P.L; return d.custo + (L && d.tipo === 'golpe' && !L.golpeTurno && tem(L, 'ciranda') ? 1 : 0); }
 
   function novaPartida(classe, opt = {}) {
     const c = CLASSES[classe], r = rng(opt.seed ?? 1);
     return {
-      classe, modo: opt.modo || 'firme', r, vida: c.vida, vidaMax: c.vida, credito: c.creditoInicial || 0,
+      classe, modo: opt.modo || 'firme', r, vida: c.vida, vidaMax: c.vida, credito: c.creditoInicial || 0, estrada: opt.estrada || montarEstrada(r),
       baralho: c.baralho.map(instCarta), aliados: [], luta: 0, fim: null, log: [],
     };
   }
@@ -132,6 +170,7 @@
       cad: { ultimo: null, cresc: 1, rep: 1 }, balcao: [], fim: null,
     };
     P.L = L; P.luta++;
+    for (const v of L.fila) if (VULTOS[v.id].aoEntrar === 'pesadelo') L.descarte.push(instCarta('pesadelo'));
     novoTurno(P);
     return L;
   }
@@ -144,8 +183,10 @@
     }
   }
 
-  function novoTurno(P) {
-    const L = P.L; L.turno++; L.mana = L.manaMax; L.defesa = 0; L.furiaProx = 0; L.cad = { ultimo: null, cresc: 1, rep: 1 };
+  function novoTurno(P, passos = []) {
+    const L = P.L; L.turno++; L.mana = L.manaMax; L.defesa = 0; L.furiaProx = 0; L.cad = { ultimo: null, cresc: 1, rep: 1 }; L.golpeTurno = false; L.tecnicaTurno = false;
+    const lz = tem(L, 'trilha');
+    if (lz && L.turno > 1 && (L.turno - 1) % VULTOS[lz.id].trilha === 0 && L.fila.length > 1) { embaralhar(L.fila, P.r); passos.push({ t: 'efeito', txt: 'Trilha falsa: o Leshy embaralhou a fila' }); }
     comprar(P, 5 - L.mao.length);
     if (P.classe === 'mercador') {
       const cat = CLASSES.mercador.catalogo; L.balcao = [];
@@ -162,9 +203,12 @@
   function jogar(P, i, alvo = 0) {
     const L = P.L, carta = L.mao[i]; if (!carta) return null;
     const d = CARTAS[carta.id], C = CLASSES[P.classe];
-    if (d.custo > L.mana) return null;
+    const cu = custo(P, d);
+    if (cu > L.mana) return null;
     if (d.efeito === 'suborno' && (P.credito < 2 || L.fila.length < 2)) return null;
-    L.mana -= d.custo; L.mao.splice(i, 1);
+    L.mana -= cu; L.mao.splice(i, 1);
+    if (d.tipo === 'golpe') L.golpeTurno = true;
+    if (d.tipo === 'tecnica' && d.efeito !== 'pesadelo') L.tecnicaTurno = true;
     const passos = [{ t: 'carta', nome: d.nome }];
     // Cadência
     const cad = L.cad;
@@ -202,13 +246,15 @@
         const dano = forca * f;
         passos.push({ t: 'golpe', forca, furia: f, dano });
         const alvos = d.alvo === 'fila' ? L.fila.slice() : [L.fila[0]];
-        for (const v of alvos) ferir(P, v, dano, passos);
+        for (const v of alvos) ferir(P, v, dano, passos, true);
         if (d.efeito === 'empurrar_atras' && L.fila.length > 1 && alvos[0].vida > 0) { L.fila.push(L.fila.shift()); passos.push({ t: 'efeito', txt: 'Vulto empurrado para o fim da fila' }); }
       }
     }
     if (d.tipo === 'guarda') {
       let df = d.defesa + somaMel(carta, 'defesa');
       if (d.efeito === 'muralha_paga') df += Math.floor(P.credito / 3);
+      const cav = L.fila[0] && VULTOS[L.fila[0].id].gruda;
+      if (cav) { df = Math.max(0, df - cav); passos.push({ t: 'efeito', txt: `Pele que gruda: −${cav} Defesa` }); }
       L.defesa += df; passos.push({ t: 'defesa', v: df });
     }
     if (d.tipo === 'palavra') {
@@ -228,7 +274,8 @@
     if (d.efeito === 'clamor') ataqueAliados(P, passos);
     if (d.efeito === 'abrigo') { P.aliados.forEach(a => a.vida = Math.min(a.vidaMax, a.vida + 4)); L.defesa += 3; passos.push({ t: 'efeito', txt: 'Aliados +4 Vida, +3 Defesa' }); }
     const cp = (d.compra || 0) + somaMel(carta, 'compra'); if (cp) comprar(P, cp);
-    L.descarte.push(carta);
+    if (d.efeito === 'pesadelo') passos.push({ t: 'efeito', txt: 'O Pesadelo se desfaz' });
+    else L.descarte.push(carta);
     checarFim(P);
     return passos;
   }
@@ -251,9 +298,18 @@
     else passos.push({ t: 'efeito', txt: `${VULTOS[v.id].nome} foi embora em paz` });
     P.credito += VULTOS[v.id].credito;
   }
-  function ferir(P, v, dano, passos) {
-    const L = P.L, esc = VULTOS[v.id].escudo || 0, d = Math.max(0, dano - esc);
+  function ferir(P, v, dano, passos, golpe = false) {
+    const L = P.L, V = VULTOS[v.id];
+    if (V.invisivel && golpe && !L.tecnicaTurno) { passos.push({ t: 'efeito', txt: `${V.nome} está invisível: jogue uma Técnica antes` }); return; }
+    const esc = V.escudo || 0, d = Math.max(0, dano - esc);
     v.vida -= d;
+    if (v.vida <= 0 && V.almas && !v.voltou) {
+      v.voltou = true; v.vida = Math.round(V.almas * ESCALA.vida); passos.push({ t: 'efeito', txt: `${V.nome} volta com a segunda alma` }); return;
+    }
+    if (v.vida > 0 && V.fuga && !v.fugiu && v.vida <= v.vidaMax / 2) {
+      v.fugiu = true; L.fila.splice(L.fila.indexOf(v), 1); L.fila.push(instVulto(V.fuga), instVulto(V.fuga), v);
+      passos.push({ t: 'efeito', txt: `${V.nome} foge para o fim da fila e chama 2 Javalis` });
+    }
     if (v.vida <= 0) {
       L.fila.splice(L.fila.indexOf(v), 1); P.credito += VULTOS[v.id].credito;
       passos.push({ t: 'morte', nome: VULTOS[v.id].nome });
@@ -277,16 +333,27 @@
   // O que os Vultos vão fazer no fim do turno (para mostrar a intenção e para o bot)
   function intencao(P) {
     const L = P.L, at = [];
-    L.fila.forEach((v, i) => { if (i === 0 || (i === 1 && VULTOS[v.id].rapido)) at.push({ uid: v.uid, dano: v.ataque }); });
+    const pressagio = L.fila.reduce((s, v) => s + (VULTOS[v.id].pressagio || 0), 0);
+    L.fila.forEach((v, i) => {
+      const V = VULTOS[v.id];
+      if (!(i === 0 || (i === 1 && V.rapido))) return;
+      const bonus = escA(pressagio - (V.pressagio || 0));
+      const n = V.cabecas ? Math.max(1, V.cabecas - Math.floor((v.vidaMax - v.vida) / (V.porCabeca * ESCALA.chefe))) : (V.golpes || 1);
+      for (let k = 0; k < n; k++) at.push({ uid: v.uid, dano: v.ataque + bonus, vezes: n });
+    });
     return at;
   }
 
   function encerrarTurno(P) {
     const L = P.L, passos = [];
+    const sen = tem(L, 'meiodia');
+    if (sen && L.mana > 0) { const x = escA(VULTOS[sen.id].meiodia); P.vida -= x; passos.push({ t: 'dano', v: x, txt: `Pergunta do meio-dia: −${x}` }); }
     ataqueAliados(P, passos);
+    const feriu = new Set();
     if (!checarFim(P)) {
       intencao(P).forEach((a, n) => {
-        let dano = a.dano;
+        let dano = a.dano; const v = L.fila.find(x => x.uid === a.uid), V = v ? VULTOS[v.id] : {};
+        if (V.afoga && L.defesa === 0) { dano += escA(V.afoga); passos.push({ t: 'efeito', txt: `${V.nome} afoga: +${escA(V.afoga)}` }); }
         // o Vulto da frente mira o herói; os outros que atacam miram o primeiro Aliado, se houver
         if (n > 0 && P.aliados.length) {
           const al = P.aliados[0]; al.vida -= dano;
@@ -294,11 +361,18 @@
           return;
         }
         const b = Math.min(L.defesa, dano); L.defesa -= b; dano -= b;
-        if (dano > 0) { P.vida -= dano; passos.push({ t: 'dano', v: dano }); }
+        if (dano > 0) { P.vida -= dano; feriu.add(a.uid); passos.push({ t: 'dano', v: dano }); }
       });
-      L.fila.forEach(v => { if (VULTOS[v.id].fortifica) v.ataque += VULTOS[v.id].fortifica; });
+      L.fila.forEach(v => {
+        const V = VULTOS[v.id];
+        if (V.fortifica) v.ataque += V.fortifica;
+        if (V.barrete && !feriu.has(v.uid)) { v.ataque += escA(V.barrete); passos.push({ t: 'efeito', txt: `Barrete Vermelho: +${escA(V.barrete)} Ataque` }); }
+        if (V.bafo) { const x = Math.round(V.bafo * ESCALA.chefeAtaque); P.vida -= x; passos.push({ t: 'dano', v: x, txt: `Bafo negro: −${x}` }); }
+      });
+      const be = tem(L, 'foge');
+      if (be && L.turno >= VULTOS[be.id].foge) { L.fila.splice(L.fila.indexOf(be), 1); L.semPremio = true; passos.push({ t: 'efeito', txt: `${VULTOS[be.id].nome} fugiu: sem prêmio nesta luta` }); }
       L.descarte.push(...L.mao); L.mao = [];
-      if (!checarFim(P)) novoTurno(P);
+      if (!checarFim(P)) novoTurno(P, passos);
     }
     return passos;
   }
@@ -323,11 +397,12 @@
     const cv = v => ({ ...v, prog: { ...v.prog } });  // pal não muda, pode ser compartilhado
     const cc = c => ({ ...c, mel: c.mel.slice() });
     const Q = { ...P, modo: 'firme', aliados: P.aliados.map(a => ({ ...a })), baralho: P.baralho, r: rng(12345) };
+    // (fila, mão e flags do turno são copiados abaixo; voltou/fugiu ficam em cada Vulto)
     Q.L = { ...L, fila: L.fila.map(cv), compra: L.compra.slice(), mao: L.mao.map(cc), descarte: L.descarte.slice(), cad: { ...L.cad }, balcao: L.balcao.slice() };
     return Q;
   }
 
-  G.ARC = { ESCALA, rng, d20, CARTAS, CLASSES, VULTOS, ENCONTROS, novaPartida, iniciarLuta, jogar, encerrarTurno, intencao,
+  G.ARC = { ESCALA, rng, d20, CARTAS, CLASSES, VULTOS, ENCONTROS, BESTIARIO, FORMATO, montarEstrada, custo, novaPartida, iniciarLuta, jogar, encerrarTurno, intencao,
             comprarBalcao, oferecerPremios, aceitarPremio, descansar, clonar, faltaPalavra };
   if (typeof module !== 'undefined') module.exports = G.ARC;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -63,3 +63,15 @@ Pesquisa feita em análises publicadas depois do lançamento, wikis de fãs e en
 - Arte gerada pelo Codex: o cenário, os 6 Vultos (recortados do fundo verde) e as 34 ilustrações de carta, no estilo das ilustrações do Arcvalion. Pedidos e recorte em `arte_jogo/`.
 - Decisão do editor (03/12/2026): os inimigos são as próprias cartas do jogo de mesa, de pé no cenário. Nada de monstro desenhado à parte: toda arte nova é de carta, que serve ao jogo digital e ao impresso. O modo "Monstros" e os recortes saíram.
 - Falta arte de carta própria para o Lobo de Cinza (hoje provisória, feita do recorte antigo sobre o cenário) e o Uivante usa a arte da Quimera.
+
+## Bestiário no jogo (03/12/2026)
+
+- As 15 criaturas de `BESTIARIO.md` viraram os inimigos (`motor.js`, VULTOS), cada uma com a regra da carta. A arte veio de `arte/monstros/bestiario/` (reduzida para `web/img/vulto_<id>.jpg`).
+- Estrada sorteada por partida (`montarEstrada`): luta 1 com 2 comuns, luta 2 com 3 comuns, luta 3 com 1 elite e 1 comum, luta 4 com 1 chefe (Twrch Trwyth, Zmei ou Nuckelavee).
+- Leitura dos números das regras (decisão desta sessão, a conferir com o editor): nas comuns e elites, o número de uma regra que mexe com ataque ou dano passa pela ESCALA.ataque (Barrete +1 Ataque vira +3; Senhora do Meio-Dia +3 vira +8; Vodianói +4 vira +11; Cão Negro +1 vira +3). "Volta com 5 de Vida" da Estriga passa pela ESCALA.vida (25). Defesa a menos do Cavalo-d'Água fica 2, como as Defesas das cartas. Os chefes usam os números como estão, vezes ESCALA.chefeAtaque.
+- Calibração nova: ESCALA.palavra 3,5 → 5 (o Arauto convencia as comuns fácil demais: 85%) e ESCALA.chefeAtaque 1,7 (novo; com 1, o Zmei não derrubou ninguém em 70 lutas). A Vida, o Ataque das comuns e o Ataque do Vigia não mudaram.
+- Resultado (200 partidas por classe, `node simular.js 200 firme|ousado`):
+  - Firme: Lâmina 48%, Arauto 53%, Mercador 57%.
+  - Ousado: Lâmina 51%, Arauto 54%, Mercador 62%.
+  - Estrada antiga para comparação (`node simular.js 200 firme antiga`): Lâmina 51%, Arauto 35% (a Palavra subiu), Mercador 63%.
+- Onde se perde: o Arauto cai bastante na luta 1 (33 de 200, sem Aliados ainda); a Lâmina, na luta 3 (elites como Afanc e Gato de Palug); o Mercador, no chefe (o Twrch Trwyth com os Javalis pesa).
