@@ -18,3 +18,17 @@ Derrotas: Counter({'3 Distritos caíram': 1960, 'não terminou em 20 rodadas': 7
 Vitórias: 15%
 Rodadas até vencer (mediana e faixa): 17.0 10 20
 Derrotas: Counter({'não terminou em 20 rodadas': 1436, '3 Distritos caíram': 1120})
+
+=== Pacote proposto em 03/12 (Relógio 8, mão por Posto, mão protegida ao subir, chefe como última onda, falha = 1 ou 2 de dano) ===
+Vitórias: 52%
+Rodadas até vencer (mediana e faixa): 14.0 11 21
+faixa12 Partidas vencidas entre 12 e 15 rodadas: 86%
+Derrotas: Counter({'3 Distritos caíram': 680, 'mercador caiu': 470, 'não terminou em 24 rodadas': 284})
+Vitórias: 53%
+Rodadas até vencer (mediana e faixa): 14.0 11 24
+faixa12 Partidas vencidas entre 12 e 15 rodadas: 83%
+Derrotas: Counter({'3 Distritos caíram': 640, 'mercador caiu': 479, 'não terminou em 24 rodadas': 303})
+Vitórias: 53%
+Rodadas até vencer (mediana e faixa): 14.0 11 22
+faixa12 Partidas vencidas entre 12 e 15 rodadas: 82%
+Derrotas: Counter({'3 Distritos caíram': 645, 'mercador caiu': 464, 'não terminou em 24 rodadas': 311})

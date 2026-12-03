@@ -3,7 +3,7 @@
 # sem torres, sem melhorias, sem Chamar das Brumas. (Pessimistas): o robô não compra melhoria nem torre.
 import random,statistics as st,sys
 import cartas as K,os
-CAIVOLTA=os.environ.get('CAIVOLTA','0')=='1';TORRES=os.environ.get('TORRES','0')=='1';REFIL=int(os.environ.get('REFIL','0'));FIM=os.environ.get('FIM','1')=='1';GUARDA=os.environ.get('GUARDA','toda');REIA=int(os.environ.get('REIA','1'));VULTOS=os.environ.get('VULTOS','fila');REC=int(os.environ.get('REC','2'));BOT=os.environ.get('BOT','portao');ESPP=os.environ.get('ESPP','0')=='1';MAO0=int(os.environ.get('MAO0','3'))
+CAIVOLTA=os.environ.get('CAIVOLTA','0')=='1';KEEP=os.environ.get('KEEP','0')=='1';DANO1=os.environ.get('DANO1','0')=='1';RELN=int(os.environ.get('REL','8'));REFILP=os.environ.get('REFILP','0')=='1';CALMA=int(os.environ.get('CALMA','0'));TORRES=os.environ.get('TORRES','0')=='1';REFIL=int(os.environ.get('REFIL','0'));FIM=os.environ.get('FIM','1')=='1';GUARDA=os.environ.get('GUARDA','toda');REIA=int(os.environ.get('REIA','1'));VULTOS=os.environ.get('VULTOS','fila');REC=int(os.environ.get('REC','2'));BOT=os.environ.get('BOT','portao');ESPP=os.environ.get('ESPP','0')=='1';MAO0=int(os.environ.get('MAO0','3'))
 R=random.Random(int(sys.argv[1]) if len(sys.argv)>1 else 7)
 # valor de cada frente: (caminho, valor, custo, reforço)
 FR={'Golpe de Guarda':('E',2,1,1),'Investida':('E',4,2,2),'Carroças em Barricada':('E',1,1,1),'Trégua Armada':('E',1,1,1),
@@ -21,11 +21,12 @@ def jogo():
   estrada=[[],[],[]]  # Campo, Muralha, Portão: listas de Vultos vivos {c,need,prog,fort}
   acamp=[];rei=None;rodadas=0;vitorias=0;bal=[0]*4;mur=[0]*4
   def nv(c):v=c['v'];return dict(c=c,need=(v['vida'] if v['pal'] is None else sum(v['pal'].values())),path=('E' if v['pal'] is None else 'P'),atk=v['atk'],prog=0,dist=R.randrange(4))
-  while rodadas<20:
+  while rodadas<24:
     rodadas+=1;acoes=3
     # crescimento
-    if REFIL and len(mao)<REFIL and desc:
-      R.shuffle(desc);k=REFIL-len(mao);mao+=desc[:k];del desc[:k]
+    lim=(4+posto) if REFILP else REFIL
+    if lim and len(mao)<lim and desc:
+      R.shuffle(desc);k=lim-len(mao);mao+=desc[:k];del desc[:k]
     if len(mao)<=2 and desc: R.shuffle(desc);mao+=desc[:REC];del desc[:REC]
     else: cr+=2
     alvos=lambda:[x for x in estrada[2]+estrada[1]+estrada[0]+acamp]
@@ -47,7 +48,7 @@ def jogo():
       ganho=val+soma+sum(R.random()<0.35 for _ in range(2+posto))
       alvo['prog']+=ganho
       if alvo['prog']>=alvo['need']:return True
-      if path=='E':vida-=alvo['atk']
+      if path=='E':vida-=((1 if alvo['atk']<4 else 2) if DANO1 else alvo['atk'])
       return None
     # bolsa
     for c in [c for c in mao if FR[c['fr']][0]=='$']:mao.remove(c);desc.append(c);cr+=2
@@ -121,11 +122,17 @@ def jogo():
     for x in estrada[1]:
       x['need']+=2 if x['path']=='E' else 1;x['atk']+=1;x['fortn']=x.get('fortn',0)+1
     novos=[];dw=R.randrange(4)
-    n=1+(1 if rel>=6 else 0)
+    n=1+(1 if rel>=RELN-2 else 0)
+    if rel<CALMA:n=0
     if rei and FIM:n=0
     for _ in range(n):
       if not brumas:
-        if desc: brumas=desc[:];desc=[];R.shuffle(brumas);posto=min(2,posto+1)
+        if desc:
+          R.shuffle(desc)
+          if KEEP:
+            k=max(0,4+posto+1-len(mao));mao+=desc[:k];del desc[:k]
+          brumas=desc[:];desc=[];posto=min(2,posto+1)
+          if not brumas:break
         else:break
       x=nv(brumas.pop(0));x['dist']=dw;novos.append(x)
     estrada=[novos,estrada[0],estrada[1]]
@@ -135,15 +142,16 @@ def jogo():
     if vida<=0:
       if not CAIVOLTA:return dict(v=0,r=rodadas,motivo='mercador caiu',posto=posto,vit=vitorias,rei=bool(rei))
       desc+=mao;mao=[];vida=5
-    if not rei and (rel>=8 or cinza>=3):
+    if not rei and (rel>=RELN or cinza>=3):
       rei=dict(need=12+2*cinza+2*posto,prog=0,atk=4+cinza,path='E')
-  return dict(v=0,r=rodadas,motivo='não terminou em 20 rodadas',posto=posto)
+  return dict(v=0,r=rodadas,motivo='não terminou em 24 rodadas',posto=posto)
 TRACE=os.environ.get('TRACE')=='1'
 if TRACE:print(jogo());print(jogo());sys.exit()
 res=[jogo() for _ in range(3000)]
 v=[x for x in res if x['v']];print(f"Vitórias: {len(v)/len(res):.0%}")
 if v:print("Rodadas até vencer (mediana e faixa):",st.median(x['r'] for x in v),min(x['r'] for x in v),max(x['r'] for x in v))
 from collections import Counter
+print("faixa12 Partidas vencidas entre 12 e 15 rodadas:",f"{sum(1 for x in v if 12<=x['r']<=15)/max(1,len(v)):.0%}")
 print("Derrotas:",Counter(x['motivo'] for x in res if not x['v']))
 print("Posto ao fim:",Counter(['SDR','Closer','Hunter'][x['posto']] for x in res))
 
