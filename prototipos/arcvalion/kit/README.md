@@ -16,8 +16,8 @@ Protótipo de papel para uma partida solo do começo até o Rei-Cinza. Tudo foi 
 | Peça | Quantas | Observação |
 | --- | --- | --- |
 | Cartas iniciais do Arauto | 10 | Frente igual à de antes; verso reescalado para a tabela nova |
-| Ofícios de Closer | 6 | Frente nova; verso com os Vultos de nível 2 já escritos, reescalados |
-| Ofícios de Hunter | 4 | Frente nova; verso com os Vultos de nível 3 já escritos, reescalados |
+| Ofícios de Guardião | 6 | Frente nova; verso com os Vultos de nível 2 já escritos, reescalados |
+| Ofícios de Vigia-Mor | 4 | Frente nova; verso com os Vultos de nível 3 já escritos, reescalados |
 | Preceitos | 8 | Nomes do Guia do Jogador; frente vale cerca de 2 pontos, verso 1 |
 | Espólios | 10 | As 6 famílias (cinto, couraça, calçado, escudo, elmo, espada) |
 | Invasão | 8 | 2 por Distrito do teste; 4 comuns e 4 com um efeito |
@@ -30,15 +30,15 @@ Protótipo de papel para uma partida solo do começo até o Rei-Cinza. Tudo foi 
 
 - **Vultos:** tabela "Os Vultos por nível" (escala de dez/2026). Criatura: Vida +1, Ataque +1, sem Palavra e sempre 1 Espólio. Pessoa: Palavra da tabela e Espada com Vida +2. Habilidade forte: o Vulto perde 1 de Vida.
 - **Palavra:** cada Pessoa soma exatamente o total do nível, nenhuma trilha passa da metade e não há Valor sem Urgência (regras de "Como gerar um Vulto novo"). O `cartas.py` confere isso sozinho.
-- **Ofícios:** valor principal 3 a 4 no Closer e 4 a 5 no Hunter (a curva do mercador). Nenhum ícone impresso passa de 2.
+- **Ofícios:** valor principal 3 a 4 no Guardião e 4 a 5 no Vigia-Mor (a curva do mercador). Nenhum ícone impresso passa de 2.
 - **Melhorias:** frente vale cerca de 2 pontos, verso cerca de 1 (regra do preço duplo). Custo de 2 a 5 Crédito.
 
 ## Preparação do Teste 1 (solo)
 
 1. Mesa: Rei-Cinza no centro e os 4 Distritos do teste em anel (Integridade 3, Defesa 1, 2 Bastiões cada).
 2. Embaralhe as 8 cartas de Invasão. Relógio de Guerra no 0 (8 rodadas). Cinza: reserva de 4.
-3. Suas 10 cartas iniciais: 3 na mão, 7 viradas com o Vulto para cima (as Brumas). Vida 10, Posto SDR (2 d20).
-4. Ofícios de Closer e de Hunter em pilhas separadas. Mercado de melhorias: 6 abertas (Preceitos e Espólios embaralhados).
+3. Suas 10 cartas iniciais: 3 na mão, 7 viradas com o Vulto para cima (as Brumas). Vida 10, Vigília de Sentinela (2 d20).
+4. Ofícios de Guardião e de Vigia-Mor em pilhas separadas. Mercado de melhorias: 6 abertas (Preceitos e Espólios embaralhados).
 5. **Fica fora do Teste 1:** Casas e matérias-primas, Clientes de Selo, negociação à mesa, Ardil e Modo Honra. Uma camada por vez.
 
 ## O que a simulação mostrou
@@ -65,8 +65,8 @@ A simulação é grosseira. O robô não compra melhorias, ignora o alcance e co
 
 Aprovadas pelo autor depois da simulação. Valem para o Teste 1 em diante.
 
-1. **Subir de Posto não seca a mão:** quando as Brumas acabam e você sobe de Posto, primeiro complete a mão com cartas do descarte até o limite do novo Posto; o resto vira as Brumas novas.
-2. **Mão volta no fim da rodada:** no fim de cada rodada, pegue do descarte até ficar com 4 cartas na mão (SDR), 5 (Closer) ou 6 (Hunter).
+1. **Subir na Vigília não seca a mão:** quando as Brumas acabam e você sobe um degrau, primeiro complete a mão com cartas do descarte até o limite do novo degrau; o resto vira as Brumas novas.
+2. **Mão volta no fim da rodada:** no fim de cada rodada, pegue do descarte até ficar com 4 cartas na mão (Sentinela), 5 (Guardião) ou 6 (Vigia-Mor).
 3. **Rei-Cinza é a última onda:** quando ele entra, o Explorar para. A Guarda continua igual (não se ataca o Rei enquanto houver Vulto na estrada ou Acampado).
 4. **Falhar na Espada custa pouco:** 1 de dano, ou 2 se o Vulto tiver Ataque 4 ou mais, ou contra o Rei-Cinza.
 
@@ -96,8 +96,8 @@ Comando: `SOLTA=1 SPREMIO=2 SESP=2` somado ao comando do pacote (`BOT=barato ESP
 
 Pedido do autor: o jogo tem de poder ser vencido só com estratégia, para quem prefere Euro. Os dados ficam para quem quer emoção e aceita a consequência. Antes de cada tentativa (Espada ou Palavra), cada jogador escolhe:
 
-- **Firme (sem dados).** Conte como acertos **metade dos dados** que você rolaria, arredondando para baixo: SDR (2 dados) = 1; Closer (3) = 1; Hunter (4) = 2. Cartas e melhorias que dão "+1 dado" entram nessa conta. Sem sorte: você sabe o resultado antes de jogar.
-- **Ousado (com dados).** Role os d20 do Posto e leia a tabela, como sempre. Cada **20 natural é uma Façanha**: +1 de Prestígio (no solo, +1 de Esperança). Depois da rolagem, se ainda faltar, você pode **Insistir**: role de novo todos os dados que erraram. Se nenhum deles acertar, você sofre um **Revés**: −1 de Prestígio (no solo, −1 de Vida).
+- **Firme (sem dados).** Conte como acertos **metade dos dados** que você rolaria, arredondando para baixo: Sentinela (2 dados) = 1; Guardião (3) = 1; Vigia-Mor (4) = 2. Cartas e melhorias que dão "+1 dado" entram nessa conta. Sem sorte: você sabe o resultado antes de jogar.
+- **Ousado (com dados).** Role os d20 da sua Vigília e leia a tabela, como sempre. Cada **20 natural é uma Façanha**: +1 de Prestígio (no solo, +1 de Esperança). Depois da rolagem, se ainda faltar, você pode **Insistir**: role de novo todos os dados que erraram. Se nenhum deles acertar, você sofre um **Revés**: −1 de Prestígio (no solo, −1 de Vida).
 
 O resultado médio é parecido nos dois modos: o Ousado oscila mais, tem a Façanha e o Revés, e a decisão de insistir é dele. Nos robôs, insistir com 1 só dado errado dá Revés demais (65%). Insistir com 2 ou mais dados errados é a jogada boa.
 
@@ -133,7 +133,7 @@ Pedido do autor: dados contra dados. O inimigo também rola, e quem tirar o maio
 
 O Duelo é um terceiro jeito de atacar, ao lado do Firme e do Ousado. Antes da tentativa, o jogador anuncia o Duelo:
 
-1. **Seus dados:** os d20 do Posto (SDR 2, Closer 3, Hunter 4), mais as cartas e melhorias que dão "+1 dado" (e o Auxílio de outro jogador que dá "+2 dados"), mais **1 dado comprado por 1 Crédito** (uma vez por Duelo). Máximo de 6 dados.
+1. **Seus dados:** os d20 da sua Vigília (Sentinela 2, Guardião 3, Vigia-Mor 4), mais as cartas e melhorias que dão "+1 dado" (e o Auxílio de outro jogador que dá "+2 dados"), mais **1 dado comprado por 1 Crédito** (uma vez por Duelo). Máximo de 6 dados.
 2. **Mira:** cada carta de Reforço jogada nesta tentativa dá 1 de Mira. Antes de comparar, role de novo, uma vez, cada dado seu que mostrar 5 × Mira ou menos (Mira 1: de 1 a 5; Mira 2: de 1 a 10).
 3. **O Vulto rola:** tantos d20 quanto o nível dele (1 a 3). O Rei-Cinza rola 3.
 4. **Compare o maior dado de cada lado.** Empate: compare o próximo. Se esgotar, vence quem tem mais dados; se ainda empatar, ninguém vence.
@@ -158,6 +158,8 @@ Leitura:
 - O Vulto rola pelo nível: o Vulto forte é mais perigoso no Duelo. Testei o Vulto rolar pelo Ataque (que cresce quando ele avança), mas só com a vitória valendo 2 acertos, e a cidade ficou fácil demais (56 a 67%). Com a vitória valendo 1, essa versão ainda não foi testada.
 
 ## Análise do Posto (SDR, Closer, Hunter), 03/12/2026
+
+**Decisão do autor (03/12/2026): o Posto passa a se chamar Vigília, com os degraus Sentinela, Guardião e Vigia-Mor.** As regras ainda são as de antes; a mudança de mecânica (recomendação abaixo) espera aprovação.
 
 Pedido do autor: os nomes não combinam com o jogo; ver se o Posto é útil. Hoje o Posto sobe quando as Brumas acabam e dá +1 dado, +1 carta no limite da mão, acesso aos Ofícios do nível e +2 de Vida ao Rei-Cinza.
 

@@ -13,7 +13,7 @@ NOMES = ['espada', 'confianca', 'valor', 'urgencia', 'estrela_da_manha',
          'dado', 'facanha', 'reves', 'mira', 'defesa',
          'alcance', 'olhar', 'reforco', 'carta', 'acao',
          'credito', 'prestigio', 'esperanca', 'vida', 'ataque',
-         'fortificacao', 'muralha', 'integridade']
+         'fortificacao', 'muralha', 'integridade', 'vigilia']
 
 def verde(a):
     r, g, b = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)

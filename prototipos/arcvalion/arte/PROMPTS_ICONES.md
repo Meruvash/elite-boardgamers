@@ -17,12 +17,12 @@ Gere em quadrado 1:1, na maior resolução que o gerador der. O Claude recorta c
 ```text
 Color palette: each icon keeps its own small palette as listed below, all sharing the same thick black outline; the background is flat pure green #00FF00 everywhere.
 
-A sprite sheet of 23 tabletop card game icons arranged in a perfectly regular grid of 5 columns and 5 rows, each icon centered in its own equal square cell with wide empty green gutters between cells, no grid lines drawn, no frames, no labels. Read left to right, top to bottom:
+A sprite sheet of 24 tabletop card game icons arranged in a perfectly regular grid of 5 columns and 5 rows, each icon centered in its own equal square cell with wide empty green gutters between cells, no grid lines drawn, no frames, no labels. Read left to right, top to bottom:
 Row 1: (1) a short broad sword pointing up, steel grey with dark leather grip; (2) two hands clasping in a handshake, teal blue #2f7f99 and bone white; (3) a small balance scale with one coin on the lower pan, ochre gold #a07a1c; (4) an hourglass with almost all sand at the bottom, deep violet #5e4890 and bone white sand; (5) a small dawn star with four long and four short rays rising over a thin flat horizon line, pale yellow and bone white.
 Row 2: (6) a twenty-sided die at a three-quarter angle with no numbers, bone white with one teal face; (7) a numberless twenty-sided die with a burst of short straight golden rays behind it; (8) a numberless twenty-sided die split in two by a jagged crack, ash grey and rust brown; (9) an aiming ring, one thick circle with four short notches and a dot in the center, muted teal; (10) a round wooden shield with an iron rim and plain iron boss, oak brown and iron grey.
 Row 3: (11) one worn boot print followed by two smaller fading footprints toward the upper right, road ochre and sage green; (12) a single open almond-shaped eye lifting the corner of a face-down card, bone white and slate blue; (13) two stacked offset plain cards with a bold upward chevron on the top one, sage green; (14) one plain card held upright between two simplified fingers, muted plum back; (15) a clenched fist raised upward in geometric planes, bright copper.
 Row 4: (16) a single thick old coin with a plain rim and a small square hole in the center, warm bronze; (17) a laurel wreath closed by a small knot at the bottom, deep gold and ivory; (18) a small hand-held lantern with one steady flame, soft amber; (19) a simple stylized heart of two rounded lobes, dark crimson #6e1b1b with one white highlight; (20) three parallel claw slashes from upper right to lower left with ember-colored edges, soot black #3a3027.
-Row 5: (21) a jagged spiked ring of dark stone armor plates, ash grey with a thin ember line; (22) a short section of city wall with three square battlements, pale limestone and slate grey; (23) a tiny cluster of three houses with pitched roofs, terracotta and limestone; (24) empty green cell; (25) empty green cell.
+Row 5: (21) a jagged spiked ring of dark stone armor plates, ash grey with a thin ember line; (22) a short section of city wall with three square battlements, pale limestone and slate grey; (23) a tiny cluster of three houses with pitched roofs, terracotta and limestone; (24) a tall narrow stone watchtower with a small fire burning at its top, slate grey and ember orange; (25) empty green cell.
 
 Every icon the same size, the same thick black outline and the same line weight, so the set looks coherent. Hand-cut woodcut and ink emblem style, two or three flat matte colors plus black, a little paper grain inside the shapes only, strong simple silhouettes that read at 6 millimeters, no thin lines, no gradients, no glow, no 3D, no shadows on the background, no photorealism. No text, no letters, no numbers anywhere, no watermark, no signature, no real religious symbols, no crosses, no pentagrams, no hexagrams, no logos.
 ```
@@ -164,4 +164,9 @@ Color palette: warm terracotta roofs and limestone walls with black; no red. A t
 
 ---
 
-Falta decidir antes de gerar: o símbolo do Posto ou da Lanterna, que depende de qual nome você escolher.
+### 24. Vigília (o degrau do mercador: Sentinela, Guardião, Vigia-Mor)
+```text
+Color palette: slate grey stone and ember orange fire with black; no red. A tall narrow stone watchtower seen from the front, with a small steady fire burning in a brazier at its top. [bloco de estilo]
+```
+
+O degrau (Sentinela, Guardião ou Vigia-Mor) aparece com o número de 1 a 3 ao lado da torre, posto pelo código.

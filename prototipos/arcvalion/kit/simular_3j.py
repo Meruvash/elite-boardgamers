@@ -24,7 +24,7 @@ DCUSTO = E('DCUSTO', 0)   # ações a mais para atacar Vulto no Distrito de outr
 ROTA = E('ROTA', 0)   # 1 = o primeiro jogador muda a cada rodada
 MORIGEM = E('MORIGEM', 0)   # 0 = o Vulto mandado sai da mão (ameaça nova); 1 = desvia um Vulto do Campo do próprio Distrito
 ESTILO = os.environ.get('ESTILO', 'D,D,D').split(',')   # por jogador: D = dados como hoje; F = Firme (sem dados); O = Ousado (dados com Façanha e Revés)
-FTAB = [int(x) for x in os.environ.get('FTAB', '1,1,2').split(',')]   # Firme: pontos garantidos por Posto (SDR, Closer, Hunter)
+FTAB = [int(x) for x in os.environ.get('FTAB', '1,1,2').split(',')]   # Firme: pontos garantidos por degrau da Vigília (Sentinela, Guardião, Vigia-Mor)
 OREVMODO = os.environ.get('OREVMODO', 'um')   # Revés: 'um' = cada 1 natural custa Vida; 'zero' = nenhum acerto custa Vida
 INSIST = E('INSIST', 0)   # Ousado: pode rolar de novo os dados que erraram; se nenhum acertar, Revés
 ORPRES = E('ORPRES', 0)   # Revés também custa este Prestígio
@@ -69,7 +69,7 @@ def jogo():
     J = []
     for i in range(N):
         ini = [carta(f, v) for f, v in K.INICIAIS]; R.shuffle(ini)
-        ofi = {1: [carta(f, v) for f, v in K.CLOSER], 2: [carta(f, v) for f, v in K.HUNTER]}
+        ofi = {1: [carta(f, v) for f, v in K.GUARDIAO], 2: [carta(f, v) for f, v in K.VIGIAMOR]}
         for l in ofi.values(): R.shuffle(l)
         J.append(dict(mao=ini[:3], brumas=ini[3:], desc=[], posto=PINI, cr=0, vida=10, pres=0, vit=0, ofi=ofi, esp=0))
     integ = [INTEG] * N; mur = [0] * N                     # Muralhas (2 Crédito cada, até 2 por Distrito; cada uma tira 2 de dano)

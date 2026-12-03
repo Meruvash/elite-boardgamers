@@ -76,8 +76,8 @@ def bloco(t, txt):
 
 
 mer = ([(f, 'Inicial · Arauto', v) for f, v in K.INICIAIS]
-       + [(f, 'Ofício de Closer · 3 Crédito', v) for f, v in K.CLOSER]
-       + [(f, 'Ofício de Hunter · 4 Crédito', v) for f, v in K.HUNTER])
+       + [(f, 'Ofício de Guardião · 3 Crédito', v) for f, v in K.GUARDIAO]
+       + [(f, 'Ofício de Vigia-Mor · 4 Crédito', v) for f, v in K.VIGIAMOR])
 bloco('Cartas do mercador (20)', 'Frente e verso. Imprima frente e verso pela borda longa, ou imprima as duas folhas e cole. '
       'A folha de verso já vem espelhada.')
 P.append(folhas([frente(f, t) for f, t, _ in mer], [vulto(v) for _, _, v in mer]))

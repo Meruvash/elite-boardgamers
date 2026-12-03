@@ -41,13 +41,13 @@ INICIAIS=[
  (dict(nome='Vício: Medo de Insistir',custo=1,vel='L',elem='U',alc='—',ef='<i>Na mão:</i> ao rolar para Urgência, role 1 dado a menos. <i>Jogada:</i> descarte-a e conte 1 Ampulheta.',ap=None,ar=(0,'−1 dado (o medo contagia)')),
   criatura('Sombra do Medo','1f')),
 ]
-CLOSER=[
+GUARDIAO=[
  (dict(nome='Lâmina de Aluguel',custo=1,vel='R',elem='EE',alc='Aqui',ef='<b>Espada +3</b> contra 1 Vulto.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada')),
   criatura('Serpente do Poço','2f','Quem falhar contra ela descarta 1 carta da mão (ela sussurra).',forte=True)),
  (dict(nome='Grito de Guerra',custo=2,vel='L',elem='EE',alc='Vizinho',ef='<b>Espada +4</b> contra 1 Vulto. Se vencer, cada outro Vulto no mesmo Distrito perde 1 Fortificação.',ap=(2,'+2 Espada'),ar=(1,'O Vulto ganha +2 Ataque')),
   criatura('Enxame de Gafanhotos','2F','<b>Devastar:</b> cada mercador perde 1 Crédito (come a colheita).',forte=True)),
  (dict(nome='Escudo da Muralha',custo=1,vel='R',elem='E',alc='Aqui',ef='O Distrito ganha <b>+3 Defesa</b> até o fim da rodada e você recupera 2 de Vida.',ap=(1,'+1 Espada e +2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque')),
-  criatura('Gigante de Cinza','2F','Um SDR que o vencer ganha +2 Prestígio (o menor derruba o maior).')),
+  criatura('Gigante de Cinza','2F','Uma Sentinela que o vencer ganha +2 Prestígio (o menor derruba o maior).')),
  (dict(nome='Conversa ao Pé do Fogo',custo=1,vel='R',elem='CC',alc='Aqui',ef='<b>Palavra: +2 Confiança e +1 Urgência</b> em 1 Vulto.',ap=(1,'+1 Confiança'),ar=(1,'−1 ícone')),
   pessoa('Coletor dos Lenmark','2f',dict(C=3,V=2,U=2),'Quanto você ganha nisso?','Preço','+2 Crédito','Usurário Cinzento')),
  (dict(nome='A Promessa Cumprida',custo=2,vel='L',elem='MU',alc='Vizinho',ef='<b>Palavra: +2 Urgência e +2 Valor</b> em 1 Vulto. A Urgência conta primeiro (portão).',ap=(2,'+2 Valor'),ar=(1,'Desvio: leva o Crédito')),
@@ -55,7 +55,7 @@ CLOSER=[
  (dict(nome='Mapa das Brumas',custo=1,vel='R',elem='CU',alc='Qualquer',ef='Olhe as 3 próximas cartas das suas Brumas e ponha 1 no fundo. Depois, <b>+1 Confiança e +1 Urgência</b> em 1 Vulto.',ap=(1,'+2 dados'),ar=(1,'−2 dados')),
   pessoa('Sargento Druvar Faminto','2F',dict(C=3,V=2,U=3),'A tropa não come promessa.','Prazo','+1 Defesa permanente num Distrito','Saqueador Druvar')),
 ]
-HUNTER=[
+VIGIAMOR=[
  (dict(nome='Golpe do Caçador',custo=1,vel='R',elem='EE',alc='Vizinho',ef='Remova 1 Fortificação do Vulto. Depois, <b>Espada +4</b> contra ele.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada')),
   criatura('Cavaleiro Sem Rosto','3f','<b>Devastar:</b> o Relógio avança 1.',forte=True)),
  (dict(nome='Carga ao Portão',custo=2,vel='L',elem='EEM',alc='Qualquer',ef='<b>Espada +5</b> contra 1 Vulto no Portão ou Acampado. Se vencer, o Distrito recupera 1 de Integridade.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada')),
@@ -122,7 +122,7 @@ ESPOLIOS=[
  ('Cinto de Couro Cru','cinto',2,'Quando esta carta for usada como Reforço, soma 1 a mais.','+1 Vida'),
  ('Cinto de Fivela de Bronze','cinto · raro',3,'+1 Crédito toda vez que você jogar esta carta.','+1 Vida'),
 ]
-REI=dict(nome='O Rei-Cinza',vida='12 por jogador, +2 por Cinza, +2 por Posto acima de SDR',atk='4, +1 por Cinza',
+REI=dict(nome='O Rei-Cinza',vida='12 por jogador, +2 por Cinza, +2 por degrau de Vigília acima de Sentinela',atk='4, +1 por Cinza',
  regras=['Entra quando o Relógio enche ou quando há 3 de Cinza sobre ele.',
   '<b>Guarda:</b> não pode ser atacado enquanto houver Vulto Acampado ou onda na estrada.',
   '<b>Ação:</b> depois de cada Invasão, devasta o Distrito com mais Integridade (Ataque menos Defesa).',

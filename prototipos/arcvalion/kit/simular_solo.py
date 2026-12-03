@@ -16,7 +16,7 @@ FR={'Golpe de Guarda':('E',2,1,1),'Investida':('E',4,2,2),'Carroças em Barricad
 def carta(fr,vu):return dict(fr=fr['nome'],v=vu)
 def jogo():
   ini=[carta(f,v) for f,v in K.INICIAIS];R.shuffle(ini)
-  ofi={1:[carta(f,v) for f,v in K.CLOSER],2:[carta(f,v) for f,v in K.HUNTER]}
+  ofi={1:[carta(f,v) for f,v in K.GUARDIAO],2:[carta(f,v) for f,v in K.VIGIAMOR]}
   for l in ofi.values():R.shuffle(l)
   recr=[0]
   mao=ini[:MAO0];brumas=ini[MAO0:];desc=[];posto=PINI;cr=0;vida=10;esp=0;integ=[INTEGS]*4;cinza=0;rel=0
@@ -197,7 +197,7 @@ if v:print("Rodadas até vencer (mediana e faixa):",st.median(x['r'] for x in v)
 from collections import Counter
 print("faixa12 Partidas vencidas entre 12 e 15 rodadas:",f"{sum(1 for x in v if 12<=x['r']<=15)/max(1,len(v)):.0%}")
 print("Derrotas:",Counter(x['motivo'] for x in res if not x['v']))
-print("Posto ao fim:",Counter(['SDR','Closer','Hunter'][x['posto']] for x in res))
+print("Vigília ao fim:",Counter(['Sentinela','Guardião','Vigia-Mor'][x['posto']] for x in res))
 
 print('Rodada média da derrota:',st.mean(x['r'] for x in res if not x['v']))
 print('Vultos vencidos por partida (média):',st.mean(x.get('vit',0) for x in res))
