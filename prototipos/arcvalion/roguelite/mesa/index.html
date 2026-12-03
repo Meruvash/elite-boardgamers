@@ -18,7 +18,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .ic { width: 1.15em; height: 1.15em; vertical-align: -.22em; object-fit: contain; }
 .app { position: relative; height: 100dvh; max-width: 560px; margin: 0 auto; overflow: hidden; display: grid; grid-template-rows: auto auto auto 1fr auto; background: radial-gradient(120% 60% at 50% 0%, #2a1c26, var(--noite) 60%); }
-.app::before { content: ""; position: absolute; inset: 0; background: url(img/fundo.jpg) center top / cover; opacity: .16; pointer-events: none; }
+.app::before { content: ""; position: absolute; inset: 0; background: url(img/mesa/tabuleiro.webp) center top / cover; opacity: .5; pointer-events: none; }
 .app > * { position: relative; }
 /* placar */
 .placar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: max(8px, env(safe-area-inset-top)) 12px 4px; font: 800 16px var(--f-num); }
@@ -135,7 +135,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .titulo p { margin: 0; max-width: 34em; font: 500 15px/1.4 var(--f-txt); color: #d9cbb0; }
 .titulo .opc { width: min(100%, 380px); }
 /* Jornada */
-.jt { position: absolute; inset: 0; z-index: 65; overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) max(4vw, 14px) max(18px, env(safe-area-inset-bottom)); background: radial-gradient(100% 50% at 50% 0%, rgba(70,40,30,.55), rgba(18,13,22,.96) 70%), url(img/fundo.jpg) center top / cover; }
+.jt { position: absolute; inset: 0; z-index: 65; overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) max(4vw, 14px) max(18px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(18,13,22,.55), rgba(18,13,22,.88) 60%), url(img/mesa/mapa_jornada.webp) center top / cover; }
 .jt h1 { margin: 0; font: 900 28px/1.05 var(--f-tit); color: var(--ouro); letter-spacing: .02em; }
 .jt .sub { margin: 4px 0 12px; font: 500 15px/1.4 var(--f-txt); color: #d9cbb0; }
 .jt .rot { margin-top: 12px; }
@@ -150,8 +150,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .camada { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .camada.feita, .camada.depois { opacity: .5; }
 .no { display: grid; justify-items: center; gap: 4px; padding: 8px 4px 10px; border-radius: 14px; text-align: center; background: linear-gradient(#2c2030, #19121c); box-shadow: inset 0 0 0 1px rgba(224,178,90,.4); }
-.no .med { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #5a4020, #1e1408); box-shadow: inset 0 0 0 2px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
-.no .med img { width: 30px; height: 30px; object-fit: contain; }
+.no .med { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #5a4020, #1e1408); box-shadow: inset 0 0 0 2px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
+.no .med img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .no b { font: 800 15px/1.05 var(--f-num); color: #ffe6a6; } .no small { font: 500 11.5px/1.25 var(--f-ui); color: var(--creme2); }
 .camada.agora .no { box-shadow: inset 0 0 0 2px var(--ouro), 0 0 16px rgba(255,200,80,.22); }
 .no.esc { background: linear-gradient(#4a3a18, #241a08); }
@@ -189,6 +189,35 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mesa { padding-bottom: 34px; }
 .pilhas.mira { color: #ffe6a6; } .pilhas.mira button { color: var(--ouro); font-weight: 800; text-decoration: underline; }
 .mao .cm.mirando { transform: translateY(-16px); filter: drop-shadow(0 0 10px rgba(255,200,80,1)); z-index: 2; }
+/* turno direto */
+.app { grid-template-rows: auto auto 1fr auto; }
+.relogio button { color: var(--latao); font-weight: 700; }
+.col .vazio img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; } .col .vazio.inv { padding: 0; } .col .vazio img.vv { opacity: .28; }
+.col .vazio { padding: 0; overflow: hidden; }
+.cidade3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 4px; }
+.dt { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 3 / 2; box-shadow: inset 0 0 0 1px rgba(224,178,90,.45), 0 3px 8px rgba(0,0,0,.5); }
+.dt > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dt.aqui { box-shadow: inset 0 0 0 2px var(--ouro), 0 0 12px rgba(255,200,80,.45); }
+.dt.caido > img { filter: grayscale(1) brightness(.4); }
+.dbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 1px 4px; background: rgba(10,6,12,.82); font: 800 11px var(--f-num); }
+.dbar .integ i { width: 7px; height: 7px; margin-right: 1px; }
+.dtor { position: absolute; top: 2px; right: 2px; display: flex; gap: 1px; } .dtor img { width: 16px; height: 16px; }
+.dcai { position: absolute; inset: 0; display: grid; place-items: center; font: 900 13px var(--f-tit); color: #ff8a6a; text-shadow: 0 1px 3px #000; }
+.encerrar { position: absolute; right: 10px; top: -36px; z-index: 4; padding: 7px 12px; border-radius: 999px; font: 800 13px var(--f-ui); color: #ffe6a6; background: linear-gradient(#3a2e40, #1f1825); box-shadow: inset 0 0 0 1px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
+.encerrar.pisca { background: radial-gradient(120% 150% at 50% 125%, #ff9040 0%, #c0381e 45%, #5e110a); animation: pulsa2 1s ease-in-out infinite alternate; }
+@keyframes pulsa2 { to { box-shadow: inset 0 0 0 1px var(--latao), 0 0 16px rgba(255,140,60,.9); } }
+.toast { position: absolute; left: 12px; right: 12px; top: 34%; z-index: 50; padding: 10px 12px; border-radius: 14px; background: rgba(22,15,25,.95); box-shadow: inset 0 0 0 1px var(--latao), 0 10px 30px rgba(0,0,0,.6); animation: sobe .2s ease-out; }
+.toast .tt b { font: 900 22px var(--f-tit); color: var(--ouro); } .toast.v .tt b { color: #8fffd6; } .toast.f .tt b { color: #ffb08a; }
+.toast .tt span { font: 600 14px var(--f-ui); color: var(--creme2); }
+.toast .tp { font: 800 16px var(--f-num); margin: 2px 0; }
+.toast ul { margin: 4px 0 0; padding-left: 18px; font: 500 13.5px/1.35 var(--f-txt); color: #d9cbb0; }
+.invasao { position: absolute; inset: 0; z-index: 55; display: grid; align-content: center; padding: 20px max(5vw, 16px); background: rgba(8,4,10,.86); animation: fade .2s; }
+.invasao h2 { margin: 0 0 8px; font: 900 26px var(--f-tit); color: #ff8a6a; }
+.invasao ul { margin: 0; padding-left: 18px; font: 500 15px/1.4 var(--f-txt); color: #e8d6b0; max-height: 64vh; overflow: hidden; }
+.invasao li { animation: sobe .3s ease-out backwards; margin: 3px 0; }
+.invasao small { margin-top: 10px; color: var(--creme2); font: 600 12px var(--f-ui); }
+.vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
+.fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 <div class="app" id="app"></div>
@@ -250,61 +279,117 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // ---------- tela principal ----------
   function render() {
     if (!P) return J ? jornadaTela() : titulo();
-    const R = M.REGRAS, fase = P.fase, lim = M.limiteMao(P);
+    const R = M.REGRAS;
     const rel = Array.from({ length: R.relogio }, (_, i) => `<i class="${i < P.relogio ? 'on' : ''} ${i >= R.relogio - R.zonaVermelha ? 'verm' : ''}"></i>`).join('');
-    const chip = f => `<b class="${(fase === f || (f === 'tempo' && fase === 'reabastecer')) ? 'on' : ''}">${FASE_CURTO[f]}</b>`;
     // a estrada: os Vultos aparecem como cartas grandes (o verso impresso, com Vida e Ataque vivos)
     const ondas = ['campo', 'muralha', 'portao'].map((e, i) => { const o = P.estrada[e];
       return `<div class="col ${e}"><h4>${['Campo', 'Muralha', 'Portão'][i]}${i < 2 ? ' ›' : ''}</h4>
         ${o && o.vultos.length ? `<div class="pilha">${o.vultos.map(v => vultoCarta(v)).join('')}</div><small>${esc(o.carta.nome)} → ${esc(P.dist[o.dist].nome)}</small>`
-          : `<div class="vazio">${o ? esc(o.carta.nome) + ' (sem Vulto)' : 'vazio'}</div>`}</div>`; }).join('');
+          : o ? `<div class="vazio inv"><img src="img/mesa/${o.carta.id}.webp" alt="${esc(o.carta.nome)}"></div><small>sem Vulto → ${esc(P.dist[o.dist].nome)}</small>`
+          : `<div class="vazio"><img class="vv" src="img/mesa/verso_invasao.webp" alt=""></div>`}</div>`; }).join('');
     const acamp = P.dist.map((d, i) => d.acamp.length ? `<div class="acg"><h4>Acampados · ${esc(d.nome)}</h4><div class="acl">${d.acamp.map(v => vultoCarta(v)).join('')}</div></div>` : '').join('');
-    const ordem = [0, 1, 3, 2];
-    const dists = ordem.map(i => { const d = P.dist[i], def = d.defesa + d.defTemp + d.defPerm + d.torres.filter(t => t === 'muralha').length * 2;
-      return `<button class="dc ${d.caido ? 'caido' : ''} ${P.merc === i ? 'aqui' : ''}" data-d="${i}"><b>${esc(d.nome)}${P.merc === i ? ' ●' : ''}</b>
-        <span class="integ">${Array.from({ length: d.integMax }, (_, k) => `<i class="${k < d.integ ? 'on' : ''}"></i>`).join('')}</span><span>${IC('defesa')}${def}${d.torres.length ? ` · ${d.torres.length}T` : ''}${d.acamp.length ? ` · ${d.acamp.length}V` : ''}</span></button>`; }).join('');
+    const TORRE_IMG = { balestra: 'torre_balestra', muralha: 'torre_muralha_reforcada', tenda: 'torre_tenda_de_parlamento' };
+    const dists = [0, 1, 2, 3].map(i => { const d = P.dist[i], def = d.defesa + d.defTemp + d.defPerm + d.torres.filter(t => t === 'muralha').length * 2;
+      return `<button class="dt ${d.caido ? 'caido' : ''} ${P.merc === i ? 'aqui' : ''}" data-d="${i}" aria-label="${esc(d.nome)}, Integridade ${d.integ}, Defesa ${def}">
+        <img src="img/mesa/distrito_${d.id}.webp" alt=""><span class="dbar"><span class="integ">${Array.from({ length: d.integMax }, (_, k) => `<i class="${k < d.integ ? 'on' : ''}"></i>`).join('')}</span><span>${IC('defesa')}${def}</span></span>
+        ${d.torres.length ? `<span class="dtor">${d.torres.map(t => `<img src="img/mesa/${TORRE_IMG[t]}.webp" alt="">`).join('')}</span>` : ''}${d.caido ? '<span class="dcai">Caiu</span>' : ''}</button>`; }).join('');
     const rei = P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${versoHTML(null, P.rei.vida - P.rei.prog.E, P.rei.atk, [['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
       <small>${M.guardaAberta(P) ? 'Guarda aberta: ataque o Rei!' : 'Guarda ativa: vença os Vultos primeiro.'}</small></div>` : '';
-    const btn = { crescimento: P.rodadaF.cresceu ? 'Ir às Rápidas' : 'Crescer', rapidas: 'Invasão ›', lentas: 'Mercado ›', mercado: 'Fim da rodada ›', reabastecer: 'Completar a mão' }[fase] || '›';
+    const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
       <div class="placar"><span>${IC('vida')}${P.vida}</span><span>${IC('credito')}${P.credito}</span><span>${IC('prestigio')}${P.prestigio}</span>
-        <span>${IC('esperanca')}${P.esperanca}/4</span><span title="Suspeita">${IC('olhar')}${P.suspeita}</span>${P.aliados ? `<span>Aliados ${P.aliados}</span>` : ''}
-        <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados · mão ${lim}</small></span></div>
-      <div class="relogio">Relógio ${rel} <span class="cinza">${J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Rodada ${P.rodada} · Cinza ${P.cinza}/${R.reservaCinza}</span></div>
-      <div class="fases"><div><div class="chips">${M.FASES.map(chip).join('')}</div>
-        <div class="acoes">${['rapidas', 'lentas'].includes(fase) ? (P.ritmo && R.ritmo.faseLivre ? 'Jogue qualquer carta' : fase === 'rapidas' ? 'Jogue as Rápidas' : 'Jogue as Lentas') : fase === 'crescimento' ? 'Escolha o crescimento' : ''}</div></div>
-        <button class="btn" id="avancar" ${P.fim ? 'disabled' : ''}>${btn}</button></div>
+        <span>${IC('esperanca')}${P.esperanca}/4</span>${P.suspeita ? `<span title="Suspeita">${IC('olhar')}${P.suspeita}</span>` : ''}
+        <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados</small></span></div>
+      <div class="relogio">Relógio ${rel} <span class="cinza">${J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada}${P.cinza ? ` · Cinza ${P.cinza}` : ''} · <button id="ver-log">Registro</button></span></div>
       <div class="mesa">
         ${rei}<div class="arena">${ondas}</div>${acamp}
-        <div><div class="rot"><span>Valderren</span><button id="ver-log" style="color:var(--latao)">Registro</button></div><div class="cidade2">${dists}</div></div>
+        <div class="cidade3">${dists}</div>
       </div>
-      <div class="base"><div class="orbe" title="Energia: ações que restam nesta rodada"><b>${P.acoes}</b><small>/${P.ritmo ? R.ritmo.acoes : R.acoes}</small></div>${P.ritmo && P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
-        ${U.mira ? `<div class="pilhas mira"><span>Escolha o alvo de <b>${esc(C[P.mao.find(c => c.uid === U.mira.uid).id].nome)}</b></span><span><button id="mira-ver">Ver carta</button> · <button id="mira-x">Cancelar</button></span></div>`
-          : `<div class="pilhas"><span>Brumas <b>${P.brumas.length}</b>${P.brumas[0] ? ` · topo: <b>${esc(C[P.brumas[0].id].vulto.nome)}</b>` : ''}</span><span>Descarte <b>${P.descarte.length}</b></span></div>`}
-        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : '') + (M.podeJogar(P, c) ? 'pode' : (['rapidas', 'lentas'].includes(fase) ? 'nao' : '')))).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
-      ${folhaHTML()}`;
+      <div class="base"><div class="orbe" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${R.ritmo.acoes}</small></div>${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
+        <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
+        ${U.mira ? `<div class="pilhas mira"><span>Toque no alvo de <b>${esc(C[P.mao.find(c => c.uid === U.mira.uid).id].nome)}</b></span><span><button id="mira-ver">Ver</button> · <button id="mira-x">Cancelar</button></span></div>`
+          : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>`}
+        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : '') + (jogavel(c) ? 'pode' : 'nao'))).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
+      ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
     ligar();
   }
 
+  // ---------- turno direto: tocar a carta joga; o turno acaba sozinho ----------
+  // jogável de verdade: dá para pagar e (se precisa de alvo) há alvo
+  function jogavel(inst) { if (!M.podeJogar(P, inst)) return false; const ef = M.EF[inst.id]; if (ef.efeito && ef.efeito !== 'trocaCaminho') return true; return M.alvosDe(P, inst).length > 0; }
+  function toastHTML() {
+    const t = U.toast; if (!t) return '';
+    if (t.tentativa) {
+      const r = t.tentativa, d = r.passos.find(p => p.t === 'dados'), pr = r.passos.find(p => p.t === 'progresso');
+      const dados = d ? d.rol.map((x, i) => `<span class="d20 ${(d.cam === 'E' && x.f === 'E') || (d.cam === 'P' && x.f !== 'E') ? 'ok' : ''} ${x.f === 'X' ? 'X' : ''}" style="animation-delay:${i * 90}ms">${x.n ?? '✓'}<small>${M.NOME_IC[x.f].split(' ')[0]}</small></span>`).join('') : '';
+      const extra = r.passos.filter(p => ['dano', 'combo', 'vence', 'falha', 'vicio', 'portao'].includes(p.t) || /Vida|Suspeita|vencido|Combo/.test(p.txt || '')).map(p => p.txt).filter(Boolean);
+      return `<div class="toast ${r.venceu ? 'v' : 'f'}" id="toast"><div class="tt"><b>${r.venceu ? 'Venceu!' : r.caminho === 'E' ? 'Golpe' : 'Conversa'}</b> <span>${r.caminho === 'E' ? 'Espada' : 'Palavra'} contra ${esc(r.rei ? 'o Rei-Cinza' : r.alvo.nome)}</span></div>
+        <div class="dados">${dados}</div>${pr ? `<div class="tp">${pr.cam === 'E' ? `Espada +${pr.ganho}: ${pr.total}/${pr.precisa}` : ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${pr.prog[k]}/${pr.precisa[k]}`).join(' ')}</div>` : ''}
+        ${extra.length ? `<ul>${[...new Set(extra)].slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+    }
+    return `<div class="toast" id="toast"><div class="tt"><b>${esc(t.titulo)}</b></div>${t.passos.length ? `<ul>${t.passos.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+  }
+  function invasaoHTML() {
+    const iv = U.invasao; if (!iv) return '';
+    return `<div class="invasao" id="invasao"><h2>${P.fim ? 'Fim' : 'A Invasão avança'}</h2><ul>${iv.passos.map((t, i) => `<li style="animation-delay:${Math.min(i, 10) * 140}ms">${esc(t)}</li>`).join('')}</ul><small>Toque para continuar</small></div>`;
+  }
+  let timerToast = null, timerFim = null;
+  function mostrarToast(t) {
+    U.toast = t; clearTimeout(timerToast);
+    timerToast = setTimeout(() => { U.toast = null; if (P && !U.folha && !U.invasao) render(); }, t.tentativa ? 2600 : 1900);
+  }
+  function depoisDaJogada() {
+    if (P.fim) { U.folha = 'fim'; return render(); }
+    if (P.recompensa) { U.folha = 'recompensa'; U.rec = null; return render(); }
+    render();
+    if (P.acoes <= 0 || !P.mao.some(jogavel)) { clearTimeout(timerFim); timerFim = setTimeout(() => { if (P && !P.fim && !U.folha) encerrarTurno(); }, 1500); }
+  }
+  function jogar(uid, alvo) {
+    const inst = P.mao.find(c => c.uid === uid); if (!inst) return;
+    const ef = M.EF[inst.id], nome = C[inst.id].nome; U.mira = null;
+    if (ef.cam && alvo != null) { const r = M.tentar(P, { uid, alvo, reforcos: [] }); if (!r) return render(); mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid; }
+    else { const r = M.efeito(P, { uid, alvo }); if (!r) return render(); mostrarToast({ titulo: nome, passos: r.passos.map(p => p.txt).filter(Boolean) }); }
+    depoisDaJogada();
+  }
+  function encerrarTurno() {
+    if (!P || P.fim) return;
+    clearTimeout(timerFim); U.mira = null; U.toast = null;
+    const pas = M.fimDoTurno(P);
+    U.invasao = { passos: pas.map(p => p.txt).filter(Boolean) };
+    render();
+    clearTimeout(timerToast); timerToast = setTimeout(fecharInvasao, Math.min(6000, 1600 + U.invasao.passos.length * 260));
+  }
+  function fecharInvasao() {
+    clearTimeout(timerToast); if (!U.invasao) return;
+    U.invasao = null; if (P.fim) U.folha = 'fim'; render();
+  }
+
   function ligar() {
-    $.querySelector('#avancar')?.addEventListener('click', avancar);
     $.querySelector('#ver-log')?.addEventListener('click', () => { U.folha = 'log'; render(); });
-    // toque na carta: se ela ataca, escolha o alvo tocando no monstro (estilo Slay the Spire); senão abre a carta
+    $.querySelector('#encerrar')?.addEventListener('click', encerrarTurno);
+    $.querySelector('#toast')?.addEventListener('click', () => { U.toast = null; render(); });
+    $.querySelector('#invasao')?.addEventListener('click', fecharInvasao);
+    // toque na carta: efeito joga na hora; ataque com 1 alvo vai sozinho; com vários, toque no monstro
     $.querySelectorAll('.mao .cm').forEach(b => b.onclick = () => {
       const uid = +b.dataset.uid, inst = P.mao.find(c => c.uid === uid), ef = M.EF[inst.id];
       if (U.mira && U.mira.uid === uid) { U.mira = null; return render(); }
-      const alvos = M.podeJogar(P, inst) && (ef.cam || ef.efeito === 'trocaCaminho') ? M.alvosDe(P, inst) : [];
-      if (alvos.length) { U.mira = { uid, alvos: new Set(alvos.map(a => a.esp === 'rei' ? 'rei' : a.v.uid)) }; return render(); }
-      U.mira = null; U.sel = uid; U.rasc = null; U.folha = 'carta'; render(); });
+      if (!M.podeJogar(P, inst)) { mostrarToast({ titulo: C[inst.id].custo > P.acoes ? 'Energia insuficiente' : 'Não dá para jogar agora', passos: [`${C[inst.id].nome} custa ${C[inst.id].custo}.`] }); return render(); }
+      if (ef.efeito && ef.efeito !== 'trocaCaminho') return jogar(uid);
+      const alvos = M.alvosDe(P, inst);
+      if (!alvos.length) { mostrarToast({ titulo: 'Sem alvo', passos: [P.rei && !M.guardaAberta(P) ? 'O Rei-Cinza está protegido pela Guarda.' : 'Nenhum Vulto pode ser alvo desta carta agora.'] }); return render(); }
+      const ids = alvos.map(a => a.esp === 'rei' ? 'rei' : a.v.uid);
+      if (ids.length === 1) return jogar(uid, ids[0]);
+      U.mira = { uid, alvos: new Set(ids) }; render(); });
     $.querySelectorAll('.mesa .vc').forEach(b => b.onclick = () => {
       const id = b.dataset.v === 'rei' ? 'rei' : +b.dataset.v;
-      if (U.mira && U.mira.alvos.has(id)) { U.sel = U.mira.uid; U.rasc = { alvo: id, refs: [] }; U.mira = null; U.folha = 'carta'; return render(); }
+      if (U.mira && U.mira.alvos.has(id)) return jogar(U.mira.uid, id);
       U.mira = null; if (id === 'rei') U.folha = 'rei'; else { U.verV = id; U.folha = 'vulto'; } render(); });
-    $.querySelectorAll('.mesa .dc').forEach(b => b.onclick = () => { const d = P.dist[+b.dataset.d];
+    $.querySelectorAll('.mesa .dt').forEach(b => b.onclick = () => { const d = P.dist[+b.dataset.d];
       U.res = { titulo: d.nome, passos: [d.caido ? 'Caído: perdeu o bônus e as torres.' : 'Bônus: ' + d.bonus, `Integridade ${d.integ}/${d.integMax}.`, d.torres.length ? 'Torres: ' + d.torres.map(t => M.REGRAS.torres[t].nome).join(', ') + '.' : 'Sem torres.', P.merc === +b.dataset.d ? 'O mercador está aqui.' : ''].filter(Boolean) }; U.folha = 'relatorio'; render(); });
     $.querySelector('#mira-x')?.addEventListener('click', () => { U.mira = null; render(); });
     $.querySelector('#mira-ver')?.addEventListener('click', () => { U.sel = U.mira.uid; U.rasc = null; U.mira = null; U.folha = 'carta'; render(); });
-    const veu = $.querySelector('.veu'); if (veu) { veu.onclick = e => { if (e.target === veu && !['crescimento', 'reabastecer', 'fim', 'recompensa'].includes(U.folha)) fechar(); }; ligarFolha(); }
+    if (U.flash != null) { const el = $.querySelector(`.mesa .vc[data-v="${U.flash}"]`); if (el) el.classList.add('golpe'); U.flash = null; }
+    const veu = $.querySelector('.veu'); if (veu) { veu.onclick = e => { if (e.target === veu && !['fim', 'recompensa'].includes(U.folha)) fechar(); }; ligarFolha(); }
   }
   function fechar() { U.folha = null; U.sel = null; U.rasc = null; U.res = null; render(); }
 
@@ -356,13 +441,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (f === 'carta') {
       qa('[data-alvo]').forEach(b => b.onclick = () => { U.rasc = { alvo: b.dataset.alvo === 'rei' ? 'rei' : +b.dataset.alvo, refs: [] }; render(); });
       qa('[data-ref]').forEach(b => b.onclick = () => { const u = +b.dataset.ref, a = U.rasc.refs, i = a.indexOf(u); if (i >= 0) a.splice(i, 1); else if (a.length < 2) a.push(u); render(); });
-      q('#rolar')?.addEventListener('click', () => { const r = M.tentar(P, { uid: U.sel, alvo: U.rasc.alvo, reforcos: U.rasc.refs }); if (!r) return; U.res = { tentativa: r }; U.folha = P.fim ? 'fim' : 'resultado'; U.sel = null; U.rasc = null; render(); });
+      q('#rolar')?.addEventListener('click', () => { const r = M.tentar(P, { uid: U.sel, alvo: U.rasc.alvo, reforcos: U.rasc.refs }); if (!r) return; U.folha = null; U.sel = null; U.rasc = null; mostrarToast({ tentativa: r }); depoisDaJogada(); });
       q('#usar')?.addEventListener('click', () => { const nome = C[P.mao.find(c => c.uid === U.sel).id].nome; const r = M.efeito(P, { uid: U.sel, alvo: U.rasc && U.rasc.alvo }); if (!r) return; U.res = { titulo: nome, passos: r.passos.map(p => p.txt) }; U.folha = P.fim ? 'fim' : 'relatorio'; U.sel = null; render(); });
     }
     if (f === 'resultado' || f === 'relatorio' || f === 'vulto' || f === 'rei') q('#ok')?.addEventListener('click', () => { if (P.recompensa && !P.fim) { U.folha = 'recompensa'; U.rec = null; U.res = null; return render(); } U.folha = P.fase === 'mercado' && f === 'relatorio' && U.res?.titulo !== 'Tempo' ? 'mercado' : null; U.res = null; if (P.fim) U.folha = 'fim'; if (P.fase === 'reabastecer' && !P.ritmo) { U.folha = 'reabastecer'; U.reab = []; } if (!P.fim && f === 'relatorio' && P.fase === 'crescimento' && !P.rodadaF.cresceu) U.folha = 'crescimento'; render(); });
     if (f === 'recompensa') {
       qa('[data-rec]').forEach(b => b.onclick = () => { U.rec = b.dataset.rec; render(); });
-      const sai = id => { M.escolherRecompensa(P, id); U.rec = null; U.folha = P.fase === 'mercado' ? 'mercado' : null; render(); };
+      const sai = id => { M.escolherRecompensa(P, id); U.rec = null; U.folha = null; depoisDaJogada(); };
       q('#rec-levar')?.addEventListener('click', () => sai(U.rec)); q('#rec-pular')?.addEventListener('click', () => sai(null));
     }
     if (f === 'mercado') {
@@ -485,7 +570,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
   function fimHTML() {
     const v = P.fim === 'vitoria';
-    return `<h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
+    return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
       <div class="mini-stats"><div>Rodadas: ${P.rodada}</div><div>Placar: ${M.placar(P)}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Tentativas: ${P.tentativas}</div>
       <div>Vigília: ${M.REGRAS.vigilia[P.vigilia]}</div><div>Suspeita: ${P.suspeita}</div></div>
       <p style="font-size:13px;color:var(--creme2)">Placar = Prestígio ${P.prestigio} + Crédito ÷ 2 (${Math.floor(P.credito / 2)}) − Suspeita acima de 2.</p>
@@ -513,7 +598,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); });
     $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); });
     $.querySelector('#jornada').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} J = JR.novaJornada(OPT.seed, OPT.estilo, OPT.ritmo); JU = { tela: 'trecho', sel: null, alvo: null }; render(); };
-    $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida(OPT); U.folha = 'crescimento'; render(); };
+    $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida({ ...OPT, ritmo: true }); M.comecarTurnoDireto(P); U.folha = null; render(); };
   }
   // ---------- Jornada ----------
   const PIC = { ferreiro: 'fortificacao', guilda: 'reforco', mercado: 'credito', taverna: 'esperanca', poco: 'reves' };
@@ -537,7 +622,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       const ult = J.historico[J.historico.length - 1];
       h = `<h1>A estrada até o Trecho ${J.trecho + 2}</h1><p class="sub">Você venceu “${esc(ult.nome)}” em ${ult.rodadas} rodadas. Escolha uma parada em cada trecho do caminho.</p>${trilhaHTML()}${jbarHTML()}
         <div class="mapa"><span class="marco">Trecho ${J.trecho + 1} vencido</span>
-        ${J.mapa.map((cam, k) => `<div class="camada ${k < J.passo ? 'feita' : k === J.passo ? 'agora' : 'depois'}">${cam.map((tp, i) => `<button class="no" data-par="${i}" ${k === J.passo ? '' : 'disabled'}><span class="med"><img src="img/ic_${PIC[tp]}.png" alt=""></span><b>${esc(JR.PARADAS[tp].nome)}</b><small>${esc(JR.PARADAS[tp].texto)}</small></button>`).join('')}</div>`).join('')}
+        ${J.mapa.map((cam, k) => `<div class="camada ${k < J.passo ? 'feita' : k === J.passo ? 'agora' : 'depois'}">${cam.map((tp, i) => `<button class="no" data-par="${i}" ${k === J.passo ? '' : 'disabled'}><span class="med"><img src="img/mesa/jornada_${tp === 'mercado' ? 'mercado_da_estrada' : tp === 'poco' ? 'poco_fundo' : tp}.webp" alt=""></span><b>${esc(JR.PARADAS[tp].nome)}</b><small>${esc(JR.PARADAS[tp].texto)}</small></button>`).join('')}</div>`).join('')}
         <span class="marco">Trecho ${J.trecho + 2}: ${esc(JR.TRECHOS[J.trecho + 1].nome)}</span></div>`;
     } else if (t === 'parada') h = paradaHTML();
     else if (t === 'final') {
@@ -580,7 +665,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function ligarJornada() {
     const q = s => $.querySelector(s), qa = s => $.querySelectorAll(s);
     qa('[data-moc]').forEach(b => b.onclick = () => { JR.alternarMochila(J, +b.dataset.moc); render(); });
-    q('#jcomecar')?.addEventListener('click', () => { P = JR.iniciarTrecho(J, { distrito: OPT.distrito }); JU.tela = null; U.folha = 'crescimento'; render(); });
+    q('#jcomecar')?.addEventListener('click', () => { P = JR.iniciarTrecho(J, { distrito: OPT.distrito }); M.comecarTurnoDireto(P); JU.tela = null; U.folha = null; render(); });
     qa('[data-par]').forEach(b => b.onclick = () => { JR.escolherParada(J, +b.dataset.par); JU = { tela: 'parada', sel: null, alvo: null }; render(); });
     qa('[data-jmel]').forEach(b => b.onclick = () => { JU.sel = b.dataset.jmel; render(); });
     qa('[data-jenc]').forEach(b => b.onclick = () => { if (JR.encaixar(J, JU.sel, +b.dataset.jenc)) JU.sel = null; render(); });

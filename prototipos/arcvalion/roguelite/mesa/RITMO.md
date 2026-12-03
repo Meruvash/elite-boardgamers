@@ -14,3 +14,13 @@ Sobre as regras do Teste 1, o digital muda o seguinte:
 8. **Estrada limpa:** quando não sobra nenhum Vulto na mesa (estrada e Acampados), você ganha uma recompensa: escolha 1 de 3 cartas novas para o baralho.
 
 **Na tela:** toque numa carta e os monstros que ela alcança brilham. Toque no monstro, escolha o Reforço se quiser e role.
+
+## Turno direto (03/12/2026)
+
+Veio da reclamação do editor sobre o fluxo, repassada pela sessão das cartas: "você clica, quer essa carta, acabou a vez, passa, próximo turno".
+
+- **Sem menu de Crescimento, sem fase Lenta e sem Mercado dentro da luta.** Melhorias, torres e Ofícios ficam nas paradas da Jornada.
+- **Tocar a carta joga.** Se ela tem efeito, ele acontece na hora. Se ela ataca e só há 1 alvo, vai sozinha; com vários alvos, toque no monstro.
+- **Sem janela de Reforço.** O Combo faz esse papel.
+- **O turno acaba sozinho** quando a energia acaba ou nenhuma carta da mão serve. O botão "Encerrar turno" para antes.
+- **A Invasão roda sozinha** entre os turnos, num painel que fecha sozinho (ou com um toque). A mão volta a 5.

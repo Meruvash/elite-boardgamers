@@ -1,0 +1,224 @@
+{
+ "invasao": {
+  "fumaca_no_celeiro": {
+   "nome": "Fumaça no Celeiro",
+   "distrito": "Celeiro"
+  },
+  "fome_no_celeiro": {
+   "nome": "Fome no Celeiro",
+   "distrito": "Celeiro"
+  },
+  "saque_no_mercado": {
+   "nome": "Saque no Mercado",
+   "distrito": "Mercado"
+  },
+  "boatos_no_mercado": {
+   "nome": "Boatos no Mercado",
+   "distrito": "Mercado"
+  },
+  "brasas_na_forja": {
+   "nome": "Brasas na Forja",
+   "distrito": "Forja"
+  },
+  "fornalha_apagada": {
+   "nome": "Fornalha Apagada",
+   "distrito": "Forja"
+  },
+  "escadas_na_muralha": {
+   "nome": "Escadas na Muralha",
+   "distrito": "Muralha"
+  },
+  "ariete_na_muralha": {
+   "nome": "Aríete na Muralha",
+   "distrito": "Muralha"
+  }
+ },
+ "esperanca": {
+  "degelo": {
+   "nome": "Degelo"
+  },
+  "agua_correndo": {
+   "nome": "Água Correndo"
+  },
+  "passaro_na_janela": {
+   "nome": "Pássaro na Janela"
+  },
+  "broto_na_neve": {
+   "nome": "Broto na Neve"
+  },
+  "pegadas_na_neve": {
+   "nome": "Pegadas na Neve"
+  },
+  "sino_ao_longe": {
+   "nome": "Sino ao Longe"
+  }
+ },
+ "verso": {
+  "verso_brumas": {
+   "nome": "BRUMAS"
+  },
+  "verso_invasao": {
+   "nome": "INVASÃO"
+  }
+ },
+ "distrito": {
+  "distrito_celeiro": {
+   "nome": "Celeiro",
+   "defesa": [
+    0.0365,
+    0.5469,
+    0.1732,
+    0.7812
+   ],
+   "proporcao": "1536×1024",
+   "integridade": [
+    0.0365,
+    0.2246,
+    0.1732,
+    0.5078
+   ],
+   "bastiao1": [
+    0.8268,
+    0.2246,
+    0.9635,
+    0.4883
+   ],
+   "bastiao2": [
+    0.8268,
+    0.5273,
+    0.9635,
+    0.7812
+   ]
+  },
+  "distrito_mercado": {
+   "nome": "Mercado",
+   "defesa": [
+    0.0365,
+    0.5469,
+    0.1732,
+    0.7812
+   ],
+   "proporcao": "1536×1024",
+   "integridade": [
+    0.0365,
+    0.2246,
+    0.1732,
+    0.5078
+   ],
+   "bastiao1": [
+    0.8268,
+    0.2246,
+    0.9635,
+    0.4883
+   ],
+   "bastiao2": [
+    0.8268,
+    0.5273,
+    0.9635,
+    0.7812
+   ]
+  },
+  "distrito_forja": {
+   "nome": "Forja",
+   "defesa": [
+    0.0365,
+    0.5469,
+    0.1732,
+    0.7812
+   ],
+   "proporcao": "1536×1024",
+   "integridade": [
+    0.0365,
+    0.2246,
+    0.1732,
+    0.5078
+   ],
+   "bastiao1": [
+    0.8268,
+    0.2246,
+    0.9635,
+    0.4883
+   ],
+   "bastiao2": [
+    0.8268,
+    0.5273,
+    0.9635,
+    0.7812
+   ]
+  },
+  "distrito_muralha": {
+   "nome": "Muralha",
+   "defesa": [
+    0.0365,
+    0.5469,
+    0.1732,
+    0.7812
+   ],
+   "proporcao": "1536×1024",
+   "integridade": [
+    0.0365,
+    0.2246,
+    0.1732,
+    0.5078
+   ],
+   "bastiao1": [
+    0.8268,
+    0.2246,
+    0.9635,
+    0.4883
+   ],
+   "bastiao2": [
+    0.8268,
+    0.5273,
+    0.9635,
+    0.7812
+   ]
+  }
+ },
+ "torre": {
+  "torre_balestra": {
+   "arquivo": "ficha/torre_balestra.webp (512) e mao/torre_balestra.webp (256)"
+  },
+  "torre_muralha_reforcada": {
+   "arquivo": "ficha/torre_muralha_reforcada.webp (512) e mao/torre_muralha_reforcada.webp (256)"
+  },
+  "torre_tenda_de_parlamento": {
+   "arquivo": "ficha/torre_tenda_de_parlamento.webp (512) e mao/torre_tenda_de_parlamento.webp (256)"
+  }
+ },
+ "jornada": {
+  "jornada_ferreiro": {
+   "arquivo": "ficha/jornada_ferreiro.webp (512) e mao/jornada_ferreiro.webp (256)"
+  },
+  "jornada_guilda": {
+   "arquivo": "ficha/jornada_guilda.webp (512) e mao/jornada_guilda.webp (256)"
+  },
+  "jornada_mercado_da_estrada": {
+   "arquivo": "ficha/jornada_mercado_da_estrada.webp (512) e mao/jornada_mercado_da_estrada.webp (256)"
+  },
+  "jornada_taverna": {
+   "arquivo": "ficha/jornada_taverna.webp (512) e mao/jornada_taverna.webp (256)"
+  },
+  "jornada_poco_fundo": {
+   "arquivo": "ficha/jornada_poco_fundo.webp (512) e mao/jornada_poco_fundo.webp (256)"
+  }
+ },
+ "tela": {
+  "tabuleiro": {
+   "arquivo": "tela/tabuleiro.webp (1170×2532) e jogo/tabuleiro.webp (585)",
+   "zonas": {
+    "nota": "A estrada fica no terço de cima (Campo, Muralha, Portão de cima para baixo), Valderren no quarto de baixo; o meio é escuro e livre para as peças."
+   }
+  },
+  "mapa_jornada": {
+   "arquivo": "tela/mapa_jornada.webp (1170×2532) e jogo/mapa_jornada.webp (585)"
+  },
+  "vitoria": {
+   "arquivo": "tela/vitoria.webp (1170×2532) e jogo/vitoria.webp (585)"
+  },
+  "derrota": {
+   "arquivo": "tela/derrota.webp (1170×2532) e jogo/derrota.webp (585)"
+  }
+ },
+ "nota": "Cartas 1360×2048 (alta, jogo 680, mao 340) com cantos transparentes. Distritos deitados, 1536×1024 (alta, jogo 768, mao 384), com as caixas livres em fração [x0,y0,x1,y1]: integridade, defesa (o número impresso é a Defesa do kit), bastiao1 e bastiao2. Torres e medalhões: redondos, fundo transparente, 512 e 256 px. Telas em pé 1170×2532, sem texto: o jogo escreve por cima."
+}

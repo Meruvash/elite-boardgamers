@@ -188,6 +188,24 @@
     return passos;
   }
 
+  // Turno direto (digital): o jogador só joga cartas; ao encerrar, Invasão, Tempo e a compra rodam sozinhos
+  // até o próximo turno. Sem Crescimento, sem fase Lenta e sem Mercado dentro da luta (o Mercado fica nas paradas da Jornada).
+  function fimDoTurno(P) {
+    const passos = [];
+    for (let guarda = 0; guarda < 12 && !P.fim; guarda++) {
+      if (P.fase === 'reabastecer') { const n0 = P.log.length; reabastecer(P, []); P.log.slice(n0).forEach(l => passos.push({ t: 'compra', txt: l.txt })); continue; }
+      if (P.fase === 'crescimento') {
+        const d = P.dist[P.merc];
+        if (d.id === 'celeiro' && !d.caido && P.vida < REGRAS.vida) { P.vida++; registrar(P, 'Celeiro: +1 Vida.'); }
+        P.rodadaF.cresceu = true; P.fase = 'rapidas'; break;
+      }
+      passos.push(...avancar(P));
+    }
+    return passos;
+  }
+  // começa a partida já no turno de jogar cartas
+  function comecarTurnoDireto(P) { if (P.fase === 'crescimento') { P.rodadaF.cresceu = true; P.fase = 'rapidas'; } }
+
   // ---------- alvos e alcance ----------
   function vultosNaMesa(P) {
     const out = [];
@@ -657,7 +675,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, tentar, efeito, escolherRecompensa, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, tentar, efeito, escolherRecompensa, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
