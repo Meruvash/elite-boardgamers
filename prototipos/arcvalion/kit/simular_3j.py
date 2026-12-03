@@ -38,6 +38,7 @@ UFAC1 = E('UFAC1', 0)   # Façanha só uma vez: vencer com um 20 natural
 UMUR = E('UMUR', 0)   # +1 dado no Duelo quando o Vulto está no seu Distrito e você tem Muralha erguida
 OFI = E('OFI', 1)   # 0 = ninguém recruta Ofício
 PINI, PS = E('PINI', 0), E('PS', 1)   # Posto inicial; PS=0: não sobe pelo fim das Brumas
+PROD = [int(x) for x in os.environ.get('PROD', '').split(',') if x]   # todos sobem de nível no começo destas rodadas
 PVIT = [int(x) for x in os.environ.get('PVIT', '').split(',') if x]   # sobe de Posto ao vencer este número de Vultos
 UGAN, UPRECO, UCOMPRA = E('UGAN', 0), E('UPRECO', 1), E('UCOMPRA', 9)   # UGAN>0: vencer o Duelo vale UGAN acertos fixos; preço do dado comprado; máximo de dados comprados
 OPRES, OREVES = E('OPRES', 1), E('OREVES', 1)   # Ousado: Prestígio por 20 natural; Vida perdida se nenhum dado acertar
@@ -158,6 +159,8 @@ def jogo():
 
     while rodada < 24:
         rodada += 1
+        if rodada in PROD:
+            for jj in J: jj['posto'] = min(2, jj['posto'] + 1)
         for p in ([(rodada + desl + k) % N for k in range(N)] if ROTA else [(desl + k) % N for k in range(N)]):
             j = J[p]; acoes = 3; d = p; j['cr'] += 2           # crescimento: +2 Crédito, como no solo
             for c in [c for c in j['mao'] if FR[c['fr']][0] == '$']: j['mao'].remove(c); j['desc'].append(c); j['cr'] += 2

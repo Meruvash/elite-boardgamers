@@ -178,6 +178,7 @@ Leitura:
 - Com 3 jogadores, o Posto é conteúdo morto, e os Ofícios nunca aparecem.
 - Recrutar Ofício como está **atrapalha**: cada Ofício põe nas Brumas um Vulto de nível 2 ou 3 e come o Crédito da Muralha. Quem nunca recruta vence mais. Fazer o Ofício entrar no descarte e tirar do baralho a carta mais fraca quase o neutraliza (75% contra 78%), mas ainda não compensa.
 - Subir de Posto por Vultos vencidos funciona com 3 jogadores, mas premia quem já lidera: a virada cai de 30% para 25%.
+- Todos subirem juntos em rodadas fixas (5ª e 9ª) funciona com 3 jogadores e não premia o líder, mas desequilibra os estilos: com 3 ou 4 dados, o Ousado ganha mais acertos e o Duelo continua valendo 1 (3 jogadores: Firme 33%, Ousado 43%, Duelo 25%). No solo, sem Ofícios, deu 67 a 76% (Firme) e precisaria de recalibração.
 - "Metade dos dados arredondada para baixo" (Firme) fica fraca com 3 dados (3 dados = 1 acerto): com Posto 1, o Ousado sobe para 50% e o Firme cai para 27%. Qualquer mudança no número de dados exige recalibrar os estilos.
 
 ## Em teste: atrapalhar o vizinho (3 ou mais jogadores)

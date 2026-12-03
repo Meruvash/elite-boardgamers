@@ -25,6 +25,7 @@ def jogo():
   def nv(c):v=c['v'];return dict(c=c,need=(v['vida'] if v['pal'] is None else sum(v['pal'].values())),path=('E' if v['pal'] is None else 'P'),atk=v['atk'],prog=0,dist=R.randrange(4))
   while rodadas<24:
     rodadas+=1;acoes=3
+    if rodadas in PROD:posto=min(2,posto+1)
     # crescimento
     lim=(4+posto*PM) if REFILP else REFIL
     if lim and len(mao)<lim and desc:
@@ -187,7 +188,7 @@ def jogo():
       rei=dict(need=12+2*cinza+2*posto,prog=0,atk=4+cinza,path='E')
   return dict(v=0,r=rodadas,motivo='não terminou em 24 rodadas',posto=posto)
 ESTILO=os.environ.get('ESTILO','D');VERM=int(os.environ.get('VERM','2'));INTEGS=int(os.environ.get('INTEG','3'));OREV=int(os.environ.get('OREV','1'));OESP=int(os.environ.get('OESP','1'));INSMIN=int(os.environ.get('INSMIN','2'))  # D dados de hoje; F Firme (metade dos dados, sem rolar); O Ousado (20 = Façanha: +Esperança; Insistir; Revés: -Vida)
-PD,PM,PO,PS=(int(os.environ.get(k,'1')) for k in ('PD','PM','PO','PS'));POTROCA=int(os.environ.get('POTROCA','0'));POMAX=int(os.environ.get('POMAX','99'));POMUR=int(os.environ.get('POMUR','0'));PODESC=int(os.environ.get('PODESC','0'));PINI=int(os.environ.get('PINI','0'));PVIT=[int(x) for x in os.environ.get('PVIT','').split(',') if x]  # Posto inicial; subir de Posto por Vultos vencidos (em vez de pelo fim das Brumas)  # Ofício substitui a carta mais fraca; máximo de Ofícios  # o Posto dá: dados, mão, Ofícios; PS=0: o Posto nunca sobe
+PD,PM,PO,PS=(int(os.environ.get(k,'1')) for k in ('PD','PM','PO','PS'));POTROCA=int(os.environ.get('POTROCA','0'));POMAX=int(os.environ.get('POMAX','99'));POMUR=int(os.environ.get('POMUR','0'));PODESC=int(os.environ.get('PODESC','0'));PINI=int(os.environ.get('PINI','0'));PROD=[int(x) for x in os.environ.get('PROD','').split(',') if x];PVIT=[int(x) for x in os.environ.get('PVIT','').split(',') if x]  # Posto inicial; subir de Posto por Vultos vencidos (em vez de pelo fim das Brumas)  # Ofício substitui a carta mais fraca; máximo de Ofícios  # o Posto dá: dados, mão, Ofícios; PS=0: o Posto nunca sobe
 TRACE=os.environ.get('TRACE')=='1';SOLT=[0];SOLTV=[0]
 if TRACE:print(jogo());print(jogo());sys.exit()
 res=[jogo() for _ in range(3000)]
