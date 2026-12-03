@@ -272,14 +272,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .rtit { font: 700 14px var(--f-ui); color: var(--creme2); letter-spacing: .04em; }
 .rdados { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; padding: 0 16px; }
 .d20g { position: relative; width: 84px; height: 84px; display: grid; place-items: center; animation: cai .55s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(var(--i) * 90ms); filter: drop-shadow(0 8px 10px rgba(0,0,0,.7)); }
-.d20g svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: gira .35s linear infinite; }
+.d20g svg, .d20g .dimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.d20g b { margin-top: -6%; }
 .d20g b { position: relative; font: 900 30px var(--f-tit); color: #fff; text-shadow: 0 2px 0 #000, 0 0 8px rgba(0,0,0,.8); }
 .d20g small { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 800 12px var(--f-ui); color: var(--creme2); }
-.d20g.parou svg { animation: pousa .3s ease-out; } .d20g.parou { filter: drop-shadow(0 4px 6px rgba(0,0,0,.7)) brightness(.75); }
+.d20g.parou svg, .d20g.parou .dimg { animation: pousa .3s ease-out; } .d20g.parou { filter: drop-shadow(0 4px 6px rgba(0,0,0,.7)) brightness(.75); }
 .d20g.conta { filter: drop-shadow(0 0 14px var(--cor)) drop-shadow(0 0 4px #fff) brightness(1.1); } .d20g.conta small { color: #fff; }
 .rres { min-height: 30px; margin-top: 14px; font: 900 26px var(--f-tit); color: var(--ouro); text-shadow: 0 2px 0 #000; }
 @keyframes cai { from { transform: translateY(-240px) rotate(-180deg) scale(.6); opacity: 0; } }
 @keyframes gira { to { transform: rotate(360deg); } }
+.d20g.conta .dimg { filter: drop-shadow(0 0 10px var(--cor)) brightness(1.15); } .d20g.parou:not(.conta) .dimg { filter: brightness(.6) saturate(.6); }
 @keyframes pousa { 0% { transform: scale(1.25) rotate(20deg); } 60% { transform: scale(.94) rotate(-4deg); } 100% { transform: none; } }
 .etp { color: #ffe6a6; font-weight: 800; }
 .cm .preco { position: absolute; right: 4px; bottom: 4px; padding: 0 6px; border-radius: 6px; font: 900 13px var(--f-num); color: #1a1000; background: var(--ouro); }
@@ -317,6 +319,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .cm.armada { animation: armada .7s ease-in-out infinite alternate; } @keyframes armada { to { filter: drop-shadow(0 0 12px rgba(255,200,80,1)); transform: translateY(-3px); } }
 .cm.sai { outline-color: #ff5a3a !important; filter: drop-shadow(0 0 10px rgba(255,80,40,.9)) grayscale(.3); }
 .troca-tit { margin: 8px 0 6px; padding: 8px 10px; border-radius: 10px; background: rgba(224,178,90,.12); box-shadow: inset 0 0 0 1px var(--latao); font: 600 14px/1.35 var(--f-ui); color: var(--creme); } .troca-tit b { color: var(--ouro); }
+.creditos { font: 500 12.5px/1.4 var(--f-ui); color: var(--creme2); margin: 4px 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 <div class="app" id="app"></div>
@@ -329,6 +332,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 <script>
 {
   const M = window.MESA, C = M.CARTA, $ = document.getElementById('app');
+  // as cartas que mudaram no digital mostram o texto novo em toda a tela (a imagem impressa ainda tem o antigo até ser renderizada de novo)
+  for (const id in (M.TEXTO_NOVO || {})) if (C[id]) C[id].ef = M.TEXTO_NOVO[id];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const semTag = s => String(s ?? '').replace(/<[^>]+>/g, '');
   const IC = n => `<img class="ic" src="img/ic_${n}.png" alt="">`;
@@ -390,7 +395,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // ---------- tela principal ----------
   function render() {
-    if (!P) return DR ? descidaTela() : J ? jornadaTela() : titulo();
+    if (!P) return DR ? (Som.laco('mapa'), descidaTela()) : J ? jornadaTela() : (Som.laco('titulo'), titulo());
+    Som.laco('luta');
     const R = M.REGRAS;
     const rel = Array.from({ length: R.relogio }, (_, i) => `<i class="${i < P.relogio ? 'on' : ''} ${i >= R.relogio - R.zonaVermelha ? 'verm' : ''}"></i>`).join('');
     // a estrada: os Vultos aparecem como cartas grandes (o verso impresso, com Vida e Ataque vivos)
@@ -483,7 +489,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     timerToast = setTimeout(() => { U.toast = null; if (P && !U.folha && !U.invasao) render(); }, t.tentativa ? 2600 : 1900);
   }
   function depoisDaJogada() {
-    if (P.fim) { U.folha = P.fim === 'vitoria' && P.baus.length ? 'bau' : 'fim'; return render(); }
+    if (P.fim) { Som.toca(P.fim === 'vitoria' ? 'vitoria' : 'derrota'); U.folha = P.fim === 'vitoria' && P.baus.length ? 'bau' : 'fim'; return render(); }
     if (P.recompensa) { U.folha = 'recompensa'; U.rec = null; return render(); }
     if (P.loja) { U.folha = 'loja'; return render(); }
     render();
@@ -510,15 +516,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // a rolagem aparece na mesa: os d20 caem girando, param no número e mostram a face; os que contam acendem
   const FACE_COR = { E: '#c8372a', C: '#2f7fd0', V: '#c99a2a', U: '#7a4ac0', X: '#f3e6c8' };
+  const FACE_IMG = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia', X: 'estrela' };
+  ['neutro', 'giro_1', 'giro_2', 'giro_3', 'giro_4', 'espada', 'confianca', 'valor', 'urgencia', 'estrela'].forEach(n => { const im = new Image(); im.src = `img/dados/d20_${n}.webp`; });
   function rolarDados(d, fim) {
     const conta = x => (d.cam === 'E' && x.f === 'E') || (d.cam === 'P' && x.f !== 'E');
     const ov = document.createElement('div'); ov.className = 'rolagem'; ov.setAttribute('role', 'status');
-    ov.innerHTML = `<div class="rtit">${d.cam === 'E' ? 'Espada: 1 a 7 acerta' : 'Palavra: 8 a 20 dá um ícone'}</div><div class="rdados">${d.rol.map((x, i) => `<div class="d20g" style="--i:${i};--cor:${FACE_COR[x.f]}">${SVG_D20}<b>?</b><small></small></div>`).join('')}</div><div class="rres"></div>`;
+    ov.innerHTML = `<div class="rtit">${d.cam === 'E' ? 'Espada: 1 a 7 acerta' : 'Palavra: 8 a 20 dá um ícone'}</div><div class="rdados">${d.rol.map((x, i) => `<div class="d20g" style="--i:${i};--cor:${FACE_COR[x.f]}"><img class="dimg" src="img/dados/d20_giro_1.webp" alt=""><b>?</b><small></small></div>`).join('')}</div><div class="rres"></div>`;
     $.appendChild(ov); Som.toca('dados');
     const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
-    const giro = setInterval(() => els.forEach(e => { if (!e.classList.contains('parou')) e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); }), 60);
+    let q = 0; const giro = setInterval(() => { q = q % 4 + 1; els.forEach(e => { if (!e.classList.contains('parou')) { e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); e.querySelector('.dimg').src = `img/dados/d20_giro_${q}.webp`; } }); }, 70);
     els.forEach((e, i) => setTimeout(() => {
-      const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) e.classList.add('conta');
+      const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) e.classList.add('conta'); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
       e.querySelector('b').textContent = x.n; e.querySelector('small').textContent = M.NOME_IC[x.f].split(' ')[0]; Som.toca('dado_cai');
       if (i === els.length - 1) { clearInterval(giro); const n = d.rol.filter(conta).length;
         ov.querySelector('.rres').textContent = d.cam === 'E' ? `${n} Espada${n === 1 ? '' : 's'}!` : `${n} ícone${n === 1 ? '' : 's'}!`; ov.classList.add('acabou'); }
@@ -533,7 +541,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid;
     const pr = r.passos.find(p => p.t === 'progresso');
     U.flutua = { alvo: r.rei ? 'rei' : r.alvo.uid, txt: r.venceu ? 'VENCEU' : pr ? (pr.cam === 'E' ? `−${pr.ganho}` : `+${['C', 'V', 'U'].reduce((a, k) => a + (pr.prog[k] - pr.antes[k]), 0)}`) : '', cls: r.venceu ? 'v' : pr && pr.cam === 'P' ? 'p' : 'e' };
-    Som.toca(r.venceu ? 'vence' : pr && pr.cam === 'P' ? 'palavra' : (pr && pr.ganho >= 5) ? 'forte' : (pr && pr.ganho > 0) ? 'acerto' : 'erro');
+    Som.toca(r.venceu ? (r.caminho === 'P' ? 'acordo' : 'venceE') : pr && pr.cam === 'P' ? 'palavra' : (pr && pr.ganho >= 5) ? 'forte' : (pr && pr.ganho > 0) ? 'acerto' : 'erro');
+    if (r.venceu && !r.rei) setTimeout(() => Som.toca('voltar'), 500);
+    if (r.venceu && r.rei) setTimeout(() => Som.toca('reiCai'), 300);
     if (r.venceu && r.rei) tremer(true);
   }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -553,39 +563,60 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   function tremer(forte) { if (SEM_MOV) return; $.classList.remove('treme'); void $.offsetWidth; $.classList.add(forte ? 'treme' : 'treme'); setTimeout(() => $.classList.remove('treme'), 450); }
   // sons curtos (ZzFX, MIT). Ligam no primeiro toque (o iPhone exige um gesto antes de tocar som).
+  // Sons do Arcvalion (37 mp3 CC0 do OpenGameArt, escolhidos pela sessão das cartas; créditos em sons/CREDITOS.md e em Opções).
+  // Web Audio: carrega na hora do primeiro toque (o iPhone só libera o som depois de um gesto); laços com source.loop.
+  // Se um arquivo não carregar, cai no pacote Kenney antigo e, por último, no ZzFX.
   const Som = (() => {
     let on = true; try { on = localStorage.getItem('arc_som') !== '0'; } catch (e) {}
-    const S = {
+    const ZZ = {
       sel: [.4, .05, 900, 0, .01, .03, 1, 1.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, .5, .01],
-      jogar: [.5, .05, 300, .02, .06, .12, 0, 1.2, 8, 0, 0, 0, 0, .3, 0, 0, 0, .6, .03],
-      acerto: [1, .05, 80, 0, .05, .25, 1, 2, -3, 0, 0, 0, 0, .8, 0, 0, 0, .6, .05, 0, 700],
       erro: [.7, .05, 120, .01, .04, .3, 3, 1.4, -2, 0, 0, 0, 0, .9, 0, .1, 0, .4, .05],
-      vence: [.8, .05, 520, .01, .12, .4, 0, 1.6, 0, 0, 220, .08, .1, 0, 0, 0, 0, .7, .05],
-      efeito: [.6, .05, 640, .02, .1, .25, 0, 1.4, 0, 0, 120, .05, 0, 0, 0, 0, 0, .6, .04],
-      sino: [.9, 0, 196, .01, .4, 1.2, 0, 1.2, 0, 0, 0, 0, .08, 0, 0, 0, .05, .7, .2],
       brasa: [.5, .3, 260, 0, .02, .08, 4, 1, 0, 0, 0, 0, 0, 1, 0, .3, 0, .3, .02],
       quebra: [.8, .1, 140, .01, .05, .4, 4, 2, -5, 0, 0, 0, 0, 1.5, 0, .4, 0, .4, .1],
-      boom: [1.4, .05, 46, .005, .14, 1.1, 0, 1.6, -1.5, 0, 0, 0, 0, .35, 0, 0, 0, .7, .3, 0, 320],
     };
-    // pacote Kenney (CC0) num sprite de áudio; o ZzFX fica para o sino, o braseiro e o estrondo
-    const SPRITE = { ataque: [0, 400], brilho: [550, 276], clique: [975, 97], comprar: [1222, 601], confirma: [1973, 539], credito: [2662, 846], dado_cai: [3658, 632], dado_rola: [4440, 1481], defesa: [6071, 938], erro: [7159, 500], facanha: [7809, 490], fichas: [8449, 259], golpe: [8858, 600], golpe_forte: [9607, 569], golpe_leve: [10326, 240], jogar: [10716, 777], palavra: [11644, 769], selecionar: [12562, 601] };
-    const MAPA = { sel: 'selecionar', jogar: 'jogar', acerto: 'golpe', forte: 'golpe_forte', erro: 'erro', palavra: 'palavra', vence: 'facanha', efeito: 'brilho', credito: 'credito', dados: 'dado_rola', dado_cai: 'dado_cai', encerrar: 'confirma', recompensa: 'comprar', clique: 'clique', defesa: 'defesa' };
-    let spr = null;
-    const destrava = () => {
+    // evento do jogo -> arquivo(s) em sons/ (lista = sorteia uma variação)
+    const ARQ = { sel: 'carta_selecionar', jogar: 'carta_jogar', voltar: 'carta_voltar', acerto: 'espada_leve', forte: 'espada_forte', venceE: 'espada_vence',
+      palavra: 'palavra_avanca', acordo: 'palavra_acordo', dados: ['dado_rolando_1', 'dado_rolando_2', 'dado_rolando_3'], dado_cai: ['dado_caindo_1', 'dado_caindo_2', 'dado_caindo_3'],
+      efeito: 'estrela_brilho', credito: 'moedas', encerrar: 'botao_clique', clique: 'botao_clique', recompensa: 'recompensa_carta', sino: 'invasao_sino', devastar: 'invasao_devastar',
+      boom: 'distrito_cai', fort: 'fortificacao', chega: 'vulto_chega', criatura: 'vulto_criatura', pessoa: 'vulto_pessoa', vultoMorre: 'vulto_derrota',
+      reiEntra: 'rei_entrada', reiGolpe: 'rei_golpe', reiCai: 'rei_queda', bau: 'bau_abrir', vitoria: 'tela_vitoria', derrota: 'tela_derrota', vence: 'espada_vence', defesa: 'fortificacao', quebra: null, brasa: null, erro: null };
+    const LACOS = { luta: 'musica_luta', mapa: 'laco_taverna', titulo: 'laco_vento' };
+    let ctx = null, mestre = null, buf = {}, laco = null, lacoQuer = null;
+    function carregar(nome) { if (buf[nome] !== undefined) return; buf[nome] = null;
+      fetch(`sons/${nome}.mp3`).then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a)).then(b => { buf[nome] = b; if (lacoQuer && LACOS[lacoQuer] === nome) tocarLaco(lacoQuer, true); }).catch(() => {}); }
+    function iniciar() {
+      if (ctx) { if (ctx.state !== 'running') ctx.resume(); return; }
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); mestre = ctx.createGain(); mestre.gain.value = on ? 1 : 0; mestre.connect(ctx.destination); } catch (e) { ctx = null; return; }
       try { if (typeof zzfxX !== 'undefined' && zzfxX.state !== 'running') zzfxX.resume(); } catch (e) {}
-      if (!spr && typeof Howl === 'function') { try { spr = new Howl({ src: ['sfx/sprite.mp3', 'sfx/sprite.ogg'], sprite: SPRITE, volume: .7 }); Howler.mute(!on); } catch (e) {} }
-    };
-    addEventListener('pointerdown', destrava, { passive: true });
-    return { get on() { return on; }, alterna() { on = !on; try { localStorage.setItem('arc_som', on ? '1' : '0'); } catch (e) {} try { Howler.mute(!on); } catch (e) {} },
-      toca(n) { if (!on) return; const k = MAPA[n]; if (k && spr) { try { spr.play(k); } catch (e) {} return; }
-        if (typeof zzfx !== 'function' || !S[n]) return; try { zzfx(...S[n]); } catch (e) {} } };
+      Object.values(ARQ).flat().filter(Boolean).forEach(carregar); Object.values(LACOS).forEach(carregar);
+      if (lacoQuer) tocarLaco(lacoQuer, true);
+    }
+    addEventListener('pointerdown', iniciar, { passive: true });
+    function tocarBuf(b, vol = .8) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(mestre); s.start(); return s; }
+    function tocarLaco(tipo, forca) {
+      lacoQuer = tipo; if (!ctx) return; const nome = LACOS[tipo]; if (!forca && laco && laco.nome === nome) return;
+      if (laco) { try { laco.g.gain.setTargetAtTime(0, ctx.currentTime, .4); laco.s.stop(ctx.currentTime + 1.5); } catch (e) {} laco = null; }
+      const b = buf[nome]; if (!b) return;
+      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; g.gain.value = 0; s.connect(g); g.connect(mestre); s.start();
+      g.gain.setTargetAtTime(tipo === 'luta' ? .28 : .22, ctx.currentTime, .8); laco = { nome, s, g };
+    }
+    return { get on() { return on; },
+      alterna() { on = !on; try { localStorage.setItem('arc_som', on ? '1' : '0'); } catch (e) {} if (mestre) mestre.gain.value = on ? 1 : 0; },
+      laco: tocarLaco,
+      toca(n) { if (!on) return; let a = ARQ[n]; if (Array.isArray(a)) a = a[Math.floor(Math.random() * a.length)];
+        if (a && ctx && buf[a]) { try { tocarBuf(buf[a]); } catch (e) {} return; }
+        if (typeof zzfx === 'function' && ZZ[n]) { try { zzfx(...ZZ[n]); } catch (e) {} } } };
   })();
   function encerrarTurno() {
     if (!P || P.fim) return;
     clearTimeout(timerFim); U.mira = null; U.toast = null;
     const pas = M.fimDoTurno(P);
     U.invasao = { passos: pas.map(p => p.txt).filter(Boolean) };
-    Som.toca('sino'); if (pas.some(p => p.t === 'cai') || P.fim) { setTimeout(() => { Som.toca('boom'); tremer(true); }, 500); }
+    Som.toca('sino');
+    if (pas.some(p => p.t === 'devastar')) setTimeout(() => Som.toca('devastar'), 350);
+    if (pas.some(p => p.t === 'explorar')) setTimeout(() => Som.toca('chega'), 800);
+    if (pas.some(p => p.t === 'rei')) setTimeout(() => Som.toca('reiEntra'), 1100);
+    if (pas.some(p => p.t === 'cai') || P.fim) { setTimeout(() => { Som.toca('boom'); tremer(true); }, 500); }
     render();
     clearTimeout(timerToast); timerToast = setTimeout(fecharInvasao, Math.min(6000, 1600 + U.invasao.passos.length * 260));
   }
@@ -927,6 +958,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <button class="op ${OPT.estilo === 'firme' ? 'on' : ''}" data-est="firme"><b>Firme</b><small>Metade dos dados vira acerto, sem rolar.</small></button></div>
         <div class="rot"><span>Distrito inicial</span></div>
         <div class="opc" style="grid-template-columns:repeat(4,1fr);margin:0">${M.REGRAS.distritosTeste.map((id, i) => `<button class="op ${OPT.distrito === i ? 'on' : ''}" data-di="${i}"><b style="font-size:14px">${esc(M.D.distritos.find(d => d.id === id).nome)}</b></button>`).join('')}</div>
+        <div class="rot"><span>Créditos dos sons</span></div><p class="creditos">Todos os sons vêm do OpenGameArt.org, sob licença CC0 1.0 (domínio público), escolhidos em 03/12/2026. Autores: Kenney, artisticdude, StarNinjas, rubberduck, PWL, Wuzzy e RPG. Lista completa em sons/CREDITOS.md.</p>
       </details></div>`;
     $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); $.querySelector('.opcoes').open = true; });
     $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); $.querySelector('.opcoes').open = true; });
@@ -1044,6 +1076,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     q('#d-seguir')?.addEventListener('click', () => { const antes = DR.prof; DS.seguir(DR); DU = { tela: DR.fim ? 'final' : DR.prof !== antes ? 'prof' : 'mapa' }; render(); });
     qa('[data-ev]').forEach(b => b.onclick = () => { DS.aplicarEvento(DR, +b.dataset.ev); render(); });
     q('#d-descansar')?.addEventListener('click', () => { DS.descansar(DR); n.pend = {}; Som.toca('efeito'); render(); });
+    q('#d-abrir')?.addEventListener('click', () => {});
     q('#d-forjar')?.addEventListener('click', () => { n.feito = true; n.pend = { mel: n.forja }; render(); });
     // pendências
     const p = n && (n.pend);
