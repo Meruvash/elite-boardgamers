@@ -8,9 +8,10 @@
   const D = M.D;
 
   const TRECHOS = [
-    { nome: 'O Cerco Começa', nivel: null, texto: 'As regras do Teste 1, como no kit.' },
-    { nome: 'As Ondas Engrossam', nivel: 'aprendiz', texto: 'Nível Aprendiz: a partir da 3ª rodada chegam 2 Vultos por Explorar.' },
-    { nome: 'O Rei Desperto', nivel: 'normal', texto: 'Nível Normal: a partir da 2ª rodada chegam 2 Vultos por Explorar.' },
+    // nivel: com as Regras do kit; nivelRitmo: com o Ritmo roguelite (o baralho cresce com as recompensas, então a dificuldade sobe mais)
+    { nome: 'O Cerco Começa', nivel: null, nivelRitmo: 'aprendiz', texto: 'As regras do Teste 1, como no kit.', textoRitmo: 'Nível Aprendiz: a partir da 3ª rodada chegam 2 Vultos por Explorar.' },
+    { nome: 'As Ondas Engrossam', nivel: 'aprendiz', nivelRitmo: 'normal', texto: 'Nível Aprendiz: a partir da 3ª rodada chegam 2 Vultos por Explorar.', textoRitmo: 'Nível Normal: a partir da 2ª rodada chegam 2 Vultos por Explorar.' },
+    { nome: 'O Rei Desperto', nivel: 'normal', nivelRitmo: 'pesadelo', texto: 'Nível Normal: a partir da 2ª rodada chegam 2 Vultos por Explorar.', textoRitmo: 'Nível Pesadelo: chegam 2 Vultos por Explorar desde a 1ª rodada.' },
   ];
   const PARADAS = {
     ferreiro: { nome: 'Ferreiro', texto: 'Escolha 1 de 3 melhorias e encaixe de graça numa carta.' },
@@ -36,7 +37,7 @@
   // Começa a partida do Trecho atual
   function iniciarTrecho(J, extra = {}) {
     const t = TRECHOS[J.trecho];
-    return M.novaPartida({ seed: (J.seed * 31 + J.trecho * 977) >>> 0, estilo: J.estilo, ritmo: J.ritmo, nivel: t.nivel, baralho: levar(J), credito: J.credito, ...extra });
+    return M.novaPartida({ seed: (J.seed * 31 + J.trecho * 977) >>> 0, estilo: J.estilo, ritmo: J.ritmo, nivel: J.ritmo ? t.nivelRitmo : t.nivel, baralho: levar(J), credito: J.credito, ...extra });
   }
   // as cartas que vão para o Trecho (com ref = índice na coleção)
   function levar(J) {

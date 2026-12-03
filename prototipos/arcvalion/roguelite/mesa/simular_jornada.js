@@ -8,7 +8,7 @@ function jornada(seed, estilo, ritmo) {
   const J = J_.novaJornada(seed, estilo, ritmo);
   while (!J.fim) {
     const t = J_.TRECHOS[J.trecho];
-    const res = partida((seed * 31 + J.trecho * 977) >>> 0, estilo, { nivel: t.nivel, ritmo: J.ritmo, baralho: J_.levar(J), credito: J.credito });
+    const res = partida((seed * 31 + J.trecho * 977) >>> 0, estilo, { nivel: J.ritmo ? t.nivelRitmo : t.nivel, ritmo: J.ritmo, baralho: J_.levar(J), credito: J.credito });
     if (!res.P.fim) { res.P.fim = 'derrota'; res.P.motivo = 'não terminou'; }
     J_.concluirTrecho(J, res.P);
     while (J.mapa) {

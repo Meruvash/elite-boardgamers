@@ -7,6 +7,7 @@ function valor(inst, cam) { const e = M.EF[inst.id]; if (!e || e.cam !== cam) re
 
 function jogarFase(P) {
   for (let guarda = 0; guarda < 12 && !P.fim; guarda++) {
+    if (P.recompensa) M.escolherRecompensa(P, P.recompensa[0]);
     const jog = P.mao.filter(c => M.podeJogar(P, c));
     if (!jog.length) return;
     // cartas de efeito simples
@@ -60,6 +61,7 @@ function partida(seed, estilo, extra = {}) {
   const P = M.novaPartida({ seed, estilo, distrito: 1, ...extra });
   let guarda = 0;
   while (!P.fim && P.rodada <= 30 && guarda++ < 400) {
+    if (P.recompensa) M.escolherRecompensa(P, P.recompensa[0]);
     if (P.fase === 'crescimento') {
       // há alvo fora do alcance de todas as cartas? use o Chamar das Brumas para andar 1 Distrito rumo a ele
       const mesa = M.vultosNaMesa(P), alcancaveis = P.mao.some(c => M.alvosDe(P, c).length);

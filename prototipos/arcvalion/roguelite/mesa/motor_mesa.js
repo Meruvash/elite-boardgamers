@@ -24,7 +24,7 @@
     limiteMao: [4, 5, 6],              // pacote das 4, regra 2
     // RITMO ROGUELITE (PROPOSTA do editor, 03/12/2026: "tem que ter carta disponível o tempo todo", combos estilo Slay the Spire).
     // Não está no SISTEMA_DO_JOGO.md. Com ritmo desligado, o jogo é o Teste 1 do kit sem mudança.
-    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false },
+    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true },
     recrutar: [null, 3, 4],            // Crédito por degrau (Sentinela não recruta: os Ofícios são do Guardião e do Vigia-Mor)
     torres: { balestra: { nome: 'Balestra', custo: 3 }, muralha: { nome: 'Muralha Reforçada', custo: 2 }, tenda: { nome: 'Tenda de Parlamento', custo: 3 } },
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
@@ -132,6 +132,15 @@
     };
     while (P.mercado.length < 6 && P.mercadoPilha.length) P.mercado.push(P.mercadoPilha.pop());
     registrar(P, `Partida nova (semente ${P.seed}). Mão inicial: ${P.mao.map(c => CARTA[c.id].nome).join(', ')}. Mercador no ${dist[P.merc].nome}.`);
+    // Ritmo roguelite: a estrada já começa com Vultos (uma onda na Muralha e uma no Campo), para haver luta desde a 1ª rodada.
+    if (P.ritmo && REGRAS.ritmo.ondasIniciais) {
+      for (const esp of ['muralha', 'campo'].slice(0, REGRAS.ritmo.ondasIniciais)) {
+        const ci = P.invasao.shift(); P.invasaoDesc.push(ci);
+        const c = tirarDasBrumas(P); const vs = c ? [vultoDaCarta(c)] : [];
+        P.estrada[esp] = { carta: ci, dist: P.dist.findIndex(d => d.nome === ci.distrito), vultos: vs };
+        registrar(P, `Ritmo: a estrada já começa com ${vs.map(v => v.nome).join(', ') || 'nada'} (${ci.nome}).`);
+      }
+    }
     novaRodada(P);
     return P;
   }
@@ -141,7 +150,7 @@
   // ---------- rodada ----------
   const FASES = ['crescimento', 'rapidas', 'invasao', 'lentas', 'mercado', 'tempo'];
   function novaRodada(P) {
-    P.rodada++; P.acoes = REGRAS.acoes; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set() };
+    P.rodada++; P.acoes = P.ritmo ? REGRAS.ritmo.acoes : REGRAS.acoes; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set() };
     P.dist.forEach(d => { d.defTemp = 0; });
     registrar(P, `Rodada ${P.rodada}. Relógio ${P.relogio}/${REGRAS.relogio}.`, 'rodada');
   }
@@ -196,7 +205,7 @@
   // Alvos válidos para uma carta (Vultos e, com a Guarda aberta, o Rei-Cinza)
   function alvosDe(P, inst) {
     const ef = EF[inst.id]; if (!ef || !ef.cam && ef.efeito !== 'trocaCaminho') return [];
-    const out = vultosNaMesa(P).filter(x => noAlcance(P, inst, x.dist) && !(ef.soPortao && !['portao', 'acamp'].includes(x.esp))
+    const out = vultosNaMesa(P).filter(x => (P.ritmo && REGRAS.ritmo.alcanceLivre || noAlcance(P, inst, x.dist)) && !(ef.soPortao && !['portao', 'acamp'].includes(x.esp))
       && (ef.efeito === 'trocaCaminho' ? x.v.caminho && temPalavra(x.v) : ef.cam === 'E' || temPalavra(x.v)));
     if (P.rei && guardaAberta(P) && ef.cam) out.push({ v: P.rei, esp: 'rei', dist: null });
     return out;
@@ -206,7 +215,7 @@
   function podeJogar(P, inst) {
     const c = CARTA[inst.id];
     if (P.fim || !['rapidas', 'lentas'].includes(P.fase)) return false;
-    if ((P.fase === 'rapidas') !== (c.vel === 'R')) return false;
+    if (!(P.ritmo && REGRAS.ritmo.faseLivre) && (P.fase === 'rapidas') !== (c.vel === 'R')) return false;
     return c.custo <= P.acoes;
   }
 
@@ -359,7 +368,22 @@
     if (ef.vitCred) { P.credito += ef.vitCred; txt.push(`+${ef.vitCred} Crédito (${CARTA[inst.id].nome}).`); }
     if (ef.vitInteg && al.dist != null) { const d = P.dist[al.dist]; if (!d.caido) { d.integ = Math.min(d.integMax, d.integ + 1); txt.push(`${d.nome} recupera 1 de Integridade.`); } }
     if (ef.vitTiraFort && al.dist != null) vultosNaMesa(P).filter(x => x.dist === al.dist && x.v.fort).forEach(x => { x.v.fort--; });
+    // Ritmo roguelite: vencer um Vulto oferece 1 de 3 Ofícios novos para o baralho (como a recompensa de carta do Slay the Spire).
+    if (P.ritmo && REGRAS.ritmo.recompensa) {
+      const pool = [...P.oficios[1], ...P.oficios[2]];
+      const of = embaralhar(pool.slice(), P.r).slice(0, REGRAS.ritmo.recompensa);
+      if (of.length) { P.recompensa = of; txt.push('Escolha uma carta nova para o baralho.'); }
+    }
     pas.push({ t: 'vence', txt: txt.join(' ') }); registrar(P, txt.join(' '), 'vence');
+  }
+  // a carta escolhida entra no descarte (volta à mão na próxima compra); null = pular
+  function escolherRecompensa(P, id) {
+    if (!P.recompensa) return false;
+    if (id && P.recompensa.includes(id)) {
+      for (const k of [1, 2]) { const i = P.oficios[k].indexOf(id); if (i >= 0) P.oficios[k].splice(i, 1); }
+      P.descarte.push(novaCarta(id)); registrar(P, `Recompensa: ${CARTA[id].nome} entra no baralho (descarte), com ${CARTA[id].vulto.nome} no verso.`, 'vence');
+    } else registrar(P, 'Recompensa: pulou a carta nova.', 'vence');
+    P.recompensa = null; return true;
   }
   // INTERPRETAÇÃO: cada ganho social impresso vira o efeito mais direto possível no solo.
   function aplicarSocial(P, v, txt, pas) {
@@ -632,7 +656,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, tentar, efeito, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, tentar, efeito, escolherRecompensa, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

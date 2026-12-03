@@ -88,4 +88,4 @@ A proposta, os números e uma correção no Sino ao Longe estão em `mesa/JORNAD
 
 ## Ritmo roguelite (variante do digital, ligada por padrão)
 
-Mão de 5 toda rodada e Combo. Proposta e números em `mesa/RITMO.md`. Para jogar o kit sem mudança, escolha "Regras do kit" na tela inicial.
+Monstros desde a 1ª rodada, mão de 5, energia, Combo, alcance livre e carta nova a cada vitória. Proposta e números em `mesa/RITMO.md`. Para jogar o kit sem mudança, escolha "Regras do kit" na tela inicial.
