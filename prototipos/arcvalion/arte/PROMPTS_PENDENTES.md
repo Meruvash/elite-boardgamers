@@ -1,6 +1,6 @@
 # Prompts pendentes de arte
 
-Gerados pelo Claude para o autor gerar a imagem e trazer de volta (regra em `PROMPT_PADRAO.md`, "Fluxo das ideias"). Cada bloco está pronto para colar. Proporção 3:2 (a mesma das artes de `/home/user/arcvalion/arte`). Quando a imagem chegar, ela entra na carta e o item sai desta lista.
+Gerados pelo Claude para o autor gerar a imagem e trazer de volta (regra em `PROMPT_PADRAO.md`, "Fluxo das ideias"). Cada bloco está pronto para colar. Proporção 3:2 (a mesma das artes que já estão nas cartas). Quando a imagem chegar, ela entra na carta e o item sai desta lista.
 
 ## 1. Lâmina de Aluguel
 
