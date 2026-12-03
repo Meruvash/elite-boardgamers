@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<!-- Peças da mesa digital (Invasão, Esperança, versos, Distritos). Moldura feita em código, no mesmo vocabulário das cartas: ferro escuro, filete de latão, quadro de pergaminho. -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:transparent}
+#c{position:relative;overflow:hidden;font-family:"Source Serif 4",serif;color:#1e1712}
+.carta{width:1360px;height:2048px;border-radius:72px;background:radial-gradient(120% 80% at 50% 30%,#2c3242,#141822 70%);box-shadow:inset 0 0 0 10px #0b0d12,inset 0 0 0 18px #c9a048,inset 0 0 0 24px #3c2c14,inset 0 0 60px 30px rgba(0,0,0,.6)}
+.grao{position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.janela{position:absolute;left:60px;right:60px;top:60px;height:1060px;border-radius:30px 30px 8px 8px;background-size:cover;background-position:center;box-shadow:0 0 0 6px #0b0d12,0 0 0 12px #c9a048,0 0 0 16px #3c2c14}
+.cheia .janela{height:auto;bottom:60px;border-radius:40px}
+.faixa{position:absolute;left:40px;right:40px;top:1060px;height:130px;display:flex;align-items:center;justify-content:center;border-radius:14px;
+ background:linear-gradient(#efe2c0,#d9c595);box-shadow:0 0 0 6px #0b0d12,0 0 0 11px #c9a048,0 8px 20px rgba(0,0,0,.6);font:700 82px/1 "Barlow Condensed";color:#2a1d10;white-space:nowrap;overflow:hidden;padding:0 40px}
+.tipo{position:absolute;left:80px;right:80px;top:1215px;height:60px;display:flex;justify-content:space-between;align-items:center;font:italic 700 34px "Barlow Semi Condensed";letter-spacing:.08em;text-transform:uppercase;color:#e6c97a}
+.tipo em{font-style:normal;color:#f4ead2}
+.tx{position:absolute;left:70px;right:70px;top:1290px;bottom:150px;border-radius:18px;background:linear-gradient(#f3e8cc,#e6d6ad);box-shadow:0 0 0 6px #0b0d12,0 0 0 11px #c9a048;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 70px;font:400 60px/1.25 "Source Serif 4";overflow:hidden}
+.tx b{font:800 .96em "Barlow Semi Condensed";color:#7a1a12}.tx .fl{margin-top:28px;font-style:italic;color:#5a4632;font-size:.75em}
+.ft{position:absolute;left:90px;right:90px;bottom:70px;height:50px;display:flex;justify-content:space-between;align-items:center;font:600 28px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:#a99a83}
+.selo{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;padding:18px 70px;border-radius:16px;background:rgba(10,12,18,.72);box-shadow:0 0 0 5px #c9a048;font:800 110px/1 "Barlow Condensed";letter-spacing:.14em;color:#f4e6c4;text-shadow:0 4px 0 #000}
+/* Distrito: peça deitada */
+.dist{width:1536px;height:1024px;border-radius:40px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 10px #0b0d12,inset 0 0 0 17px #c9a048,inset 0 0 0 22px #3c2c14,inset 0 0 120px 20px rgba(0,0,0,.55)}
+.dist .nome{position:absolute;left:50%;transform:translateX(-50%);top:36px;padding:14px 60px;border-radius:14px;background:linear-gradient(#efe2c0,#d9c595);box-shadow:0 0 0 5px #0b0d12,0 0 0 10px #c9a048,0 8px 20px rgba(0,0,0,.6);font:700 70px/1 "Barlow Condensed";color:#2a1d10}
+.dist .reg{position:absolute;left:290px;right:290px;bottom:40px;min-height:120px;padding:20px 36px;border-radius:14px;background:rgba(243,232,204,.94);box-shadow:0 0 0 5px #0b0d12,0 0 0 10px #c9a048;font:400 38px/1.22 "Source Serif 4";text-align:center;display:flex;align-items:center;justify-content:center}
+.slot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;border-radius:24px;background:rgba(10,12,18,.62);box-shadow:0 0 0 5px #c9a048,inset 0 0 20px rgba(0,0,0,.7);font:800 26px "Barlow Semi Condensed";letter-spacing:.14em;text-transform:uppercase;color:#e6c97a}
+.slot .n{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);font:800 96px/1 "Barlow Condensed";color:#fff4dc;text-shadow:0 3px 0 #000}
+</style></head><body><div id="c"></div>
+<script>
+window.montar=function(D){
+  const c=document.getElementById('c');let h='';
+  if(D.kind==='carta'){
+    c.className='carta';
+    h=`<div class="janela" style="background-image:url(${D.arte})"></div><div class="faixa">${D.nome}</div>
+      <div class="tipo"><span>${D.tipo}</span><span>${D.dir||''}</span></div><div class="tx"><div>${D.texto}</div></div>
+      <div class="ft"><span>Arcvalion · ${D.rodE}</span><span>${D.rodD}</span></div>`;
+  } else if(D.kind==='verso'){
+    c.className='carta cheia';
+    h=`<div class="janela" style="background-image:url(${D.arte})"></div><div class="selo">${D.nome}</div>`;
+  } else {
+    c.className='dist';c.style.backgroundImage=`url(${D.arte})`;
+    const S=D.S;const s=(k,l,n)=>{const[x0,y0,x1,y1]=S[k];return `<div class="slot" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px">${n!==undefined?'<span class="n">'+n+'</span>':''}${l}</div>`};
+    h=`<div class="nome">${D.nome}</div><div class="reg">${D.texto}</div>`+s('integridade','Integridade')+s('defesa','Defesa',D.defesa)+s('bastiao1','Bastião')+s('bastiao2','Bastião');
+  }
+  c.innerHTML=h+'<div class="grao"></div>';
+  return document.fonts.ready.then(()=>{document.querySelectorAll('.faixa,.tx,.reg,.nome').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);
+    while((e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)&&s>14){s-=2;e.style.fontSize=s+'px';}});
+    return new Promise(r=>{if(!D.arte)return r(true);const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=D.arte;});});
+};
+window.PRONTO=true;
+</script></body></html>
