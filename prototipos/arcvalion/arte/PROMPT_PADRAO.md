@@ -30,6 +30,11 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | A Palavra do Caçador | verde-sálvia, branco-osso e violeta |
 | Aperto de Mão no Portão | terracota e sombra azul-petróleo |
 
+## Imagens de referência (03/12/2026)
+
+- `referencias/referencia_traco_pb.jpg`: 6 artes aprovadas em preto e branco, sem brasões. Use como referência de estilo em toda ilustração: passa o traço, a granulação e o tipo de personagem sem puxar a cor.
+- `referencias/guia_moldura_frente.png` e `referencias/guia_moldura_vulto.png`: o desenho das molduras em blocos chapados, com a janela magenta da arte e os dois encaixes verdes na posição exata. Use como referência de estrutura (layout, composição ou "image to image") ao gerar as molduras novas.
+
 ## Como usar
 
 1. Escreva primeiro a cena: quem é, o que está fazendo, onde está, de que ângulo.
