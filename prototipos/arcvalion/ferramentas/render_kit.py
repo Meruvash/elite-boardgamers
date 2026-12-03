@@ -14,7 +14,7 @@ from render_roguelite import comp
 
 slug = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('-', ' ')) if c.isalnum() or c == ' ').replace(' ', '_').replace('__', '_')
 # moldura de cada frente (a mesma das cartas já impressas em arte/cartas/encaixe/)
-MOLD = {'golpe_de_guarda': 'espada', 'investida': 'espada', 'carrocas_em_barricada': 'espada', 'tregua_armada': 'espada',
+MOLD = {'golpe_de_guarda': 'espada', 'golpe_de_guarda_2': 'espada', 'investida': 'espada', 'carrocas_em_barricada': 'espada', 'tregua_armada': 'espada',
         'palavra_mansa': 'palavra', 'o_espelho_do_amanha': 'palavra', 'proposta_selada': 'palavra',
         'ouvir_nas_tavernas': 'mercador', 'bolsa_de_viagem': 'mercador', 'vicio_medo_de_insistir': 'mercador',
         'lamina_de_aluguel': 'espada', 'grito_de_guerra': 'espada', 'escudo_da_muralha': 'espada',
@@ -38,7 +38,7 @@ def arte(nome):
 
 
 def frente(f, grupo, n, total):
-    i = slug(f['nome'].replace(':', ''))
+    i = f.get('id') or slug(f['nome'].replace(':', ''))
     m = f.get('molde') or MOLD[i]
     ap = f['ap']
     return dict(kind='frente', id=i, mold=m, arte=arte(i), c=f['custo'], nm=f['nome'], s=f['vel'], e=f['elem'], r=f['alc'], x=f['ef'],
@@ -75,12 +75,21 @@ def rei():
                 rod='Ataque ' + R['atk'], sem_entalhe=True)
 
 
+def chefe(C):
+    return dict(kind='vulto', id=C['id'], mold='vulto', arte=arte(C['id']), desloc=.4, nivel='★', nome=C['nome'], fita='GUARDIÃO',
+                fitaSub=C['profundeza'], tipo='Vulto · Chefe da Descida', caminho='Espada ou Palavra',
+                texto=''.join(f'<p>{r}</p>' for r in C['regras']) + f'<p class="obj">“{C["fala"]}”</p>',
+                esp='Cai quando a Vida zera.', pal=C['pal'], social='Rendição: o guardião deixa você passar.',
+                palTxt='', rod='Chefe da Descida', vida=C['vida'], ataque=C['atk'], familia='Chefe', sem_entalhe=True)
+
+
 def dados():
     L = []
     for grupo, lst in GRUPOS:
         for n, (f, v) in enumerate(lst, 1):
             a = frente(f, grupo, n, len(lst)); L.append(a); L.append(verso(v, a['id'], grupo))
     L.append(rei())
+    L += [chefe(C) for C in K.CHEFES]
     return L
 
 
@@ -135,7 +144,7 @@ fs.writeFileSync(process.argv[4],JSON.stringify(P));await b.close();})();""")
             e.update(vida_base=c.get('vida'), ataque_base=c.get('ataque'), familia=c.get('familia', 'Chefe'),
                      vida=fr(c['B']['vida']), ataque=fr(c['B']['ataque']), marcas=fr([290, 940, 1060, 1100]),
                      palavra={k: fr(b) for k, b in (P.get(c['id']) or {}).items()})
-            if c['id'] != 'rei_cinza': e['frente'] = c['id'][:-6]
+            if c['id'].endswith('_vulto'): e['frente'] = c['id'][:-6]
         else:
             e['vulto'] = c['id'] + '_vulto'
         man['cartas'][c['id']] = e

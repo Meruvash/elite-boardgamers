@@ -19,14 +19,15 @@ def pessoa(nome,nv,pal,obj,tipo,social,caido,habil=''):
 
 # ---------- Lado do mercador ----------
 # campos: nome, custo (ações), vel (R/L), elem, alcance, efeito, apoio (custo, texto), ardil (custo, texto)
+# O Vício: Medo de Insistir saiu do baralho inicial (decisão do autor, 03/12/2026: nenhuma carta inútil).
 INICIAIS=[
  (dict(nome='Golpe de Guarda',custo=1,vel='R',elem='E',alc='Aqui',ef='<b>Espada +2</b> contra 1 Vulto. Se ele tiver Fortificação, remova 1 em vez de somar.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada')),
   criatura('Batedor de Cinza','1f')),
  (dict(nome='Investida',custo=2,vel='L',elem='EE',alc='Vizinho',ef='Mova-se para um Distrito vizinho. <b>Espada +4</b> contra 1 Vulto lá. Se vencer, +1 Esperança.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada')),
   pessoa('Saqueador de Celeiro','1F',dict(C=2,V=2,U=2),'Meus filhos comem o que eu levo.','Preço','+1 Esperança','Saqueador Cinzento')),
- (dict(nome='Carroças em Barricada',custo=1,vel='R',elem='E',alc='Aqui',ef='O Distrito ganha <b>+2 Defesa</b> até o fim da rodada. Se nenhum Vulto o devastar, +1 Esperança.',ap=(1,'+1 Espada e +2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque')),
+ (dict(nome='Carroças em Barricada',custo=1,vel='R',elem='E',alc='Aqui',ef='<b>Espada +2</b> contra 1 Vulto. O Distrito onde você está ganha <b>+2 Defesa</b> neste turno.',ap=(1,'+1 Espada e +2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque')),
   pessoa('Mercenário sem Soldo','1F',dict(C=1,V=3,U=2),'Sem soldo, sem espada.','Preço','+1 Crédito','Mercenário da Cinza')),
- (dict(nome='Trégua Armada',custo=1,vel='L',elem='EC',alc='Aqui',ef='Troque o caminho de 1 Vulto (Espada ↔ Palavra) <b>sem perder o progresso</b>. Depois, +1 no caminho novo.',ap=(1,'Falhou: sem penalidade'),ar=(1,'Falhou: zera o progresso')),
+ (dict(nome='Trégua Armada',custo=1,vel='L',elem='C',alc='Aqui',molde='palavra',ef='<b>Palavra: +1 ícone à escolha</b> em 1 Pessoa. Se ela estava na Espada, passa para a Palavra <b>sem perder o progresso</b>.',ap=(1,'Falhou: sem penalidade'),ar=(1,'Falhou: zera o progresso')),
   criatura('Sentinela de Cinza','1F')),
  (dict(nome='Palavra Mansa',custo=1,vel='R',elem='C',alc='Aqui',ef='<b>Palavra: +1 Confiança ou +1 Urgência</b> em 1 Vulto. No primeiro avanço nele, role 1 dado a mais.',ap=(1,'+1 Confiança ou Urgência'),ar=(1,'−1 ícone')),
   criatura('Lobo da Fumaça','1f')),
@@ -36,9 +37,9 @@ INICIAIS=[
   pessoa('Cobrador dos Lenmark','1F',dict(C=2,V=2,U=2),'Dívida é dívida. Quem paga a minha?','Preço','A próxima melhoria custa 1 Crédito a menos','Cobrador da Cinza')),
  (dict(nome='Ouvir nas Tavernas',custo=1,vel='R',elem='CU',alc='Qualquer',ef='Olhe as 3 próximas cartas das suas Brumas e reordene <b>ou</b> olhe a próxima Invasão. +1 Confiança em 1 Vulto.',ap=(1,'+2 dados'),ar=(1,'−2 dados')),
   pessoa('Contrabandista','1f',dict(C=2,V=2,U=1),'O que eu ganho ficando do seu lado?','Preço','Olhe a próxima carta de Invasão','Contrabandista Cinzento')),
- (dict(nome='Bolsa de Viagem',custo=0,vel='R',elem='M',alc='—',ef='Ganhe <b>2 Crédito</b>. Se jogar outra carta com Moeda nesta rodada, +1 Crédito.',ap=(0,'Pague 2 Crédito: +2 dados'),ar=(1,'Desvio: leva o Prestígio')),
+ (dict(nome='Bolsa de Viagem',custo=0,vel='R',elem='EM',alc='Aqui',ef='<b>Espada +1</b> contra 1 Vulto. Ganhe <b>2 Crédito</b>.',ap=(0,'Pague 2 Crédito: +2 dados'),ar=(1,'Desvio: leva o Prestígio')),
   pessoa('Arauto do Rei-Cinza','1f',dict(C=2,V=1,U=2),'O Rei-Cinza já venceu. Eu só cheguei antes.','Autoridade','+1 Esperança','Voz do Rei-Cinza')),
- (dict(nome='Vício: Medo de Insistir',custo=1,vel='L',elem='U',alc='—',ef='<i>Na mão:</i> ao rolar para Urgência, role 1 dado a menos. <i>Jogada:</i> descarte-a e conte 1 Ampulheta.',ap=None,ar=(0,'−1 dado (o medo contagia)')),
+ (dict(nome='Golpe de Guarda',id='golpe_de_guarda_2',custo=1,vel='R',elem='E',alc='Aqui',ef='<b>Espada +2</b> contra 1 Vulto. Se ele tiver Fortificação, remova 1 em vez de somar.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada')),
   criatura('Sombra do Medo','1f')),
 ]
 GUARDIAO=[
@@ -46,7 +47,7 @@ GUARDIAO=[
   criatura('Serpente do Poço','2f','Quem falhar contra ela descarta 1 carta da mão (ela sussurra).',forte=True)),
  (dict(nome='Grito de Guerra',custo=2,vel='L',elem='EE',alc='Vizinho',ef='<b>Espada +4</b> contra 1 Vulto. Se vencer, cada outro Vulto no mesmo Distrito perde 1 Fortificação.',ap=(2,'+2 Espada'),ar=(1,'O Vulto ganha +2 Ataque')),
   criatura('Enxame de Gafanhotos','2F','<b>Devastar:</b> cada mercador perde 1 Crédito (come a colheita).',forte=True)),
- (dict(nome='Escudo da Muralha',custo=1,vel='R',elem='E',alc='Aqui',ef='O Distrito ganha <b>+3 Defesa</b> até o fim da rodada e você recupera 2 de Vida.',ap=(1,'+1 Espada e +2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque')),
+ (dict(nome='Escudo da Muralha',custo=1,vel='R',elem='E',alc='Aqui',ef='<b>Espada +2</b> contra 1 Vulto. O Distrito onde você está ganha <b>+3 Defesa</b> neste turno e você recupera 2 de Vida.',ap=(1,'+1 Espada e +2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque')),
   criatura('Gigante de Cinza','2F','Uma Sentinela que o vencer ganha +2 Prestígio (o menor derruba o maior).')),
  (dict(nome='Conversa ao Pé do Fogo',custo=1,vel='R',elem='CC',alc='Aqui',ef='<b>Palavra: +2 Confiança e +1 Urgência</b> em 1 Vulto.',ap=(1,'+1 Confiança'),ar=(1,'−1 ícone')),
   pessoa('Coletor dos Lenmark','2f',dict(C=3,V=2,U=2),'Quanto você ganha nisso?','Preço','+2 Crédito','Usurário Cinzento')),
@@ -75,6 +76,8 @@ VIGIAMOR=[
 # Palavras-chave: "Compre 1 carta" = pegue 1 carta do seu descarte, ao acaso.
 #   "Esgota" = depois de jogada, a carta fica fora do baralho até o fim da Etapa.
 #   "Carta de Espada/Palavra" = carta com esse molde; "carta com Moeda" = tem o ícone de Moeda.
+#   "Fica" = no fim do turno, esta carta não vai para o descarte com o resto da mão.
+# Regra do autor (03/12/2026): nenhuma carta inútil. Toda carta causa Espada ou avança a Palavra.
 OFERTA=[
  # comuns (9)
  (dict(nome='Estocada Rápida',custo=0,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +1</b> contra 1 Vulto. <b>Compre 1 carta.</b>',ap=(0,'+1 Espada'),ar=(0,'−1 Espada'),
@@ -89,14 +92,14 @@ OFERTA=[
  (dict(nome='Ameaça Velada',custo=1,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto. Se você já jogou uma carta de Palavra neste turno, <b>Espada +2 a mais</b>.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
    efx=dict(cam='E',E=2,se_jogou='palavra',E_mais=2)),
   pessoa('Menino da Ponte','1F',dict(C=2,V=2,U=2),'Vocês só aparecem quando querem alguma coisa.','Confiança','Pegue 1 carta do descarte e ganhe 1 Crédito','Ladrão das Brumas')),
- (dict(nome='Fôlego',custo=0,vel='R',elem='U',alc='—',rar='comum',molde='mercador',ef='<b>Ganhe 1 ação.</b> <b>Esgota.</b>',ap=None,ar=(0,'−1 dado'),
-   efx=dict(efeito='acao',acao=1,esgota=True)),
+ (dict(nome='Fôlego',custo=0,vel='R',elem='EU',alc='Aqui',rar='comum',molde='mercador',ef='<b>Espada +1</b> contra 1 Vulto. <b>Ganhe 1 ação.</b> <b>Esgota.</b>',ap=(0,'+1 Espada'),ar=(0,'−1 dado'),
+   efx=dict(cam='E',E=1,acao=1,esgota=True)),
   criatura('Fogo-Fátuo','1f','Engana: quem falhar contra ele tem 1 ação a menos no próximo turno.',forte=True)),
- (dict(nome='Troco Miúdo',custo=0,vel='R',elem='M',alc='—',rar='comum',molde='mercador',ef='Ganhe <b>1 Crédito</b>. <b>Compre 1 carta.</b>',ap=(0,'Pague 1 Crédito: +1 dado'),ar=(0,'Desvio: leva 1 Crédito'),
-   efx=dict(efeito='credito',cred=1,compra=1)),
+ (dict(nome='Troco Miúdo',custo=0,vel='R',elem='MM',alc='Aqui',rar='comum',molde='palavra',ef='<b>Palavra: +1 Valor</b> em 1 Vulto. Ganhe <b>1 Crédito</b>.',ap=(0,'Pague 1 Crédito: +1 dado'),ar=(0,'Desvio: leva 1 Crédito'),
+   efx=dict(cam='P',ic=dict(V=1),cred=1)),
   criatura('Corvo Agourento','1f','Ao chegar, o mercador no Distrito perde 1 Crédito.',forte=True)),
- (dict(nome='Escudo Erguido',custo=1,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',ef='O Distrito ganha <b>+2 Defesa</b> até o fim da rodada. A próxima carta de Espada neste turno ganha <b>Espada +1</b>.',ap=(1,'+2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque'),
-   efx=dict(efeito='defesa',def_=2,proxima=dict(molde='espada',E=1))),
+ (dict(nome='Escudo Erguido',custo=1,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +1</b> contra 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno. A próxima carta de Espada neste turno ganha <b>Espada +2</b>.',ap=(1,'+2 Defesa'),ar=(1,'O Vulto ganha +2 Ataque'),
+   efx=dict(cam='E',E=1,def_=2,proxima=dict(molde='espada',E=2))),
   pessoa('Viúva do Moinho','1f',dict(C=2,V=1,U=2),'Ninguém veio quando o moinho queimou.','Confiança','+1 Esperança','Carpideira das Brumas')),
  (dict(nome='Promessa de Pão',custo=1,vel='R',elem='CM',alc='Aqui',rar='comum',molde='palavra',ef='<b>Palavra: +1 Confiança e +1 Valor</b> em 1 Vulto. Se você tem 5 Crédito ou mais, <b>+1 Urgência</b>.',ap=(1,'+1 Valor'),ar=(1,'Desvio: leva o Crédito'),
    efx=dict(cam='P',ic=dict(C=1,V=1),se_credito=5,ic_mais=dict(U=1))),
@@ -114,8 +117,8 @@ OFERTA=[
  (dict(nome='Golpe e Recuo',custo=1,vel='R',elem='E',alc='Aqui',rar='incomum',molde='espada',ef='<b>Espada +3</b> contra 1 Vulto. Se vencer, <b>ganhe 1 ação e compre 1 carta</b>.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
    efx=dict(cam='E',E=3,vit_acao=1,vit_compra=1)),
   criatura('Lavadeira da Noite','2f','<b>Devastar:</b> o Distrito não recupera Integridade até o fim da onda.',forte=True)),
- (dict(nome='Bolsa Cheia',custo=1,vel='R',elem='MM',alc='—',rar='incomum',molde='mercador',ef='Ganhe <b>2 Crédito</b>. Até o fim do turno, cada carta com Moeda que você jogar dá <b>+1 Crédito</b>.',ap=(1,'Pague 2 Crédito: +2 dados'),ar=(1,'Desvio: leva o Crédito'),
-   efx=dict(efeito='credito',cred=2,turno_moeda_cred=1)),
+ (dict(nome='Bolsa Cheia',custo=1,vel='R',elem='MM',alc='Aqui',rar='incomum',molde='palavra',ef='<b>Palavra: +1 Valor</b> em 1 Vulto. Ganhe <b>2 Crédito</b>. Até o fim do turno, cada carta com Moeda que você jogar dá <b>+1 Crédito</b>.',ap=(1,'Pague 2 Crédito: +2 dados'),ar=(1,'Desvio: leva o Crédito'),
+   efx=dict(cam='P',ic=dict(V=1),cred=2,turno_moeda_cred=1)),
   pessoa('Moleiro Endividado','2f',dict(C=2,V=2,U=3),'O moinho é do banco. Eu sou só o barulho.','Preço','+2 Crédito','Moleiro Cinzento')),
  (dict(nome='Duas Línguas',custo=1,vel='R',elem='EC',alc='Aqui',rar='incomum',molde='palavra',ef='Escolha: <b>Espada +3</b> ou <b>Palavra: +2 ícones à escolha</b> em 1 Vulto. Trocar de caminho com esta carta <b>não zera</b> o progresso.',ap=(1,'+1 Espada ou +1 ícone'),ar=(1,'−1 ícone'),
    efx=dict(cam='EP',E=3,qualquer=2,troca_sem_zerar=True)),
@@ -130,9 +133,50 @@ OFERTA=[
  (dict(nome='Voz do Arauto',custo=2,vel='R',elem='CUM',alc='Aqui',rar='rara',molde='palavra',ef='<b>Palavra: +2 Confiança e +2 Urgência</b> em 1 Vulto. Até o fim do turno, suas cartas de Palavra custam <b>1 ação a menos</b>.',ap=(2,'+2 ícones à escolha'),ar=(1,'Desvio: leva o Prestígio'),
    efx=dict(cam='P',ic=dict(C=2,U=2),turno_desconto=dict(molde='palavra',n=1))),
   pessoa('Magistrada dos Lenmark','3F',dict(C=3,V=3,U=4),'Assine aqui, e Valderren será sua. No papel.','Autoridade','+1 Esperança e a próxima melhoria custa 2 Crédito a menos','Juíza da Cinza')),
- (dict(nome='Hora da Coragem',custo=1,vel='R',elem='EU',alc='—',rar='rara',molde='mercador',ef='Até o fim do turno, o <b>Combo não tem teto</b>: cada carta jogada dá +1 na próxima tentativa. <b>Esgota.</b>',ap=None,ar=(1,'−1 dado'),
-   efx=dict(efeito='combo_sem_teto',esgota=True)),
+ (dict(nome='Hora da Coragem',custo=1,vel='R',elem='EU',alc='Aqui',rar='rara',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto. Até o fim do turno, o <b>Combo não tem teto</b>: cada carta jogada dá +1 na próxima tentativa. <b>Esgota.</b>',ap=(1,'+1 Espada'),ar=(1,'−1 dado'),
+   efx=dict(cam='E',E=2,combo_sem_teto=True,esgota=True)),
   criatura('O Vigia dos Mil Olhos','3F','Mil olhos: enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas. <b>Devastar:</b> o Relógio avança 1.',forte=True)),
+ # ---- lote 2 (03/12/2026) ----
+ # comuns (6)
+ (dict(nome='Martelo de Cerco',custo=1,vel='R',elem='EE',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto. Se ele tiver Fortificação, remova todas e <b>Espada +2 a mais</b>.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=2,tira_toda_fort=True,E_se_fort=2)),
+  criatura('Rato das Criptas','1f','Roedor: ao chegar, 1 carta do seu descarte sai do baralho até o fim da Etapa.',forte=True)),
+ (dict(nome='Sangue Quente',custo=0,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',ef='Perca <b>2 de Vida</b>. <b>Espada +3</b> contra 1 Vulto.',ap=(0,'+1 Espada'),ar=(0,'−1 Espada'),
+   efx=dict(cam='E',E=3,perde_vida=2)),
+  criatura('Gato Preto da Viela','1F','Azar: a primeira tentativa contra ele em cada turno rola 1 dado a menos.',forte=True)),
+ (dict(nome='Palavra Guardada',custo=1,vel='R',elem='C',alc='Aqui',rar='comum',molde='palavra',ef='<b>Palavra: +2 Confiança</b> em 1 Vulto. <b>Fica.</b>',ap=(1,'+1 Confiança'),ar=(1,'−1 ícone'),
+   efx=dict(cam='P',ic=dict(C=2),fica=True)),
+  pessoa('Coveiro Bêbado','1f',dict(C=2,V=1,U=2),'Enterro gente boa todo dia. Por que ajudar você?','Confiança','+1 Esperança','Coveiro da Cinza')),
+ (dict(nome='Olhar Firme',custo=1,vel='R',elem='U',alc='Aqui',rar='comum',molde='palavra',ef='<b>Palavra: +2 Urgência</b> em 1 Vulto. Se for a primeira carta do turno, <b>compre 1 carta</b>.',ap=(1,'+1 Urgência'),ar=(1,'−1 Urgência'),
+   efx=dict(cam='P',ic=dict(U=2),se_primeira_compra=1)),
+  pessoa('Vendedora de Velas','1f',dict(C=2,V=1,U=2),'Vela acesa não espanta a Névoa. Mas vende.','Preço','+1 Crédito','Vela Apagada')),
+ (dict(nome='Pedras do Caminho',custo=1,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +1</b> contra 1 Vulto, e <b>+1</b> para cada carta de Espada no seu descarte (até +4).',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=1,por_descarte='espada',E_por=1,max=4)),
+  criatura('Sapo de Cinza','1f','Veneno: quem falhar contra ele perde 1 de Vida a mais.',forte=True)),
+ (dict(nome='Moeda no Chão',custo=1,vel='R',elem='EM',alc='Aqui',rar='comum',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto. Se você tem 5 Crédito ou mais, <b>compre 1 carta</b>.',ap=(1,'+1 Espada'),ar=(1,'Desvio: leva 1 Crédito'),
+   efx=dict(cam='E',E=2,se_credito=5,compra_se=1)),
+  pessoa('Aprendiz Fugido','1F',dict(C=2,V=2,U=2),'Meu mestre me batia. Você vai bater também?','Confiança','Compre 1 carta','Aprendiz da Cinza')),
+ # incomuns (4)
+ (dict(nome='Carga de Cavalaria',custo=2,vel='R',elem='EE',alc='Aqui',rar='incomum',molde='espada',ef='<b>Espada +6</b> contra 1 Vulto. Se vencer, outro Vulto da mesma onda leva <b>Espada +2</b>.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada'),
+   efx=dict(cam='E',E=6,vit_segundo_alvo=2)),
+  criatura('Cavalo d’Água','2F','Afoga: quem falhar contra ele descarta 1 carta da mão.',forte=True)),
+ (dict(nome='Desarmar',custo=1,vel='R',elem='EC',alc='Aqui',rar='incomum',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto, e ele tem <b>−2 de Ataque</b> até o fim do turno. Se for uma Pessoa, também <b>+1 Confiança</b>.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=2,ataque_menos=2,se_pessoa_ic=dict(C=1))),
+  pessoa('Velha do Pântano','2F',dict(C=3,V=2,U=3),'Já vi três reis caírem. Você é só o quarto erro.','Autoridade','+1 Esperança e recupere 3 de Vida','Velha da Cinza')),
+ (dict(nome='Coro da Taverna',custo=1,vel='R',elem='CU',alc='Aqui',rar='incomum',molde='palavra',ef='<b>Palavra: +1 Confiança e +1 Urgência</b> em 1 Vulto, e <b>+1 ícone à escolha</b> para cada carta de Palavra no seu descarte (até +3).',ap=(1,'+1 ícone à escolha'),ar=(1,'−1 ícone'),
+   efx=dict(cam='P',ic=dict(C=1,U=1),qualquer_por_descarte='palavra',max=3)),
+  pessoa('Agiota das Criptas','2f',dict(C=2,V=2,U=3),'Os mortos também devem. E pagam juros.','Preço','+3 Crédito','Agiota da Cinza')),
+ (dict(nome='Sangria',custo=1,vel='R',elem='E',alc='Aqui',rar='incomum',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto. Depois, se quiser, perca <b>1 de Vida</b> e <b>compre 2 cartas</b>.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=2,opcional=dict(perde_vida=1,compra=2))),
+  criatura('Nixe do Poço','2f','Canto: ao chegar, a carta mais cara da sua mão custa 1 a mais neste turno.',forte=True)),
+ # raras (2)
+ (dict(nome='Fúria do Sangue',custo=1,vel='R',elem='EE',alc='Aqui',rar='rara',molde='espada',ef='<b>Espada +2</b> contra 1 Vulto, e <b>+1</b> para cada 2 de Vida que faltam a você (até +6).',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=2,por_vida_faltando=2,max=6)),
+  criatura('Draugr','3F','Morto que volta: na primeira vez que a Vida dele zerar, ele volta com 3 de Vida.',forte=True)),
+ (dict(nome='Acordo de Ouro',custo=2,vel='R',elem='MMC',alc='Aqui',rar='rara',molde='palavra',ef='<b>Palavra: +1 ícone à escolha</b> em 1 Vulto para cada 3 Crédito que você tem (até +4). O Crédito <b>não</b> é gasto.',ap=(2,'+2 ícones à escolha'),ar=(1,'Desvio: leva o Crédito'),
+   efx=dict(cam='P',qualquer_por_credito=3,max=4)),
+  pessoa('Duquesa sem Herdeiros','3f',dict(C=3,V=3,U=3),'Tudo o que é meu morre comigo. Inclusive você.','Prazo','+1 Esperança e +3 Crédito','Duquesa da Cinza')),
+
 ]
 # Reserva: os outros Vultos já escritos, reescalados (para trocar versos depois do teste)
 RESERVA=[  # os 7 Vultos que estavam aqui foram para o verso das cartas de OFERTA (03/12/2026)
@@ -190,6 +234,14 @@ REI=dict(nome='O Rei-Cinza',vida='12 por jogador, +2 por Cinza, +2 por degrau de
   '<b>Ação:</b> depois de cada Invasão, devasta o Distrito com mais Integridade (Ataque menos Defesa).',
   '<b>Espada:</b> cai quando a Vida zera. O progresso fica de uma rodada para a outra.',
   '<b>Palavra (rendição):</b> Confiança 3, Valor 4 e Urgência 4 por jogador. Quem conseguir ganha 5 Prestígio.'])
+
+# Chefes da Descida (roguelite/mesa/DESCIDA.md). Números do jogo digital.
+CHEFES=[
+ dict(id='carpideira',nome='A Carpideira da Névoa',profundeza='As Criptas sob Valderren',vida=13,atk=3,pal=dict(C=2,V=2,U=3),
+  regras=['<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno.'],fala='Choro por todos que a Névoa levou. Logo chorarei por você.'),
+ dict(id='barqueiro',nome='O Barqueiro sem Rosto',profundeza='O Rio de Cinza',vida=17,atk=4,pal=dict(C=3,V=3,U=3),
+  regras=['<b>Pedágio:</b> a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida.'],fala='Toda travessia tem preço. O seu já foi pago por outros.'),
+]
 
 # ---------- Teste 2: Economia das Casas (modelo do Terraforming Mars) ----------
 # Papel de cada matéria-prima, copiado da estrutura do TM (não das regras nem dos nomes):
