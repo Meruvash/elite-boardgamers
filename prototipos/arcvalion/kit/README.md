@@ -61,6 +61,37 @@ A simulação é grosseira. O robô não compra melhorias, ignora o alcance e co
 
 **Duração:** quando o robô vence, leva de 10 a 17 rodadas. A meta de 20 minutos pede de 8 a 10.
 
+## Regras aprovadas em 03/12/2026 (pacote das 4)
+
+Aprovadas pelo autor depois da simulação. Valem para o Teste 1 em diante.
+
+1. **Subir de Posto não seca a mão:** quando as Brumas acabam e você sobe de Posto, primeiro complete a mão com cartas do descarte até o limite do novo Posto; o resto vira as Brumas novas.
+2. **Mão volta no fim da rodada:** no fim de cada rodada, pegue do descarte até ficar com 4 cartas na mão (SDR), 5 (Closer) ou 6 (Hunter).
+3. **Rei-Cinza é a última onda:** quando ele entra, o Explorar para. A Guarda continua igual (não se ataca o Rei enquanto houver Vulto na estrada ou Acampado).
+4. **Falhar na Espada custa pouco:** 1 de dano, ou 2 se o Vulto tiver Ataque 4 ou mais, ou contra o Rei-Cinza.
+
+Relógio continua em 8 rodadas. Com o pacote, o robô vence **52 a 53%** das partidas, com mediana de **14 rodadas** e 82 a 86% das vitórias entre a 12ª e a 15ª rodada.
+
+## Em teste: Soltar o Vulto (ideia vinda do Keep the Heroes Out)
+
+No Keep the Heroes Out, uma vez por turno o jogador pode arriscar mandar um Herói para as Celas em troca de 3 cartas de Tática (fonte: rulespal.com/keep-the-heroes-out/rulebook). A versão do Arcvalion:
+
+> **Soltar o Vulto.** Uma vez por turno, sem gastar ação, vire uma carta da mão para o lado do Vulto e ponha no Campo do seu Distrito. Compre 2 cartas do descarte. Se vencer esse Vulto, ganhe a Recompensa dele e mais 2 de Esperança. Ele é um Vulto de verdade: anda pela estrada, ataca e conta para o Relógio.
+
+Simulação (3000 partidas por linha, duas sementes, com o pacote das 4 regras):
+
+| Versão | Robô prudente (só solta se tem carta para vencer; 1 solto por vez) | Robô afoito (solta sempre, até 3) |
+| --- | --- | --- |
+| Sem a regra | 52 a 53% | – |
+| Compra 1 carta | 47 a 48% | 18% |
+| Compra 2 cartas | 52% | 20% |
+| Compra 2 cartas + 2 de Esperança ao vencer | **53 a 55%** | 28 a 29% |
+| Só 2 de Esperança ao vencer (sem compra) | 45 a 46% | – |
+
+Leitura: com compra de 2 cartas e Esperança ao vencer, quem solta com juízo ganha um pouco (cerca de 1 a 3 pontos de vitória) e quem solta por ganância perde muito (cai para menos de 30%). É o pega-ou-larga que se queria. A duração não muda: mediana de 14 rodadas. O robô prudente solta 1,3 a 1,4 Vulto por partida e vence quase todos. Soltar Vulto no Distrito de outro jogador fica de fora por enquanto (mexe com o semi-cooperativo).
+
+Comando: `SOLTA=1 SPREMIO=2 SESP=2` somado ao comando do pacote (`BOT=barato ESPP=1 TORRES=1 REFILP=1 KEEP=1 REL=8 FIM=1 GUARDA=toda CAIVOLTA=0 DANO1=1`). `SOLTA=2` é o robô afoito.
+
 ## Variantes para testar na mesa (uma por vez)
 
 | Variante | Regra |

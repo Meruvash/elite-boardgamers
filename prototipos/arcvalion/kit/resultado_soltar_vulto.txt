@@ -1,0 +1,31 @@
+# Soltar o Vulto (03/12/2026), semente 7
+== SOLTA=0
+Vitórias: 52%
+Rodadas até vencer (mediana e faixa): 14 11 22
+faixa12 Partidas vencidas entre 12 e 15 rodadas: 86%
+Derrotas: Counter({'3 Distritos caíram': 673, 'mercador caiu': 465, 'não terminou em 24 rodadas': 287})
+Posto ao fim: Counter({'Closer': 1871, 'Hunter': 1119, 'SDR': 10})
+Rodada média da derrota: 15.960701754385966
+Vultos vencidos por partida (média): 7.5473333333333334
+Vultos soltos por partida: 0.0 vencidos: 0.0
+Derrotas com o chefe já em campo: 1137
+== SOLTA=1 SPREMIO=2 SESP=2
+Vitórias: 55%
+Rodadas até vencer (mediana e faixa): 14.0 11 23
+faixa12 Partidas vencidas entre 12 e 15 rodadas: 85%
+Derrotas: Counter({'3 Distritos caíram': 592, 'mercador caiu': 587, 'não terminou em 24 rodadas': 179})
+Posto ao fim: Counter({'Hunter': 1856, 'Closer': 1134, 'SDR': 10})
+Rodada média da derrota: 15.483063328424153
+Vultos vencidos por partida (média): 9.560333333333332
+Vultos soltos por partida: 1.37 vencidos: 1.35
+Derrotas com o chefe já em campo: 1178
+== SOLTA=2 SPREMIO=2 SESP=2
+Vitórias: 29%
+Rodadas até vencer (mediana e faixa): 15 12 21
+faixa12 Partidas vencidas entre 12 e 15 rodadas: 57%
+Derrotas: Counter({'3 Distritos caíram': 1669, 'mercador caiu': 361, 'não terminou em 24 rodadas': 87})
+Posto ao fim: Counter({'Hunter': 2999, 'Closer': 1})
+Rodada média da derrota: 13.343410486537554
+Vultos vencidos por partida (média): 14.080333333333334
+Vultos soltos por partida: 7.48 vencidos: 7.13
+Derrotas com o chefe já em campo: 2027

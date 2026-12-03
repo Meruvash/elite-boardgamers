@@ -4,6 +4,7 @@
 import random,statistics as st,sys
 import cartas as K,os
 CAIVOLTA=os.environ.get('CAIVOLTA','0')=='1';KEEP=os.environ.get('KEEP','0')=='1';DANO1=os.environ.get('DANO1','0')=='1';RELN=int(os.environ.get('REL','8'));REFILP=os.environ.get('REFILP','0')=='1';CALMA=int(os.environ.get('CALMA','0'));TORRES=os.environ.get('TORRES','0')=='1';REFIL=int(os.environ.get('REFIL','0'));FIM=os.environ.get('FIM','1')=='1';GUARDA=os.environ.get('GUARDA','toda');REIA=int(os.environ.get('REIA','1'));VULTOS=os.environ.get('VULTOS','fila');REC=int(os.environ.get('REC','2'));BOT=os.environ.get('BOT','portao');ESPP=os.environ.get('ESPP','0')=='1';MAO0=int(os.environ.get('MAO0','3'))
+SOLTA=int(os.environ.get('SOLTA','0'));SPREMIO=int(os.environ.get('SPREMIO','2'));SESP=int(os.environ.get('SESP','0'))  # Esperança extra ao vencer um Vulto solto  # Soltar o Vulto: 0 desligado, 1 robô prudente, 2 robô afoito; prêmio em cartas
 R=random.Random(int(sys.argv[1]) if len(sys.argv)>1 else 7)
 # valor de cada frente: (caminho, valor, custo, reforço)
 FR={'Golpe de Guarda':('E',2,1,1),'Investida':('E',4,2,2),'Carroças em Barricada':('E',1,1,1),'Trégua Armada':('E',1,1,1),
@@ -29,6 +30,17 @@ def jogo():
       R.shuffle(desc);k=lim-len(mao);mao+=desc[:k];del desc[:k]
     if len(mao)<=2 and desc: R.shuffle(desc);mao+=desc[:REC];del desc[:REC]
     else: cr+=2
+    # Soltar o Vulto (1x por turno): vira 1 carta da mão para o lado do Vulto, no Campo do seu Distrito; compra SPREMIO cartas
+    soltos_vivos=sum(1 for l in estrada+[acamp] for x in l if x.get('solto'))
+    if SOLTA and mao and not rei and soltos_vivos<(1 if SOLTA==1 else 3):
+      cand=sorted(mao,key=lambda c:(nv(c)['need'],FR[c['fr']][1]))
+      c=cand[0];x=nv(c)
+      forca=sum(sorted([FR[o['fr']][1]+FR[o['fr']][3] for o in mao if o is not c and FR[o['fr']][0] in (x['path'],)],reverse=True)[:2])
+      if SOLTA==2 or forca>=x['need']-1:
+        mao.remove(c);x['solto']=True;x['dist']=max(range(4),key=lambda i:integ[i]);estrada[0].append(x);SOLT[0]+=1
+        for _ in range(SPREMIO):
+          if desc:R.shuffle(desc);mao.append(desc.pop())
+          elif brumas:mao.append(brumas.pop(0))
     alvos=lambda:[x for x in estrada[2]+estrada[1]+estrada[0]+acamp]
     def tentar(alvo,boss=False):
       nonlocal acoes,vida,cr,esp,mao,desc
@@ -73,7 +85,7 @@ def jogo():
         if r:
           for l in estrada+[acamp]:
             if a in l:l.remove(a)
-          mao.append(a['c']);vitorias+=1;esp+=2 if a['path']=='P' else 1
+          mao.append(a['c']);vitorias+=1;SOLTV[0]+=1 if a.get('solto') else 0;esp+=SESP if a.get('solto') else 0;esp+=2 if a['path']=='P' else 1
           v=a['c']['v'];cr+=int(v['esp'][1])
         break
       if not feito:break
@@ -145,7 +157,7 @@ def jogo():
     if not rei and (rel>=RELN or cinza>=3):
       rei=dict(need=12+2*cinza+2*posto,prog=0,atk=4+cinza,path='E')
   return dict(v=0,r=rodadas,motivo='não terminou em 24 rodadas',posto=posto)
-TRACE=os.environ.get('TRACE')=='1'
+TRACE=os.environ.get('TRACE')=='1';SOLT=[0];SOLTV=[0]
 if TRACE:print(jogo());print(jogo());sys.exit()
 res=[jogo() for _ in range(3000)]
 v=[x for x in res if x['v']];print(f"Vitórias: {len(v)/len(res):.0%}")
@@ -157,4 +169,5 @@ print("Posto ao fim:",Counter(['SDR','Closer','Hunter'][x['posto']] for x in res
 
 print('Rodada média da derrota:',st.mean(x['r'] for x in res if not x['v']))
 print('Vultos vencidos por partida (média):',st.mean(x.get('vit',0) for x in res))
+print('Vultos soltos por partida:',round(SOLT[0]/len(res),2),'vencidos:',round(SOLTV[0]/len(res),2))
 print('Derrotas com o chefe já em campo:',sum(1 for x in res if not x['v'] and x.get('rei')))
