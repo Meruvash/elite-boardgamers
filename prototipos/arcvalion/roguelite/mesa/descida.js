@@ -56,10 +56,11 @@
 
   const ANDARES = 7; // 0..5 normais, 6 = chefe
   const VIDA_MAX = 16;
+  // raridade das cartas oferecidas: as 30 de OFERTA (kit/cartas.py, campo rar) mais os Ofícios do Guardião (incomuns) e do Vigia-Mor (raros)
   const CARTAS_POR_RAR = {
-    comum: D.cartas.filter(c => c.origem === 'inicial' && c.id !== 'vicio_medo_de_insistir').map(c => c.id),
-    incomum: D.cartas.filter(c => c.origem === 'guardiao').map(c => c.id),
-    rara: D.cartas.filter(c => c.origem === 'vigiamor').map(c => c.id),
+    comum: D.cartas.filter(c => c.origem === 'oferta' && c.rar === 'comum').map(c => c.id),
+    incomum: D.cartas.filter(c => (c.origem === 'oferta' && c.rar === 'incomum') || c.origem === 'guardiao').map(c => c.id),
+    rara: D.cartas.filter(c => (c.origem === 'oferta' && c.rar === 'rara') || c.origem === 'vigiamor').map(c => c.id),
   };
 
   function nova(seed = 1, estilo = 'dados') {

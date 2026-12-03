@@ -73,7 +73,7 @@
    "vel": "R",
    "elem": "E",
    "alc": "Aqui",
-   "ef": "O Distrito ganha <b>+2 Defesa</b> até o fim da rodada. Se nenhum Vulto o devastar, +1 Esperança.",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. O Distrito onde você está ganha <b>+2 Defesa</b> neste turno.",
    "ap": [
     1,
     "+1 Espada e +2 Defesa"
@@ -108,9 +108,10 @@
    "nome": "Trégua Armada",
    "custo": 1,
    "vel": "L",
-   "elem": "EC",
+   "elem": "C",
    "alc": "Aqui",
-   "ef": "Troque o caminho de 1 Vulto (Espada ↔ Palavra) <b>sem perder o progresso</b>. Depois, +1 no caminho novo.",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 ícone à escolha</b> em 1 Pessoa. Se ela estava na Espada, passa para a Palavra <b>sem perder o progresso</b>.",
    "ap": [
     1,
     "Falhou: sem penalidade"
@@ -275,9 +276,9 @@
    "nome": "Bolsa de Viagem",
    "custo": 0,
    "vel": "R",
-   "elem": "M",
-   "alc": "—",
-   "ef": "Ganhe <b>2 Crédito</b>. Se jogar outra carta com Moeda nesta rodada, +1 Crédito.",
+   "elem": "EM",
+   "alc": "Aqui",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. Ganhe <b>2 Crédito</b>.",
    "ap": [
     0,
     "Pague 2 Crédito: +2 dados"
@@ -309,18 +310,21 @@
    }
   },
   {
-   "nome": "Vício: Medo de Insistir",
+   "nome": "Golpe de Guarda",
+   "id": "golpe_de_guarda_2",
    "custo": 1,
-   "vel": "L",
-   "elem": "U",
-   "alc": "—",
-   "ef": "<i>Na mão:</i> ao rolar para Urgência, role 1 dado a menos. <i>Jogada:</i> descarte-a e conte 1 Ampulheta.",
-   "ap": null,
-   "ar": [
-    0,
-    "−1 dado (o medo contagia)"
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Se ele tiver Fortificação, remova 1 em vez de somar.",
+   "ap": [
+    1,
+    "+1 Espada"
    ],
-   "id": "vicio_medo_de_insistir",
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
    "origem": "inicial",
    "vulto": {
     "fam": "Criatura da Cinza",
@@ -395,7 +399,7 @@
    "vel": "R",
    "elem": "E",
    "alc": "Aqui",
-   "ef": "O Distrito ganha <b>+3 Defesa</b> até o fim da rodada e você recupera 2 de Vida.",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. O Distrito onde você está ganha <b>+3 Defesa</b> neste turno e você recupera 2 de Vida.",
    "ap": [
     1,
     "+1 Espada e +2 Defesa"
@@ -657,107 +661,1249 @@
     "caido_atk": 5,
     "habil": ""
    }
+  },
+  {
+   "nome": "Estocada Rápida",
+   "custo": 0,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. <b>Compre 1 carta.</b>",
+   "ap": [
+    0,
+    "+1 Espada"
+   ],
+   "ar": [
+    0,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "compra": 1
+   },
+   "id": "estocada_rapida",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Cão de Cinza",
+    "nv": "1f",
+    "vida": 6,
+    "atk": 2,
+    "pal": null,
+    "habil": "Matilha: entra na estrada junto com o próximo Vulto.",
+    "esp": "+1 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Corte Duplo",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Se você já jogou outra carta de Espada neste turno, <b>Espada +4</b> em vez disso.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "se_jogou": "espada",
+    "E_se": 4
+   },
+   "id": "corte_duplo",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Lobo das Brumas",
+    "nv": "1F",
+    "vida": 7,
+    "atk": 3,
+    "pal": null,
+    "habil": "Rápido: anda 2 casas na estrada.",
+    "esp": "+1 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Pergunta Certa",
+   "custo": 1,
+   "vel": "R",
+   "elem": "C",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 Confiança</b> em 1 Vulto. Se você já jogou uma carta de Espada neste turno, <b>+2 Confiança e +1 Urgência</b> em vez disso.",
+   "ap": [
+    1,
+    "+1 Confiança"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1
+    },
+    "se_jogou": "espada",
+    "ic_se": {
+     "C": 2,
+     "U": 1
+    }
+   },
+   "id": "pergunta_certa",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Desertor de Cinza",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Se eu voltar, me enforcam.",
+    "tipo": "Confiança",
+    "social": "Olhe os 3 próximos Vultos das Brumas e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Carrasco de Cinza",
+    "caido_atk": 2,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Ameaça Velada",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Se você já jogou uma carta de Palavra neste turno, <b>Espada +2 a mais</b>.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "se_jogou": "palavra",
+    "E_mais": 2
+   },
+   "id": "ameaca_velada",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Menino da Ponte",
+    "nv": "1F",
+    "vida": 9,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "Vocês só aparecem quando querem alguma coisa.",
+    "tipo": "Confiança",
+    "social": "Pegue 1 carta do descarte e ganhe 1 Crédito e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Ladrão das Brumas",
+    "caido_atk": 3,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Fôlego",
+   "custo": 0,
+   "vel": "R",
+   "elem": "EU",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "mercador",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. <b>Ganhe 1 ação.</b> <b>Esgota.</b>",
+   "ap": [
+    0,
+    "+1 Espada"
+   ],
+   "ar": [
+    0,
+    "−1 dado"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "acao": 1,
+    "esgota": true
+   },
+   "id": "folego",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Fogo-Fátuo",
+    "nv": "1f",
+    "vida": 6,
+    "atk": 2,
+    "pal": null,
+    "habil": "Engana: quem falhar contra ele tem 1 ação a menos no próximo turno.",
+    "esp": "+1 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Troco Miúdo",
+   "custo": 0,
+   "vel": "R",
+   "elem": "MM",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 Valor</b> em 1 Vulto. Ganhe <b>1 Crédito</b>.",
+   "ap": [
+    0,
+    "Pague 1 Crédito: +1 dado"
+   ],
+   "ar": [
+    0,
+    "Desvio: leva 1 Crédito"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "V": 1
+    },
+    "cred": 1
+   },
+   "id": "troco_miudo",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Corvo Agourento",
+    "nv": "1f",
+    "vida": 6,
+    "atk": 2,
+    "pal": null,
+    "habil": "Ao chegar, o mercador no Distrito perde 1 Crédito.",
+    "esp": "+1 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Escudo Erguido",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno. A próxima carta de Espada neste turno ganha <b>Espada +2</b>.",
+   "ap": [
+    1,
+    "+2 Defesa"
+   ],
+   "ar": [
+    1,
+    "O Vulto ganha +2 Ataque"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "def_": 2,
+    "proxima": {
+     "molde": "espada",
+     "E": 2
+    }
+   },
+   "id": "escudo_erguido",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Viúva do Moinho",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Ninguém veio quando o moinho queimou.",
+    "tipo": "Confiança",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Carpideira das Brumas",
+    "caido_atk": 2,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Promessa de Pão",
+   "custo": 1,
+   "vel": "R",
+   "elem": "CM",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 Confiança e +1 Valor</b> em 1 Vulto. Se você tem 5 Crédito ou mais, <b>+1 Urgência</b>.",
+   "ap": [
+    1,
+    "+1 Valor"
+   ],
+   "ar": [
+    1,
+    "Desvio: leva o Crédito"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1,
+     "V": 1
+    },
+    "se_credito": 5,
+    "ic_mais": {
+     "U": 1
+    }
+   },
+   "id": "promessa_de_pao",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Mendiga da Encruzilhada",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Pão hoje. Promessa é para quem já comeu.",
+    "tipo": "Preço",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Fome Cinzenta",
+    "caido_atk": 2,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Lenha na Fogueira",
+   "custo": 1,
+   "vel": "R",
+   "elem": "U",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +2 Urgência</b> em 1 Vulto. Conta como <b>2 cartas</b> para o Combo.",
+   "ap": [
+    1,
+    "+1 Urgência"
+   ],
+   "ar": [
+    1,
+    "−1 Urgência"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 2
+    },
+    "combo_conta": 2
+   },
+   "id": "lenha_na_fogueira",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Ferreiro sem Freguesia",
+    "nv": "1F",
+    "vida": 9,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "Ninguém compra ferro de quem perdeu a guerra.",
+    "tipo": "Confiança",
+    "social": "+2 Crédito e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Ferreiro da Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Fúria Crescente",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto, e <b>+1</b> para cada carta de Espada que você já jogou neste turno.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "por_jogada": "espada",
+    "E_por": 1
+   },
+   "id": "furia_crescente",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Lobisomem",
+    "nv": "2F",
+    "vida": 9,
+    "atk": 4,
+    "pal": null,
+    "habil": "Cada falha contra ele lhe dá +1 Ataque até ele cair.",
+    "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
+   }
+  },
+  {
+   "nome": "Boa Prosa",
+   "custo": 1,
+   "vel": "R",
+   "elem": "CU",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 ícone à escolha</b> em 1 Vulto para cada carta que você já jogou neste turno (até +3).",
+   "ap": [
+    1,
+    "+1 ícone à escolha"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "qualquer_por_jogada": 1,
+    "max": 3
+   },
+   "id": "boa_prosa",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Juiz Comprado",
+    "nv": "2F",
+    "vida": 11,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "A lei é de quem paga a vela.",
+    "tipo": "Autoridade",
+    "social": "+2 Crédito e 1 Aliado",
+    "esp": "+2 Crédito, +1 Esperança",
+    "caido": "Juiz da Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Golpe e Recuo",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "ef": "<b>Espada +3</b> contra 1 Vulto. Se vencer, <b>ganhe 1 ação e compre 1 carta</b>.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "vit_acao": 1,
+    "vit_compra": 1
+   },
+   "id": "golpe_e_recuo",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Lavadeira da Noite",
+    "nv": "2f",
+    "vida": 8,
+    "atk": 3,
+    "pal": null,
+    "habil": "<b>Devastar:</b> o Distrito não recupera Integridade até o fim da onda.",
+    "esp": "+2 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Bolsa Cheia",
+   "custo": 1,
+   "vel": "R",
+   "elem": "MM",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 Valor</b> em 1 Vulto. Ganhe <b>2 Crédito</b>. Até o fim do turno, cada carta com Moeda que você jogar dá <b>+1 Crédito</b>.",
+   "ap": [
+    1,
+    "Pague 2 Crédito: +2 dados"
+   ],
+   "ar": [
+    1,
+    "Desvio: leva o Crédito"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "V": 1
+    },
+    "cred": 2,
+    "turno_moeda_cred": 1
+   },
+   "id": "bolsa_cheia",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Moleiro Endividado",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "O moinho é do banco. Eu sou só o barulho.",
+    "tipo": "Preço",
+    "social": "+2 Crédito e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Moleiro Cinzento",
+    "caido_atk": 3,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Duas Línguas",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EC",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "ef": "Escolha: <b>Espada +3</b> ou <b>Palavra: +2 ícones à escolha</b> em 1 Vulto. Trocar de caminho com esta carta <b>não zera</b> o progresso.",
+   "ap": [
+    1,
+    "+1 Espada ou +1 ícone"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "EP",
+    "E": 3,
+    "qualquer": 2,
+    "troca_sem_zerar": true
+   },
+   "id": "duas_linguas",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Capitão do Porto",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 3,
+     "V": 1,
+     "U": 3
+    },
+    "obj": "O porto fecha ao pôr do sol. Para todos.",
+    "tipo": "Prazo",
+    "social": "Olhe as 3 próximas cartas das suas Brumas e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Capitão da Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Fogo Cruzado",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "ef": "<b>Espada +3</b> contra 1 Vulto e <b>Espada +2</b> contra outro Vulto da mesma onda ou do mesmo Distrito.",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    1,
+    "O Vulto ganha +2 Ataque"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "segundo_alvo": 2
+   },
+   "id": "fogo_cruzado",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Kikimora",
+    "nv": "2f",
+    "vida": 8,
+    "atk": 3,
+    "pal": null,
+    "habil": "Ao chegar, 1 carta da sua mão, ao acaso, vai para o descarte.",
+    "esp": "+2 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Lâmina Faminta",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "ef": "<b>Espada +3</b> contra 1 Vulto. Cada vez que vencer um Vulto, esta carta ganha <b>Espada +1</b> até o fim da partida.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "cresce_ao_vencer": 1
+   },
+   "id": "lamina_faminta",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Mula sem Cabeça",
+    "nv": "3f",
+    "vida": 10,
+    "atk": 4,
+    "pal": null,
+    "habil": "<b>Devastar:</b> o Distrito vizinho também perde 1 de Integridade.",
+    "esp": "+3 Crédito e 1 Espólio raro"
+   }
+  },
+  {
+   "nome": "Voz do Arauto",
+   "custo": 2,
+   "vel": "R",
+   "elem": "CUM",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +2 Confiança e +2 Urgência</b> em 1 Vulto. Até o fim do turno, suas cartas de Palavra custam <b>1 ação a menos</b>.",
+   "ap": [
+    2,
+    "+2 ícones à escolha"
+   ],
+   "ar": [
+    1,
+    "Desvio: leva o Prestígio"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 2,
+     "U": 2
+    },
+    "turno_desconto": {
+     "molde": "palavra",
+     "n": 1
+    }
+   },
+   "id": "voz_do_arauto",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Magistrada dos Lenmark",
+    "nv": "3F",
+    "vida": 13,
+    "atk": 4,
+    "pal": {
+     "C": 3,
+     "V": 3,
+     "U": 4
+    },
+    "obj": "Assine aqui, e Valderren será sua. No papel.",
+    "tipo": "Autoridade",
+    "social": "+1 Esperança e a próxima melhoria custa 2 Crédito a menos e 1 Aliado",
+    "esp": "+3 Crédito, +1 Prestígio",
+    "caido": "Juíza da Cinza",
+    "caido_atk": 5,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Hora da Coragem",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EU",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Até o fim do turno, o <b>Combo não tem teto</b>: cada carta jogada dá +1 na próxima tentativa. <b>Esgota.</b>",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 dado"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "combo_sem_teto": true,
+    "esgota": true
+   },
+   "id": "hora_da_coragem",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "O Vigia dos Mil Olhos",
+    "nv": "3F",
+    "vida": 11,
+    "atk": 5,
+    "pal": null,
+    "habil": "Mil olhos: enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas. <b>Devastar:</b> o Relógio avança 1.",
+    "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
+   }
+  },
+  {
+   "nome": "Martelo de Cerco",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Se ele tiver Fortificação, remova todas e <b>Espada +2 a mais</b>.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "tira_toda_fort": true,
+    "E_se_fort": 2
+   },
+   "id": "martelo_de_cerco",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Rato das Criptas",
+    "nv": "1f",
+    "vida": 6,
+    "atk": 2,
+    "pal": null,
+    "habil": "Roedor: ao chegar, 1 carta do seu descarte sai do baralho até o fim da Etapa.",
+    "esp": "+1 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Sangue Quente",
+   "custo": 0,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "Perca <b>2 de Vida</b>. <b>Espada +3</b> contra 1 Vulto.",
+   "ap": [
+    0,
+    "+1 Espada"
+   ],
+   "ar": [
+    0,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "perde_vida": 2
+   },
+   "id": "sangue_quente",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Gato Preto da Viela",
+    "nv": "1F",
+    "vida": 7,
+    "atk": 3,
+    "pal": null,
+    "habil": "Azar: a primeira tentativa contra ele em cada turno rola 1 dado a menos.",
+    "esp": "+1 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Palavra Guardada",
+   "custo": 1,
+   "vel": "R",
+   "elem": "C",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +2 Confiança</b> em 1 Vulto. <b>Fica.</b>",
+   "ap": [
+    1,
+    "+1 Confiança"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 2
+    },
+    "fica": true
+   },
+   "id": "palavra_guardada",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Coveiro Bêbado",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Enterro gente boa todo dia. Por que ajudar você?",
+    "tipo": "Confiança",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Coveiro da Cinza",
+    "caido_atk": 2,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Olhar Firme",
+   "custo": 1,
+   "vel": "R",
+   "elem": "U",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +2 Urgência</b> em 1 Vulto. Se for a primeira carta do turno, <b>compre 1 carta</b>.",
+   "ap": [
+    1,
+    "+1 Urgência"
+   ],
+   "ar": [
+    1,
+    "−1 Urgência"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 2
+    },
+    "se_primeira_compra": 1
+   },
+   "id": "olhar_firme",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Vendedora de Velas",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Vela acesa não espanta a Névoa. Mas vende.",
+    "tipo": "Preço",
+    "social": "+1 Crédito e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Vela Apagada",
+    "caido_atk": 2,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Pedras do Caminho",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "<b>Espada +1</b> contra 1 Vulto, e <b>+1</b> para cada carta de Espada no seu descarte (até +4).",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "por_descarte": "espada",
+    "E_por": 1,
+    "max": 4
+   },
+   "id": "pedras_do_caminho",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Sapo de Cinza",
+    "nv": "1f",
+    "vida": 6,
+    "atk": 2,
+    "pal": null,
+    "habil": "Veneno: quem falhar contra ele perde 1 de Vida a mais.",
+    "esp": "+1 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Moeda no Chão",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EM",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Se você tem 5 Crédito ou mais, <b>compre 1 carta</b>.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "Desvio: leva 1 Crédito"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "se_credito": 5,
+    "compra_se": 1
+   },
+   "id": "moeda_no_chao",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Aprendiz Fugido",
+    "nv": "1F",
+    "vida": 9,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "Meu mestre me batia. Você vai bater também?",
+    "tipo": "Confiança",
+    "social": "Compre 1 carta e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Aprendiz da Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Carga de Cavalaria",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "ef": "<b>Espada +6</b> contra 1 Vulto. Se vencer, outro Vulto da mesma onda leva <b>Espada +2</b>.",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 6,
+    "vit_segundo_alvo": 2
+   },
+   "id": "carga_de_cavalaria",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Cavalo d’Água",
+    "nv": "2F",
+    "vida": 9,
+    "atk": 4,
+    "pal": null,
+    "habil": "Afoga: quem falhar contra ele descarta 1 carta da mão.",
+    "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
+   }
+  },
+  {
+   "nome": "Desarmar",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EC",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto, e ele tem <b>−2 de Ataque</b> até o fim do turno. Se for uma Pessoa, também <b>+1 Confiança</b>.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "ataque_menos": 2,
+    "se_pessoa_ic": {
+     "C": 1
+    }
+   },
+   "id": "desarmar",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Velha do Pântano",
+    "nv": "2F",
+    "vida": 11,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "Já vi três reis caírem. Você é só o quarto erro.",
+    "tipo": "Autoridade",
+    "social": "+1 Esperança e recupere 3 de Vida e 1 Aliado",
+    "esp": "+2 Crédito, +1 Esperança",
+    "caido": "Velha da Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Coro da Taverna",
+   "custo": 1,
+   "vel": "R",
+   "elem": "CU",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 Confiança e +1 Urgência</b> em 1 Vulto, e <b>+1 ícone à escolha</b> para cada carta de Palavra no seu descarte (até +3).",
+   "ap": [
+    1,
+    "+1 ícone à escolha"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1,
+     "U": 1
+    },
+    "qualquer_por_descarte": "palavra",
+    "max": 3
+   },
+   "id": "coro_da_taverna",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Agiota das Criptas",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "Os mortos também devem. E pagam juros.",
+    "tipo": "Preço",
+    "social": "+3 Crédito e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Agiota da Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   }
+  },
+  {
+   "nome": "Sangria",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Depois, se quiser, perca <b>1 de Vida</b> e <b>compre 2 cartas</b>.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "opcional": {
+     "perde_vida": 1,
+     "compra": 2
+    }
+   },
+   "id": "sangria",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Nixe do Poço",
+    "nv": "2f",
+    "vida": 8,
+    "atk": 3,
+    "pal": null,
+    "habil": "Canto: ao chegar, a carta mais cara da sua mão custa 1 a mais neste turno.",
+    "esp": "+2 Crédito e 1 Espólio"
+   }
+  },
+  {
+   "nome": "Fúria do Sangue",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto, e <b>+1</b> para cada 2 de Vida que faltam a você (até +6).",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "por_vida_faltando": 2,
+    "max": 6
+   },
+   "id": "furia_do_sangue",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Draugr",
+    "nv": "3F",
+    "vida": 11,
+    "atk": 5,
+    "pal": null,
+    "habil": "Morto que volta: na primeira vez que a Vida dele zerar, ele volta com 3 de Vida.",
+    "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
+   }
+  },
+  {
+   "nome": "Acordo de Ouro",
+   "custo": 2,
+   "vel": "R",
+   "elem": "MMC",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "ef": "<b>Palavra: +1 ícone à escolha</b> em 1 Vulto para cada 3 Crédito que você tem (até +4). O Crédito <b>não</b> é gasto.",
+   "ap": [
+    2,
+    "+2 ícones à escolha"
+   ],
+   "ar": [
+    1,
+    "Desvio: leva o Crédito"
+   ],
+   "efx": {
+    "cam": "P",
+    "qualquer_por_credito": 3,
+    "max": 4
+   },
+   "id": "acordo_de_ouro",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Duquesa sem Herdeiros",
+    "nv": "3f",
+    "vida": 12,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 3,
+     "U": 3
+    },
+    "obj": "Tudo o que é meu morre comigo. Inclusive você.",
+    "tipo": "Prazo",
+    "social": "+1 Esperança e +3 Crédito e 1 Aliado",
+    "esp": "+3 Crédito",
+    "caido": "Duquesa da Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   }
   }
  ],
- "reserva": [
-  {
-   "fam": "Criatura da Cinza",
-   "nome": "Cão de Cinza",
-   "nv": "1f",
-   "vida": 6,
-   "atk": 2,
-   "pal": null,
-   "habil": "Matilha: entra na estrada junto com o próximo Vulto.",
-   "esp": "+1 Crédito e 1 Espólio"
-  },
-  {
-   "fam": "Criatura da Cinza",
-   "nome": "Corvo Agourento",
-   "nv": "1f",
-   "vida": 6,
-   "atk": 2,
-   "pal": null,
-   "habil": "Ao chegar, dá 1 Suspeita a um mercador no Distrito.",
-   "esp": "+1 Crédito e 1 Espólio"
-  },
-  {
-   "fam": "Criatura da Cinza",
-   "nome": "Lobo das Brumas",
-   "nv": "1F",
-   "vida": 7,
-   "atk": 3,
-   "pal": null,
-   "habil": "Rápido: anda 2 casas na estrada.",
-   "esp": "+1 Crédito e 1 Espólio"
-  },
-  {
-   "fam": "Pessoa",
-   "nome": "Desertor de Cinza",
-   "nv": "1f",
-   "vida": 8,
-   "atk": 1,
-   "pal": {
-    "C": 2,
-    "V": 1,
-    "U": 2
-   },
-   "obj": "Se eu voltar, me enforcam.",
-   "tipo": "Confiança",
-   "social": "Olhe os 3 próximos Vultos das Brumas e 1 Aliado",
-   "esp": "+1 Crédito",
-   "caido": "Carrasco de Cinza",
-   "caido_atk": 2,
-   "habil": ""
-  },
-  {
-   "fam": "Pessoa",
-   "nome": "Viúva do Moinho",
-   "nv": "1f",
-   "vida": 8,
-   "atk": 1,
-   "pal": {
-    "C": 2,
-    "V": 1,
-    "U": 2
-   },
-   "obj": "Ninguém veio quando o moinho queimou.",
-   "tipo": "Confiança",
-   "social": "+1 Esperança e 1 Aliado",
-   "esp": "+1 Crédito",
-   "caido": "Carpideira das Brumas",
-   "caido_atk": 2,
-   "habil": ""
-  },
-  {
-   "fam": "Pessoa",
-   "nome": "Menino da Ponte",
-   "nv": "1F",
-   "vida": 9,
-   "atk": 2,
-   "pal": {
-    "C": 2,
-    "V": 2,
-    "U": 2
-   },
-   "obj": "Vocês só aparecem quando querem alguma coisa.",
-   "tipo": "Confiança",
-   "social": "Pegue 1 carta do descarte e ganhe 1 Crédito e 1 Aliado",
-   "esp": "+1 Crédito",
-   "caido": "Ladrão das Brumas",
-   "caido_atk": 3,
-   "habil": ""
-  },
-  {
-   "fam": "Criatura da Cinza",
-   "nome": "O Vigia dos Mil Olhos",
-   "nv": "3F",
-   "vida": 11,
-   "atk": 5,
-   "pal": null,
-   "habil": "Mil olhos: enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas. <b>Devastar:</b> o Relógio avança 1.",
-   "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
-  }
- ],
+ "reserva": [],
  "invasao": [
   {
    "id": "fumaca_no_celeiro",

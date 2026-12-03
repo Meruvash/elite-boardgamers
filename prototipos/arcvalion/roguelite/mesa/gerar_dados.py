@@ -10,13 +10,13 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '_', s).strip('_')
 
 def frente(f, origem):
-    d = dict(f); d['id'] = slug(f['nome']); d['origem'] = origem
+    d = dict(f); d['id'] = f.get('id') or slug(f['nome']); d['origem'] = origem
     d['ap'] = list(f['ap']) if f.get('ap') else None
     d['ar'] = list(f['ar']) if f.get('ar') else None
     return d
 
 cartas = []
-for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor')):
+for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor'), (getattr(K, 'OFERTA', []), 'oferta')):
     for f, v in lista:
         c = frente(f, origem); c['vulto'] = v; cartas.append(c)
 dados = dict(

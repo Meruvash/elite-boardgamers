@@ -92,7 +92,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .cm.nao { filter: brightness(.55) saturate(.6); }
 /* carta desenhada (quando falta a imagem) */
 .cd { position: absolute; inset: 0; border-radius: 6px; padding: 7% 6%; background: linear-gradient(#2a2028, #17111a); box-shadow: inset 0 0 0 2px #8a6a2a; font: 600 9px/1.15 var(--f-txt); color: var(--creme); display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; container-type: inline-size; }
-.cd .cu { font: 800 16cqw/1 var(--f-num); color: #fff; } .cd .no { font: 800 11cqw/1.05 var(--f-num); color: #ffe6a6; } .cd .tx { font-size: 8.5cqw; } .cd .ti { font: 700 7cqw var(--f-ui); color: var(--creme2); }
+.cd .cu { position: absolute; left: 4%; top: 2.5%; width: 17cqw; height: 17cqw; display: grid; place-items: center; border-radius: 50%; font: 800 11cqw/1 var(--f-num); color: #fff; background: radial-gradient(#b0302a, #5a1010); box-shadow: 0 0 0 1px #e0b25a; } .cd .no { font: 800 10cqw/1.05 var(--f-num); color: #ffe6a6; padding-left: 18cqw; min-height: 17cqw; display: flex; align-items: center; text-align: left; } .cd .tx { font-size: 8.5cqw; } .cd .ti { font: 700 7cqw var(--f-ui); color: var(--creme2); }
 /* folhas */
 .veu { position: absolute; inset: 0; z-index: 60; background: rgba(6,3,9,.66); display: flex; align-items: flex-end; animation: fade .18s ease-out; }
 @keyframes fade { from { opacity: 0; } }
@@ -309,6 +309,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .lcarta { display: grid; gap: 3px; } .rar { font: 800 11px var(--f-ui); text-align: center; border-radius: 6px; padding: 1px 0; } .rar.comum { background: #3a3440; color: #d8d0e0; } .rar.incomum { background: #1f4a6a; color: #cfe8ff; } .rar.rara { background: #6a4a10; color: #ffe6a6; }
 .btn-topo { position: sticky; top: 0; z-index: 5; float: right; margin: 0 0 6px 8px; padding: 6px 12px; border-radius: 999px; font: 800 13px var(--f-ui); color: #fff2d0; background: radial-gradient(120% 150% at 50% 125%, #ff9040 0%, #c0381e 45%, #5e110a); box-shadow: inset 0 0 0 1px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
 .verso.chefep { display: grid; grid-template-rows: auto 1fr auto auto auto; gap: 1.5cqw; padding: 4cqw; border-radius: 4cqw; background: linear-gradient(#2a1418, #120a0d); box-shadow: inset 0 0 0 1.2cqw #a5432c, inset 0 0 0 2cqw #2a0e0a, 0 0 18px rgba(200,60,40,.4); }
+.verso.vultop { background: linear-gradient(#1e1a2a, #0d0b14); box-shadow: inset 0 0 0 1.2cqw #6c5a8a, inset 0 0 0 2cqw #1a1426; } .verso.vultop.pessoa { box-shadow: inset 0 0 0 1.2cqw #b08a3a, inset 0 0 0 2cqw #2a1e0a; } .vultop .cp-nome { color: #e6d6ff; } .vultop.pessoa .cp-nome { color: #ffe0a0; }
 .cp-nome { font: 900 8.5cqw/1.05 var(--f-tit); color: #ffb08a; text-align: center; }
 .cp-arte { display: grid; place-items: center; border-radius: 3cqw; background: radial-gradient(60% 55% at 50% 45%, rgba(220,210,230,.35), rgba(60,40,70,.6) 45%, #0a0608 80%); box-shadow: inset 0 0 6cqw rgba(0,0,0,.9); }
 .cp-arte span { font: 900 12cqw var(--f-tit); color: rgba(255,230,210,.25); letter-spacing: .05em; text-transform: uppercase; filter: blur(.3cqw); }
@@ -339,7 +340,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const IC = n => `<img class="ic" src="img/ic_${n}.png" alt="">`;
   const ICP = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia' };
   // cartas renderizadas pela sessão das cartas (kit_web, de kit/cartas.py): frentes, versos de Vulto, Rei-Cinza e melhorias
-  const COM_IMG = new Set(M.D.cartas.map(c => c.id));
+  // as cartas de oferta ainda não têm arte renderizada: usam a carta em texto (frente) e um painel (verso) até chegarem
+  const COM_IMG = new Set(M.D.cartas.filter(c => c.origem !== 'oferta').map(c => c.id));
   let CX = null; fetch('cartas/manifesto.json').then(r => r.json()).then(j => { CX = j.cartas; }).catch(() => {});
   const FASE_CURTO = { crescimento: 'Cresc.', rapidas: 'Rápidas', invasao: 'Invasão', lentas: 'Lentas', mercado: 'Mercado', tempo: 'Tempo' };
   const FASE_NOME = { crescimento: 'Crescimento', rapidas: 'Rápidas', invasao: 'Invasão', lentas: 'Lentas', mercado: 'Mercado', tempo: 'Tempo', reabastecer: 'Tempo' };
@@ -834,6 +836,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const pos = b => b ? `left:${b[0] * 100}%;top:${b[1] * 100}%;width:${(b[2] - b[0]) * 100}%;height:${(b[3] - b[1]) * 100}%` : '';
     const mel = inst ? ['sup', 'inf'].map(k => inst.mel[k] ? `<img src="cartas/jogo/${inst.mel[k]}_verso.webp" alt="">` : '').join('') : '';
     const mk = marcas.filter(Boolean);
+    if (inst && !COM_IMG.has(inst.id)) { const b = C[inst.id].vulto, pal = b.pal;
+      return `<div class="verso chefep vultop ${b.pal ? 'pessoa' : ''}"><div class="cp-nome">${esc(b.nome)}</div><div class="cp-arte"><span>${esc(b.fam.split(' ')[0])}</span></div>
+      <div class="cp-num"><b>${IC('vida')}${vida}</b><b>${IC('ataque')}${atk}</b></div><div class="cp-txt">${esc(semTag(b.habil || b.esp || ''))}</div>
+      ${pal ? `<div class="cp-pal">${['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${pal[k]}`).join(' ')}</div>` : '<div></div>'}${mk.length ? `<div class="cp-mk">${mk.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div>`; }
     return `<div class="verso">${mel}<img src="cartas/jogo/${id}.webp" alt="">${cx ? `<span class="num" style="${pos(cx.vida)}">${vida}</span><span class="num" style="${pos(cx.ataque)}">${atk}</span>${mk.length ? `<span class="marcas" style="${pos(cx.marcas)}">${mk.map(t => `<span>${t}</span>`).join('')}</span>` : ''}` : ''}</div>`;
   }
   // o chefe: o Rei-Cinza usa a carta impressa; os outros chefes da Descida usam um painel próprio até a arte chegar

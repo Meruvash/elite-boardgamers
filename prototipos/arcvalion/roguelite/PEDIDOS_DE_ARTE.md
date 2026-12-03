@@ -109,3 +109,13 @@ Hoje o d20 é um desenho em SVG feito em código, colorido pela face que caiu.
    A face da frente fica lisa, para o jogo escrever o número.
 2. **4 quadros de giro** do d20 neutro, para a animação de rolar.
 3. **Sons:** d20 rolando na madeira (cerca de 1 s) e caindo, em 3 variações. Já constam na lista de sons acima.
+
+## Cartas de oferta no jogo (03/12/2026)
+
+As 30 cartas de oferta (`kit/cartas.py`, lista `OFERTA`) já estão no motor, nos prêmios e no Mascate. Enquanto a arte não chega, o jogo mostra a frente em texto e o Vulto do verso num painel provisório.
+
+Falta o render pelo `kit_web`, igual ao das cartas iniciais:
+- frente (`<id>.webp`) e verso de Vulto (`<id>_vulto.webp`) nos tamanhos `mao`, `jogo` e `alta`;
+- as caixas de Vida, Ataque e marcas de cada verso no `manifesto.json`.
+
+Quando chegarem, a mesa copia os arquivos para `mesa/cartas/` e tira a carta da lista sem arte (`COM_IMG` no `index.html`).
