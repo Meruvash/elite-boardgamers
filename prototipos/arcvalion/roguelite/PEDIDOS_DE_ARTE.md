@@ -49,3 +49,20 @@ E. **Aba de melhoria cheia** (a ponta da carta de melhoria que aparece no encaix
 ## Já resolvido sem arte nova
 - Brasas, cinzas, névoa, luz do Portão e grão: feitos por código (PixiJS, GSAP, CSS).
 - Cantos ornamentais e divisores: SVG feito à mão no código.
+
+## Mesa digital (playtest do Teste 1 e Jornada): pedido de 03/12/2026
+
+As cartas do kit já chegaram (frentes, versos, Rei-Cinza e melhorias, commit 8f53a38). O que ainda é texto na tela, por ordem de prioridade:
+
+1. **Cartas de Invasão (8)**, frente na moldura que a sessão das cartas escolher, com uma caixa livre para o jogo marcar a onda. Ids: fumaca_no_celeiro, fome_no_celeiro, saque_no_mercado, boatos_no_mercado, brasas_na_forja, fornalha_apagada, escadas_na_muralha, ariete_na_muralha.
+2. **Distritos (4 do Teste 1)**, como peça de tabuleiro (paisagem, cerca de 3:2), com as caixas de Integridade, Defesa e 2 Bastiões livres: celeiro, mercado, forja, muralha.
+3. **Cartas de Esperança (6)**: degelo, agua_correndo, passaro_na_janela, broto_na_neve, pegadas_na_neve, sino_ao_longe.
+4. **Tabuleiro de fundo em pé** (1170×2532, tela de iPhone): a estrada de 3 espaços (Campo, Muralha, Portão) no alto e a cidade de Valderren embaixo, escura no centro para os componentes ficarem legíveis por cima.
+5. **Torres (3)**: Balestra, Muralha Reforçada, Tenda de Parlamento. Fichas redondas ou quadradas, fundo transparente, 256 px.
+6. **Jornada**:
+   - as 5 paradas do mapa em medalhão redondo, fundo transparente, 256 px: Ferreiro, Guilda, Mercado da Estrada, Taverna, Poço Fundo;
+   - um fundo de mapa em pé (1170×2532), uma estrada que sobe entre ruínas.
+7. **Verso das Brumas** (a pilha de compra) e um **verso de Invasão**.
+8. **Telas de vitória e de derrota** do Trecho, em pé.
+
+Formato: webp, com o manifesto e as caixas em fração, como em kit_web.

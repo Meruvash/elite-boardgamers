@@ -22,6 +22,9 @@
     reservaCinza: 4,                  // 2 por jogador, mais 2
     dados: [2, 3, 4],                  // Sentinela, Guardião, Vigia-Mor
     limiteMao: [4, 5, 6],              // pacote das 4, regra 2
+    // RITMO ROGUELITE (PROPOSTA do editor, 03/12/2026: "tem que ter carta disponível o tempo todo", combos estilo Slay the Spire).
+    // Não está no SISTEMA_DO_JOGO.md. Com ritmo desligado, o jogo é o Teste 1 do kit sem mudança.
+    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false },
     recrutar: [null, 3, 4],            // Crédito por degrau (Sentinela não recruta: os Ofícios são do Guardião e do Vigia-Mor)
     torres: { balestra: { nome: 'Balestra', custo: 3 }, muralha: { nome: 'Muralha Reforçada', custo: 2 }, tenda: { nome: 'Tenda de Parlamento', custo: 3 } },
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
@@ -116,7 +119,8 @@
     const P = {
       r, seed: opt.seed ?? 1, estilo: opt.estilo || 'dados', rodada: 0, fase: 'inicio', acoes: 0,
       nivel: opt.nivel || null, vida: REGRAS.vida, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: 0,
-      mao: ini.slice(0, REGRAS.maoInicial), brumas: ini.slice(REGRAS.maoInicial), descarte: [], jogadas: [],
+      ritmo: !!opt.ritmo, combo: 0,
+      mao: ini.slice(0, opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), brumas: ini.slice(opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), descarte: [], jogadas: [],
       dist, merc: opt.distrito ?? 1,
       estrada: { campo: null, muralha: null, portao: null },
       invasao: embaralhar(D.invasao.slice(), r), invasaoDesc: [],
@@ -137,7 +141,7 @@
   // ---------- rodada ----------
   const FASES = ['crescimento', 'rapidas', 'invasao', 'lentas', 'mercado', 'tempo'];
   function novaRodada(P) {
-    P.rodada++; P.acoes = REGRAS.acoes; P.fase = 'crescimento'; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set() };
+    P.rodada++; P.acoes = REGRAS.acoes; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set() };
     P.dist.forEach(d => { d.defTemp = 0; });
     registrar(P, `Rodada ${P.rodada}. Relógio ${P.relogio}/${REGRAS.relogio}.`, 'rodada');
   }
@@ -222,6 +226,7 @@
     if (v.caminho && v.caminho !== cam) { v.prog = { E: 0, C: 0, V: 0, U: 0 }; pas.push({ t: 'zera', txt: 'Trocou de caminho: o progresso zerou.' }); }
     v.caminho = cam;
     P.acoes -= c.custo; P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++;
+    const comboAntes = P.combo;
     if (ef.move && al.dist != null && al.dist !== P.merc) { P.merc = al.dist; pas.push({ t: 'move', txt: `Mercador vai para o ${P.dist[P.merc].nome}.` }); }
     if (inst.mel.sup === 'cinto_de_fivela_de_bronze') { P.credito++; pas.push({ t: 'cred', txt: '+1 Crédito (Cinto de Fivela de Bronze).' }); }
     olharMel(P, inst, pas);
@@ -245,14 +250,14 @@
       E += melSoma(inst, 'E');
       if (P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja) { P.rodadaF.forja = true; E++; pas.push({ t: 'bonus', txt: 'Forja: +1 Espada.' }); }
       if (P.temCompanheiro) E += 1;
-      E += somaRef;
+      E += somaRef + comboDe(P, pas, 'Espada');
     } else {
       for (const k in (ef.ic || {})) {
         if (k === 'CU') { const p = rei ? REI_PAL(P) : palV(v); const kk = arg.escolha || (p.C - v.prog.C >= p.U - v.prog.U ? 'C' : 'U'); ic[kk] += ef.ic[k]; }
         else ic[k] += ef.ic[k];
       }
       for (const k of ['C', 'V', 'U']) ic[k] += melSoma(inst, k);
-      qualquer += melSoma(inst, 'T') + somaRef;
+      qualquer += melSoma(inst, 'T') + somaRef + comboDe(P, pas, 'ícone que falta');
     }
     // dados
     let nd = REGRAS.dados[P.vigilia] + dadosRef + melDados(inst, cam);
@@ -287,11 +292,19 @@
     }
     if (venceu) vencer(P, v, al, cam, ef, inst, pas);
     else falhar(P, v, cam, rei, inst, defRef, semPena, pas);
+    if (P.ritmo) P.combo = comboAntes + 1;
     P.descarte.push(...P.jogadas.splice(P.jogadas.indexOf(inst), 1));
     checar(P);
     return { venceu, passos: pas, alvo: v, rei, caminho: cam };
   }
   const REI_PAL = P => P.rei.pal;
+  // Ritmo roguelite: Combo. Cada carta já jogada nesta rodada dá +1 na próxima tentativa (até +2).
+  function comboDe(P, pas, nome) {
+    if (!P.ritmo) return 0;
+    const n = Math.min(REGRAS.ritmo.comboMax, P.combo);
+    if (n) pas.push({ t: 'combo', n, txt: `Combo: +${n} ${nome} (${P.combo} carta${P.combo > 1 ? 's' : ''} já jogada${P.combo > 1 ? 's' : ''} nesta rodada).` });
+    return n;
+  }
   function melSoma(inst, k) {
     let s = 0;
     for (const lado of ['sup', 'inf']) { const m = inst.mel[lado] && MEL[inst.mel[lado]]; if (!m) continue; for (const [n, i] of m.fr) { if (!n) continue; if ((IC_MEL[i] || i) === k || i === k) s += +n; } }
@@ -324,6 +337,7 @@
     }
     tirarDaMesa(P, v);
     P.mao.push(v.carta); P.vultosVencidos++;
+    if (P.ritmo && REGRAS.ritmo.compraVence) { const n = tirarDasBrumas(P, pas); if (n) { P.mao.push(n); pas.push({ t: 'compra', txt: `Ritmo: vencer compra 1 carta (${CARTA[n.id].nome}).` }); } }
     P.prestigio += 1; const esp = cam === 'P' ? 2 : 1; ganharEsperanca(P, esp, pas);
     const txt = [`${v.nome} vencido pela ${cam === 'E' ? 'Espada' : 'Palavra'}: a carta ${CARTA[v.carta.id].nome} vai para a mão. +1 Prestígio, +${esp} Esperança.`];
     // Recompensa da Espada: Crédito do nível (e Espólio da criatura); da Palavra: o ganho social e 1 Aliado.
@@ -385,6 +399,7 @@
     const inst = P.mao[i], c = CARTA[inst.id], ef = EF[inst.id];
     if (!podeJogar(P, inst) || !ef.efeito) return null;
     const pas = [];
+    if (P.ritmo) P.combo++;
     if (ef.efeito === 'trocaCaminho') {
       const al = alvosDe(P, inst).find(x => x.v.uid === arg.alvo); if (!al) return null;
       const v = al.v, novo = v.caminho === 'E' ? 'P' : 'E';
@@ -504,7 +519,7 @@
   }
   function subirVigilia(P, pas) {
     const antes = P.vigilia; P.vigilia = Math.min(2, P.vigilia + 1);
-    const lim = REGRAS.limiteMao[P.vigilia];
+    const lim = limiteMao(P);
     embaralhar(P.descarte, P.r);
     while (P.mao.length < lim && P.descarte.length) P.mao.push(P.descarte.pop());
     P.brumas = P.descarte.splice(0);
@@ -577,9 +592,19 @@
     pas.push({ t: 'rei', txt: `O Rei-Cinza entra: Vida ${P.rei.vida}, Ataque ${P.rei.atk}. Rendição: Confiança ${P.rei.pal.C}, Valor ${P.rei.pal.V}, Urgência ${P.rei.pal.U}. O Explorar para. Guarda: só pode ser atacado sem Vultos na estrada nem Acampados.` });
   }
   // Pacote das 4, regra 2: no fim da rodada, pegue do descarte até ter 4/5/6 cartas. O jogador escolhe quais.
-  function limiteMao(P) { return REGRAS.limiteMao[P.vigilia]; }
+  function limiteMao(P) { return P.ritmo ? REGRAS.ritmo.compra[P.vigilia] : REGRAS.limiteMao[P.vigilia]; }
   function reabastecer(P, uids) {
     if (P.fase !== 'reabastecer') return false;
+    if (P.ritmo) {
+      // Ritmo roguelite: a mão fica; compre das Brumas até 5/6/7 (pela Vigília). Brumas vazias: o descarte vira Brumas (e a Vigília sobe).
+      const pas = []; let k = 0;
+      if (REGRAS.ritmo.fonte === 'descarte') { embaralhar(P.descarte, P.r); while (P.mao.length < REGRAS.ritmo.compra[P.vigilia] && P.descarte.length) { P.mao.push(P.descarte.pop()); k++; } }
+      while (P.mao.length < REGRAS.ritmo.compra[P.vigilia]) { const c = tirarDasBrumas(P, pas); if (!c) break; P.mao.push(c); k++; }
+      pas.forEach(p => registrar(P, p.txt, 'tempo'));
+      registrar(P, `Ritmo: a mão foi completada até ${P.mao.length} (${k} carta(s) do descarte${REGRAS.ritmo.fonte === 'descarte' ? '' : ' e das Brumas'}).`, 'tempo');
+      if (!P.fim) novaRodada(P);
+      return true;
+    }
     const lim = limiteMao(P);
     for (const u of (uids || [])) { if (P.mao.length >= lim) break; const i = P.descarte.findIndex(c => c.uid === u); if (i >= 0) P.mao.push(P.descarte.splice(i, 1)[0]); }
     // se o jogador não escolheu o bastante, completa com as primeiras do descarte

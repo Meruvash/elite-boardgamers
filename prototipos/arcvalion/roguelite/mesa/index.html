@@ -76,6 +76,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .pilhas b { color: var(--creme); }
 .mao { display: flex; gap: 6px; overflow-x: auto; padding: 4px 12px 2px; scroll-snap-type: x proximity; scrollbar-width: none; }
 .mao::-webkit-scrollbar { display: none; }
+.mao { gap: 0; justify-content: safe center; padding-top: 12px; overflow-x: auto; } .mao .cm { width: var(--w, 112px); } .mao .cm + .cm { margin-left: var(--sob, 6px); }
+
 .cm { flex: none; width: 104px; aspect-ratio: 1360 / 2048; position: relative; border-radius: 6px; scroll-snap-align: start; transition: transform .15s; }
 .cm img { width: 100%; height: 100%; display: block; position: relative; }
 .cm img.mel { position: absolute; inset: 0; }  /* a melhoria fica ATRÁS da carta; a aba aparece pelo entalhe */
@@ -105,10 +107,19 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .op[disabled] { opacity: .45; }
 .fila { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; }
 .fila .cm { width: 96px; } .fila .cm.on { outline: 3px solid var(--ouro); outline-offset: 2px; border-radius: 8px; }
-.zoom { display: grid; grid-template-columns: minmax(0, 46%) 1fr; gap: 12px; align-items: start; }
+.zoom { display: grid; grid-template-columns: minmax(0, 38%) 1fr; gap: 12px; align-items: start; }
 .zoom .cm { width: 100%; }
 .acoesf { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .acoesf .btn { flex: 1; }
+/* a barra de ação principal das folhas fica sempre visível no pé da tela do celular */
+.acoesf.fixa { position: sticky; bottom: calc(-1 * max(14px, env(safe-area-inset-bottom))); z-index: 3; flex-wrap: nowrap; margin: 12px -14px calc(-1 * max(14px, env(safe-area-inset-bottom))); padding: 12px 14px max(14px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(22,15,25,0), #160f19 22%); }
+.jt .acoesf.fixa { bottom: calc(-1 * max(18px, env(safe-area-inset-bottom))); margin: 14px calc(-1 * max(4vw, 14px)) calc(-1 * max(18px, env(safe-area-inset-bottom))); padding: 14px max(4vw, 14px) max(18px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(18,13,22,0), #120d16 22%); }
+.torresg { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 5px 6px; align-items: center; font: 700 13px var(--f-ui); margin: 4px 0 6px; }
+.torresg b { font: 800 13px/1.05 var(--f-num); color: #ffe6a6; text-align: center; } .torresg b small { display: block; font: 600 11px var(--f-ui); color: var(--creme2); }
+.torresg small { color: var(--creme2); }
+.tor { min-height: 40px; border-radius: 8px; font: 800 20px var(--f-num); background: linear-gradient(#3a2e40, #1f1825); box-shadow: inset 0 0 0 1px #8a7090; color: #ffe6a6; }
+.tor[disabled] { opacity: .35; }
+.combo { font: 900 13px var(--f-tit); color: #1a1000; background: var(--ouro); border-radius: 8px; padding: 1px 7px; }
 .dados { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .d20 { width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; font: 800 18px/1 var(--f-num); background: #2a2030; box-shadow: inset 0 0 0 2px #6b5a72; animation: rola .5s cubic-bezier(.2,.8,.2,1) backwards; }
 .d20 small { display: block; font: 700 9px var(--f-ui); color: var(--creme2); }
@@ -167,7 +178,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const FASE_CURTO = { crescimento: 'Cresc.', rapidas: 'Rápidas', invasao: 'Invasão', lentas: 'Lentas', mercado: 'Mercado', tempo: 'Tempo' };
   const FASE_NOME = { crescimento: 'Crescimento', rapidas: 'Rápidas', invasao: 'Invasão', lentas: 'Lentas', mercado: 'Mercado', tempo: 'Tempo', reabastecer: 'Tempo' };
   let P = null, U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] };
-  let OPT = { estilo: 'dados', distrito: 1, seed: (Date.now() % 1e6) | 0 };
+  let OPT = { estilo: 'dados', distrito: 1, ritmo: true, seed: (Date.now() % 1e6) | 0 };
   let J = null, JU = { tela: null, sel: null, alvo: null };  // Jornada (roguelite por cima)
   const JR = window.JORNADA;
   try { const o = JSON.parse(localStorage.getItem('arc_mesa_opt') || 'null'); if (o) OPT = { ...OPT, ...o, seed: OPT.seed }; } catch (e) {}
@@ -192,6 +203,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       ${v.caminho ? `<span class="bar ${v.caminho === 'P' ? 'p' : ''}"><i style="width:${Math.min(100, 100 * frac)}%"></i></span>` : ''}</button>`;
   }
 
+  // a mão ocupa a largura da tela: cartas grandes, sobrepostas quando são muitas (estilo Slay the Spire)
+  function maoEstilo() {
+    const n = Math.max(1, P.mao.length), larg = Math.min(innerWidth, 560) - 34, alt = innerHeight;
+    const w = Math.round(Math.max(96, Math.min(140, alt * 0.165)));
+    const sob = n > 1 ? Math.min(6, Math.floor((larg - n * w) / (n - 1))) : 6;
+    return `--w:${w}px;--sob:${Math.max(sob, -Math.round(w * 0.62))}px`;
+  }
+  addEventListener('resize', () => { if (P && !U.folha) render(); });
   // ---------- tela principal ----------
   function render() {
     if (!P) return J ? jornadaTela() : titulo();
@@ -216,14 +235,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados · mão ${lim}</small></span></div>
       <div class="relogio">Relógio ${rel} <span class="cinza">${J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Rodada ${P.rodada} · Cinza ${P.cinza}/${R.reservaCinza}</span></div>
       <div class="fases"><div><div class="chips">${M.FASES.map(chip).join('')}</div>
-        <div class="acoes">Ações ${Array.from({ length: 3 }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''}"></i>`).join('')}</div></div>
+        <div class="acoes">Ações ${Array.from({ length: 3 }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''}"></i>`).join('')}${P.ritmo && P.combo ? ` <span class="combo">Combo +${Math.min(M.REGRAS.ritmo.comboMax, P.combo)}</span>` : ''}</div></div>
         <button class="btn" id="avancar" ${P.fim ? 'disabled' : ''}>${btn}</button></div>
       <div class="mesa">
         <div><div class="rot"><span>A estrada</span><span>vence o Vulto do Portão primeiro</span></div><div class="estrada">${ondas}</div></div>
         <div><div class="rot"><span>Valderren</span><button id="ver-log" style="color:var(--latao)">Registro</button></div><div class="cidade">${dists}${rei}</div></div>
       </div>
       <div class="base"><div class="pilhas"><span>Brumas <b>${P.brumas.length}</b>${P.brumas[0] ? ` · no topo: <b>${esc(C[P.brumas[0].id].vulto.nome)}</b>` : ''}</span><span>Descarte <b>${P.descarte.length}</b></span></div>
-        <div class="mao" id="mao">${P.mao.map(c => cartaHTML(c, M.podeJogar(P, c) ? 'pode' : (['rapidas', 'lentas'].includes(fase) ? 'nao' : ''))).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
+        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => cartaHTML(c, M.podeJogar(P, c) ? 'pode' : (['rapidas', 'lentas'].includes(fase) ? 'nao' : ''))).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${folhaHTML()}`;
     ligar();
   }
@@ -241,10 +260,12 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function avancar() {
     if (P.fim) return;
     if (P.fase === 'crescimento' && !P.rodadaF.cresceu) { U.folha = 'crescimento'; return render(); }
-    if (P.fase === 'reabastecer') { U.folha = 'reabastecer'; U.reab = []; return render(); }
+    if (P.fase === 'reabastecer') { if (P.ritmo) { M.reabastecer(P, []); return render(); } U.folha = 'reabastecer'; U.reab = []; return render(); }
     const antes = P.fase, pas = M.avancar(P);
     if (antes === 'rapidas') { U.res = { titulo: 'Invasão', passos: pas.map(p => p.txt) }; U.folha = 'relatorio'; }
-    else if (antes === 'mercado') { U.res = { titulo: 'Tempo', passos: pas.map(p => p.txt) }; U.folha = 'relatorio'; }
+    else if (antes === 'mercado') {
+      if (P.ritmo && P.fase === 'reabastecer') { const n0 = P.log.length; M.reabastecer(P, []); pas.push(...P.log.slice(n0).filter(l => l.tipo === 'tempo').map(l => ({ txt: l.txt }))); }
+      U.res = { titulo: 'Tempo', passos: pas.map(p => p.txt) }; U.folha = 'relatorio'; }
     else if (P.fase === 'mercado') U.folha = 'mercado';
     if (P.fim) U.folha = 'fim';
     render();
@@ -259,7 +280,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     else if (f === 'resultado' || f === 'relatorio') h = resultadoHTML();
     else if (f === 'vulto') h = vultoFolhaHTML();
     else if (f === 'rei') h = `${versoHTML(null, P.rei.vida - P.rei.prog.E, P.rei.atk, [P.rei.prog.E ? `Dano ${P.rei.prog.E}` : '', ['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : '', P.cinza ? `Cinza ${P.cinza}` : ''])}
-      <h2>O Rei-Cinza</h2><p>${M.guardaAberta(P) ? 'Guarda aberta: pode ser atacado.' : 'Guarda ativa: não pode ser atacado enquanto houver Vulto na estrada ou Acampado.'} Rendição: ${['C', 'V', 'U'].map(k => `${NOME1[k]} ${P.rei.pal[k]}`).join(', ')}.</p><div class="acoesf"><button class="btn" id="ok">Voltar</button></div>`;
+      <h2>O Rei-Cinza</h2><p>${M.guardaAberta(P) ? 'Guarda aberta: pode ser atacado.' : 'Guarda ativa: não pode ser atacado enquanto houver Vulto na estrada ou Acampado.'} Rendição: ${['C', 'V', 'U'].map(k => `${NOME1[k]} ${P.rei.pal[k]}`).join(', ')}.</p><div class="acoesf fixa"><button class="btn" id="ok">Voltar</button></div>`;
     else if (f === 'mercado') h = mercadoHTML();
     else if (f === 'reabastecer') h = reabHTML();
     else if (f === 'log') h = `<h2>Registro da partida</h2><div class="acoesf"><button class="btn sec" id="copiar">Copiar relatório</button><button class="btn sec" id="fechar">Voltar</button></div><div class="log">${P.log.slice().reverse().map(l => `<div><b>R${l.r} · ${FASE_NOME[l.fase] || l.fase}</b> ${esc(l.txt)}</div>`).join('')}</div>`;
@@ -283,7 +304,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       q('#rolar')?.addEventListener('click', () => { const r = M.tentar(P, { uid: U.sel, alvo: U.rasc.alvo, reforcos: U.rasc.refs }); if (!r) return; U.res = { tentativa: r }; U.folha = P.fim ? 'fim' : 'resultado'; U.sel = null; U.rasc = null; render(); });
       q('#usar')?.addEventListener('click', () => { const nome = C[P.mao.find(c => c.uid === U.sel).id].nome; const r = M.efeito(P, { uid: U.sel, alvo: U.rasc && U.rasc.alvo }); if (!r) return; U.res = { titulo: nome, passos: r.passos.map(p => p.txt) }; U.folha = P.fim ? 'fim' : 'relatorio'; U.sel = null; render(); });
     }
-    if (f === 'resultado' || f === 'relatorio' || f === 'vulto' || f === 'rei') q('#ok')?.addEventListener('click', () => { U.folha = P.fase === 'mercado' && f === 'relatorio' && U.res?.titulo !== 'Tempo' ? 'mercado' : null; U.res = null; if (P.fim) U.folha = 'fim'; if (P.fase === 'reabastecer') { U.folha = 'reabastecer'; U.reab = []; } render(); });
+    if (f === 'resultado' || f === 'relatorio' || f === 'vulto' || f === 'rei') q('#ok')?.addEventListener('click', () => { U.folha = P.fase === 'mercado' && f === 'relatorio' && U.res?.titulo !== 'Tempo' ? 'mercado' : null; U.res = null; if (P.fim) U.folha = 'fim'; if (P.fase === 'reabastecer' && !P.ritmo) { U.folha = 'reabastecer'; U.reab = []; } if (!P.fim && f === 'relatorio' && P.fase === 'crescimento' && !P.rodadaF.cresceu) U.folha = 'crescimento'; render(); });
     if (f === 'mercado') {
       qa('[data-mel]').forEach(b => b.onclick = () => { U.mel = +b.dataset.mel; render(); });
       qa('[data-encaixe]').forEach(b => b.onclick = () => { const g = U.melGratis; if (M.comprarMelhoria(P, U.mel, +b.dataset.encaixe, g)) { U.mel = null; U.melGratis = false; } render(); });
@@ -310,7 +331,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <button class="op ${o === 'chamar' ? 'on' : ''}" data-op="chamar"><b>Chamar das Brumas</b><small>O Vulto do topo das Brumas (${esc(topo)}) vai para o ${esc(d.nome)}, para você enfrentá-lo. E você pode mover 1 Distrito.</small></button></div>
       ${o === 'recolher' ? `<div class="rot"><span>Escolha até 2 do descarte</span><span>${U.cresc.uids.length}/2</span></div><div class="fila">${P.descarte.map(c => cartaHTML(c, U.cresc.uids.includes(c.uid) ? 'on' : '', `data-desc="${c.uid}"`)).join('')}</div>` : ''}
       ${o === 'chamar' ? `<div class="rot"><span>Mover depois de chamar</span></div><div class="opc" style="grid-template-columns:repeat(3,1fr)"><button class="op ${U.cresc.mover == null ? 'on' : ''}" data-mover=""><b>Ficar</b></button>${viz.map(i => `<button class="op ${U.cresc.mover === i ? 'on' : ''}" data-mover="${i}"><b>${esc(P.dist[i].nome)}</b></button>`).join('')}</div>` : ''}
-      <div class="acoesf"><button class="btn" id="confirma" ${o ? '' : 'disabled'}>Confirmar</button></div>`;
+      <div class="acoesf fixa"><button class="btn" id="confirma" ${o ? '' : 'disabled'}>Confirmar</button></div>`;
   }
 
   function cartaFolhaHTML() {
@@ -318,7 +339,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const c = C[inst.id], ef = M.EF[inst.id], pode = M.podeJogar(P, inst);
     let corpo = '';
     if (!pode) corpo = `<p>${P.fase === 'rapidas' || P.fase === 'lentas' ? (c.custo > P.acoes ? 'Ações insuficientes.' : `Esta carta é ${c.vel === 'R' ? 'Rápida: só antes da Invasão' : 'Lenta: só depois da Invasão'}.`) : 'Cartas só se jogam nas fases Rápidas (antes da Invasão) e Lentas (depois).'}</p>`;
-    else if (ef.efeito && ef.efeito !== 'trocaCaminho') corpo = `<div class="acoesf"><button class="btn" id="usar">Usar (${c.custo} ação)</button></div>`;
+    else if (ef.efeito && ef.efeito !== 'trocaCaminho') corpo = `<div class="acoesf fixa"><button class="btn" id="usar">Usar (${c.custo} ação)</button></div>`;
     else {
       const alvos = M.alvosDe(P, inst);
       if (!alvos.length) corpo = `<p>Nenhum alvo ao alcance (${esc(c.alc)}). ${P.rei && !M.guardaAberta(P) ? 'O Rei-Cinza está protegido pela Guarda.' : ''}</p>`;
@@ -331,8 +352,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
           corpo += `<div class="rot" style="margin-top:10px"><span>Reforço: até 2 cartas da mão (não gasta ação)</span><span>${U.rasc.refs.length}/2</span></div>
             <div class="fila">${refs.map(x => cartaHTML(x, U.rasc.refs.includes(x.uid) ? 'on' : '', `data-ref="${x.uid}"`)).join('') || '<small style="color:#8d7f70">Nenhuma carta com Apoio na mão.</small>'}</div>
             ${U.rasc.refs.map(u => { const x = P.mao.find(y => y.uid === u); return `<small style="display:block;color:var(--creme2)">${esc(C[x.id].nome)}: ${esc(M.reforcoDe(x).texto)}</small>`; }).join('')}
-            <div class="acoesf"><button class="btn" id="rolar">${P.estilo === 'firme' ? 'Resolver (Firme)' : `Rolar ${M.REGRAS.dados[P.vigilia]} d20`}</button></div>`;
-        } else if (U.rasc && ef.efeito === 'trocaCaminho') corpo += `<div class="acoesf"><button class="btn" id="usar">Trocar o caminho</button></div>`;
+            <div class="acoesf fixa"><button class="btn" id="rolar">${P.estilo === 'firme' ? 'Resolver (Firme)' : `Rolar ${M.REGRAS.dados[P.vigilia]} d20`}</button></div>`;
+        } else if (U.rasc && ef.efeito === 'trocaCaminho') corpo += `<div class="acoesf fixa"><button class="btn" id="usar">Trocar o caminho</button></div>`;
       }
     }
     return `<div class="zoom">${cartaHTML(inst, '', 'tabindex="-1"', 'jogo')}<div><h2 style="font-size:18px">${esc(c.nome)}</h2>
@@ -348,9 +369,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       return `<h2>${t.caminho === 'E' ? 'Espada' : 'Palavra'} contra ${esc(t.rei ? 'o Rei-Cinza' : t.alvo.nome)}</h2><div class="dados">${dados}</div>
         <div class="res ${t.venceu ? 'v' : 'f'}">${t.venceu ? 'Venceu!' : 'Ainda não'}</div>
         <ul class="passos">${t.passos.filter(p => p.txt).map(p => `<li>${esc(p.txt)}</li>`).join('')}${progTxt(t)}</ul>
-        <div class="acoesf"><button class="btn" id="ok">Continuar</button></div>`;
+        <div class="acoesf fixa"><button class="btn" id="ok">Continuar</button></div>`;
     }
-    return `<h2>${esc(r.titulo || '')}</h2><ul class="passos">${(r.passos || []).map(t => `<li>${esc(t)}</li>`).join('') || '<li>Nada aconteceu.</li>'}</ul><div class="acoesf"><button class="btn" id="ok">Continuar</button></div>`;
+    return `<h2>${esc(r.titulo || '')}</h2><ul class="passos">${(r.passos || []).map(t => `<li>${esc(t)}</li>`).join('') || '<li>Nada aconteceu.</li>'}</ul><div class="acoesf fixa"><button class="btn" id="ok">Continuar</button></div>`;
   }
   function progTxt(t) {
     const p = t.passos.find(x => x.t === 'progresso'); if (!p) return '';
@@ -368,7 +389,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     return `<div class="verso">${mel}<img src="cartas/jogo/${id}.webp" alt="">${cx ? `<span class="num" style="${pos(cx.vida)}">${vida}</span><span class="num" style="${pos(cx.ataque)}">${atk}</span>${mk.length ? `<span class="marcas" style="${pos(cx.marcas)}">${mk.map(t => `<span>${t}</span>`).join('')}</span>` : ''}` : ''}</div>`;
   }
   function vultoFolhaHTML() {
-    const x = M.vultosNaMesa(P).find(y => y.v.uid === U.verV); if (!x) return '<div class="acoesf"><button class="btn" id="ok">Voltar</button></div>';
+    const x = M.vultosNaMesa(P).find(y => y.v.uid === U.verV); if (!x) return '<div class="acoesf fixa"><button class="btn" id="ok">Voltar</button></div>';
     const v = x.v, b = C[v.carta.id].vulto, pal = M.palV(v);
     return `${versoHTML(v.carta, M.vidaV(v), M.atkV(v), [v.caminho === 'E' && v.prog.E ? `Dano ${v.prog.E}` : '', v.caminho === 'P' && pal ? ['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${v.prog[k]}/${pal[k]}`).join(' ') : '', v.fort ? `+${v.fort} Fortificação` : '', v.caido ? 'Caído' : ''])}<h2>${esc(v.caido ? v.caidoNome : v.nome)}</h2><p style="margin:0 0 8px">${esc(v.caido ? 'Caído (só Espada)' : b.fam)} · nível ${esc(b.nv)} · ${({ campo: 'na estrada, Campo', muralha: 'na estrada, Muralha', portao: 'no Portão', acamp: 'Acampado' })[x.esp]} · ${esc(P.dist[x.dist].nome)}</p>
       <div class="mini-stats"><div>${IC('vida')} Vida ${M.vidaV(v)}${v.caminho === 'E' ? ` · feito ${v.prog.E}` : ''}</div><div>${IC('ataque')} Ataque ${M.atkV(v)}</div>
@@ -376,7 +397,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       ${b.obj ? `<p>“${esc(b.obj)}” (${esc(b.tipo)})</p>` : ''}${v.habil ? `<p><b>Habilidade:</b> ${esc(semTag(v.habil))}</p>` : ''}
       <p><b>Espada:</b> ${esc(b.esp)}${b.social ? `<br><b>Palavra:</b> ${esc(b.social)}` : ''}</p>
       <p style="font-size:13px;color:var(--creme2)">É o verso da sua carta <b>${esc(C[v.carta.id].nome)}</b>: vencer devolve a carta para a sua mão.</p>
-      <div class="acoesf"><button class="btn" id="ok">Voltar</button></div>`;
+      <div class="acoesf fixa"><button class="btn" id="ok">Voltar</button></div>`;
   }
 
   function mercadoHTML() {
@@ -389,16 +410,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         ${P.espoliosGratis && melSel.tipo === 'Espólio' ? `<button class="op ${U.melGratis ? 'on' : ''}" id="gratis"><b>Usar o Espólio de graça</b></button>` : ''}
         <div class="rot"><span>Encaixar em qual carta?</span></div><div class="fila">${cartas.filter(c => !c.mel[melSel.enc]).map(c => cartaHTML(c, '', `data-encaixe="${c.uid}"`)).join('')}</div>` : ''}
       <div class="rot" style="margin-top:6px"><span>Torres (2 Bastiões por Distrito)</span></div>
-      <div class="opc">${P.dist.map((d, i) => d.caido ? '' : `<div class="op"><b>${esc(d.nome)} ${d.torres.length}/2</b><div class="acoesf" style="margin-top:4px">${Object.entries(R.torres).map(([k, t]) => `<button class="btn sec" style="min-height:38px;font-size:12px;padding:0 8px" data-torre="${i}:${k}" ${d.torres.length >= 2 || P.credito < t.custo ? 'disabled' : ''}>${esc(t.nome)} ${t.custo}</button>`).join('')}</div></div>`).join('')}</div>
+      <div class="torresg"><span></span>${Object.values(R.torres).map(t => `<b>${esc(t.nome.split(' ')[0])}<small>${t.custo} Créd.</small></b>`).join('')}
+        ${P.dist.map((d, i) => d.caido ? '' : `<span>${esc(d.nome)} <small>${d.torres.length}/2</small></span>${Object.entries(R.torres).map(([k, t]) => `<button class="tor" data-torre="${i}:${k}" aria-label="${esc(t.nome)} no ${esc(d.nome)}" ${d.torres.length >= 2 || P.credito < t.custo ? 'disabled' : ''}>+</button>`).join('')}`).join('')}</div>
       <small style="color:var(--creme2)">Balestra: 2 de dano em 1 Vulto no Campo ou na Muralha. Muralha Reforçada: +2 Defesa. Tenda de Parlamento: +1 na Palavra de 1 Vulto no Campo.</small>
-      <div class="acoesf"><button class="btn sec" id="recrutar" ${M.podeRecrutar(P) ? '' : 'disabled'}>Recrutar Ofício (${R.recrutar[P.vigilia] ?? '—'} Crédito, 1 ação)</button><button class="btn" id="fim-merc">Encerrar a rodada</button></div>`;
+      <div class="acoesf fixa"><button class="btn sec" id="recrutar" ${M.podeRecrutar(P) ? '' : 'disabled'}>Recrutar${R.recrutar[P.vigilia] ? ` (${R.recrutar[P.vigilia]})` : ''}</button><button class="btn" id="fim-merc">Fim da rodada</button></div>`;
   }
 
   function reabHTML() {
     const lim = M.limiteMao(P), falta = Math.max(0, lim - P.mao.length);
     return `<h2>Fim da rodada</h2><p>Pegue do descarte até ficar com ${lim} cartas na mão. Faltam ${falta}; escolha ${Math.min(falta, P.descarte.length)}.</p>
       <div class="fila">${P.descarte.map(c => cartaHTML(c, U.reab.includes(c.uid) ? 'on' : '', `data-reab="${c.uid}"`)).join('') || '<small>Descarte vazio.</small>'}</div>
-      <div class="acoesf"><button class="btn" id="confirma">${U.reab.length < Math.min(falta, P.descarte.length) ? 'Completar (o resto sai do descarte)' : 'Começar a próxima rodada'}</button></div>`;
+      <div class="acoesf fixa"><button class="btn" id="confirma">${U.reab.length < Math.min(falta, P.descarte.length) ? 'Completar (o resto sai do descarte)' : 'Começar a próxima rodada'}</button></div>`;
   }
 
   function fimHTML() {
@@ -407,7 +429,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="mini-stats"><div>Rodadas: ${P.rodada}</div><div>Placar: ${M.placar(P)}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Tentativas: ${P.tentativas}</div>
       <div>Vigília: ${M.REGRAS.vigilia[P.vigilia]}</div><div>Suspeita: ${P.suspeita}</div></div>
       <p style="font-size:13px;color:var(--creme2)">Placar = Prestígio ${P.prestigio} + Crédito ÷ 2 (${Math.floor(P.credito / 2)}) − Suspeita acima de 2.</p>
-      <div class="acoesf"><button class="btn sec" id="copiar">Copiar relatório</button>${J ? `<button class="btn" id="jseguir">${v ? (J.trecho < 2 ? 'Seguir a Jornada' : 'Fim da Jornada') : 'Fim da Jornada'}</button>` : '<button class="btn" id="denovo">Jogar de novo</button>'}</div>`;
+      <div class="acoesf fixa"><button class="btn sec" id="copiar">Copiar relatório</button>${J ? `<button class="btn" id="jseguir">${v ? (J.trecho < 2 ? 'Seguir a Jornada' : 'Fim da Jornada') : 'Fim da Jornada'}</button>` : '<button class="btn" id="denovo">Jogar de novo</button>'}</div>`;
   }
 
   function relatorio() {
@@ -422,6 +444,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="opc"><div class="rot"><span>Estilo da tentativa</span></div>
         <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.estilo === 'dados' ? 'on' : ''}" data-est="dados"><b>Dados</b><small>Rola os d20 da Vigília.</small></button>
         <button class="op ${OPT.estilo === 'firme' ? 'on' : ''}" data-est="firme"><b>Firme</b><small>Em teste: metade dos dados vira acerto, sem rolar.</small></button></div>
+        <div class="rot"><span>Regras</span></div>
+        <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.ritmo ? 'on' : ''}" data-rit="1"><b>Ritmo roguelite</b><small>Mão de 5 toda rodada e Combo: cada carta jogada dá +1 na próxima.</small></button>
+        <button class="op ${OPT.ritmo ? '' : 'on'}" data-rit="0"><b>Regras do kit</b><small>O Teste 1 da mesa, sem mudança.</small></button></div>
         <div class="rot"><span>Distrito inicial</span></div>
         <div class="opc" style="grid-template-columns:repeat(4,1fr);margin:0">${M.REGRAS.distritosTeste.map((id, i) => `<button class="op ${OPT.distrito === i ? 'on' : ''}" data-di="${i}"><b style="font-size:14px">${esc(M.D.distritos.find(d => d.id === id).nome)}</b></button>`).join('')}</div></div>
       <button class="btn" id="jornada" style="min-width:240px">Começar a Jornada</button>
@@ -430,7 +455,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <small style="color:var(--creme2)">Semente ${OPT.seed} · Regras: SISTEMA_DO_JOGO.md v0.2 · cartas de kit/cartas.py</small></div>`;
     $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); });
     $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); });
-    $.querySelector('#jornada').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} J = JR.novaJornada(OPT.seed, OPT.estilo); JU = { tela: 'trecho', sel: null, alvo: null }; render(); };
+    $.querySelectorAll('[data-rit]').forEach(b => b.onclick = () => { OPT.ritmo = b.dataset.rit === '1'; titulo(); });
+    $.querySelector('#jornada').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} J = JR.novaJornada(OPT.seed, OPT.estilo, OPT.ritmo); JU = { tela: 'trecho', sel: null, alvo: null }; render(); };
     $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida(OPT); U.folha = 'crescimento'; render(); };
   }
   // ---------- Jornada ----------
@@ -450,7 +476,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <div class="rot"><span>${sobra ? 'Mochila: leve 10 cartas' : 'Seu baralho'}</span><span>${J.mochila.length}/${Math.min(JR.MOCHILA, J.baralho.length)}</span></div>
         ${sobra ? '<p class="sub" style="margin-top:0;font-size:13.5px">Toque para tirar ou pôr na Mochila. O resto fica na Carroça e volta no próximo Trecho. Baralho grande demais deixa a Vigília lenta.</p>' : ''}
         <div class="colecao">${J.baralho.map((c, i) => cartaHTML(colInst(c, i), J.mochila.includes(i) ? (sobra ? 'on' : '') : 'fora', sobra ? `data-moc="${i}"` : 'tabindex="-1"')).join('')}</div>
-        <div class="acoesf"><button class="btn" id="jcomecar" ${J.mochila.length === Math.min(JR.MOCHILA, J.baralho.length) ? '' : 'disabled'}>Começar o Trecho ${J.trecho + 1}</button></div>`;
+        <div class="acoesf fixa"><button class="btn" id="jcomecar" ${J.mochila.length === Math.min(JR.MOCHILA, J.baralho.length) ? '' : 'disabled'}>Começar o Trecho ${J.trecho + 1}</button></div>`;
     } else if (t === 'mapa') {
       const ult = J.historico[J.historico.length - 1];
       h = `<h1>A estrada até o Trecho ${J.trecho + 2}</h1><p class="sub">Você venceu “${esc(ult.nome)}” em ${ult.rodadas} rodadas. Escolha uma parada em cada trecho do caminho.</p>${trilhaHTML()}${jbarHTML()}
@@ -464,7 +490,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <div class="hist">${J.historico.map(x => `<div><b style="color:var(--latao)">Trecho ${x.trecho + 1} · ${esc(x.nome)}</b><br>${x.resultado === 'vitoria' ? 'Vitória' : 'Derrota'}: ${esc(x.motivo)} ${x.rodadas} rodadas, ${x.vultos} Vultos vencidos, Prestígio ${x.prestigio}, Suspeita ${x.suspeita}.</div>`).join('')}</div>
         <div class="mini-stats" style="margin-top:8px"><div>Placar da Jornada: ${JR.placarFinal(J)}</div><div>Cartas no baralho: ${J.baralho.length}</div></div>
         <p class="sub" style="font-size:13px">Placar = Prestígio somado dos Trechos (menos a Suspeita acima de 2 em cada um) + Crédito final ÷ 2.</p>
-        <div class="acoesf"><button class="btn sec" id="jcopiar">Copiar resumo</button><button class="btn" id="jnova">Nova Jornada</button></div>`;
+        <div class="acoesf fixa"><button class="btn sec" id="jcopiar">Copiar resumo</button><button class="btn" id="jnova">Nova Jornada</button></div>`;
     }
     $.innerHTML = `<div class="jt">${h}</div>`;
     ligarJornada();
@@ -483,15 +509,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       }
     } else if (p.tipo === 'guilda') {
       h += p.feito ? '<p class="sub">A carta nova entrou no seu baralho.</p>' : `<div class="rot"><span>Escolha 1 Ofício</span></div><div class="colecao" style="grid-template-columns:repeat(2,minmax(0,150px))">${p.ofertas.map((id, i) => cartaHTML({ id, mel: { sup: null, inf: null }, uid: 1000 + i }, JU.sel === id ? 'on' : '', `data-jof="${id}"`, 'jogo')).join('')}</div>
-        ${JU.sel ? `<p style="font-size:14px"><b>${esc(C[JU.sel].nome)}</b>: ${semTag(C[JU.sel].ef)}<br><small style="color:var(--creme2)">Verso: ${esc(C[JU.sel].vulto.nome)} (${esc(C[JU.sel].vulto.fam)}).</small></p><div class="acoesf"><button class="btn" id="jrecrutar">Levar esta carta</button></div>` : ''}`;
+        ${JU.sel ? `<p style="font-size:14px"><b>${esc(C[JU.sel].nome)}</b>: ${semTag(C[JU.sel].ef)}<br><small style="color:var(--creme2)">Verso: ${esc(C[JU.sel].vulto.nome)} (${esc(C[JU.sel].vulto.fam)}).</small></p>` : ''}`;
     } else if (p.tipo === 'taverna') h += '<p class="sub">Uma noite de conversa e moedas: +3 de Crédito já está na sua bolsa.</p>';
     else if (p.tipo === 'poco') {
       const pode = J.baralho.length > JR.MIN_BARALHO;
       h += p.feito ? '<p class="sub">A carta foi para o fundo do poço.</p>' : !pode ? `<p class="sub">Seu baralho já está no mínimo (${JR.MIN_BARALHO} cartas).</p>` : `<div class="rot"><span>Toque na carta que vai embora</span></div><div class="colecao">${J.baralho.map((c, i) => cartaHTML(colInst(c, i), JU.alvo === i ? 'on' : '', `data-jtira="${i}"`)).join('')}</div>
-        ${JU.alvo != null ? `<div class="acoesf"><button class="btn" id="jtirar">Tirar ${esc(C[J.baralho[JU.alvo].id].nome)} para sempre</button></div>` : ''}`;
+`;
     }
     const ult = J.passo === J.mapa.length - 1;
-    h += `<div class="acoesf"><button class="btn ${p.feito || p.tipo === 'mercado' ? '' : 'sec'}" id="jseguir2">${p.feito || p.tipo === 'mercado' ? '' : 'Pular · '}${ult ? `Ir ao Trecho ${J.trecho + 2}` : 'Seguir viagem'}</button></div>`;
+    const prim = p.tipo === 'guilda' && !p.feito && JU.sel ? '<button class="btn" id="jrecrutar">Levar esta carta</button>' : p.tipo === 'poco' && !p.feito && JU.alvo != null ? `<button class="btn" id="jtirar">Tirar ${esc(C[J.baralho[JU.alvo].id].nome)}</button>` : '';
+    h += `<div class="acoesf fixa">${prim}<button class="btn ${p.feito || p.tipo === 'mercado' ? '' : 'sec'}" id="jseguir2">${p.feito || p.tipo === 'mercado' ? '' : 'Pular · '}${ult ? `Ir ao Trecho ${J.trecho + 2}` : 'Seguir viagem'}</button></div>`;
     return h;
   }
   function ligarJornada() {

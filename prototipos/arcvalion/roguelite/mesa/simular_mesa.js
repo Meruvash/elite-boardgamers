@@ -80,11 +80,11 @@ function partida(seed, estilo, extra = {}) {
 }
 
 if (require.main === module) {
-  const N = +(process.argv[2] || 500), estilo = process.argv[3] || 'dados', s0 = +(process.argv[4] || 1), nivel = process.argv[5] || null;
-  const res = []; for (let s = 0; s < N; s++) res.push(partida(s0 + s * 7919, estilo, { nivel }));
+  const N = +(process.argv[2] || 500), estilo = process.argv[3] || 'dados', s0 = +(process.argv[4] || 1), nivel = process.argv[5] && process.argv[5] !== '-' ? process.argv[5] : null, ritmo = process.argv[6] === 'ritmo';
+  const res = []; for (let s = 0; s < N; s++) res.push(partida(s0 + s * 7919, estilo, { nivel, ritmo }));
   const v = res.filter(x => x.v);
   const med = a => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
-  console.log(`Estilo ${estilo}: vitórias ${(100 * v.length / N).toFixed(0)}% (${v.length}/${N})`);
+  console.log(`Estilo ${estilo}${ritmo ? ' (ritmo roguelite)' : ''}${nivel ? ', ' + nivel : ''}: vitórias ${(100 * v.length / N).toFixed(0)}% (${v.length}/${N})`);
   if (v.length) console.log('Rodadas até vencer, mediana:', med(v.map(x => x.r)), 'faixa', Math.min(...v.map(x => x.r)), '-', Math.max(...v.map(x => x.r)));
   const mot = {}; res.filter(x => !x.v).forEach(x => { mot[x.motivo] = (mot[x.motivo] || 0) + 1; }); console.log('Derrotas:', mot);
   console.log('Vigília ao fim:', [0, 1, 2].map(k => res.filter(x => x.vig === k).length).join('/'), ' Vultos vencidos (média):', (res.reduce((s, x) => s + x.vit, 0) / N).toFixed(1), ' Rei em campo:', res.filter(x => x.rei).length);

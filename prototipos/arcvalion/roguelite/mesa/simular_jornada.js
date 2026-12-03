@@ -4,11 +4,11 @@ const M = require('./motor_mesa.js'); globalThis.MESA = M;
 const J_ = require('./jornada.js');
 const { partida } = require('./simular_mesa.js');
 
-function jornada(seed, estilo) {
-  const J = J_.novaJornada(seed, estilo);
+function jornada(seed, estilo, ritmo) {
+  const J = J_.novaJornada(seed, estilo, ritmo);
   while (!J.fim) {
     const t = J_.TRECHOS[J.trecho];
-    const res = partida((seed * 31 + J.trecho * 977) >>> 0, estilo, { nivel: t.nivel, baralho: J_.levar(J), credito: J.credito });
+    const res = partida((seed * 31 + J.trecho * 977) >>> 0, estilo, { nivel: t.nivel, ritmo: J.ritmo, baralho: J_.levar(J), credito: J.credito });
     if (!res.P.fim) { res.P.fim = 'derrota'; res.P.motivo = 'não terminou'; }
     J_.concluirTrecho(J, res.P);
     while (J.mapa) {
@@ -27,10 +27,10 @@ function jornada(seed, estilo) {
   return J;
 }
 if (require.main === module) {
-  const N = +(process.argv[2] || 300), estilo = process.argv[3] || 'dados', s0 = +(process.argv[4] || 1);
-  const js = []; for (let s = 0; s < N; s++) js.push(jornada(s0 + s * 7919, estilo));
+  const N = +(process.argv[2] || 300), estilo = process.argv[3] || 'dados', s0 = +(process.argv[4] || 1), ritmo = process.argv[5] !== 'kit';
+  const js = []; for (let s = 0; s < N; s++) js.push(jornada(s0 + s * 7919, estilo, ritmo));
   const chegou = [0, 0, 0, 0]; js.forEach(J => { const v = J.historico.filter(h => h.resultado === 'vitoria').length; chegou[v]++; });
-  console.log(`Jornadas ${N} (${estilo}): venceu 0/1/2/3 Trechos = ${chegou.join(' / ')}  -> Jornada completa ${(100 * chegou[3] / N).toFixed(1)}%`);
+  console.log(`Jornadas ${N} (${estilo}, ${ritmo ? 'ritmo roguelite' : 'regras do kit'}): venceu 0/1/2/3 Trechos = ${chegou.join(' / ')}  -> Jornada completa ${(100 * chegou[3] / N).toFixed(1)}%`);
   const tam = js.filter(J => J.baralho).map(J => J.baralho.length); if (tam.length) console.log('Baralho ao fim (média):', (tam.reduce((a, b) => a + b, 0) / tam.length).toFixed(1));
 }
 module.exports = { jornada };

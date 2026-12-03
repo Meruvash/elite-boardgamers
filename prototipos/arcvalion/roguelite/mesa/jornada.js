@@ -26,17 +26,17 @@
   const MOCHILA = 10;
   const inicial = () => D.cartas.filter(c => c.origem === 'inicial').map(c => ({ id: c.id, mel: { sup: null, inf: null } }));
 
-  function novaJornada(seed = 1, estilo = 'dados') {
+  function novaJornada(seed = 1, estilo = 'dados', ritmo = true) {
     const r = M.rng(seed);
     return {
-      seed, r, estilo, trecho: 0, baralho: inicial(), mochila: null, credito: 0, prestigio: 0, suspeitaPerdida: 0,
+      seed, r, estilo, ritmo, trecho: 0, baralho: inicial(), mochila: null, credito: 0, prestigio: 0, suspeitaPerdida: 0,
       historico: [], mapa: null, parada: null, fim: null,
     };
   }
   // Começa a partida do Trecho atual
   function iniciarTrecho(J, extra = {}) {
     const t = TRECHOS[J.trecho];
-    return M.novaPartida({ seed: (J.seed * 31 + J.trecho * 977) >>> 0, estilo: J.estilo, nivel: t.nivel, baralho: levar(J), credito: J.credito, ...extra });
+    return M.novaPartida({ seed: (J.seed * 31 + J.trecho * 977) >>> 0, estilo: J.estilo, ritmo: J.ritmo, nivel: t.nivel, baralho: levar(J), credito: J.credito, ...extra });
   }
   // as cartas que vão para o Trecho (com ref = índice na coleção)
   function levar(J) {

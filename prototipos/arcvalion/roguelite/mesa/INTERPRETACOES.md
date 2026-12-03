@@ -85,3 +85,7 @@ Fica fora: Casas e matérias-primas, Clientes de Selo, negociação à mesa, Ard
 ## Jornada (roguelite por cima)
 
 A proposta, os números e uma correção no Sino ao Longe estão em `mesa/JORNADA.md`.
+
+## Ritmo roguelite (variante do digital, ligada por padrão)
+
+Mão de 5 toda rodada e Combo. Proposta e números em `mesa/RITMO.md`. Para jogar o kit sem mudança, escolha "Regras do kit" na tela inicial.
