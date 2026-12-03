@@ -48,3 +48,5 @@ A regra de cada uma tem no máximo 20 palavras (lição do Balatro) e vem do que
 ## Arte (gerada em 03/12/2026 pelo Codex)
 
 As 15 ilustrações estão em `arte/monstros/bestiario/` (PNG 1024×1536, retrato), com o pedido de cada uma em `p_<nome>.txt`, seguindo `arte/PROMPT_PADRAO.md` (paleta própria por criatura, referência de traço em preto e branco). A Nuckelavee foi refeita uma vez para ficar fiel à lenda (cavalo sem pele com tronco de homem nas costas).
+
+- Colorização (pedido do editor, 03/12/2026): as 15 artes foram repintadas a partir delas mesmas, com cor própria em cada parte do corpo, luz de contorno e brilhos, mantendo composição e traço. Pedidos em `arte/monstros/bestiario/prompts_cor/`. A versão chapada anterior fica no histórico do git (commit 5112f33).
