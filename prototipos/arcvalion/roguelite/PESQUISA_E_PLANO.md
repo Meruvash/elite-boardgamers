@@ -61,3 +61,5 @@ Pesquisa feita em análises publicadas depois do lançamento, wikis de fãs e en
 - Mão em leque embaixo: toque para ver a carta grande, toque de novo para jogar. Orbe de mana, trilho da Cadência e botão de encerrar logo acima da mão.
 - Retorno de cada jogada: a carta voa até o alvo, a conta Força × Fúria aparece grande, o d20 rola no modo Ousado, números de dano sobem, o Vulto pisca e treme, morre se desfazendo; no turno dos Vultos, o da frente avança e a tela fica vermelha.
 - Arte gerada pelo Codex: o cenário, os 6 Vultos (recortados do fundo verde) e as 34 ilustrações de carta, no estilo das ilustrações do Arcvalion. Pedidos e recorte em `arte_jogo/`.
+- Decisão do editor (03/12/2026): os inimigos são as próprias cartas do jogo de mesa, de pé no cenário. Nada de monstro desenhado à parte: toda arte nova é de carta, que serve ao jogo digital e ao impresso. O modo "Monstros" e os recortes saíram.
+- Falta arte de carta própria para o Lobo de Cinza (hoje provisória, feita do recorte antigo sobre o cenário) e o Uivante usa a arte da Quimera.
