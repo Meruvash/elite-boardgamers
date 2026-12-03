@@ -1,0 +1,13 @@
+{
+ "d20_neutro": "ficha/d20_neutro.webp (512) e mao/d20_neutro.webp (256)",
+ "d20_espada": "ficha/d20_espada.webp (512) e mao/d20_espada.webp (256)",
+ "d20_confianca": "ficha/d20_confianca.webp (512) e mao/d20_confianca.webp (256)",
+ "d20_valor": "ficha/d20_valor.webp (512) e mao/d20_valor.webp (256)",
+ "d20_urgencia": "ficha/d20_urgencia.webp (512) e mao/d20_urgencia.webp (256)",
+ "d20_estrela": "ficha/d20_estrela.webp (512) e mao/d20_estrela.webp (256)",
+ "d20_giro_1": "ficha/d20_giro_1.webp (512) e mao/d20_giro_1.webp (256)",
+ "d20_giro_2": "ficha/d20_giro_2.webp (512) e mao/d20_giro_2.webp (256)",
+ "d20_giro_3": "ficha/d20_giro_3.webp (512) e mao/d20_giro_3.webp (256)",
+ "d20_giro_4": "ficha/d20_giro_4.webp (512) e mao/d20_giro_4.webp (256)",
+ "nota": "Fundo transparente, todos no mesmo enquadramento. Faces lisas: o jogo escreve o número na face da frente. Cores: espada 1-7, confianca 8-10, valor 11-13, urgencia 14-16, estrela 17-20; d20_giro_1..4 são quadros do dado neutro girando."
+}
