@@ -54,3 +54,10 @@ Pesquisa feita em análises publicadas depois do lançamento, wikis de fãs e en
   - Ousado: Lâmina 58%, Arauto 49%, Mercador 52%.
   - O Mercador no Firme ainda está um pouco acima; o chefe é a luta que mais derruba.
 - `web/`: a tela para celular (publicada como artefato privado).
+
+## Visual novo da tela (03/12/2026)
+
+- Cena em primeira pessoa: a estrada até o Portão ao anoitecer, os Vultos de pé na rua (o da frente maior; os de trás menores e mais longe), com vida e intenção de ataque em cima de cada um.
+- Mão em leque embaixo: toque para ver a carta grande, toque de novo para jogar. Orbe de mana, trilho da Cadência e botão de encerrar logo acima da mão.
+- Retorno de cada jogada: a carta voa até o alvo, a conta Força × Fúria aparece grande, o d20 rola no modo Ousado, números de dano sobem, o Vulto pisca e treme, morre se desfazendo; no turno dos Vultos, o da frente avança e a tela fica vermelha.
+- Arte gerada pelo Codex: o cenário, os 6 Vultos (recortados do fundo verde) e as 34 ilustrações de carta, no estilo das ilustrações do Arcvalion. Pedidos e recorte em `arte_jogo/`.
