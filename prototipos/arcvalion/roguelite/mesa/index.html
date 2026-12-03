@@ -247,14 +247,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mao .cm.recua { filter: brightness(.6); }
 .gloss { margin-top: 10px; font: 500 14px/1.4 var(--f-txt); color: #d9cbb0; } .gloss p { margin: 6px 0; } .gloss b { color: var(--ouro); }
 /* playmat (princípios do Hearthstone: mesa física, luz quente, brinquedos nos cantos) */
-.mesa.playmat { position: relative; margin: 2px 6px 0; padding: 12px 10px 16px; border-radius: 16px;
-  background: radial-gradient(120% 70% at 50% 100%, rgba(255,150,60,.16), transparent 60%), radial-gradient(90% 50% at 50% 0%, rgba(120,150,190,.10), transparent 70%);
-  box-shadow: inset 0 0 0 2px #d8b060, inset 0 0 0 4px #2a170a, inset 0 0 0 9px #5a3618, inset 0 0 0 10px #c99a3a, inset 0 0 26px 14px rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.6); }
+.mesa.playmat { position: relative; margin: 2px 4px 0; padding: 6px 4px 10px;
+  border-style: solid; border-width: 24px 17px; border-image: url(img/playmat/playmat_moldura.webp) 182 133 / 24px 17px stretch;
+  background: radial-gradient(120% 60% at 50% 100%, rgba(255,150,60,.14), transparent 60%), radial-gradient(60% 30% at 8% 0%, rgba(255,200,110,.18), transparent 70%), url(img/playmat/playmat_superficie.webp) center / cover;
+  background-attachment: local, local, local; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
 .brinq { position: absolute; z-index: 4; width: 30px; height: 32px; padding: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
-.brinq svg { width: 100%; height: 100%; display: block; }
-.brinq.sino { top: 6px; right: 8px; transform-origin: 50% 10%; } .brinq.sino.balanca { animation: balanca .9s ease-out; } .brinq.sino.rachado { filter: grayscale(.8) brightness(.6); transform: rotate(12deg); }
+.brinq svg, .brinq img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.brinq.corvo { top: 0; left: 26%; width: 34px; height: 34px; } .brinq.corvo.voa { animation: voaCorvo 3.2s ease-in-out; }
+@keyframes voaCorvo { 0% { transform: none; } 20% { transform: translate(60px, -10px) scale(1.2); } 50% { transform: translate(180px, 40px) scale(1.3) scaleX(-1); } 80% { transform: translate(40px, 10px) scale(1.1); } 100% { transform: none; } }
+.brinq.sino { top: 0; right: 4px; width: 34px; height: 36px; transform-origin: 50% 10%; } .brinq.sino.balanca { animation: balanca .9s ease-out; } .brinq.sino.rachado { filter: grayscale(.8) brightness(.6); transform: rotate(12deg); }
 @keyframes balanca { 15% { transform: rotate(22deg); } 35% { transform: rotate(-16deg); } 55% { transform: rotate(9deg); } 75% { transform: rotate(-4deg); } }
-.brinq.braseiro { top: 4px; right: 44px; width: 30px; height: 32px; } .brinq.braseiro .chama { animation: chama 1.2s ease-in-out infinite alternate; transform-origin: 50% 90%; } .brinq.braseiro .chama2 { animation: chama 0.8s ease-in-out infinite alternate-reverse; transform-origin: 50% 90%; }
+.brinq.braseiro { top: 0; right: 40px; width: 34px; height: 36px; } .brinq.braseiro .chama { animation: chama 1.2s ease-in-out infinite alternate; transform-origin: 50% 90%; } .brinq.braseiro .chama2 { animation: chama 0.8s ease-in-out infinite alternate-reverse; transform-origin: 50% 90%; }
 .brinq.braseiro.apagado .chama, .brinq.braseiro.apagado .chama2 { opacity: .15; }
 @keyframes chama { to { transform: scaleY(.85) scaleX(1.05); } }
 .faisca { position: absolute; left: 50%; top: 35%; width: 4px; height: 4px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 6px #ff9a3a; animation: faisca .8s ease-out forwards; }
@@ -378,7 +381,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados</small></span></div>
       <div class="relogio">Relógio ${rel} <span class="cinza">${J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada}${P.cinza ? ` · Cinza ${P.cinza}` : ''} · <button id="ver-log">Registro</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
       <div class="mesa playmat">
-        <button class="brinq sino" id="sino" aria-label="Sino da Muralha (enfeite)">${SVG_SINO}</button><button class="brinq braseiro" id="braseiro" aria-label="Braseiro (enfeite)">${SVG_BRASA}</button>
+        <button class="brinq sino" id="sino" aria-label="Sino da Muralha (enfeite)"><img src="img/playmat/brinquedo_sino_${(U.sinoN || 0) >= 6 ? 'rachado' : 'parado'}.webp" alt=""></button><button class="brinq braseiro" id="braseiro" aria-label="Braseiro (enfeite)"><img src="img/playmat/brinquedo_braseiro_aceso.webp" alt=""></button><button class="brinq corvo" id="corvo" aria-label="Corvo (enfeite)"><img src="img/playmat/brinquedo_corvo_pousado.webp" alt=""></button>
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
       </div>
@@ -587,11 +590,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (U.flutua) { const f = U.flutua; U.flutua = null; const el = $.querySelector(`.mesa .vc[data-v="${f.alvo}"]`) || $.querySelector('.mesa');
       if (el && f.txt) { const n = document.createElement('span'); n.className = 'flut ' + f.cls; n.textContent = f.txt; el.appendChild(n); setTimeout(() => n.remove(), 1400); } }
     // brinquedos da mesa (só enfeite, como os cantos do tabuleiro do Hearthstone): o sino e o braseiro
-    $.querySelector('#sino')?.addEventListener('click', e => { const b = e.currentTarget; U.sinoN = (U.sinoN || 0) + 1;
-      if (U.sinoN === 6) { Som.toca('quebra'); b.classList.add('rachado'); return; } if (U.sinoN > 6) return; Som.toca('sino'); b.classList.remove('balanca'); void b.offsetWidth; b.classList.add('balanca'); });
-    $.querySelector('#braseiro')?.addEventListener('click', e => { const b = e.currentTarget; U.brasaN = (U.brasaN || 0) + 1; Som.toca('brasa');
+    $.querySelector('#sino')?.addEventListener('click', e => { const b = e.currentTarget, im = b.querySelector('img'); U.sinoN = (U.sinoN || 0) + 1;
+      if (U.sinoN === 6) { Som.toca('quebra'); im.src = 'img/playmat/brinquedo_sino_rachado.webp'; return; } if (U.sinoN > 6) return;
+      Som.toca('sino'); im.src = 'img/playmat/brinquedo_sino_balancando.webp'; b.classList.remove('balanca'); void b.offsetWidth; b.classList.add('balanca');
+      setTimeout(() => { if (U.sinoN < 6) im.src = 'img/playmat/brinquedo_sino_parado.webp'; }, 900); });
+    $.querySelector('#corvo')?.addEventListener('click', e => { const b = e.currentTarget, im = b.querySelector('img'); if (b.classList.contains('voa')) return;
+      Som.toca('brasa'); im.src = 'img/playmat/brinquedo_corvo_voando.webp'; b.classList.add('voa');
+      setTimeout(() => { b.classList.remove('voa'); im.src = 'img/playmat/brinquedo_corvo_pousado.webp'; }, 3200); });
+    $.querySelector('#braseiro')?.addEventListener('click', e => { const b = e.currentTarget, im = b.querySelector('img'); U.brasaN = (U.brasaN || 0) + 1; Som.toca('brasa');
+      if (!b.classList.contains('apagado')) { im.src = 'img/playmat/brinquedo_braseiro_faiscando.webp'; setTimeout(() => { if (!b.classList.contains('apagado')) im.src = 'img/playmat/brinquedo_braseiro_aceso.webp'; }, 700); }
       for (let i = 0; i < 7; i++) { const f = document.createElement('i'); f.className = 'faisca'; f.style.setProperty('--dx', `${(Math.random() - .5) * 60}px`); f.style.setProperty('--dy', `${-30 - Math.random() * 50}px`); f.style.animationDelay = `${i * 30}ms`; b.appendChild(f); setTimeout(() => f.remove(), 900); }
-      if (U.brasaN % 8 === 0) { b.classList.add('apagado'); setTimeout(() => b.classList.remove('apagado'), 4000); } });
+      if (U.brasaN % 8 === 0) { b.classList.add('apagado'); im.src = 'img/playmat/brinquedo_braseiro_apagado.webp'; setTimeout(() => { b.classList.remove('apagado'); im.src = 'img/playmat/brinquedo_braseiro_aceso.webp'; }, 4000); } });
     $.querySelector('#som')?.addEventListener('click', () => { Som.alterna(); render(); });
     const veu = $.querySelector('.veu'); if (veu) { veu.onclick = e => { if (e.target === veu && !['fim', 'recompensa', 'bau'].includes(U.folha)) fechar(); }; ligarFolha(); }
   }
