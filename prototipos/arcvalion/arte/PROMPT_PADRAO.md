@@ -2,6 +2,10 @@
 
 Definido pelo autor do jogo em 03/12/2026. Vale para toda arte nova de monstro (Vulto, criatura da Cinza, Caído, Rei-Cinza) e de personagem (mercadores, líderes das Casas, pessoas das Brumas).
 
+## Fluxo das ideias (pedido do autor, 03/12/2026)
+
+Sempre que o Claude tiver uma ideia que precise de imagem, ele não gera nada: escreve o prompt exato, pronto para colar (cena, proporção, onde a moldura cobre e o bloco de estilo), e registra em `PROMPTS_PENDENTES.md`. O autor gera a imagem e traz de volta; o Claude encaixa na carta.
+
 ## Como usar
 
 1. Escreva primeiro a cena: quem é, o que está fazendo, onde está, de que ângulo.
