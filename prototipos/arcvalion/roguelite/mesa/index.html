@@ -265,6 +265,19 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .app.treme { animation: tremeTela .42s ease-out; } @keyframes tremeTela { 15% { transform: translate(-5px, 3px); } 35% { transform: translate(5px, -3px); } 55% { transform: translate(-3px, 2px); } 75% { transform: translate(2px, -1px); } }
 .orbe .pips { position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; } .orbe .pips i { width: 10px; height: 10px; border-radius: 50%; background: #2a1810; box-shadow: inset 0 0 0 1px var(--latao); } .orbe .pips i.on { background: radial-gradient(circle at 40% 35%, #fff2b0, #e0a030); box-shadow: 0 0 6px rgba(255,190,80,.9); }
 .fantasma { transform-origin: 50% 50%; filter: drop-shadow(0 10px 16px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,200,80,.8)); }
+.rolagem { position: absolute; inset: 0; z-index: 70; display: grid; align-content: center; justify-items: center; gap: 10px; background: radial-gradient(70% 45% at 50% 45%, rgba(40,20,10,.55), rgba(6,3,8,.82)); animation: fade .15s; }
+.rtit { font: 700 14px var(--f-ui); color: var(--creme2); letter-spacing: .04em; }
+.rdados { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+.d20g { position: relative; width: 84px; height: 84px; display: grid; place-items: center; animation: cai .55s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(var(--i) * 90ms); filter: drop-shadow(0 8px 10px rgba(0,0,0,.7)); }
+.d20g svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: gira .35s linear infinite; }
+.d20g b { position: relative; font: 900 30px var(--f-tit); color: #fff; text-shadow: 0 2px 0 #000, 0 0 8px rgba(0,0,0,.8); }
+.d20g small { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 800 12px var(--f-ui); color: var(--creme2); }
+.d20g.parou svg { animation: pousa .3s ease-out; } .d20g.parou { filter: drop-shadow(0 4px 6px rgba(0,0,0,.7)) brightness(.75); }
+.d20g.conta { filter: drop-shadow(0 0 14px var(--cor)) drop-shadow(0 0 4px #fff) brightness(1.1); } .d20g.conta small { color: #fff; }
+.rres { min-height: 30px; margin-top: 14px; font: 900 26px var(--f-tit); color: var(--ouro); text-shadow: 0 2px 0 #000; }
+@keyframes cai { from { transform: translateY(-240px) rotate(-180deg) scale(.6); opacity: 0; } }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes pousa { 0% { transform: scale(1.25) rotate(20deg); } 60% { transform: scale(.94) rotate(-4deg); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 <div class="app" id="app"></div>
@@ -446,14 +459,39 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const ef = M.EF[inst.id], nome = C[inst.id].nome; U.mira = null;
     if (ef.cam && alvo != null) {
       const r = M.tentar(P, { uid, alvo, reforcos: [] }); if (!r) return render();
-      mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid;
-      const pr = r.passos.find(p => p.t === 'progresso');
-      U.flutua = { alvo: r.rei ? 'rei' : r.alvo.uid, txt: r.venceu ? 'VENCEU' : pr ? (pr.cam === 'E' ? `−${pr.ganho}` : `+${['C', 'V', 'U'].reduce((a, k) => a + (pr.prog[k] - pr.antes[k]), 0)}`) : '', cls: r.venceu ? 'v' : pr && pr.cam === 'P' ? 'p' : 'e' };
-      Som.toca('dados');
-      setTimeout(() => Som.toca(r.venceu ? 'vence' : pr && pr.cam === 'P' ? 'palavra' : (pr && pr.ganho >= 5) ? 'forte' : (pr && pr.ganho > 0) ? 'acerto' : 'erro'), 380);
-      if (r.venceu && r.rei) tremer(true);
+      const d = r.passos.find(p => p.t === 'dados');
+      if (d && d.rol.length && d.rol[0].n != null && !U.pulaDados) { U.ocupado = true; return rolarDados(d, () => { U.ocupado = false; posTentativa(r); depoisDaJogada(); }); }
+      posTentativa(r);
     } else { const r = M.efeito(P, { uid, alvo }); if (!r) return render(); mostrarToast({ titulo: nome, passos: r.passos.map(p => p.txt).filter(Boolean) }); Som.toca(ef.efeito === 'credito' ? 'credito' : ef.efeito === 'defesa' ? 'defesa' : 'efeito'); }
     depoisDaJogada();
+  }
+  // a rolagem aparece na mesa: os d20 caem girando, param no número e mostram a face; os que contam acendem
+  const FACE_COR = { E: '#c8372a', C: '#2f7fd0', V: '#c99a2a', U: '#7a4ac0', X: '#f3e6c8' };
+  function rolarDados(d, fim) {
+    const conta = x => (d.cam === 'E' && x.f === 'E') || (d.cam === 'P' && x.f !== 'E');
+    const ov = document.createElement('div'); ov.className = 'rolagem'; ov.setAttribute('role', 'status');
+    ov.innerHTML = `<div class="rtit">${d.cam === 'E' ? 'Espada: 1 a 7 acerta' : 'Palavra: 8 a 20 dá um ícone'}</div><div class="rdados">${d.rol.map((x, i) => `<div class="d20g" style="--i:${i};--cor:${FACE_COR[x.f]}">${SVG_D20}<b>?</b><small></small></div>`).join('')}</div><div class="rres"></div>`;
+    $.appendChild(ov); Som.toca('dados');
+    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
+    const giro = setInterval(() => els.forEach(e => { if (!e.classList.contains('parou')) e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); }), 60);
+    els.forEach((e, i) => setTimeout(() => {
+      const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) e.classList.add('conta');
+      e.querySelector('b').textContent = x.n; e.querySelector('small').textContent = M.NOME_IC[x.f].split(' ')[0]; Som.toca('dado_cai');
+      if (i === els.length - 1) { clearInterval(giro); const n = d.rol.filter(conta).length;
+        ov.querySelector('.rres').textContent = d.cam === 'E' ? `${n} Espada${n === 1 ? '' : 's'}!` : `${n} ícone${n === 1 ? '' : 's'}!`; ov.classList.add('acabou'); }
+    }, dur + i * (SEM_MOV ? 0 : 220)));
+    const total = dur + (els.length - 1) * (SEM_MOV ? 0 : 220) + 900;
+    let feito = false; const sai = () => { if (feito) return; feito = true; clearInterval(giro); ov.remove(); fim(); };
+    ov.addEventListener('click', () => { if (ov.classList.contains('acabou')) sai(); });
+    setTimeout(sai, total);
+  }
+  const SVG_D20 = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 93,27 93,73 50,97 7,73 7,27" fill="var(--cor)" stroke="#1a0c06" stroke-width="3"/><polygon points="50,22 78,68 22,68" fill="rgba(255,255,255,.18)" stroke="rgba(0,0,0,.45)" stroke-width="2"/><path d="M50 3 50 22 M93 27 78 68 M7 27 22 68 M50 97 22 68 M50 97 78 68 M93 73 78 68 M7 73 22 68 M7 27 50 22 93 27" stroke="rgba(0,0,0,.4)" stroke-width="2" fill="none"/></svg>';
+  function posTentativa(r) {
+    mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid;
+    const pr = r.passos.find(p => p.t === 'progresso');
+    U.flutua = { alvo: r.rei ? 'rei' : r.alvo.uid, txt: r.venceu ? 'VENCEU' : pr ? (pr.cam === 'E' ? `−${pr.ganho}` : `+${['C', 'V', 'U'].reduce((a, k) => a + (pr.prog[k] - pr.antes[k]), 0)}`) : '', cls: r.venceu ? 'v' : pr && pr.cam === 'P' ? 'p' : 'e' };
+    Som.toca(r.venceu ? 'vence' : pr && pr.cam === 'P' ? 'palavra' : (pr && pr.ganho >= 5) ? 'forte' : (pr && pr.ganho > 0) ? 'acerto' : 'erro');
+    if (r.venceu && r.rei) tremer(true);
   }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function voar(cardEl, alvoEl) {

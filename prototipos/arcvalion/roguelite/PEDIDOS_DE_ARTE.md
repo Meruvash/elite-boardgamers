@@ -94,3 +94,18 @@ Hoje a luta toca o pacote Kenney (CC0, sons genéricos de jogo de tabuleiro) e m
 7. Prêmios: abrir o baú, a recompensa de carta e o Crédito (moedas).
 8. Telas: vitória e derrota (de 3 a 5 s), e o clique dos botões.
 9. Ambiente em laço: o vento da estrada, uma taverna abafada para o mapa da Jornada e uma música curta de luta (60 a 90 s, em laço).
+
+## Dados d20 na tela (pedido de 03/12/2026)
+
+Hoje o d20 é um desenho em SVG feito em código, colorido pela face que caiu.
+
+1. **d20 em pé** (256 px, fundo transparente), um por cor de face:
+   - Espada (1 a 7): vermelho;
+   - Confiança (8 a 10): azul;
+   - Valor (11 a 13): dourado;
+   - Urgência (14 a 16): roxo;
+   - Estrela da Manhã (17 a 20): marfim.
+
+   A face da frente fica lisa, para o jogo escrever o número.
+2. **4 quadros de giro** do d20 neutro, para a animação de rolar.
+3. **Sons:** d20 rolando na madeira (cerca de 1 s) e caindo, em 3 variações. Já constam na lista de sons acima.
