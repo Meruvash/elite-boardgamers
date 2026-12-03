@@ -325,6 +325,63 @@
     return { venceu, passos: pas, alvo: v, rei, caminho: cam };
   }
   const REI_PAL = P => P.rei.pal;
+  // Prévia (só leitura): o que a carta faria neste alvo agora: bônus fixo, dados e chance de vencer.
+  // Serve para a tela mostrar a decisão com clareza (como o dano previsto do Slay the Spire). Não muda o estado.
+  function previa(P, uid, alvoId) {
+    const inst = P.mao.find(c => c.uid === uid); if (!inst) return null;
+    const ef = EF[inst.id]; if (!ef || !ef.cam) return null;
+    const al = alvosDe(P, inst).find(x => (alvoId === 'rei' ? x.esp === 'rei' : x.v.uid === alvoId)); if (!al) return null;
+    const v = al.v, rei = al.esp === 'rei', cam = ef.cam, firme = P.estilo === 'firme';
+    const combo = P.ritmo ? Math.min(REGRAS.ritmo.comboMax, P.combo) : 0;
+    let nd = REGRAS.dados[P.vigilia] + melDados(inst, cam) + (ef.dadoPrimeiro && v.avancos === 0 ? 1 : 0);
+    const mesmo = v.caminho === cam;
+    if (cam === 'E') {
+      let E = ef.E || 0; if (ef.fortEmVez && v.fort) E = 0;
+      const forja = P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja ? 1 : 0;
+      E += melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0);
+      const total = rei ? P.rei.vida : vidaV(v), feito = mesmo ? v.prog.E : 0, resta = total - feito;
+      let chance;
+      if (firme) chance = E + Math.floor(nd / 2) >= resta ? 1 : 0;
+      else { const k = Math.max(0, resta - E); chance = 0; for (let j = k; j <= nd; j++) chance += binom(nd, j) * Math.pow(0.35, j) * Math.pow(0.65, nd - j); if (k === 0) chance = 1; }
+      return { cam, fixo: E, combo, forja, dados: nd, min: E, max: E + (firme ? Math.floor(nd / 2) : nd), resta, total, chance: Math.min(1, chance), zera: v.caminho === 'P', fortEmVez: !!(ef.fortEmVez && v.fort) };
+    }
+    const need = rei ? REI_PAL(P) : palV(v); if (!need) return null;
+    const base = { C: 0, V: 0, U: 0 }; const prog0 = mesmo ? { C: v.prog.C, V: v.prog.V, U: v.prog.U } : { C: 0, V: 0, U: 0 };
+    for (const k in (ef.ic || {})) { if (k === 'CU') base[need.C - prog0.C >= need.U - prog0.U ? 'C' : 'U'] += ef.ic[k]; else base[k] += ef.ic[k]; }
+    for (const k of PAL) base[k] += melSoma(inst, k);
+    const qualq0 = melSoma(inst, 'T') + combo;
+    if (P.mao.some(x => x.id === 'vicio_medo_de_insistir') && need.U > prog0.U) nd = Math.max(0, nd - 1);
+    const N = 600; let ok = 0;
+    for (let t = 0; t < N; t++) {
+      const ic = { ...base }; let q = qualq0;
+      if (firme) q += Math.floor(nd / 2);
+      else for (let d = 0; d < nd; d++) { const f = face(1 + Math.floor(Math.random() * 20)); if (f === 'C' || f === 'V' || f === 'U') ic[f]++; else if (f === 'X') q++; }
+      const pr = { ...prog0 };
+      pr.U = Math.min(need.U, pr.U + ic.U); pr.C = Math.min(need.C, pr.C + ic.C);
+      for (const k of ['U', 'C']) while (q > 0 && pr[k] < need[k]) { pr[k]++; q--; }
+      if (pr.U >= need.U) { pr.V = Math.min(need.V, pr.V + ic.V); while (q > 0 && pr.V < need.V) { pr.V++; q--; } }
+      if (PAL.every(k => pr[k] >= need[k])) ok++;
+    }
+    return { cam, base, qualquer: qualq0, combo, dados: nd, need, prog: prog0, chance: ok / N, zera: v.caminho === 'E' };
+  }
+  // Intenção (só leitura): o que cada onda fará quando o turno acabar, para a tela mostrar como o Slay the Spire mostra a intenção do inimigo.
+  function intencao(P) {
+    const out = {};
+    const op = P.estrada.portao;
+    if (op && op.vultos.length) {
+      const d = P.dist[op.dist];
+      const atac = op.vultos.filter(v => !P.rodadaF.naoDevasta.has(v.uid)).map(v => atkV(v) + (v.fam === 'pessoa' && !v.caido ? 1 : 0));
+      const soma = atac.reduce((a, b) => a + b, 0) + d.acamp.reduce((a, v) => a + atkV(v), 0) + (op.carta.id === 'ariete_na_muralha' ? op.vultos.length : 0);
+      const def = d.defesa + d.defTemp + d.defPerm + d.torres.filter(t => t === 'muralha').length * 2;
+      const dano = d.caido ? 0 : Math.max(0, soma - def) + (soma > def && op.carta.id === 'fome_no_celeiro' ? 1 : 0);
+      out.portao = { tipo: 'devasta', dist: op.dist, distNome: d.nome, ataque: soma, defesa: def, dano, cai: !d.caido && dano >= d.integ, mercAqui: P.merc === op.dist && dano > 0 };
+    }
+    if (P.estrada.muralha && P.estrada.muralha.vultos.length) out.muralha = { tipo: 'fortifica', dist: P.estrada.muralha.dist, distNome: P.dist[P.estrada.muralha.dist].nome };
+    if (P.estrada.campo && P.estrada.campo.vultos.length) out.campo = { tipo: 'avanca', dist: P.estrada.campo.dist, distNome: P.dist[P.estrada.campo.dist].nome };
+    if (P.rei) { const vivos = P.dist.map((d, i) => i).filter(i => !P.dist[i].caido); if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0], d = P.dist[di]; const def = d.defesa + d.defTemp + d.defPerm + d.torres.filter(t => t === 'muralha').length * 2; out.rei = { dist: di, distNome: d.nome, ataque: P.rei.atk, defesa: def, dano: Math.max(0, P.rei.atk - def) }; } }
+    return out;
+  }
+  function binom(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; }
   // Ritmo roguelite: Combo. Cada carta já jogada nesta rodada dá +1 na próxima tentativa (até +2).
   function comboDe(P, pas, nome) {
     if (!P.ritmo) return 0;
@@ -696,7 +753,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, tentar, efeito, escolherRecompensa, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, tentar, previa, intencao, efeito, escolherRecompensa, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
