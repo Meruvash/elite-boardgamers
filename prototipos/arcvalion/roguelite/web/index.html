@@ -481,32 +481,27 @@ details.regras b { color: var(--creme); }
     trocarTela('titulo');
     $tela.innerHTML = `<div class="titulo">
       <h1 class="logo2"><span class="pal" aria-label="Arcvalion">ARCVALION</span><span class="sub">${ORN}<span>A Estrada</span>${ORN.replace('class="orn"', 'class="orn inv"')}</span></h1>
-      ${Som.pronto ? opcoesHTML() : '<button class="toque" id="toque"><span>Toque para começar</span></button>'}
-      <p class="rodape">Protótipo em teste</p></div>`;
+      ${opcoesHTML()}
+      <p class="rodape">Jogar agora: ${esc(A.CLASSES[S.classe].nome)}, modo ${S.modo === 'ousado' ? 'Ousado' : 'Firme'}</p></div>`;
     const ent = !S.viuTitulo && G && LENTO; S.viuTitulo = true;
     if (ent) {
       G.timeline()
         .from('.logo2 .pal', { opacity: 0, y: 26, scale: .92, letterSpacing: '.3em', duration: 1.6, ease: 'power3.out' })
         .from('.sub .orn', { scaleX: 0, transformOrigin: '100% 50%', duration: .9, ease: 'power2.out' }, '-=.8')
         .from('.sub > span', { opacity: 0, letterSpacing: '.8em', duration: 1, ease: 'power2.out' }, '<')
-        .from('.toque, .rodape', { opacity: 0, duration: .8 }, '-=.3');
+        .from('.opcoes .op, .rodape', { opacity: 0, y: 14, duration: .6, stagger: .09, ease: 'power3.out' }, '-=.5');
     }
     $tela.querySelector('.logo2 .pal').classList.add('brilha');
-    const t = $tela.querySelector('#toque');
-    if (t) {
-      t.onclick = () => {
-        Som.iniciar(); Som.tocar('confirma'); Som.zz('boom');
-        if (G && LENTO) G.fromTo('.luz-portao', { opacity: 1, scale: 1.3 }, { opacity: .55, scale: 1, duration: 1.6, ease: 'power2.out' });
-        t.outerHTML = opcoesHTML(); ligarOpcoes(true);
-      };
-    } else ligarOpcoes(false);
+    ligarOpcoes();
   }
   function opcoesHTML() {
-    return `<nav class="opcoes" aria-label="Menu"><button class="op prim" id="nova">${FL}Nova jornada${FL.replace('class="fl"', 'class="fl r"')}</button>
-      <button class="op" id="como">Como se joga</button><button class="op" id="som">Som: <b>${Som.on ? 'ligado' : 'desligado'}</b></button></nav>`;
+    return `<nav class="opcoes" aria-label="Menu"><button class="op prim" id="jogar">${FL}Jogar agora${FL.replace('class="fl"', 'class="fl r"')}</button>
+      <button class="op" id="nova">Escolher herói</button><button class="op" id="como">Como se joga</button><button class="op" id="som">Som: <b>${Som.on ? 'ligado' : 'desligado'}</b></button></nav>`;
   }
-  function ligarOpcoes(anima) {
-    if (anima && G && LENTO) G.from('.opcoes .op', { opacity: 0, y: 14, duration: .6, stagger: .09, ease: 'power3.out' });
+  function ligarOpcoes() {
+    // o primeiro toque em qualquer botão destrava o áudio no iPhone
+    $tela.querySelector('.opcoes').addEventListener('click', () => Som.iniciar(), true);
+    $tela.querySelector('#jogar').onclick = () => { Som.tocar('golpe_forte'); Som.zz('boom'); cortina(comecar); };
     if (G && LENTO) G.fromTo('.op.prim .fl', { x: 0 }, { x: i => i ? 4 : -4, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     $tela.querySelector('#nova').onclick = () => { Som.tocar('confirma'); cortina(escolha); };
     $tela.querySelector('#como').onclick = () => { Som.tocar('clique'); comoJoga(); };
