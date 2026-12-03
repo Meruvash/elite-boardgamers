@@ -1,16 +1,8 @@
 # Prompts pendentes de arte
 
-Feitas: Lâmina de Aluguel (03/12/2026, `ilustracoes/lamina_de_aluguel.png`, carta em `cartas/encaixe/11_lamina.png`).
+Feitas: Lâmina de Aluguel (03/12/2026, `ilustracoes/lamina_de_aluguel.png`, carta em `cartas/encaixe/11_lamina.png`); Grito de Guerra (03/12/2026, `ilustracoes/grito_de_guerra.png`, carta em `cartas/encaixe/12_grito.png`).
 
 Gerados pelo Claude para o autor gerar a imagem e trazer de volta (regra em `PROMPT_PADRAO.md`, "Fluxo das ideias"). Cada bloco está pronto para colar. Proporção 3:2 (a mesma das artes que já estão nas cartas). Quando a imagem chegar, ela entra na carta e o item sai desta lista.
-
-## 2. Grito de Guerra
-
-Onde entra: frente de mercador (Espada), deck Closer.
-
-```text
-A bald, stocky old merchant captain with a braided beard standing on a barricade of overturned carts, mouth open in a war cry, short sword raised; behind him a ragged militia of bakers, smiths and farmers surging forward; in the fog ahead, tall grey shapes made of ash recoil; seen from below, dramatic diagonal composition. Landscape 3:2 composition. Keep the main subject in the center-left; leave the right edge and the corners calm, because the card frame and the upgrade notch cover them. Original neo-expressionist graphic surrealism, premium tabletop card game illustration, sophisticated hand-crafted visual language combining expressive pen-and-ink drawing, angular geometric silhouettes, metaphysical surrealism, traditional gouache painting and editorial illustration. Bold solid black shadows, deliberate chiaroscuro, controlled irregular linework, selective cross-hatching, stylized anatomy, expressive gestures, asymmetrical composition, restrained mineral color palette, matte pigments, subtle localized paper grain, impossible architecture, symbolic visual storytelling, strong negative space, selective detail, sharp graphic readability at small print sizes. Visually coherent art direction, distinctive character design, intentional imperfections, sophisticated two-dimensional illustration. Avoid photorealism, glossy digital rendering, generic fantasy concept art, excessive ornamentation, airbrush gradients, artificial bloom, unnecessary particles, plastic textures, excessive symmetry, repetitive patterns, meaningless symbols, malformed anatomy, text, watermarks and signatures.
-```
 
 ## 3. Escudo da Muralha
 
