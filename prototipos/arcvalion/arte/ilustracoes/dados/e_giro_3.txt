@@ -1,0 +1,2 @@
+Use your image generation tool to EDIT the attached image (keep the same die shape, size, centered position, painted style and the flat solid #00FF00 green background) and save the result in the current directory as giro_3.png. Only use the image generator, then save the file.
+Change: Rotate the die about 70 degrees clockwise and tilt it backward to show a different arrangement of faces, as a frame of a spinning animation, with a faint curved motion streak. Keep the same color, size and blank faces.

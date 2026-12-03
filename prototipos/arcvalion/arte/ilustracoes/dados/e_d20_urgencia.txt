@@ -1,0 +1,2 @@
+Use your image generation tool to EDIT the attached image (keep the same die shape, size, centered position, painted style and the flat solid #00FF00 green background) and save the result in the current directory as d20_urgencia.png. Only use the image generator, then save the file.
+Change: Recolor the die to royal purple resin with darker violet edges and soft highlights. Keep every face blank.
