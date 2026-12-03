@@ -24,7 +24,7 @@
     limiteMao: [4, 5, 6],              // pacote das 4, regra 2
     // RITMO ROGUELITE (PROPOSTA do editor, 03/12/2026: "tem que ter carta disponível o tempo todo", combos estilo Slay the Spire).
     // Não está no SISTEMA_DO_JOGO.md. Com ritmo desligado, o jogo é o Teste 1 do kit sem mudança.
-    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true, bauCredito: 3 },
+    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true, bauCredito: 3, reiAtk: 4, reiCada: 2, integridade: 4, etapa: 3, precoCarta: 4, precoRemover: 3, guardaSoEstrada: true },
     recrutar: [null, 3, 4],            // Crédito por degrau (Sentinela não recruta: os Ofícios são do Guardião e do Vigia-Mor)
     torres: { balestra: { nome: 'Balestra', custo: 3 }, muralha: { nome: 'Muralha Reforçada', custo: 2 }, tenda: { nome: 'Tenda de Parlamento', custo: 3 } },
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
@@ -113,13 +113,13 @@
     const tem = new Set(base.map(b => b.id));
     const dist = REGRAS.distritosTeste.map(id => {
       const d = D.distritos.find(x => x.id === id);
-      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: REGRAS.integridade, integMax: REGRAS.integridade, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
+      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, integMax: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
     });
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
       r, seed: opt.seed ?? 1, estilo: opt.estilo || 'dados', rodada: 0, fase: 'inicio', acoes: 0,
       nivel: opt.nivel || null, vida: REGRAS.vida, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: 0,
-      ritmo: !!opt.ritmo, combo: 0, baus: [], bauAberto: null,
+      ritmo: !!opt.ritmo, combo: 0, baus: [], bauAberto: null, etapa: { vencidos: 0, n: 1 }, loja: null,
       mao: ini.slice(0, opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), brumas: ini.slice(opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), descarte: [], jogadas: [],
       dist, merc: opt.distrito ?? 1,
       estrada: { campo: null, muralha: null, portao: null },
@@ -228,7 +228,8 @@
     if (P.rei && guardaAberta(P) && ef.cam) out.push({ v: P.rei, esp: 'rei', dist: null });
     return out;
   }
-  const guardaAberta = P => !vultosNaMesa(P).length;     // Guarda: nada na estrada nem Acampado
+  // Guarda: nada na estrada nem Acampado. No Ritmo com guardaSoEstrada, os Acampados não seguram a Guarda.
+  const guardaAberta = P => !vultosNaMesa(P).filter(x => !(P.ritmo && REGRAS.ritmo.guardaSoEstrada && x.esp === 'acamp')).length;
 
   function podeJogar(P, inst) {
     const c = CARTA[inst.id];
@@ -449,13 +450,45 @@
     if (ef.vitTiraFort && al.dist != null) vultosNaMesa(P).filter(x => x.dist === al.dist && x.v.fort).forEach(x => { x.v.fort--; });
     // Vencer o Vulto devolve a carta do verso dele para a mão (a regra do jogo, acima).
     // Ritmo roguelite: limpar a mesa (nenhum Vulto na estrada nem Acampado) dá a recompensa: 1 de 3 cartas novas.
-    if (P.ritmo && REGRAS.ritmo.recompensa && !vultosNaMesa(P).length) {
-      const pool = [...P.oficios[1], ...P.oficios[2]];
-      const of = embaralhar(pool.slice(), P.r).slice(0, REGRAS.ritmo.recompensa);
-      if (of.length) { P.recompensa = of; txt.push('Estrada limpa: nenhum Vulto na mesa. Escolha uma carta nova como recompensa.'); }
+    // Etapas (modelo Slay the Spire: carta nova depois de cada luta; loja no caminho): a cada N Vultos vencidos,
+    // ou quando a estrada fica limpa, a Etapa acaba: escolha 1 de 3 cartas novas e depois o Mascate abre a loja.
+    if (P.ritmo && REGRAS.ritmo.recompensa) {
+      P.etapa.vencidos++;
+      const limpa = !vultosNaMesa(P).length;
+      if (P.etapa.vencidos >= REGRAS.ritmo.etapa || limpa) {
+        P.etapa.vencidos = 0; P.etapa.n++;
+        const of = embaralhar([...P.oficios[1], ...P.oficios[2]], P.r).slice(0, REGRAS.ritmo.recompensa);
+        if (of.length) P.recompensa = of;
+        P.loja = gerarLoja(P);
+        txt.push(limpa ? 'Estrada limpa! Etapa concluída: escolha uma carta nova e visite o Mascate.' : 'Etapa concluída: escolha uma carta nova e visite o Mascate.');
+      }
     }
     pas.push({ t: 'vence', txt: txt.join(' ') }); registrar(P, txt.join(' '), 'vence');
   }
+  // ---------- Mascate: a loja do fim da Etapa (cartas, melhorias e tirar carta), pago com Crédito ----------
+  function gerarLoja(P) {
+    const cartas = embaralhar([...P.oficios[1], ...P.oficios[2]], P.r).slice(0, 2);
+    const mel = embaralhar(D.melhorias.map(m => m.id), P.r).slice(0, 3);
+    return { cartas, mel, removeu: false };
+  }
+  function comprarCartaLoja(P, id) {
+    const L = P.loja; if (!L || !L.cartas.includes(id) || P.credito < REGRAS.ritmo.precoCarta) return false;
+    P.credito -= REGRAS.ritmo.precoCarta; L.cartas = L.cartas.filter(x => x !== id);
+    for (const k of [1, 2]) { const i = P.oficios[k].indexOf(id); if (i >= 0) P.oficios[k].splice(i, 1); }
+    P.descarte.push(novaCarta(id)); registrar(P, `Mascate: comprou ${CARTA[id].nome} (${REGRAS.ritmo.precoCarta} Crédito).`, 'mercado'); return true;
+  }
+  function comprarMelLoja(P, id, uid) {
+    const L = P.loja; if (!L || !L.mel.includes(id)) return false;
+    const m = MEL[id], inst = todasCartas(P).find(c => c.uid === uid); if (!inst || inst.mel[m.enc] || P.credito < m.custo) return false;
+    P.credito -= m.custo; inst.mel[m.enc] = id; L.mel = L.mel.filter(x => x !== id);
+    registrar(P, `Mascate: ${m.nome} encaixada em ${CARTA[inst.id].nome} (${m.custo} Crédito).`, 'mercado'); return true;
+  }
+  function removerCartaLoja(P, uid) {
+    const L = P.loja; if (!L || L.removeu || P.credito < REGRAS.ritmo.precoRemover) return false;
+    for (const pilha of [P.mao, P.descarte, P.brumas]) { const i = pilha.findIndex(c => c.uid === uid); if (i >= 0) { const c = pilha.splice(i, 1)[0]; P.credito -= REGRAS.ritmo.precoRemover; L.removeu = true; registrar(P, `Mascate: ${CARTA[c.id].nome} saiu do baralho.`, 'mercado'); return true; } }
+    return false;
+  }
+  function fecharLoja(P) { P.loja = null; return true; }
   // ---------- baús de Espólio (abrem depois da luta: com a estrada limpa ou no fim do Trecho) ----------
   function abrirBau(P) {
     if (P.bauAberto || !P.baus.length) return P.bauAberto;
@@ -479,6 +512,7 @@
     if (id && P.recompensa.includes(id)) {
       for (const k of [1, 2]) { const i = P.oficios[k].indexOf(id); if (i >= 0) P.oficios[k].splice(i, 1); }
       P.descarte.push(novaCarta(id)); registrar(P, `Recompensa: ${CARTA[id].nome} entra no baralho (descarte), com ${CARTA[id].vulto.nome} no verso.`, 'vence');
+      if (P.loja) P.loja.cartas = P.loja.cartas.filter(x => x !== id);
     } else registrar(P, 'Recompensa: pulou a carta nova.', 'vence');
     P.recompensa = null; return true;
   }
@@ -608,7 +642,7 @@
     // 5. a estrada anda
     P.estrada = { campo: nova, muralha: P.estrada.campo, portao: P.estrada.muralha };
     // o Rei-Cinza age depois de cada Invasão
-    if (P.rei) {
+    if (P.rei && !(P.ritmo && P.rodada % REGRAS.ritmo.reiCada !== 0)) {
       const vivos = P.dist.map((d, i) => i).filter(i => !P.dist[i].caido);
       if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, P.rei.atk, pas, 0, `O Rei-Cinza devasta o ${P.dist[di].nome}`); }
     }
@@ -709,7 +743,7 @@
     // Vida: 12 por jogador, +2 por Cinza, +2 por degrau de Vigília acima de Sentinela. Ataque: 4, +1 por Cinza.
     // INTERPRETAÇÃO: o Rei entra sem Fortificação; ganhar a corrida da Esperança tira 1 ícone de cada tipo da rendição.
     const m = P.corridaGanha ? 1 : 0;
-    P.rei = { nome: 'O Rei-Cinza', vida: 12 + 2 * P.cinza + 2 * P.vigilia, atk: 4 + P.cinza, pal: { C: 3 - m, V: 4 - m, U: 4 - m }, prog: { E: 0, C: 0, V: 0, U: 0 }, caminho: null, avancos: 0, fort: 0, habil: '' };
+    P.rei = { nome: 'O Rei-Cinza', vida: 12 + 2 * P.cinza + 2 * P.vigilia, atk: (P.ritmo ? REGRAS.ritmo.reiAtk : 4) + P.cinza, pal: { C: 3 - m, V: 4 - m, U: 4 - m }, prog: { E: 0, C: 0, V: 0, U: 0 }, caminho: null, avancos: 0, fort: 0, habil: '' };
     pas.push({ t: 'rei', txt: `O Rei-Cinza entra: Vida ${P.rei.vida}, Ataque ${P.rei.atk}. Rendição: Confiança ${P.rei.pal.C}, Valor ${P.rei.pal.V}, Urgência ${P.rei.pal.U}. O Explorar para. Guarda: só pode ser atacado sem Vultos na estrada nem Acampados.` });
   }
   // Pacote das 4, regra 2: no fim da rodada, pegue do descarte até ter 4/5/6 cartas. O jogador escolhe quais.
@@ -753,7 +787,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, tentar, previa, intencao, efeito, escolherRecompensa, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

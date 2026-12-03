@@ -31,3 +31,29 @@ Veio da reclamação do editor sobre o fluxo, repassada pela sessão das cartas:
 - **Baú de Espólio** (modelo Vampire Crawlers): vencer uma Criatura que dá Espólio guarda um baú, e um Vulto de nível 3 dá baú raro, só com Espólios de custo 3 ou mais.
   - O baú abre depois da luta, quando a estrada fica limpa ou quando o Trecho é vencido, nunca no meio de um turno.
   - Ao abrir: escolha 1 de 3 Espólios e encaixe numa carta, ou troque o baú por 3 de Crédito.
+
+## Etapas, Mascate e dificuldade (03/12/2026)
+
+O editor pediu (1) cartas novas ao vencer, (2) lugar para comprar cartas e melhorias e (3) ajuste da dificuldade.
+
+**Etapa.** A cada 3 Vultos vencidos, ou quando a estrada fica limpa, a Etapa acaba. O modelo é o do Slay the Spire: carta nova depois de cada luta e loja no caminho.
+1. **Carta nova:** escolha 1 de 3 Ofícios novos, ou pule.
+2. **O Mascate:** a loja abre logo depois:
+   - 2 cartas novas por 4 de Crédito cada;
+   - 3 melhorias pelo preço da tabela, encaixadas numa carta;
+   - tirar 1 carta do baralho por 3 de Crédito.
+3. Vencer o Vulto continua devolvendo a carta do verso dele para a mão.
+
+**Dificuldade.** O robô do turno direto (`node mesa/simular_direto.js 400`) vencia **0%**. Quase todas as derrotas vinham da fase do Rei-Cinza: a Guarda ficava fechada pelos Vultos Acampados enquanto o Rei destruía um Distrito por turno. Ajustes:
+- a Guarda do Rei-Cinza só fica fechada com Vulto **na estrada**; os Acampados não contam;
+- os Distritos têm Integridade 4 (antes, 3);
+- o Rei-Cinza devasta a cada 2 turnos (antes, todo turno).
+
+| Robô guloso (400 partidas) | Antes | Agora |
+|---|---|---|
+| Partida rápida | 0% | 44% |
+| Aprendiz | 0% | 27% |
+| Normal | 0% | 20% |
+| Pesadelo | não medido | 18% (300 partidas) |
+
+O robô joga mal: um jogador deve vencer mais. Quem dá a palavra final é o editor jogando.
