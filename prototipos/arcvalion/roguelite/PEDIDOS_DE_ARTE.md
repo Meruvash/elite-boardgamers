@@ -76,3 +76,21 @@ Hoje a moldura é feita por código: madeira escura com friso de latão, e o sin
    - sino da Muralha: parado, balançando e rachado;
    - braseiro: aceso, faiscando e apagado;
    - corvo no Portão: pousado e voando.
+
+## Sons próprios do Arcvalion (pedido de 03/12/2026)
+
+Hoje a luta toca o pacote Kenney (CC0, sons genéricos de jogo de tabuleiro) e mais 3 sons sintetizados com ZzFX: sino, braseiro e estrondo. O usuário pediu sons feitos para o jogo.
+
+**Licença:** só CC0 ou outra licença que permita jogo comercial fechado. Se usar o ElevenLabs, confira se o plano permite uso comercial e anote a fonte e a data.
+
+**Formato:** mp3 de 44,1 kHz, curtos, com volume igualado, mais um manifesto com nome, duração, licença e fonte.
+
+1. Carta: pegar ou selecionar, jogar (voar até o alvo) e devolver à mão (quando um Vulto é vencido).
+2. Espada: golpe leve, golpe forte e golpe que vence. Palavra: a conversa que avança e o acordo fechado.
+3. Dados: d20 rolando e caindo na madeira. Um "brilho" para a Estrela da Manhã.
+4. Vultos: um grunhido curto para quando chegam (Explorar), um para Criatura e outro para Pessoa, e um som de derrota do Vulto.
+5. Invasão: sino grave da Muralha, onda devastando, Distrito caindo (pedra e madeira), Fortificação (metal).
+6. Rei-Cinza: entrada, golpe e queda.
+7. Prêmios: abrir o baú, a recompensa de carta e o Crédito (moedas).
+8. Telas: vitória e derrota (de 3 a 5 s), e o clique dos botões.
+9. Ambiente em laço: o vento da estrada, uma taverna abafada para o mapa da Jornada e uma música curta de luta (60 a 90 s, em laço).

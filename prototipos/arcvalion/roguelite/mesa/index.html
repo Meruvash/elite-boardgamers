@@ -272,6 +272,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 <script src="motor_mesa.js"></script>
 <script src="jornada.js"></script>
 <script src="vendor/zzfx.micro.min.js"></script>
+<script src="vendor/howler.core.min.js"></script>
 <script>
 {
   const M = window.MESA, C = M.CARTA, $ = document.getElementById('app');
@@ -448,9 +449,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid;
       const pr = r.passos.find(p => p.t === 'progresso');
       U.flutua = { alvo: r.rei ? 'rei' : r.alvo.uid, txt: r.venceu ? 'VENCEU' : pr ? (pr.cam === 'E' ? `−${pr.ganho}` : `+${['C', 'V', 'U'].reduce((a, k) => a + (pr.prog[k] - pr.antes[k]), 0)}`) : '', cls: r.venceu ? 'v' : pr && pr.cam === 'P' ? 'p' : 'e' };
-      Som.toca(r.venceu ? 'vence' : (pr && (pr.ganho || 0) > 0) || (pr && pr.cam === 'P') ? 'acerto' : 'erro');
+      Som.toca('dados');
+      setTimeout(() => Som.toca(r.venceu ? 'vence' : pr && pr.cam === 'P' ? 'palavra' : (pr && pr.ganho >= 5) ? 'forte' : (pr && pr.ganho > 0) ? 'acerto' : 'erro'), 380);
       if (r.venceu && r.rei) tremer(true);
-    } else { const r = M.efeito(P, { uid, alvo }); if (!r) return render(); mostrarToast({ titulo: nome, passos: r.passos.map(p => p.txt).filter(Boolean) }); Som.toca('efeito'); }
+    } else { const r = M.efeito(P, { uid, alvo }); if (!r) return render(); mostrarToast({ titulo: nome, passos: r.passos.map(p => p.txt).filter(Boolean) }); Som.toca(ef.efeito === 'credito' ? 'credito' : ef.efeito === 'defesa' ? 'defesa' : 'efeito'); }
     depoisDaJogada();
   }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -484,10 +486,18 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       quebra: [.8, .1, 140, .01, .05, .4, 4, 2, -5, 0, 0, 0, 0, 1.5, 0, .4, 0, .4, .1],
       boom: [1.4, .05, 46, .005, .14, 1.1, 0, 1.6, -1.5, 0, 0, 0, 0, .35, 0, 0, 0, .7, .3, 0, 320],
     };
-    const destrava = () => { try { if (typeof zzfxX !== 'undefined' && zzfxX.state !== 'running') zzfxX.resume(); } catch (e) {} };
+    // pacote Kenney (CC0) num sprite de áudio; o ZzFX fica para o sino, o braseiro e o estrondo
+    const SPRITE = { ataque: [0, 400], brilho: [550, 276], clique: [975, 97], comprar: [1222, 601], confirma: [1973, 539], credito: [2662, 846], dado_cai: [3658, 632], dado_rola: [4440, 1481], defesa: [6071, 938], erro: [7159, 500], facanha: [7809, 490], fichas: [8449, 259], golpe: [8858, 600], golpe_forte: [9607, 569], golpe_leve: [10326, 240], jogar: [10716, 777], palavra: [11644, 769], selecionar: [12562, 601] };
+    const MAPA = { sel: 'selecionar', jogar: 'jogar', acerto: 'golpe', forte: 'golpe_forte', erro: 'erro', palavra: 'palavra', vence: 'facanha', efeito: 'brilho', credito: 'credito', dados: 'dado_rola', dado_cai: 'dado_cai', encerrar: 'confirma', recompensa: 'comprar', clique: 'clique', defesa: 'defesa' };
+    let spr = null;
+    const destrava = () => {
+      try { if (typeof zzfxX !== 'undefined' && zzfxX.state !== 'running') zzfxX.resume(); } catch (e) {}
+      if (!spr && typeof Howl === 'function') { try { spr = new Howl({ src: ['sfx/sprite.mp3', 'sfx/sprite.ogg'], sprite: SPRITE, volume: .7 }); Howler.mute(!on); } catch (e) {} }
+    };
     addEventListener('pointerdown', destrava, { passive: true });
-    return { get on() { return on; }, alterna() { on = !on; try { localStorage.setItem('arc_som', on ? '1' : '0'); } catch (e) {} },
-      toca(n) { if (!on || typeof zzfx !== 'function' || !S[n]) return; try { zzfx(...S[n]); } catch (e) {} } };
+    return { get on() { return on; }, alterna() { on = !on; try { localStorage.setItem('arc_som', on ? '1' : '0'); } catch (e) {} try { Howler.mute(!on); } catch (e) {} },
+      toca(n) { if (!on) return; const k = MAPA[n]; if (k && spr) { try { spr.play(k); } catch (e) {} return; }
+        if (typeof zzfx !== 'function' || !S[n]) return; try { zzfx(...S[n]); } catch (e) {} } };
   })();
   function encerrarTurno() {
     if (!P || P.fim) return;
@@ -505,7 +515,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
   function ligar() {
     $.querySelector('#ver-log')?.addEventListener('click', () => { U.folha = 'log'; render(); });
-    $.querySelector('#encerrar')?.addEventListener('click', encerrarTurno);
+    $.querySelector('#encerrar')?.addEventListener('click', () => { Som.toca('encerrar'); encerrarTurno(); });
     $.querySelector('#toast')?.addEventListener('click', () => { U.toast = null; render(); });
     $.querySelector('#invasao')?.addEventListener('click', fecharInvasao);
     // toque na carta: efeito joga na hora; ataque com 1 alvo vai sozinho; com vários, toque no monstro
@@ -610,9 +620,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       q('#bau-troca')?.addEventListener('click', () => { M.trocarBau(P); prox(); });
     }
     if (f === 'recompensa') {
-      qa('[data-rec]').forEach(b => b.onclick = () => { U.rec = b.dataset.rec; render(); });
+      qa('[data-rec]').forEach(b => b.onclick = () => { U.rec = b.dataset.rec; Som.toca('sel'); render(); });
       const sai = id => { M.escolherRecompensa(P, id); U.rec = null; U.folha = P.baus.length ? 'bau' : null; if (U.folha) return render(); depoisDaJogada(); };
-      q('#rec-levar')?.addEventListener('click', () => sai(U.rec)); q('#rec-pular')?.addEventListener('click', () => sai(null));
+      q('#rec-levar')?.addEventListener('click', () => { Som.toca('recompensa'); sai(U.rec); }); q('#rec-pular')?.addEventListener('click', () => sai(null));
     }
     if (f === 'mercado') {
       qa('[data-mel]').forEach(b => b.onclick = () => { U.mel = +b.dataset.mel; render(); });
