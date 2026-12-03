@@ -2,6 +2,12 @@
 
 Arquivos de protótipo; não fazem parte do site.
 
+## Regras de trabalho para agentes (pedido do autor, 03/12/2026)
+
+- O jogo digital é o playtest: toda regra passa primeiro pelo celular. O que funcionar vem para a mesa; o que não funcionar sai das duas versões.
+- Dúvida de design se resolve pesquisando como os jogos de sucesso fazem (Slay the Spire, Vampire Crawlers, Balatro).
+- Pergunta ao autor só com a pesquisa pronta: opções lado a lado, cada uma com o jogo que a usa e a fonte, e uma recomendação. Nunca uma pergunta solta, sem evidência.
+
 - `arcvalion_explicacao.mp4`: vídeo vertical (9:16), 1min34, com narração e legendas em português, explicando por alto como o jogo funciona (02/12/2026).
 - `cartas/arauto_10_cartas_final.png`: as 10 cartas iniciais do Arauto, com o custo de ação nas faixas de Apoio e Ardil.
 - `negociacao/`: a negociação do jogo base, só com fichas.
