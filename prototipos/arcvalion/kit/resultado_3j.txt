@@ -145,3 +145,149 @@ Vencedor por jogador (quando a cidade vence): {0: '20%', 1: '48%', 2: '31%'}
 Vultos mandados por partida: 2.31
 Derrotas: Counter({'mercador caiu': 636, 'não terminou': 113, 'Distritos caíram': 100})
 Partidas com Distrito derrubado por Vulto mandado: 4%
+
+# Mais difícil e sem sabotagem dominante (03/12/2026). Mandar = DESVIAR um Vulto do próprio Campo (1 ação + 1 carta), prêmio 1. 2 jogadores exploram por rodada. Níveis: Aprendiz REL=7; Normal REL=8; Pesadelo REL=7 QUEDA=1. Base: ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=0 REL=7 (semente 7)
+Cidade vence: 45%
+Rodadas (mediana): 13
+Virada (quem liderava na rodada 6 não venceu): 30%
+Diferença de Prestígio entre 1º e 2º (mediana): 3
+Vencedor por jogador (quando a cidade vence): {0: '36%', 1: '33%', 2: '30%'}
+Vultos mandados por partida: 0
+Derrotas: Counter({'Distritos caíram': 1208, 'mercador caiu': 441})
+Partidas com Distrito derrubado por Vulto mandado: 0%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=7 (semente 7)
+Cidade vence: 43%
+Rodadas (mediana): 13.0
+Virada (quem liderava na rodada 6 não venceu): 30%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '32%', 1: '33%', 2: '35%'}
+Vultos mandados por partida: 2.93
+Derrotas: Counter({'Distritos caíram': 1279, 'mercador caiu': 417, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 40%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=0 REL=8 (semente 7)
+Cidade vence: 35%
+Rodadas (mediana): 14
+Virada (quem liderava na rodada 6 não venceu): 35%
+Diferença de Prestígio entre 1º e 2º (mediana): 3
+Vencedor por jogador (quando a cidade vence): {0: '35%', 1: '32%', 2: '33%'}
+Vultos mandados por partida: 0
+Derrotas: Counter({'Distritos caíram': 1382, 'mercador caiu': 577, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 0%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=8 (semente 7)
+Cidade vence: 34%
+Rodadas (mediana): 15
+Virada (quem liderava na rodada 6 não venceu): 29%
+Diferença de Prestígio entre 1º e 2º (mediana): 4
+Vencedor por jogador (quando a cidade vence): {0: '32%', 1: '35%', 2: '32%'}
+Vultos mandados por partida: 3.08
+Derrotas: Counter({'Distritos caíram': 1493, 'mercador caiu': 496, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 45%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=0 REL=7 QUEDA=1 (semente 7)
+Cidade vence: 28%
+Rodadas (mediana): 12.0
+Virada (quem liderava na rodada 6 não venceu): 33%
+Diferença de Prestígio entre 1º e 2º (mediana): 3.0
+Vencedor por jogador (quando a cidade vence): {0: '33%', 1: '34%', 2: '33%'}
+Vultos mandados por partida: 0
+Derrotas: Counter({'Distritos caíram': 2083, 'mercador caiu': 79})
+Partidas com Distrito derrubado por Vulto mandado: 0%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=7 QUEDA=1 (semente 7)
+Cidade vence: 25%
+Rodadas (mediana): 12.0
+Virada (quem liderava na rodada 6 não venceu): 27%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '36%', 1: '35%', 2: '29%'}
+Vultos mandados por partida: 2.87
+Derrotas: Counter({'Distritos caíram': 2178, 'mercador caiu': 86})
+Partidas com Distrito derrubado por Vulto mandado: 38%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=0 REL=7 (semente 11)
+Cidade vence: 44%
+Rodadas (mediana): 13
+Virada (quem liderava na rodada 6 não venceu): 32%
+Diferença de Prestígio entre 1º e 2º (mediana): 3
+Vencedor por jogador (quando a cidade vence): {0: '33%', 1: '33%', 2: '35%'}
+Vultos mandados por partida: 0
+Derrotas: Counter({'Distritos caíram': 1234, 'mercador caiu': 443, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 0%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=7 (semente 11)
+Cidade vence: 44%
+Rodadas (mediana): 13
+Virada (quem liderava na rodada 6 não venceu): 30%
+Diferença de Prestígio entre 1º e 2º (mediana): 4
+Vencedor por jogador (quando a cidade vence): {0: '34%', 1: '34%', 2: '32%'}
+Vultos mandados por partida: 2.91
+Derrotas: Counter({'Distritos caíram': 1268, 'mercador caiu': 413, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 40%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=0 REL=8 (semente 11)
+Cidade vence: 35%
+Rodadas (mediana): 14
+Virada (quem liderava na rodada 6 não venceu): 34%
+Diferença de Prestígio entre 1º e 2º (mediana): 3
+Vencedor por jogador (quando a cidade vence): {0: '34%', 1: '33%', 2: '33%'}
+Vultos mandados por partida: 0
+Derrotas: Counter({'Distritos caíram': 1414, 'mercador caiu': 539, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 0%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=8 (semente 11)
+Cidade vence: 34%
+Rodadas (mediana): 14.0
+Virada (quem liderava na rodada 6 não venceu): 32%
+Diferença de Prestígio entre 1º e 2º (mediana): 4.0
+Vencedor por jogador (quando a cidade vence): {0: '36%', 1: '34%', 2: '30%'}
+Vultos mandados por partida: 3.1
+Derrotas: Counter({'Distritos caíram': 1508, 'mercador caiu': 472, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 45%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=0 REL=7 QUEDA=1 (semente 11)
+Cidade vence: 28%
+Rodadas (mediana): 12
+Virada (quem liderava na rodada 6 não venceu): 34%
+Diferença de Prestígio entre 1º e 2º (mediana): 3
+Vencedor por jogador (quando a cidade vence): {0: '32%', 1: '34%', 2: '35%'}
+Vultos mandados por partida: 0
+Derrotas: Counter({'Distritos caíram': 2103, 'mercador caiu': 72})
+Partidas com Distrito derrubado por Vulto mandado: 0%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=7 QUEDA=1 (semente 11)
+Cidade vence: 26%
+Rodadas (mediana): 12.0
+Virada (quem liderava na rodada 6 não venceu): 30%
+Diferença de Prestígio entre 1º e 2º (mediana): 3.0
+Vencedor por jogador (quando a cidade vence): {0: '33%', 1: '32%', 2: '35%'}
+Vultos mandados por partida: 2.96
+Derrotas: Counter({'Distritos caíram': 2147, 'mercador caiu': 75})
+Partidas com Distrito derrubado por Vulto mandado: 35%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=8 QUEM=0 (semente 7)
+Cidade vence: 36%
+Rodadas (mediana): 14.0
+Virada (quem liderava na rodada 6 não venceu): 32%
+Diferença de Prestígio entre 1º e 2º (mediana): 3.0
+Vencedor por jogador (quando a cidade vence): {0: '37%', 1: '35%', 2: '29%'}
+Vultos mandados por partida: 0.98
+Derrotas: Counter({'Distritos caíram': 1401, 'mercador caiu': 522, 'não terminou': 1})
+Partidas com Distrito derrubado por Vulto mandado: 14%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=1 REL=8 QUEM=0 (semente 11)
+Cidade vence: 34%
+Rodadas (mediana): 14
+Virada (quem liderava na rodada 6 não venceu): 32%
+Diferença de Prestígio entre 1º e 2º (mediana): 3
+Vencedor por jogador (quando a cidade vence): {0: '35%', 1: '37%', 2: '27%'}
+Vultos mandados por partida: 0.97
+Derrotas: Counter({'Distritos caíram': 1445, 'mercador caiu': 544, 'não terminou': 2})
+Partidas com Distrito derrubado por Vulto mandado: 14%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=2 REL=8 QUEM=0 (semente 7)
+Cidade vence: 34%
+Rodadas (mediana): 14
+Virada (quem liderava na rodada 6 não venceu): 33%
+Diferença de Prestígio entre 1º e 2º (mediana): 3
+Vencedor por jogador (quando a cidade vence): {0: '32%', 1: '37%', 2: '30%'}
+Vultos mandados por partida: 2.17
+Derrotas: Counter({'Distritos caíram': 1377, 'mercador caiu': 589, 'não terminou': 9})
+Partidas com Distrito derrubado por Vulto mandado: 33%
+== ONDA=2 SOLTA=1 ROTA=1 ESTANDARTE=1 MLIM=1 DISPUTA=1 MORIGEM=1 MDANO=1 MPREMIO=1 MCARTA=1 MANDA=2 REL=8 QUEM=0 (semente 11)
+Cidade vence: 36%
+Rodadas (mediana): 14.0
+Virada (quem liderava na rodada 6 não venceu): 31%
+Diferença de Prestígio entre 1º e 2º (mediana): 3.0
+Vencedor por jogador (quando a cidade vence): {0: '33%', 1: '40%', 2: '27%'}
+Vultos mandados por partida: 2.16
+Derrotas: Counter({'Distritos caíram': 1379, 'mercador caiu': 547, 'não terminou': 4})
+Partidas com Distrito derrubado por Vulto mandado: 34%

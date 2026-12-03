@@ -22,6 +22,8 @@ MLIM, MDANO = E('MLIM', 0), E('MDANO', 1)   # freios: 1 Vulto mandado vivo por j
 QUEM = [int(x) for x in os.environ.get('QUEM', '0,1,2').split(',')]   # quais jogadores usam Mandar o Vulto
 DCUSTO = E('DCUSTO', 0)   # ações a mais para atacar Vulto no Distrito de outro jogador
 ROTA = E('ROTA', 0)   # 1 = o primeiro jogador muda a cada rodada
+MORIGEM = E('MORIGEM', 0)   # 0 = o Vulto mandado sai da mão (ameaça nova); 1 = desvia um Vulto do Campo do próprio Distrito
+MCARTA = E('MCARTA', 0)   # cartas da mão descartadas para desviar
 MPREMIO = os.environ.get('MPREMIO', 'nv')   # prêmio de quem mandou: 'nv' (nível do Vulto) ou um número fixo
 N = 3
 R = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 7)
@@ -107,13 +109,22 @@ def jogo():
                         if j['desc']: R.shuffle(j['desc']); j['mao'].append(j['desc'].pop())
             # Mandar o Vulto no Distrito de quem tem Prestígio igual ou maior (custa 1 ação)
             meu_vivo = any(x['mandou'] == p and x['dist'] != p for q in range(N) for x in vivos(q))
-            if MANDA and p in QUEM and not rei and j['mao'] and acoes >= 2 and not (MLIM and meu_vivo):
+            pode = (bool(estrada[p][0]) and len(j['mao']) >= MCARTA + 1) if MORIGEM else bool(j['mao'])
+            if MANDA and p in QUEM and not rei and pode and acoes >= 2 and not (MLIM and meu_vivo):
                 alvos = [q for q in range(N) if q != p and J[q]['pres'] >= j['pres'] and integ[q] > 0]
                 cidade_ok = sum(1 for i in integ if i <= 0) == 0 and sum(len(vivos(q)) for q in range(N)) <= 5
                 if alvos and (MANDA == 2 or (cidade_ok and max(J[q]['pres'] for q in alvos) > j['pres'])):
-                    q = max(alvos, key=lambda q: J[q]['pres'])
-                    c = max(j['mao'], key=lambda c: (novo_vulto(c, q)['need'] - 2 * FR[c['fr']][1]))
-                    j['mao'].remove(c); estrada[q][0].append(novo_vulto(c, q, p)); acoes -= 1; mandados += 1
+                    q = max(alvos, key=lambda q: (J[q]['pres'], R.random()))   # empate: sorteio
+                    if MORIGEM:                             # desvia o Vulto mais forte do próprio Campo (não pode o que você soltou)
+                        ops = [x for x in estrada[p][0] if x['mandou'] != p] or estrada[p][0]
+                        x = max(ops, key=lambda x: x['need']); estrada[p][0].remove(x)
+                        x['dist'] = q; x['mandou'] = p; x['idade'] = 0; x['dano'] = {}; estrada[q][0].append(x)
+                        for _ in range(MCARTA):                 # paga o desvio com a carta mais fraca da mão
+                            c = min(j['mao'], key=lambda c: FR[c['fr']][1] + FR[c['fr']][3]); j['mao'].remove(c); j['desc'].append(c)
+                    else:
+                        c = max(j['mao'], key=lambda c: (novo_vulto(c, q)['need'] - 2 * FR[c['fr']][1]))
+                        j['mao'].remove(c); estrada[q][0].append(novo_vulto(c, q, p))
+                    acoes -= 1; mandados += 1
             # combate: o próprio Distrito primeiro (Portão antes); com Disputa, depois o Vulto mais fraco de qualquer um
             guard = 0
             while acoes > 0 and guard < 10:
@@ -158,10 +169,12 @@ def jogo():
         for d in range(N):
             atq = sum(x['atk'] for x in estrada[d][2] + acamp[d] if MDANO or x['mandou'] in (None, d))
             if estrada[d][2] and integ[d] > 0:
+                antes = integ[d]
                 integ[d] -= max(0, atq - 1 - 2 * mur[d])
                 if integ[d] <= 0:
-                    integ[d] = 0
-                    if any(x['mandou'] not in (None, d) for x in estrada[d][2] + acamp[d]): derrubou += 1
+                    integ[d] = 0                    # conta só se, sem o ataque dos Vultos mandados, o Distrito teria ficado de pé
+                    proprio = sum(x['atk'] for x in estrada[d][2] + acamp[d] if x['mandou'] in (None, d))
+                    if MDANO and antes - max(0, proprio - 1 - 2 * mur[d]) > 0: derrubou += 1
             acamp[d] += estrada[d][2]
             for x in estrada[d][1]: x['need'] += 2 if x['path'] == 'E' else 1; x['atk'] += 1
         # prêmio de quem mandou: Vulto mandado vivo no fim da rodada seguinte

@@ -96,12 +96,20 @@ Comando: `SOLTA=1 SPREMIO=2 SESP=2` somado ao comando do pacote (`BOT=barato ESP
 
 Aprovado para teste pelo autor em 03/12/2026. Referências: o conflito do Duna: Imperium – Uprising (recompensa por colocação, rodada de cartas de combate, Aliança que se rouba), Munchkin (mandar monstro para a luta do outro), Cutthroat Caverns e Castle Panic (luta em conjunto, ponto para quem mata), Dominion (Bruxa e Fosso). Fontes no documento do jogo.
 
-1. **Mandar o Vulto.** Uma vez por turno, gaste 1 ação: vire uma carta da mão para o lado do Vulto e ponha no Campo do Distrito de um jogador com Prestígio igual ou maior que o seu. O Vulto mandado não ataca o Distrito: ele só saqueia. Se estiver vivo no fim da rodada seguinte, você ganha 2 de Prestígio. Se o dono do Distrito vencê-lo, ele leva a Recompensa e mais 1 de Prestígio. Freio: só 1 Vulto mandado seu vivo por vez. Não vale com o Rei-Cinza em campo.
+1. **Desviar o Vulto** (substitui o "Mandar o Vulto", 03/12/2026). Uma vez por turno, gaste 1 ação e descarte 1 carta da mão: pegue um Vulto do Campo do seu Distrito e ponha no Campo do Distrito de um jogador com Prestígio igual ou maior que o seu. O Vulto segue normal lá: avança e ataca. Se estiver vivo no fim da rodada seguinte, você ganha 1 de Prestígio. Se o dono do Distrito vencê-lo, ele leva a Recompensa e mais 1 de Prestígio. Freio: só 1 Vulto desviado seu vivo por vez. Não vale com o Rei-Cinza em campo. Como o Vulto já estava na cidade, desviar não cria ameaça nova: a dificuldade é a mesma com ou sem sabotagem.
 2. **Disputa.** Qualquer jogador ataca Vulto em qualquer Distrito. Quem tirou mais pontos dele leva a Recompensa; o 2º, se tirou algum, leva 1 de Prestígio.
-3. **Hora do Ardil.** Antes de resolver uma Disputa ou um Vulto mandado, cada envolvido, na ordem, joga um Ardil ou passa, até todos passarem seguidos. (Não simulado.)
+3. **Hora do Ardil.** Antes de resolver uma Disputa ou um Vulto desviado, cada envolvido, na ordem, joga um Ardil ou passa, até todos passarem seguidos. (Não simulado.)
 4. **Estandarte do Defensor.** Quem venceu mais Vultos tem o Estandarte: 2 de Prestígio no fim. Quem passar à frente toma.
 5. **Primeiro jogador gira.** A cada rodada, o primeiro jogador passa para a esquerda.
-6. **Rei-Cinza mais cedo.** Com 3 ou mais jogadores, o Rei-Cinza entra na 7ª rodada (no solo continua na 8ª).
+6. **Duas ondas por rodada.** Com 3 ou mais jogadores, 2 jogadores exploram a cada rodada, em rodízio.
+7. **Nível de dificuldade** (3 ou mais jogadores):
+
+| Nível | Regra | Cidade vence (robôs) | Rodadas |
+| --- | --- | --- | --- |
+| Aprendiz | Rei-Cinza entra na 7ª rodada | 42 a 45% | 13 |
+| **Normal** | Rei-Cinza entra na 8ª rodada | **32 a 36%** | **14 a 15** |
+| Pesadelo | Rei-Cinza na 7ª e **1** Distrito caído já derrota a cidade | 24 a 28% | 12 |
+
 
 Simulação de 3 robôs (`simular_3j.py`, 3000 partidas por linha, duas sementes; base: 1 jogador explora por rodada, em rodízio, Muralhas a 2 Crédito). "Virada" = quem liderava na 6ª rodada não venceu.
 
@@ -142,6 +150,28 @@ Leitura:
 - O Rei-Cinza na 7ª encurta a partida em uma rodada e compensa a pressão extra do Mandar.
 - Sabotar com prudência dá uma vantagem pequena (36% contra 33%), e mandar sem parar é punido: quem faz isso cai para 20% de vitórias e entrega o jogo ao vizinho. A sabotagem é uma ferramenta, não a estratégia vencedora.
 - Sem ninguém mandar Vulto, a cidade fica fácil demais (90%). O Mandar faz parte do equilíbrio: tirar a regra exige outro ajuste de dificuldade.
+
+### Mais difícil (03/12/2026)
+
+Pedido do autor: a cidade vencia 90% quando ninguém mandava Vulto, e o jogo precisa ser mais difícil que o Kinfire Delve. As resenhas do Kinfire Delve divergem (há quem o ache fácil demais e quem não chegue ao chefe) e nenhuma publica taxa de vitória, então a meta ficou nossa: no Normal, a cidade vence cerca de 1 em cada 3 partidas, com ou sem sabotagem.
+
+A causa dos 90%: o Vulto mandado saía da mão, era uma ameaça a mais. Calibrar a cidade com ele deixava o jogo fácil quando ninguém sabotava. O Desviar usa um Vulto que já está na cidade, e a pressão total não muda.
+
+Normal (Rei-Cinza na 8ª, 2 ondas por rodada), duas sementes:
+
+| Quem sabota | Cidade vence | Rodadas | Virada | Vitórias por assento |
+| --- | --- | --- | --- | --- |
+| Ninguém | 35% | 14 | 34 a 35% | 34/33/33 |
+| Todos, com prudência | 34% | 14 a 15 | 29 a 32% | 32 a 36/34 a 35/30 a 32 |
+| Só o 1º jogador, com prudência | 34 a 36% | 14 | 32 a 35% | 35 a 37/35 a 37/27 a 29 |
+| Só o 1º jogador, sem parar | 34 a 36% | 14 | 31% | 32 a 33/37 a 40/27 a 30 |
+
+Leitura:
+- Com ou sem sabotagem, a dificuldade fica igual (diferença de 1 a 2 pontos): sabotar não facilita nem quebra a cidade.
+- Sabotar não é a estratégia vencedora: quem desvia fica perto da média (32 a 37%). Quem paga a conta é o líder (cai para 27 a 30%), que é o objetivo da mecânica.
+- Os Distritos caem na mesma quantidade com ou sem desvio. O desvio só muda qual Distrito cai.
+- Sem o descarte de 1 carta, quem desviava sozinho ganhava 42 a 45%: o custo é o freio.
+- A virada cai um pouco com todos sabotando (29 a 32%), ainda dentro da meta.
 
 Limites: robôs simples, Prestígio só por nível de Vulto vencido, sem Ardil, sem Casas, sem melhorias. Os números comparam regras entre si; não preveem a mesa.
 
