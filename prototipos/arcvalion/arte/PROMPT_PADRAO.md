@@ -6,6 +6,27 @@ Definido pelo autor do jogo em 03/12/2026. Vale para toda arte nova de monstro (
 
 Sempre que o Claude tiver uma ideia que precise de imagem, ele não gera nada: escreve o prompt exato, pronto para colar (cena, proporção, onde a moldura cobre e o bloco de estilo), e registra em `PROMPTS_PENDENTES.md`. O autor gera a imagem e traz de volta; o Claude encaixa na carta.
 
+## Paleta de cada arte (pedido do autor, 03/12/2026)
+
+Todo prompt traz, antes do bloco de estilo, uma frase `Color palette: ...` com a cor dominante e o acento daquela cena. Regras:
+
+- Nenhuma arte repete a paleta dominante da anterior na mesma leva.
+- Vermelho, marrom e cinza já dominam as artes de Lâmina de Aluguel e Grito de Guerra; as próximas pedem outra dominante ("no dominant red or brown").
+- A luz da cena manda na paleta (aurora, meio-dia, vela, noite, névoa de enxofre), para a cor ter motivo.
+- Registrar a paleta usada na tabela abaixo.
+
+| Arte | Paleta dominante |
+| --- | --- |
+| Lâmina de Aluguel | vermelho, marrom e cinza |
+| Grito de Guerra | vermelho, marrom e cinza |
+| Escudo da Muralha | azul-ardósia e ouro pálido |
+| Conversa ao Pé do Fogo | índigo e âmbar |
+| A Promessa Cumprida | rosa e ocre de aurora, sombra turquesa |
+| Mapa das Brumas | verde-viridiana e sépia |
+| Carga ao Portão | amarelo-enxofre, preto e azul-ferro |
+| A Palavra do Caçador | verde-sálvia, branco-osso e violeta |
+| Aperto de Mão no Portão | terracota e sombra azul-petróleo |
+
 ## Como usar
 
 1. Escreva primeiro a cena: quem é, o que está fazendo, onde está, de que ângulo.
