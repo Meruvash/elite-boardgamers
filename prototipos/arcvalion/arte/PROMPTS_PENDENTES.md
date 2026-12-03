@@ -1,16 +1,8 @@
 # Prompts pendentes de arte
 
-Feitas: Lâmina de Aluguel (03/12/2026, `ilustracoes/lamina_de_aluguel.png`, carta em `cartas/encaixe/11_lamina.png`); Grito de Guerra (03/12/2026, `ilustracoes/grito_de_guerra.png`, carta em `cartas/encaixe/12_grito.png`); Escudo da Muralha (03/12/2026, versão 2, `ilustracoes/escudo_da_muralha.png`, carta em `cartas/encaixe/13_escudo.png`).
+Feitas: Lâmina de Aluguel (03/12/2026, `ilustracoes/lamina_de_aluguel.png`, carta em `cartas/encaixe/11_lamina.png`); Grito de Guerra (03/12/2026, `ilustracoes/grito_de_guerra.png`, carta em `cartas/encaixe/12_grito.png`); Escudo da Muralha (03/12/2026, versão 2, `ilustracoes/escudo_da_muralha.png`, carta em `cartas/encaixe/13_escudo.png`); Conversa ao Pé do Fogo (03/12/2026, `ilustracoes/conversa_ao_pe_do_fogo.png`, carta em `cartas/encaixe/14_conversa.png`).
 
 Gerados pelo Claude para o autor gerar a imagem e trazer de volta (regra em `PROMPT_PADRAO.md`, "Fluxo das ideias"). Cada bloco está pronto para colar. Proporção 3:2 (a mesma das artes que já estão nas cartas). Quando a imagem chegar, ela entra na carta e o item sai desta lista.
-
-## 4. Conversa ao Pé do Fogo
-
-Onde entra: frente de mercador (Palavra), deck Closer.
-
-```text
-Color palette: deep indigo and ultramarine night with a single warm amber firelight pool; the stranger's ash in cool silver; no dominant red or brown. Night in the ruins: a tired merchant in a red cloak sitting at a small campfire, offering a piece of bread to a hooded, ragged stranger whose hands are turning to grey ash at the fingertips; the stranger hesitates, half in shadow; warm firelight against cold blue darkness; seen at eye level, intimate framing. Landscape 3:2 composition. Keep the main subject in the center-left; leave the right edge and the corners calm, because the card frame and the upgrade notch cover them. Original neo-expressionist graphic surrealism, premium tabletop card game illustration, sophisticated hand-crafted visual language combining expressive pen-and-ink drawing, angular geometric silhouettes, metaphysical surrealism, traditional gouache painting and editorial illustration. Bold solid black shadows, deliberate chiaroscuro, controlled irregular linework, selective cross-hatching, stylized anatomy, expressive gestures, asymmetrical composition, restrained mineral color palette, matte pigments, subtle localized paper grain, impossible architecture, symbolic visual storytelling, strong negative space, selective detail, sharp graphic readability at small print sizes. Visually coherent art direction, distinctive character design, intentional imperfections, sophisticated two-dimensional illustration. Avoid photorealism, glossy digital rendering, generic fantasy concept art, excessive ornamentation, airbrush gradients, artificial bloom, unnecessary particles, plastic textures, excessive symmetry, repetitive patterns, meaningless symbols, malformed anatomy, text, watermarks and signatures.
-```
 
 ## 5. A Promessa Cumprida
 
