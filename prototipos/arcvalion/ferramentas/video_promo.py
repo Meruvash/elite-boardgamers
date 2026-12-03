@@ -17,10 +17,22 @@ ROT = F('BarlowCondensed-ExtraBold.ttf', 54)
 ITA = F('SourceSerif4-Italic.ttf', 52)
 OURO = (232, 196, 110)
 
-CARTAS = [('11_lamina', 'lamina_de_aluguel', 'ESPADA'), ('12_grito', 'grito_de_guerra', 'ESPADA'),
-          ('13_escudo', 'escudo_da_muralha', 'ESPADA'), ('14_conversa', 'conversa_ao_pe_do_fogo', 'PALAVRA'),
-          ('15_promessa', 'a_promessa_cumprida', 'PALAVRA'), ('16_mapa', 'mapa_das_brumas', 'PALAVRA'),
-          ('17_carga', 'carga_ao_portao', 'ESPADA'), ('18_aperto', 'aperto_de_mao_no_portao', 'PALAVRA')]
+# arquivo da carta, ilustração, tipo, frase de destaque do efeito, moldura
+CARTAS = [('11_lamina', 'lamina_de_aluguel', 'ESPADA', 'ESPADA +3 · RÁPIDA', 'espada_b'),
+          ('12_grito', 'grito_de_guerra', 'ESPADA', 'ESPADA +4 · DERRUBA FORTIFICAÇÕES', 'espada_b'),
+          ('13_escudo', 'escudo_da_muralha', 'ESPADA', 'DEFESA +3 · RECUPERA 2 DE VIDA', 'espada_b'),
+          ('14_conversa', 'conversa_ao_pe_do_fogo', 'PALAVRA', 'GANHE A CONFIANÇA DO VULTO', 'palavra_b'),
+          ('15_promessa', 'a_promessa_cumprida', 'PALAVRA', 'URGÊNCIA +2 · VALOR +2', 'palavra_b'),
+          ('16_mapa', 'mapa_das_brumas', 'PALAVRA', 'OLHE AS BRUMAS ANTES DE AGIR', 'palavra_b'),
+          ('17_carga', 'carga_ao_portao', 'ESPADA', 'ESPADA +5 NO PORTÃO', 'espada_b'),
+          ('18_aperto', 'aperto_de_mao_no_portao', 'PALAVRA', 'FECHE O ACORDO · +1 ESPERANÇA', 'palavra_b')]
+NOMES = {'11_lamina': 'Lâmina de Aluguel', '12_grito': 'Grito de Guerra', '13_escudo': 'Escudo da Muralha',
+         '14_conversa': 'Conversa ao Pé do Fogo', '15_promessa': 'A Promessa Cumprida', '16_mapa': 'Mapa das Brumas',
+         '17_carga': 'Carga ao Portão', '18_aperto': 'Aperto de Mão no Portão'}
+import json
+CAIXAS = {q: json.load(open(os.path.join(AQ, f'caixas_{q}.json'))) for q in ('espada_b', 'palavra_b')}
+SO = os.environ.get('CENAS')            # ex.: CENAS=2 para gerar só um trecho na conferência
+quer = lambda n: not SO or str(n) in SO.split(',')
 CW = 760                                    # largura da carta na tela
 CH = int(CW * 2048 / 1360)
 
@@ -48,6 +60,9 @@ def kenburns(im, t, z0=1.0, z1=1.12):
     return im.crop((x, y, x + w, y + h)).resize((W, H), Image.BILINEAR)
 
 
+FAIXA = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+for _y in range(1480, H):
+    ImageDraw.Draw(FAIXA).line((0, _y, W, _y), fill=(6, 6, 10, min(235, int((_y - 1480) * 1.6))))
 VINH = Image.new('L', (W, H), 0)
 d = ImageDraw.Draw(VINH)
 for i in range(60):
@@ -89,7 +104,7 @@ def cenas():
     enc = os.path.join(ART, 'cartas', 'encaixe')
     # 1. Abertura (0 a 3,2 s)
     bg = fundo(os.path.join(ART, 'monstros', '01_entidade_dos_olhos.png'), 0.35, 0)
-    n = int(3.2 * FPS)
+    n = int(3.2 * FPS) if quer(1) else 0
     for f in range(n):
         t = f / n
         img = vinheta(kenburns(bg, t, 1.0, 1.15)).convert('RGBA')
@@ -98,22 +113,57 @@ def cenas():
         texto(img, 'Os mercadores ficaram.', ITA, 1005, alfa=ease((t - 0.6) / 0.25))
         if t > 0.9: img = Image.blend(img, Image.new('RGBA', (W, H), (0, 0, 0, 255)), (t - 0.9) / 0.1)
         yield img
-    # 2. As cartas (8 x 1,5 s)
-    seg = int(1.5 * FPS)
-    for k, (arq, ilu, tipo) in enumerate(CARTAS):
+    # 2. As cartas, uma a uma, com destaques (8 x 3 s): entra, aproxima na arte, desce ao efeito, sai
+    seg = int(3.0 * FPS)
+    BASE = CW / 1360
+    for k, (arq, ilu, tipo, frase, quadro) in enumerate(CARTAS):
+        if not quer(2): break
         bg = fundo(os.path.join(ART, 'ilustracoes', ilu + '.png'))
+        cheia = Image.open(os.path.join(enc, arq + '.png')).convert('RGBA')
         c = carta(os.path.join(enc, arq + '.png'))
+        Bx = CAIXAS[quadro]
+        ax0, ay0, ax1, ay1 = Bx['arte']; tx0, ty0, tx1, ty1 = Bx['texto']
+        # câmera: (escala, foco x, foco y) em coordenadas da carta
+        K0 = (BASE, 680, 1024)
+        K1 = (min(W * 0.92 / (ax1 - ax0), 1.0), (ax0 + ax1) / 2, (ay0 + ay1) / 2)
+        K2 = (min(W * 0.9 / (tx1 - tx0), 0.9), (tx0 + tx1) / 2, (ty0 + ty1) / 2 - 40)
         lado = 1 if k % 2 == 0 else -1
+        cor = OURO if tipo == 'ESPADA' else (150, 214, 226)
         for f in range(seg):
             t = f / seg
             img = vinheta(kenburns(bg, t)).convert('RGBA')
-            e = ease(t / 0.28)
-            sai = inout((t - 0.84) / 0.16)
-            cx = W / 2 + lado * (1 - e) * 700 - lado * sai * 900
-            ang = lado * (1 - e) * 14 - lado * sai * 10
-            colar(img, c, cx, 860, ang)
-            texto(img, tipo, ROT, 1640, (OURO if tipo == 'ESPADA' else (150, 214, 226)), ease((t - 0.2) / 0.2) * (1 - sai))
-            texto(img, f'{k + 1} / 8', SUB, 1720, alfa=0.7 * ease((t - 0.2) / 0.2) * (1 - sai))
+            e = ease(t / 0.13); sai = inout((t - 0.88) / 0.12)
+            if t < 0.17 or t > 0.84:          # entrada e saída: carta inteira girando
+                cx = W / 2 + lado * (1 - e) * 700 - lado * sai * 900
+                colar(img, c, cx, 860, lado * (1 - e) * 14 - lado * sai * 10)
+                texto(img, tipo, ROT, 1640, cor, e * (1 - sai))
+                yield img; continue
+            # aproxima na arte (0,17–0,45), desce ao efeito (0,45–0,74), volta (0,74–0,84)
+            if t < 0.45: a, b, u = K0, K1, inout((t - 0.17) / 0.12)
+            elif t < 0.74: a, b, u = K1, K2, inout((t - 0.45) / 0.12)
+            else: a, b, u = K2, K0, inout((t - 0.74) / 0.10)
+            s, fx, fy = (a[i] + (b[i] - a[i]) * u for i in range(3))
+            cy_tela = 860
+            im = cheia.resize((int(1360 * s), int(2048 * s)), Image.BILINEAR)
+            x, y = int(W / 2 - fx * s), int(cy_tela - fy * s)
+            img.paste(im, (x, y), im)
+            img.alpha_composite(FAIXA)          # faixa escura embaixo para as legendas não brigarem com o texto da carta
+            if 0.55 < t < 0.76:               # foco no efeito: escurece o resto e acende a moldura dourada
+                g = ease((t - 0.55) / 0.06) * (1 - inout((t - 0.72) / 0.04))
+                r = (x + tx0 * s - 16, y + ty0 * s - 16, x + tx1 * s + 16, y + ty1 * s + 16)
+                sombra_ = Image.new('RGBA', (W, H), (0, 0, 0, int(200 * g)))
+                ImageDraw.Draw(sombra_).rounded_rectangle(r, 24, fill=(0, 0, 0, 0))
+                img.alpha_composite(sombra_)
+                brilho = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(brilho)
+                pulso = 0.75 + 0.25 * math.sin(f * 0.5)
+                bd.rounded_rectangle(r, 28, outline=(255, 226, 140, int(255 * g * pulso)), width=14)
+                halo = brilho.filter(ImageFilter.GaussianBlur(18))
+                img.alpha_composite(halo); img.alpha_composite(halo); img.alpha_composite(brilho)
+                texto(img, frase, ROT, 1690, cor, g)
+            elif 0.24 < t < 0.47:            # na arte: o nome da carta
+                g = ease((t - 0.24) / 0.06) * (1 - inout((t - 0.43) / 0.04))
+                texto(img, NOMES[arq], SUB, 1690, (245, 236, 214), g)
+            texto(img, f'{k + 1} / 8', SUB, 1780, alfa=0.6)
             yield img
     # 3. Melhorias encaixadas (6 s)
     mel = os.path.join(ART, 'cartas', 'melhorias')
@@ -122,7 +172,7 @@ def cenas():
     m_sup = [carta(os.path.join(mel, 'lamina_do_ferreiro_' + l + '.png')) for l in ('frente', 'verso')]
     m_inf = [carta(os.path.join(mel, 'a_porta_aberta_' + l + '.png')) for l in ('frente', 'verso')]
     bg = fundo(os.path.join(ART, 'ilustracoes', 'mapa_das_brumas.png'), 0.6)
-    n = int(6.4 * FPS)
+    n = int(6.4 * FPS) if quer(3) else 0
     for f in range(n):
         t = f / n
         img = vinheta(kenburns(bg, t)).convert('RGBA')
@@ -149,8 +199,8 @@ def cenas():
         yield img
     # 4. Fecho: leque com as 8 cartas (4,4 s)
     bg = fundo(os.path.join(ART, 'monstros', '01_entidade_dos_olhos.png'), 0.6)
-    pequenas = [carta(os.path.join(enc, a + '.png'), 430) for a, _, _ in CARTAS]
-    n = int(4.4 * FPS)
+    pequenas = [carta(os.path.join(enc, a + '.png'), 430) for a, *_ in CARTAS]
+    n = int(4.4 * FPS) if quer(4) else 0
     for f in range(n):
         t = f / n
         img = vinheta(kenburns(bg, t, 1.1, 1.0)).convert('RGBA')
