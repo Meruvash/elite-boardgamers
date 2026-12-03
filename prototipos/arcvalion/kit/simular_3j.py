@@ -23,6 +23,14 @@ QUEM = [int(x) for x in os.environ.get('QUEM', '0,1,2').split(',')]   # quais jo
 DCUSTO = E('DCUSTO', 0)   # ações a mais para atacar Vulto no Distrito de outro jogador
 ROTA = E('ROTA', 0)   # 1 = o primeiro jogador muda a cada rodada
 MORIGEM = E('MORIGEM', 0)   # 0 = o Vulto mandado sai da mão (ameaça nova); 1 = desvia um Vulto do Campo do próprio Distrito
+ESTILO = os.environ.get('ESTILO', 'D,D,D').split(',')   # por jogador: D = dados como hoje; F = Firme (sem dados); O = Ousado (dados com Façanha e Revés)
+FTAB = [int(x) for x in os.environ.get('FTAB', '1,1,2').split(',')]   # Firme: pontos garantidos por Posto (SDR, Closer, Hunter)
+OREVMODO = os.environ.get('OREVMODO', 'um')
+INSIST = E('INSIST', 0)
+ORPRES = E('ORPRES', 0)
+INSMIN = E('INSMIN', 1)
+FACHIT = E('FACHIT', 1)   # Façanha: o 20 natural vale este número de acertos a mais   # o robô Ousado só insiste com pelo menos este número de dados errados   # Revés também custa este Prestígio   # Ousado: pode rolar de novo os dados que erraram; se nenhum acertar, Revés   # Revés: 'um' = cada 1 natural custa Vida; 'zero' = nenhum acerto custa Vida
+OPRES, OREVES = E('OPRES', 1), E('OREVES', 1)   # Ousado: Prestígio por 20 natural; Vida perdida se nenhum dado acertar
 MCARTA = E('MCARTA', 0)   # cartas da mão descartadas para desviar
 MPREMIO = os.environ.get('MPREMIO', 'nv')   # prêmio de quem mandou: 'nv' (nível do Vulto) ou um número fixo
 N = 3
@@ -69,13 +77,32 @@ def jogo():
         if not ops: return None, 0
         c = max(ops, key=lambda c: FR[c['fr']][1]); _, val, cost, _ = FR[c['fr']]
         j['mao'].remove(c); j['desc'].append(c)
-        falta = alvo['need'] - alvo['prog'] - val - 0.35 * (2 + j['posto'])
+        nd = 2 + j['posto']; est = ESTILO[p]
+        bonus = FTAB[j['posto']] if est == 'F' else 0.35 * nd
+        falta = alvo['need'] - alvo['prog'] - val - bonus
         ref = sorted([x for x in j['mao'] if FR[x['fr']][0] != '-'], key=lambda x: FR[x['fr']][3], reverse=True)
         soma = 0
         for x in ref[:2]:
             if falta - soma <= 0.3: break
             soma += FR[x['fr']][3]; j['mao'].remove(x); j['desc'].append(x)
-        ganho = val + soma + sum(R.random() < 0.35 for _ in range(2 + j['posto']))
+        if est == 'F':
+            dado = FTAB[j['posto']]
+        else:
+            rol = [R.randint(1, 20) for _ in range(nd)]
+            dado = sum(1 for x in rol if x <= 7)   # 7 de 20 faces servem à trilha = 35% de acerto
+            if est == 'O':
+                dado += FACHIT * rol.count(20)         # Façanha: o 20 natural vale 1 acerto a mais
+                j['pres'] += OPRES * rol.count(20)
+                if INSIST:
+                    erros = sum(1 for x in rol if x > 7 and x != 20)
+                    if erros >= INSMIN and alvo['need'] - alvo['prog'] - val - soma - dado > 0:   # ainda falta: insiste
+                        rol2 = [R.randint(1, 20) for _ in range(erros)]
+                        novo = sum(1 for x in rol2 if x <= 7) + FACHIT * rol2.count(20); j['pres'] += OPRES * rol2.count(20)
+                        dado += novo
+                        if novo == 0: j['vida'] -= OREVES; j['pres'] = max(0, j['pres'] - ORPRES)
+                else:
+                    j['vida'] -= OREVES * (rol.count(1) if OREVMODO == 'um' else (dado == 0))   # Revés
+        ganho = val + soma + dado
         alvo['prog'] += ganho
         if not boss: alvo['dano'][p] = alvo['dano'].get(p, 0) + ganho
         if alvo['prog'] >= alvo['need']: return True, cost
@@ -208,7 +235,7 @@ def fim(J, venceu, rodada, mandados, lider6, derrubou, motivo=''):
     desempate = [R.random() for _ in range(N)]          # empate de Prestígio: sorteio (no jogo: critério de desempate)
     ordem = sorted(range(N), key=lambda i: (-pres[i], desempate[i]))
     return dict(v=venceu, r=rodada, motivo=motivo, mandados=mandados, vencedor=ordem[0], lider6=lider6,
-                difer=pres[ordem[0]] - pres[ordem[1]], derrubou=derrubou)
+                difer=pres[ordem[0]] - pres[ordem[1]], derrubou=derrubou, estilo=ESTILO[ordem[0]])
 
 
 res = [jogo() for _ in range(3000)]
@@ -220,6 +247,8 @@ if v:
     print(f"Virada (quem liderava na rodada 6 não venceu): {sum(1 for x in vir if x['vencedor'] != x['lider6']) / max(1, len(vir)):.0%}")
     print('Diferença de Prestígio entre 1º e 2º (mediana):', st.median(x['difer'] for x in v))
 print('Vencedor por jogador (quando a cidade vence):', {k: f'{c / max(1, len(v)):.0%}' for k, c in sorted(Counter(x['vencedor'] for x in v).items())})
+if len(set(ESTILO)) > 1 and v:
+    print('Vitória por estilo (por jogador desse estilo):', {e: f"{sum(1 for x in v if x['estilo'] == e) / len(v) / ESTILO.count(e):.0%}" for e in sorted(set(ESTILO))})
 print('Vultos mandados por partida:', round(st.mean(x['mandados'] for x in res), 2))
 print('Derrotas:', Counter(x['motivo'] for x in res if not x['v']))
 print(f"Partidas com Distrito derrubado por Vulto mandado: {sum(1 for x in res if x['derrubou']) / len(res):.0%}")

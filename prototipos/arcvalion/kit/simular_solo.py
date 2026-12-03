@@ -18,7 +18,7 @@ def jogo():
   ini=[carta(f,v) for f,v in K.INICIAIS];R.shuffle(ini)
   ofi={1:[carta(f,v) for f,v in K.CLOSER],2:[carta(f,v) for f,v in K.HUNTER]}
   for l in ofi.values():R.shuffle(l)
-  mao=ini[:MAO0];brumas=ini[MAO0:];desc=[];posto=0;cr=0;vida=10;esp=0;integ=[3]*4;cinza=0;rel=0
+  mao=ini[:MAO0];brumas=ini[MAO0:];desc=[];posto=0;cr=0;vida=10;esp=0;integ=[INTEGS]*4;cinza=0;rel=0
   estrada=[[],[],[]]  # Campo, Muralha, Portão: listas de Vultos vivos {c,need,prog,fort}
   acamp=[];rei=None;rodadas=0;vitorias=0;bal=[0]*4;mur=[0]*4
   def nv(c):v=c['v'];return dict(c=c,need=(v['vida'] if v['pal'] is None else sum(v['pal'].values())),path=('E' if v['pal'] is None else 'P'),atk=v['atk'],prog=0,dist=R.randrange(4))
@@ -51,13 +51,21 @@ def jogo():
         ops=[c for c in mao if FR[c['fr']][0]=='E' and FR[c['fr']][2]<=acoes]
       if not ops:return False
       c=max(ops,key=lambda c:FR[c['fr']][1]);_,val,cost,_r=FR[c['fr']];acoes-=cost;mao.remove(c);desc.append(c)
-      falta=alvo['need']-alvo['prog']-val-0.35*(2+posto)
+      nd=2+posto;falta=alvo['need']-alvo['prog']-val-((nd//2) if ESTILO=='F' else 0.35*nd)
       ref=sorted([x for x in mao if FR[x['fr']][0] not in('-',)],key=lambda x:FR[x['fr']][3],reverse=True)
       soma=0
       for x in ref[:2]:
         if falta-soma<=0.3:break
         soma+=FR[x['fr']][3];mao.remove(x);desc.append(x)
-      ganho=val+soma+sum(R.random()<0.35 for _ in range(2+posto))
+      if ESTILO=='F':dado=nd//2
+      else:
+        rol=[R.randint(1,20) for _ in range(nd)];dado=sum(1 for x in rol if x<=7)
+        if ESTILO=='O':
+          esp+=OESP*rol.count(20);erros=sum(1 for x in rol if x>7)
+          if erros>=INSMIN and alvo['need']-alvo['prog']-val-soma-dado>0:
+            rol2=[R.randint(1,20) for _ in range(erros)];novo=sum(1 for x in rol2 if x<=7);esp+=OESP*rol2.count(20);dado+=novo
+            if novo==0:vida-=OREV
+      ganho=val+soma+dado
       alvo['prog']+=ganho
       if alvo['prog']>=alvo['need']:return True
       if path=='E':vida-=((1 if alvo['atk']<4 else 2) if DANO1 else alvo['atk'])
@@ -134,7 +142,7 @@ def jogo():
     for x in estrada[1]:
       x['need']+=2 if x['path']=='E' else 1;x['atk']+=1;x['fortn']=x.get('fortn',0)+1
     novos=[];dw=R.randrange(4)
-    n=1+(1 if rel>=RELN-2 else 0)
+    n=1+(1 if rel>=RELN-VERM else 0)   # zona vermelha: VERM rodadas com 2 Vultos
     if rel<CALMA:n=0
     if rei and FIM:n=0
     for _ in range(n):
@@ -157,6 +165,7 @@ def jogo():
     if not rei and (rel>=RELN or cinza>=3):
       rei=dict(need=12+2*cinza+2*posto,prog=0,atk=4+cinza,path='E')
   return dict(v=0,r=rodadas,motivo='não terminou em 24 rodadas',posto=posto)
+ESTILO=os.environ.get('ESTILO','D');VERM=int(os.environ.get('VERM','2'));INTEGS=int(os.environ.get('INTEG','3'));OREV=int(os.environ.get('OREV','1'));OESP=int(os.environ.get('OESP','1'));INSMIN=int(os.environ.get('INSMIN','2'))  # D dados de hoje; F Firme (metade dos dados, sem rolar); O Ousado (20 = Façanha: +Esperança; Insistir; Revés: -Vida)
 TRACE=os.environ.get('TRACE')=='1';SOLT=[0];SOLTV=[0]
 if TRACE:print(jogo());print(jogo());sys.exit()
 res=[jogo() for _ in range(3000)]

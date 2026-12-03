@@ -1,0 +1,56 @@
+
+# Firme ou Ousado no solo (03/12/2026). Ousado: 20 natural = +1 Esperança; Revés = -1 Vida. VERM = rodadas de zona vermelha (2 Vultos). Base: BOT=barato ESPP=1 TORRES=1 REFILP=1 KEEP=1 FIM=1 GUARDA=toda CAIVOLTA=0 DANO1=1 SOLTA=1 SPREMIO=2 SESP=2 REL=8
+== VERM=6 ESTILO=D (semente 7)
+Vitórias: 21%
+Rodadas até vencer (mediana e faixa): 15.0 12 22
+== VERM=6 ESTILO=F (semente 7)
+Vitórias: 44%
+Rodadas até vencer (mediana e faixa): 14 12 19
+== VERM=6 ESTILO=O (semente 7)
+Vitórias: 40%
+Rodadas até vencer (mediana e faixa): 14.0 12 19
+== VERM=7 ESTILO=D (semente 7)
+Vitórias: 15%
+Rodadas até vencer (mediana e faixa): 15.0 12 20
+== VERM=7 ESTILO=F (semente 7)
+Vitórias: 36%
+Rodadas até vencer (mediana e faixa): 14 12 21
+== VERM=7 ESTILO=O (semente 7)
+Vitórias: 32%
+Rodadas até vencer (mediana e faixa): 14.0 12 22
+== VERM=8 ESTILO=D (semente 7)
+Vitórias: 11%
+Rodadas até vencer (mediana e faixa): 16.0 12 23
+== VERM=8 ESTILO=F (semente 7)
+Vitórias: 24%
+Rodadas até vencer (mediana e faixa): 15 12 24
+== VERM=8 ESTILO=O (semente 7)
+Vitórias: 22%
+Rodadas até vencer (mediana e faixa): 15 12 20
+== VERM=6 ESTILO=D (semente 11)
+Vitórias: 23%
+Rodadas até vencer (mediana e faixa): 15.0 12 22
+== VERM=6 ESTILO=F (semente 11)
+Vitórias: 45%
+Rodadas até vencer (mediana e faixa): 14.0 12 21
+== VERM=6 ESTILO=O (semente 11)
+Vitórias: 40%
+Rodadas até vencer (mediana e faixa): 14 11 21
+== VERM=7 ESTILO=D (semente 11)
+Vitórias: 16%
+Rodadas até vencer (mediana e faixa): 15 12 22
+== VERM=7 ESTILO=F (semente 11)
+Vitórias: 36%
+Rodadas até vencer (mediana e faixa): 14 12 24
+== VERM=7 ESTILO=O (semente 11)
+Vitórias: 32%
+Rodadas até vencer (mediana e faixa): 14.0 12 21
+== VERM=8 ESTILO=D (semente 11)
+Vitórias: 10%
+Rodadas até vencer (mediana e faixa): 15 12 23
+== VERM=8 ESTILO=F (semente 11)
+Vitórias: 25%
+Rodadas até vencer (mediana e faixa): 15 12 20
+== VERM=8 ESTILO=O (semente 11)
+Vitórias: 22%
+Rodadas até vencer (mediana e faixa): 15 12 22

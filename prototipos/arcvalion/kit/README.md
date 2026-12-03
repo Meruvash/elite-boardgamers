@@ -92,6 +92,41 @@ Leitura: com compra de 2 cartas e Esperança ao vencer, quem solta com juízo ga
 
 Comando: `SOLTA=1 SPREMIO=2 SESP=2` somado ao comando do pacote (`BOT=barato ESPP=1 TORRES=1 REFILP=1 KEEP=1 REL=8 FIM=1 GUARDA=toda CAIVOLTA=0 DANO1=1`). `SOLTA=2` é o robô afoito.
 
+## Em teste: Firme ou Ousado (dados opcionais, 03/12/2026)
+
+Pedido do autor: o jogo tem de poder ser vencido só com estratégia, para quem prefere Euro. Os dados ficam para quem quer emoção e aceita a consequência. Antes de cada tentativa (Espada ou Palavra), cada jogador escolhe:
+
+- **Firme (sem dados).** Conte como acertos **metade dos dados** que você rolaria, arredondando para baixo: SDR (2 dados) = 1; Closer (3) = 1; Hunter (4) = 2. Cartas e melhorias que dão "+1 dado" entram nessa conta. Sem sorte: você sabe o resultado antes de jogar.
+- **Ousado (com dados).** Role os d20 do Posto e leia a tabela, como sempre. Cada **20 natural é uma Façanha**: +1 de Prestígio (no solo, +1 de Esperança). Depois da rolagem, se ainda faltar, você pode **Insistir**: role de novo todos os dados que erraram. Se nenhum deles acertar, você sofre um **Revés**: −1 de Prestígio (no solo, −1 de Vida).
+
+O resultado médio é parecido nos dois modos: o Ousado oscila mais, tem a Façanha e o Revés, e a decisão de insistir é dele. Nos robôs, insistir com 1 só dado errado dá Revés demais (65%). Insistir com 2 ou mais dados errados é a jogada boa.
+
+3 jogadores, nível Normal (Rei-Cinza na 9ª), duas sementes de 3000 partidas:
+
+| Mesa | Cidade vence | Vitória de cada jogador Firme | Vitória de cada jogador Ousado |
+| --- | --- | --- | --- |
+| Todos Firme | 41% | 33% (cada) | – |
+| 2 Firme, 1 Ousado | 37 a 39% | 33 a 34% | 33 a 35% |
+| 1 Firme, 2 Ousado | 37 a 38% | 33 a 34% | 33 a 34% |
+| Todos Ousado | 35% | – | 33% (cada) |
+| 1 Firme, 2 Ousado, ninguém desvia Vulto | 40 a 41% | 35 a 37% | 32 a 33% |
+
+Solo (Firme ou Ousado o jogo todo), duas sementes:
+
+| Nível solo | Regra | Firme | Ousado |
+| --- | --- | --- | --- |
+| Aprendiz | 2 Vultos por rodada a partir da 3ª | 44 a 45% | 40% |
+| **Normal** | 2 Vultos por rodada a partir da 2ª | **36%** | **32%** |
+| Pesadelo | 2 Vultos por rodada desde a 1ª | 24 a 25% | 22% |
+
+Leitura:
+- Dá para vencer sem rolar nenhum dado: o jogador Firme ganha a sua parte (33 a 37%) em qualquer mesa.
+- O Ousado não é punido nem favorecido na disputa de Prestígio (32 a 35%). A mesa que rola tudo é um pouco mais difícil (35% contra 41%): é o preço da emoção.
+- Testei antes duas versões que não funcionaram. Revés tirando Vida no jogo de 3 derrubava a cidade inteira (a cidade venceu só 6 a 26%): a coragem de um não pode derrotar quem não quis rolar. Façanha valendo também 1 acerto a mais deixava o Ousado forte demais (até 49% de vitórias).
+- No solo, com a regra antiga só de dados, este mesmo Normal daria 15 a 16%: o Firme deixa o jogo mais estratégico e menos cruel, e por isso a zona vermelha cresceu.
+
+Falta conferir: cartas que só fazem sentido rolando (O Sinal Verde, "role 1 dado a mais" da Palavra Mansa) precisam de um efeito equivalente para quem joga Firme.
+
 ## Em teste: atrapalhar o vizinho (3 ou mais jogadores)
 
 Aprovado para teste pelo autor em 03/12/2026. Referências: o conflito do Duna: Imperium – Uprising (recompensa por colocação, rodada de cartas de combate, Aliança que se rouba), Munchkin (mandar monstro para a luta do outro), Cutthroat Caverns e Castle Panic (luta em conjunto, ponto para quem mata), Dominion (Bruxa e Fosso). Fontes no documento do jogo.
@@ -102,13 +137,13 @@ Aprovado para teste pelo autor em 03/12/2026. Referências: o conflito do Duna: 
 4. **Estandarte do Defensor.** Quem venceu mais Vultos tem o Estandarte: 2 de Prestígio no fim. Quem passar à frente toma.
 5. **Primeiro jogador gira.** A cada rodada, o primeiro jogador passa para a esquerda.
 6. **Duas ondas por rodada.** Com 3 ou mais jogadores, 2 jogadores exploram a cada rodada, em rodízio.
-7. **Nível de dificuldade** (3 ou mais jogadores):
+7. **Nível de dificuldade** (3 ou mais jogadores; números com Firme ou Ousado, ver a seção abaixo):
 
 | Nível | Regra | Cidade vence (robôs) | Rodadas |
 | --- | --- | --- | --- |
-| Aprendiz | Rei-Cinza entra na 7ª rodada | 42 a 45% | 13 |
-| **Normal** | Rei-Cinza entra na 8ª rodada | **32 a 36%** | **14 a 15** |
-| Pesadelo | Rei-Cinza na 7ª e **1** Distrito caído já derrota a cidade | 24 a 28% | 12 |
+| Aprendiz | Rei-Cinza entra na 8ª rodada | 43 a 49% | 14 |
+| **Normal** | Rei-Cinza entra na 9ª rodada | **35 a 41%** | **15** |
+| Pesadelo | Rei-Cinza na 8ª e **1** Distrito caído já derrota a cidade | 23 a 32% | 13 |
 
 
 Simulação de 3 robôs (`simular_3j.py`, 3000 partidas por linha, duas sementes; base: 1 jogador explora por rodada, em rodízio, Muralhas a 2 Crédito). "Virada" = quem liderava na 6ª rodada não venceu.
