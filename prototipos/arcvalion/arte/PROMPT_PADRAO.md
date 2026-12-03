@@ -8,7 +8,10 @@ Sempre que o Claude tiver uma ideia que precise de imagem, ele não gera nada: e
 
 ## Paleta de cada arte (pedido do autor, 03/12/2026)
 
-Todo prompt traz, antes do bloco de estilo, uma frase `Color palette: ...` com a cor dominante e o acento daquela cena. Regras:
+Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acento daquela cena (a cor vem no começo: no fim, o gerador ignora). Regras:
+
+- Se usar as artes de referência, só para o traço: elas puxam a cor para vermelho e marrom.
+- Nenhum personagem com visual de herói conhecido (cabelo espetado preto, capa vermelha rasgada, braço enfaixado e dentes cerrados lembram o Guts, de Berserk).
 
 - Nenhuma arte repete a paleta dominante da anterior na mesma leva.
 - Vermelho, marrom e cinza já dominam as artes de Lâmina de Aluguel e Grito de Guerra; as próximas pedem outra dominante ("no dominant red or brown").
