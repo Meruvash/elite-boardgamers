@@ -1,0 +1,8 @@
+{
+  "name": "arcvalion-roguelite",
+  "private": true,
+  "description": "Roguelite do Arcvalion (jogo de navegador). As bibliotecas do navegador ficam copiadas em web/vendor/ (ver web/vendor/LICENCAS.md); boardgame.io fica aqui para o multiplayer futuro.",
+  "dependencies": {
+    "boardgame.io": "0.50.2"
+  }
+}
