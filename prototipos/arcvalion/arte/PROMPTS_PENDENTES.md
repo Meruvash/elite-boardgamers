@@ -1,14 +1,8 @@
 # Prompts pendentes de arte
 
+Feitas: Lâmina de Aluguel (03/12/2026, `ilustracoes/lamina_de_aluguel.png`, carta em `cartas/encaixe/11_lamina.png`).
+
 Gerados pelo Claude para o autor gerar a imagem e trazer de volta (regra em `PROMPT_PADRAO.md`, "Fluxo das ideias"). Cada bloco está pronto para colar. Proporção 3:2 (a mesma das artes que já estão nas cartas). Quando a imagem chegar, ela entra na carta e o item sai desta lista.
-
-## 1. Lâmina de Aluguel
-
-Onde entra: frente de mercador (Espada), kit Teste 1, deck Closer.
-
-```text
-A weathered, heavy-set mercenary woman in her fifties with a scarred cheek and cropped grey hair, leaning against a broken stone archway in a ruined market alley, testing the edge of a notched sword with her thumb while a small purse of coins hangs from her belt; grey ash drifting in the air; seen from a low three-quarter angle. Landscape 3:2 composition. Keep the main subject in the center-left; leave the right edge and the corners calm, because the card frame and the upgrade notch cover them. Original neo-expressionist graphic surrealism, premium tabletop card game illustration, sophisticated hand-crafted visual language combining expressive pen-and-ink drawing, angular geometric silhouettes, metaphysical surrealism, traditional gouache painting and editorial illustration. Bold solid black shadows, deliberate chiaroscuro, controlled irregular linework, selective cross-hatching, stylized anatomy, expressive gestures, asymmetrical composition, restrained mineral color palette, matte pigments, subtle localized paper grain, impossible architecture, symbolic visual storytelling, strong negative space, selective detail, sharp graphic readability at small print sizes. Visually coherent art direction, distinctive character design, intentional imperfections, sophisticated two-dimensional illustration. Avoid photorealism, glossy digital rendering, generic fantasy concept art, excessive ornamentation, airbrush gradients, artificial bloom, unnecessary particles, plastic textures, excessive symmetry, repetitive patterns, meaningless symbols, malformed anatomy, text, watermarks and signatures.
-```
 
 ## 2. Grito de Guerra
 
