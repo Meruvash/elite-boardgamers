@@ -1,0 +1,32 @@
+# Arcvalion: prompt padrão de arte (monstros e personagens)
+
+Definido pelo autor do jogo em 03/12/2026. Vale para toda arte nova de monstro (Vulto, criatura da Cinza, Caído, Rei-Cinza) e de personagem (mercadores, líderes das Casas, pessoas das Brumas).
+
+## Como usar
+
+1. Escreva primeiro a cena: quem é, o que está fazendo, onde está, de que ângulo.
+2. Cole o bloco de estilo abaixo, sem mudar, logo depois da cena.
+3. Use as artes de `monstros/` como referência de estilo quando o gerador aceitar imagem de referência.
+4. Mostre o prompt e o custo ao autor antes de gastar crédito.
+
+## Bloco de estilo (colar como está)
+
+```text
+Original neo-expressionist graphic surrealism, premium tabletop card game illustration, sophisticated hand-crafted visual language combining expressive pen-and-ink drawing, angular geometric silhouettes, metaphysical surrealism, traditional gouache painting and editorial illustration. Bold solid black shadows, deliberate chiaroscuro, controlled irregular linework, selective cross-hatching, stylized anatomy, expressive gestures, asymmetrical composition, restrained mineral color palette, matte pigments, subtle localized paper grain, impossible architecture, symbolic visual storytelling, strong negative space, selective detail, sharp graphic readability at small print sizes. Visually coherent art direction, distinctive character design, intentional imperfections, sophisticated two-dimensional illustration. Avoid photorealism, glossy digital rendering, generic fantasy concept art, excessive ornamentation, airbrush gradients, artificial bloom, unnecessary particles, plastic textures, excessive symmetry, repetitive patterns, meaningless symbols, malformed anatomy, text, watermarks and signatures.
+```
+
+## Artes de referência (pasta `monstros/`)
+
+| Arquivo | O que mostra |
+| --- | --- |
+| 01_entidade_dos_olhos.png | Entidade alada gigante com anéis cheios de olhos e garras, diante de um mercador de capa vermelha nas ruínas |
+| 02_quimera.png | Quimera (leão, bode, serpente e asas) sobre a muralha, lua cheia e estandarte do sol |
+| 03_besta_de_chifres.png | Besta peluda de chifres e garras, rugindo nas ruínas sob lua vermelha |
+| 04_rei_coroado.png | Rei de coroa pontiaguda, barba trançada, mão de garras e cetro com a lua |
+| 05_carnical_das_ruinas.png | Criatura magra e descarnada escalando ruínas sob a lua, na névoa azul |
+
+## Regras do jogo que continuam valendo na arte
+
+- Nada de imagem que copie personagem, logotipo ou estilo reconhecível de outro jogo.
+- Tema religioso velado: nada sagrado como carta, nenhum nome real de anjo ou demônio.
+- Elenco variado: gente feia, gorda, velha e maltratada pela guerra também entra, não só gente bonita.
