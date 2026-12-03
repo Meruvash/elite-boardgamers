@@ -1,0 +1,39 @@
+# Gera dados_kit.js a partir da fonte única das cartas do jogo de mesa (kit/cartas.py).
+# Uso (desta pasta): python3 -I gerar_dados.py
+import json, os, re, sys, unicodedata
+KIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kit')
+sys.path.insert(0, KIT)
+import cartas as K  # noqa: E402
+
+def slug(s):
+    s = unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '_', s).strip('_')
+
+def frente(f, origem):
+    d = dict(f); d['id'] = slug(f['nome']); d['origem'] = origem
+    d['ap'] = list(f['ap']) if f.get('ap') else None
+    d['ar'] = list(f['ar']) if f.get('ar') else None
+    return d
+
+cartas = []
+for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor')):
+    for f, v in lista:
+        c = frente(f, origem); c['vulto'] = v; cartas.append(c)
+dados = dict(
+    fonte='prototipos/arcvalion/kit/cartas.py',
+    cartas=cartas,
+    reserva=K.RESERVA,
+    invasao=[dict(id=slug(n), nome=n, distrito=d, efeito=e) for n, d, e in K.INVASAO],
+    distritos=[dict(id=slug(n), nome=n, bonus=b, defesa=df, teste=t) for n, b, df, t in K.DISTRITOS],
+    esperanca=[dict(id=slug(n), nome=n, efeito=e) for n, e in K.ESPERANCA],
+    melhorias=[dict(m, id=slug(m['nome'])) for m in K.MELHORIAS],
+    rei=K.REI,
+    vulto_ganha={k: v[0] for k, v in K.VULTO_GANHA.items()},
+    regra_encaixe=K.REGRA_ENCAIXE,
+)
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dados_kit.js')
+with open(out, 'w', encoding='utf-8') as f:
+    f.write('// GERADO por gerar_dados.py a partir de kit/cartas.py. Não edite à mão.\n')
+    f.write('(function (G) { G.KIT_DADOS = ' + json.dumps(dados, ensure_ascii=False, indent=1) + ';\n')
+    f.write("  if (typeof module !== 'undefined') module.exports = G.KIT_DADOS; })(typeof globalThis !== 'undefined' ? globalThis : this);\n")
+print(len(cartas), 'cartas;', len(dados['melhorias']), 'melhorias;', [c['id'] for c in cartas])

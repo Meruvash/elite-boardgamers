@@ -1,0 +1,83 @@
+# Playtest digital do Teste 1 solo: o que foi implementado e o que é interpretação
+
+O jogo de navegador agora segue as regras do jogo de mesa, para servir de playtest (decisão do editor, 03/12/2026).
+
+- **Regras:** `SISTEMA_DO_JOGO.md` (v0.2), "Kit do Teste 1 (solo)" e o "pacote das 4" regras aprovado em 03/12/2026.
+- **Cartas:** `kit/cartas.py`, convertido por `mesa/gerar_dados.py` em `mesa/dados_kit.js`. Mudou uma carta em `cartas.py`? Rode o gerador de novo.
+- **Motor:** `mesa/motor_mesa.js`. A tela (`mesa/index.html`) e o robô de teste (`mesa/simular_mesa.js`) usam as mesmas funções.
+
+## Implementado como está escrito
+
+- **Preparação:**
+  - Celeiro, Mercado, Forja e Muralha em anel, com Integridade 3, Defesa 1 (a Muralha tem Defesa 2) e 2 Bastiões;
+  - 8 cartas de Invasão, Relógio de 8 rodadas e reserva de 4 de Cinza;
+  - Vida 10, Sentinela com 2 d20, 3 cartas na mão e 7 nas Brumas;
+  - mercado de 6 melhorias abertas.
+- **A rodada:** Crescimento (Recolher 2, Investir +2 ou Chamar das Brumas e mover 1); Rápidas; Invasão; Lentas; Mercado; Tempo. São 3 ações por rodada, e cada carta só se joga na sua fase (Rápida antes da Invasão, Lenta depois).
+- **A tentativa:**
+  1. jogue 1 carta e some os ícones dela;
+  2. reforce com até 2 cartas da mão, sem gastar ação;
+  3. role os d20 da Vigília: 1 a 7 é Espada, 8 a 10 Confiança, 11 a 13 Valor, 14 a 16 Urgência e 17 a 20 Estrela da Manhã.
+
+  O progresso fica de uma rodada para a outra, e trocar de caminho zera. Portão: o Valor só conta com a Urgência cheia. Falhar na Espada tira 1 de Vida, ou 2 contra Ataque 4 ou mais e contra o Rei-Cinza (pacote, regra 4). Falhar na Palavra dá +1 de Suspeita.
+- **Alcance:** Aqui, Vizinho ou Qualquer, contado a partir do Distrito do mercador. As Botas de Estrada sobem um passo.
+- **Famílias:**
+  - a Criatura só se vence pela Espada;
+  - a Pessoa aceita os dois caminhos;
+  - a Pessoa que chega ao Portão sem ser atendida vira Caído: só Espada, Ataque +1 e o nome de Caído;
+  - quem vence um Caído o liberta e ganha 1 Aliado.
+- **Vencer um Vulto:** a carta volta para a mão, com +1 de Prestígio e +2 de Esperança pela Palavra ou +1 pela Espada, mais a recompensa do caminho.
+- **A Invasão:**
+  1. as torres disparam (a Balestra dá 2 de dano e não alcança a Serpe Alada; a Tenda dá +1 na Palavra; a Muralha Reforçada dá +2 de Defesa);
+  2. Devastar: a onda do Portão soma o Ataque com o dos Acampados do Distrito, contra a Defesa;
+  3. Construir: a onda da Muralha ganha 1 Fortificação;
+  4. Explorar: chega 1 Vulto, ou 2 nas 2 últimas rodadas do Relógio;
+  5. a estrada anda;
+  6. o Rei-Cinza devasta o Distrito com mais Integridade.
+
+  Os efeitos das 4 cartas de Invasão com efeito também valem.
+- **Fortificação:** +2 de Vida, +1 de Ataque e +1 ícone (repete o primeiro ícone exigido).
+- **Distrito caído:** perde o bônus e as torres e dá +1 de Cinza ao Rei.
+- **Derrota:** 3 Distritos caídos, a reserva de Cinza acabou ou o mercador chegou a Vida 0.
+- **Brumas vazias:** você sobe na Vigília; primeiro completa a mão até o limite do novo degrau, e o resto do descarte vira as Brumas novas (pacote, regra 1).
+- **Fim da rodada:** você escolhe cartas do descarte até ter 4, 5 ou 6 na mão, conforme a Vigília (pacote, regra 2).
+- **O Rei-Cinza:**
+  - entra quando o Relógio enche ou com 3 de Cinza, e a partir daí o Explorar para (pacote, regra 3);
+  - Vida 12, +2 por Cinza e +2 por degrau de Vigília; Ataque 4, +1 por Cinza;
+  - Guarda: não pode ser atacado enquanto houver Vulto na estrada ou Acampado;
+  - rende-se pela Palavra com Confiança 3, Valor 4 e Urgência 4.
+- **Esperança:** a cada 4, revela uma carta de Esperança. Chegar a 12 antes do Relógio encher é a corrida: o Rei-Cinza entra mais fraco.
+- **Mercado:**
+  - melhorias de 2 a 5 de Crédito: o Espólio vai no encaixe superior, o Preceito no inferior, e o Preceito no verso de uma Criatura vale +1 de Vida;
+  - torres de 2 ou 3 de Crédito;
+  - recrutar Ofício custa 1 ação e 3 de Crédito no Guardião ou 4 no Vigia-Mor; a carta entra no fundo das Brumas.
+- **As 20 cartas de mercador:** cada uma faz o que diz a sua frente em `cartas.py`, e cada melhoria faz o que diz a sua face.
+- **Placar:** Prestígio, mais o Crédito dividido por 2, menos a Suspeita acima de 2.
+
+## INTERPRETAÇÃO (o texto deixa dúvida: confirmar com o editor)
+
+1. **Mão inicial:** "3 escolhidas pela Origem" não diz quais são; as 3 são sorteadas.
+2. **Reforço na Palavra:** "soma o número de Apoio" foi lido como +1 ou +2 do ícone que faltar (como a Estrela). Um Apoio que fala em dados dá dados extras. "Falhou: sem penalidade" tira a penalidade. "+2 Defesa" protege ao falhar na Espada.
+3. **Recompensa da Criatura, "sempre 1 Espólio":** o jogador pega de graça um Espólio aberto no mercado, na fase de Mercado.
+4. **Lutar com Pessoa "custa 1 Prestígio":** o custo é cobrado quando ela é vencida pela Espada (+1 por vencer, −1 pelo custo).
+5. **Chamar das Brumas:** o Vulto chamado fica Acampado no Distrito do mercador, e depois o mercador pode mover 1 Distrito.
+6. **Dano ao mercador no Devastar:** ele toma 1 de Vida se estiver no Distrito e se o Devastar tirar Integridade.
+7. **Acampados:** só atacam quando uma onda chega ao Portão daquele Distrito ("atacam em todo Devastar daquele Distrito").
+8. **Trégua Armada:** troca o caminho levando o progresso ponto a ponto. A Espada vira ícones na ordem Urgência, Confiança, Valor; os ícones viram Espada.
+9. **O Rei-Cinza entra sem Fortificação.** Ganhar a corrida da Esperança tira 1 ícone de cada tipo da rendição.
+10. **Cartas de Esperança e ganhos sociais que pedem escolha:** o jogo escolhe o alvo mais ameaçado e avisa qual foi.
+11. **Serpe Alada, "ataca qualquer Distrito":** ainda não implementado. Ela devasta o Distrito da onda dela, e só a regra de as torres não a alcançarem vale.
+12. **Estrela da Manhã:** uma vez por rodada mostra o próximo Vulto das Brumas (o efeito de Origem do Arauto).
+13. **Torres:** o dano da Balestra conta como progresso de Espada no Vulto. Trocar de caminho zera esse dano, como zera o progresso.
+14. **Vício: Medo de Insistir na mão:** tira 1 dado de toda tentativa de Palavra enquanto ainda faltar Urgência.
+
+## Fora do Teste 1 (como manda o kit)
+
+Fica fora: Casas e matérias-primas, Clientes de Selo, negociação à mesa, Ardil, Modo Honra, limiares de elementos da Origem, Dívida e Resgate. O estilo Firme está como opção, marcado "em teste".
+
+## Primeiros achados do robô (500 partidas, 03/12/2026; o robô é guloso e joga mal)
+
+- Vence 27 a 28% das partidas, tanto rolando dados quanto no Firme. A simulação antiga em Python, que ignorava o alcance, as torres e o tipo dos ícones, dava 52 a 53%.
+- **O alcance pesa muito.** O mercador só anda pelo Chamar das Brumas e pela Investida; com o resto ele fica parado, e as cartas "Aqui" não alcançam o Vulto.
+- **O Rei-Cinza pode ficar inofensivo.** Duas Muralhas Reforçadas dão Defesa 5 a um Distrito, contra Ataque 5 do Rei. Sem Vultos chegando, a partida se arrasta. Em 1 de cada 3 partidas o robô não terminou em 30 rodadas.
+- Como reproduzir: `node mesa/simular_mesa.js 500 dados`.
