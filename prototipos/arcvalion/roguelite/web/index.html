@@ -115,7 +115,7 @@ details.regras b { color: var(--creme); }
 
 
 /* ---------- Vultos: a carta de Vulto do jogo físico (moldura do Vigia), de pé na estrada ---------- */
-.vcarta { position: relative; display: block; --vw: calc(var(--s) * min(66cqw, 71cqh / 1.507)); width: var(--vw); height: calc(var(--vw) * 1.507); font-size: calc(var(--vw) / 100); text-align: left; color: #2a1a10;
+.vcarta { position: relative; display: block; --vw: calc(var(--s) * min(66cqw, 71cqh / 1.506)); width: var(--vw); height: calc(var(--vw) * 1.506); font-size: calc(var(--vw) / 100); text-align: left; color: #2a1a10;
   filter: brightness(calc(.6 + .4 * var(--s))) drop-shadow(0 2.5em 2.5em rgba(0,0,0,.75)); animation: flutua 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); }
 .vulto.portao .vcarta { filter: drop-shadow(0 0 4em rgba(255,80,40,.45)) drop-shadow(0 2.5em 2.5em rgba(0,0,0,.75)); }
 @keyframes flutua { 50% { transform: translateY(-.8em) rotate(.3deg); } }
@@ -223,8 +223,18 @@ details.regras b { color: var(--creme); }
 @keyframes chega { from { transform: translateX(-60vw) translateY(40px) rotate(-30deg); opacity: 0; } }
 .dica-jogar { position: absolute; left: 50%; top: 4px; padding: 3px 12px; border-radius: 999px; background: rgba(0,0,0,.7); transform: translateX(-50%); z-index: 55; font-family: var(--f-ui); font-weight: 700; font-size: .85rem; color: var(--ouro); text-shadow: 0 1px 3px #000; white-space: nowrap; }
 
+/* ---------- cartas impressas (renderizadas pela sessão das cartas: cartas/mao e cartas/jogo, 1360×2048) ---------- */
+.carta.impressa { border-radius: 4.6em; }
+.carta.impressa .imp, .vcarta.impressa .imp { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.carta.impressa .custo2 { position: absolute; left: 1.6%; top: 2.4%; width: 15%; height: 10.6%; display: grid; place-items: center; z-index: 2; border-radius: 30%; background: radial-gradient(circle, #c0281a 55%, transparent 72%); }
+.carta.impressa .custo2 b { font-family: var(--f-num); font-weight: 800; font-size: 11em; line-height: 1; color: #ffd0b8; text-shadow: 0 .05em 0 #3a0a06; }
+.vcarta.impressa .vnum { position: absolute; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; line-height: 1; color: #fff4dc; text-shadow: 0 .06em 0 #1a0804, 0 0 .25em rgba(0,0,0,.8); }
+.vcarta.impressa .vnum.v { left: 7.06%; top: 44.68%; width: 11.76%; height: 9.62%; font-size: 9em; }
+.vcarta.impressa .vnum.a { left: 79.26%; top: 44.53%; width: 13.98%; height: 9.28%; font-size: 10em; }
+.vcarta.impressa .vnum small { font-size: .5em; }
+.vcarta.impressa .vanel { left: 78.3em; top: 66.6em; width: 16em; height: 16em; }
 /* ---------- carta de ação do jogo físico (moldura de espada, uma cor por tipo) ---------- */
-.carta { --cw: 118px; width: var(--cw); height: calc(var(--cw) * 1.5); font-size: calc(var(--cw) / 100); position: relative; text-align: left; color: #2a1a10; border-radius: 4em;
+.carta { --cw: 118px; width: var(--cw); height: calc(var(--cw) * 1.506); font-size: calc(var(--cw) / 100); position: relative; text-align: left; color: #2a1a10; border-radius: 4em;
   filter: drop-shadow(0 2em 2.5em rgba(0,0,0,.6)); }
 .carta .arte { position: absolute; left: 14.6%; right: 15.1%; top: 13.2%; height: 36.4%; background: #000 var(--img) center 35% / cover; }
 .carta .mold { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -503,6 +513,8 @@ details.regras b { color: var(--creme); }
   // ---------- carta ----------
   // Carta de ação no padrão do jogo físico: custo no hexágono, 3 encaixes à esquerda, 2 abas de melhoria à direita,
   // linha de tipo, texto, Sobe/Repete (o que a Cadência dá) e rodapé.
+  const IMP_H = new Set('abrigo agiota aparar argumento balcao_guarda besta bolsa_pesada cajado clamor contrato corte eco escudeiro escudo_carvalho escuta estocada execucao furia_rubra golpe_pesado grito investida juramento lamina_contratada lamina_dupla lucro mercenario moeda palavra_mansa pavio prazo promessa sermao suborno varrida'.split(' '));
+  const IMP_V = new Set('afanc barrete_vermelho besta_ladradora brutamontes cao_negro cavalo_dagua cinzento estriga gato_de_palug kikimora leshy lobo_cinza nuckelavee rusalka senhora_do_meio_dia sentinela twrch_trwyth uivante vigia vodianoi zmei'.split(' '));
   const CAD_TXT = { furia: v => `+${v} Fúria`, palavra: v => `+${v} Palavra`, credito: v => `+${v} ${IC('credito')}` };
   function encaixes(d) {
     const e = [];
@@ -515,8 +527,10 @@ details.regras b { color: var(--creme); }
     return e.slice(0, 3);
   }
   function textoRico(t) { return esc(t).replace(/^([^:.]{2,22}):/, '<b>$1:</b>'); }
-  function carta(id, extra = '', attrs = '', st = '', marca = '', cu = null) {
+  function carta(id, extra = '', attrs = '', st = '', marca = '', cu = null, tam = 'mao') {
     const d = A.CARTAS[id]; cu = cu == null ? d.custo : cu;
+    if (IMP_H.has(id)) return `<button class="carta impressa ${extra}" data-t="${d.tipo}" style="${st}" ${attrs} aria-label="${esc(d.nome)}, custo ${cu}. ${esc(d.texto)}">
+      ${marca}<img class="imp" src="cartas/${tam}/${id}.webp" alt="" draggable="false">${cu !== d.custo ? `<span class="custo2"><b>${cu}</b></span>` : ''}</button>`;
     const cl = P ? P.classe : S.classe, C = A.CLASSES[cl];
     const enc = encaixes(d);
     const alvoTxt = d.tipo === 'golpe' ? (d.alvo === 'fila' ? 'Fila toda' : 'Portão') : d.tipo === 'palavra' ? 'Um Vulto' : 'Você';
@@ -676,7 +690,8 @@ details.regras b { color: var(--creme); }
     const atk = (it ? it.dano : v.ataque) + (it && it.vezes > 1 ? `<small style="font-size:.5em">×${it.vezes}</small>` : '');
     return `<button class="vulto vc ${it ? 'atk' : ''} ${i === 0 ? 'portao' : ''} ${d.chefe ? 'chefe' : ''} ${alvo === i && S.classe === 'arauto' ? 'alvo' : ''}" data-i="${i}" data-uid="${v.uid}" style="left:${q.x}%;bottom:${q.y}%;--s:${q.s};--i:${i};z-index:${20 - i}"
       aria-label="${esc(d.nome)}, vida ${v.vida}, ${it ? 'vai atacar ' + it.dano : 'espera'}">
-      <span class="spr"><span class="vcarta" style="--img:url(img/vulto_${d.arte || v.id}.jpg)"><span class="va"></span><img class="vm" src="img/moldura_vulto.webp" alt="">
+      <span class="spr">${IMP_V.has(v.id) ? `<span class="vcarta impressa"><img class="imp" src="cartas/jogo/${v.id}.webp" alt="" draggable="false">
+      <span class="vnum v"><b>${Math.max(0, v.vida)}</b></span><span class="vanel"></span><span class="vnum a">${atk}</span></span>` : `<span class="vcarta" style="--img:url(img/vulto_${d.arte || v.id}.jpg)"><span class="va"></span><img class="vm" src="img/moldura_vulto.webp" alt="">
       <span class="vniv">${nv}</span><span class="vn"><b>${esc(d.nome)}</b></span><span class="vselo">${selo}</span>
       <span class="vvida"><b>${Math.max(0, v.vida)}</b><small>de ${v.vidaMax}</small></span><span class="vanel"></span><span class="vatk">${atk}</span>
       <span class="vh hp"><i style="width:${Math.max(0, 100 * v.vida / v.vidaMax)}%"></i><span>${Math.max(0, v.vida)}/${v.vidaMax}</span></span>
@@ -684,7 +699,7 @@ details.regras b { color: var(--creme); }
       <span class="vtx"><span>${regra}</span></span>
       <span class="vbar r">Recompensa</span><span class="vbar p">Palavra</span>
       <span class="vbox r"><b>+${d.credito}</b> ${IC('credito')} Crédito</span><span class="vbox p">${palav}</span>
-      <span class="vrod"><span>Arcvalion · Vulto</span><span>${selo}</span></span></span></span></button>`;
+      <span class="vrod"><span>Arcvalion · Vulto</span><span>${selo}</span></span></span>`}</span></button>`;
   }
 
   function podeJogar(d, L) { return A.custo(P, d) <= L.mana && !(d.efeito === 'suborno' && (P.credito < 2 || L.fila.length < 2)); }
@@ -701,7 +716,7 @@ details.regras b { color: var(--creme); }
         else if (d.custo === L.cad.ultimo) { cl = 'repete'; marca = '<span class="marca rep"><b>=</b></span>'; }
       }
       const st = `--x:${m * passo}px;--ys:${ys}px;--ss:${ss};--y:${Math.abs(m) ** 2 * 2}px;--r:${m * 2.5}deg;--z:${10 + i};--k:${i}`;
-      return carta(c.id, `${cl} ${sel === i ? 'sel' : ''} ${chegou ? 'chega' : ''}`, `data-i="${i}"`, st, marca, A.custo(P, d));
+      return carta(c.id, `${cl} ${sel === i ? 'sel' : ''} ${chegou ? 'chega' : ''}`, `data-i="${i}"`, st, marca, A.custo(P, d), sel === i ? 'jogo' : 'mao');
     }).join('') + selHTML(L, H, ch * ss, ys);
   }
   // fundo escuro e botão Jogar embaixo da carta escolhida, no meio da tela
@@ -778,7 +793,7 @@ details.regras b { color: var(--creme); }
   }
   function balcaoHTML(L) {
     return `<div class="veu"><h2>Balcão</h2><p>Você tem ${P.credito} ${IC('credito')}. A carta comprada vai para a mão e fica no seu baralho.</p>
-      <div class="oferta balcao">${L.balcao.map((id, j) => carta(id, P.credito < A.CARTAS[id].preco ? 'nao' : '', `data-j="${j}"`).replace('</button>', `<span class="preco">${A.CARTAS[id].preco} ${IC('credito')}</span></button>`)).join('')}</div>
+      <div class="oferta balcao">${L.balcao.map((id, j) => carta(id, P.credito < A.CARTAS[id].preco ? 'nao' : '', `data-j="${j}"`, '', '', null, 'jogo').replace('</button>', `<span class="preco">${A.CARTAS[id].preco} ${IC('credito')}</span></button>`)).join('')}</div>
       <button class="btn sec" id="fechar">Voltar</button></div>`;
   }
 
@@ -860,7 +875,7 @@ details.regras b { color: var(--creme); }
       if (perdeu > 0) {
         numero(c.x, c.y - c.r.height * .1, `−${Math.min(perdeu, v ? perdeu : a.vida)}`, maior >= 20 ? 'dano grande' : 'dano'); sacode(el2, 'hit');
         if (!v) setTimeout(() => { Som.zz('morte'); el2.classList.add('morre'); }, 250);
-        else { const hp = el2.querySelector('.hp i'), sp = el2.querySelector('.hp span'), vv = A.VULTOS[a.id]; hp.style.width = Math.max(0, 100 * v.vida / v.vidaMax) + '%'; sp.textContent = `${v.vida}/${v.vidaMax}`; const vb = el2.querySelector('.vvida b'); if (vb) vb.textContent = v.vida; }
+        else { const hp = el2.querySelector('.hp i'), sp = el2.querySelector('.hp span'), vv = A.VULTOS[a.id]; if (hp) hp.style.width = Math.max(0, 100 * v.vida / v.vidaMax) + '%'; if (sp) sp.textContent = `${v.vida}/${v.vidaMax}`; const vb = el2.querySelector('.vvida b, .vnum.v b'); if (vb) vb.textContent = v.vida; }
       }
     }
     if (gol.length && maior >= 15) sacode($app.querySelector('#luta'), 'treme');
@@ -909,7 +924,7 @@ details.regras b { color: var(--creme); }
   function premio() {
     const pid = premioSel >= 0 ? S.premios[premioSel] : null;
     $tela.innerHTML = `<div class="veu"><h2>Luta vencida</h2><p>Escolha uma carta para o seu baralho. Depois você descansa: +30% de Vida e juros de 1 ${IC('credito')} a cada 5 guardados.</p>
-      <div class="oferta">${S.premios.map((id, i) => carta(id, premioSel === i ? 'sel' : '', `data-i="${i}"`)).join('')}</div>
+      <div class="oferta">${S.premios.map((id, i) => carta(id, premioSel === i ? 'sel' : '', `data-i="${i}"`, '', '', null, 'jogo')).join('')}</div>
       <div class="acoes">${pid ? `<button class="btn" id="levar">Levar ${esc(A.CARTAS[pid].nome)}</button>` : ''}<button class="btn sec" id="pular">Não quero carta</button></div></div>`;
     $app.querySelectorAll('.oferta .carta').forEach(b => b.onclick = () => { premioSel = +b.dataset.i; premio(); });
     const lv = $app.querySelector('#levar'); if (lv) lv.onclick = () => seguir(pid);

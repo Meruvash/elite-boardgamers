@@ -60,7 +60,7 @@
     balcao_guarda: { nome: 'Muralha Paga', custo: 1, tipo: 'guarda', defesa: 4, efeito: 'muralha_paga', texto: '+4 Defesa. +1 Defesa por 3 Crédito que você tem.' },
     // catálogo do Balcão (o Mercador compra no meio da luta)
     besta:      { nome: 'Besta de Repetição', custo: 1, tipo: 'golpe', forca: 3, vezes: 2, preco: 4, texto: 'Golpe duas vezes: Força 3.' },
-    mercenario: { nome: 'Mercenário', custo: 2, tipo: 'golpe', forca: 9, preco: 4, texto: 'Golpe: Força 7.' },
+    mercenario: { nome: 'Mercenário', custo: 2, tipo: 'golpe', forca: 9, preco: 4, texto: 'Golpe: Força 9.' },
     pavio:      { nome: 'Barril de Pólvora', custo: 2, tipo: 'golpe', forca: 4, alvo: 'fila', preco: 5, texto: 'Golpe em toda a fila: Força 4.' },
     escudeiro:  { nome: 'Escudeiro Pago', custo: 0, tipo: 'guarda', defesa: 6, preco: 3, texto: '+6 Defesa.' },
     agiota:     { nome: 'Agiota', custo: 0, tipo: 'tecnica', credito: 3, preco: 3, texto: '+3 Crédito.' },
