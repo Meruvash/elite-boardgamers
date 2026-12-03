@@ -21,7 +21,9 @@ MOLD = {'golpe_de_guarda': 'espada', 'investida': 'espada', 'carrocas_em_barrica
         'conversa_ao_pe_do_fogo': 'palavra', 'a_promessa_cumprida': 'palavra', 'mapa_das_brumas': 'mercador',
         'golpe_do_cacador': 'espada', 'carga_ao_portao': 'espada', 'a_palavra_do_cacador': 'palavra', 'aperto_de_mao_no_portao': 'palavra'}
 CAMINHO = {'espada': 'Espada', 'palavra': 'Palavra', 'mercador': 'Mercador'}
-GRUPOS = (('Inicial', K.INICIAIS), ('Guardião', K.GUARDIAO), ('Vigia-Mor', K.VIGIAMOR))
+GRUPOS = (('Inicial', K.INICIAIS), ('Guardião', K.GUARDIAO), ('Vigia-Mor', K.VIGIAMOR),
+          ('Comum', [x for x in K.OFERTA if x[0]['rar'] == 'comum']), ('Incomum', [x for x in K.OFERTA if x[0]['rar'] == 'incomum']),
+          ('Rara', [x for x in K.OFERTA if x[0]['rar'] == 'rara']))
 NV = {'f': ('FRACO', ''), 'F': ('FORTE', '')}
 TIPO_OBJ = {'Preço': 'Preço', 'Confiança': 'Confiança', 'Autoridade': 'Autoridade', 'Prazo': 'Prazo'}
 
@@ -29,18 +31,19 @@ TIPO_OBJ = {'Preço': 'Preço', 'Confiança': 'Confiança', 'Autoridade': 'Autor
 def arte(nome):
     p = os.path.join(ILU, nome + '.png')
     if os.path.exists(p): return p
-    p = os.path.join(ILU, 'kit', nome + '.png')
-    if os.path.exists(p): return p
+    for pasta in ('kit', 'oferta'):
+        p = os.path.join(ILU, pasta, nome + '.png')
+        if os.path.exists(p): return p
     return p   # ainda não gerada: só falha se a carta for renderizada
 
 
 def frente(f, grupo, n, total):
     i = slug(f['nome'].replace(':', ''))
-    m = MOLD[i]
+    m = f.get('molde') or MOLD[i]
     ap = f['ap']
     return dict(kind='frente', id=i, mold=m, arte=arte(i), c=f['custo'], nm=f['nome'], s=f['vel'], e=f['elem'], r=f['alc'], x=f['ef'],
                 ap=ap[1] if ap else '—', apc=ap[0] if ap else None, ar=f['ar'][1], arc=f['ar'][0],
-                tipo=f"Ação · {CAMINHO[m]} · {grupo}", rod=f"{grupo} · {n:02d}/{total}")
+                tipo=f"Ação · {CAMINHO[m]} · {grupo}", rar=f.get('rar'), rod=f"{grupo} · {n:02d}/{total}")
 
 
 def verso(v, id_frente, grupo):
@@ -125,6 +128,7 @@ fs.writeFileSync(process.argv[4],JSON.stringify(P));await b.close();})();""")
         salvar(img, c['id'])
         x0, x1 = (1360 - W, 1360) if lado == 'dir' else (0, W)
         e = {'nome': c.get('nm') or c['nome'], 'lado': 'frente' if c['kind'] == 'frente' else 'vulto'}
+        if c.get('rar'): e['raridade'] = c['rar']
         if not c.get('sem_entalhe'):
             e['encaixe_sup'] = fr([x0, SLOTS['sup'][0], x1, SLOTS['sup'][1]]); e['encaixe_inf'] = fr([x0, SLOTS['inf'][0], x1, SLOTS['inf'][1]])
         if c['kind'] == 'vulto':

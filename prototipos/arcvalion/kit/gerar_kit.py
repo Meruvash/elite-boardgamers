@@ -126,7 +126,7 @@ rei = [simples('rc', K.REI['nome'], 'Chefe final',
 bloco('Mesa (23)', 'Invasão (8), Distritos (8), Esperança (6) e Rei-Cinza (1). Um lado só.')
 P.append(folhas(inv + dis + esp + rei))
 bloco('Reserva (7)', 'Vultos reescalados para trocar versos depois do primeiro teste, com o Vigia dos Mil Olhos.')
-P.append(folhas([vulto(v) for v in K.RESERVA]))
+if K.RESERVA: P.append(folhas([vulto(v) for v in K.RESERVA]))
 
 cas = [simples('ca', f'{c} · {m}', f'Casa · selo de {sel} · {papel}', u) for c, sel, m, papel, u in K.CASAS]
 eco = [simples('ec', t, 'Economia das Casas · Teste 2', x) for t, x in K.ECONOMIA]
