@@ -18,7 +18,10 @@ def frente(f, origem):
 cartas = []
 for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor'), (getattr(K, 'OFERTA', []), 'oferta')):
     for f, v in lista:
-        c = frente(f, origem); c['vulto'] = v; cartas.append(c)
+        c = frente(f, origem); c['vulto'] = v
+        # arte já renderizada e copiada para a mesa? (sem ela, o jogo mostra a carta em texto)
+        c['arte'] = all(os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cartas', t, n + '.webp')) for t in ('mao', 'jogo') for n in (c['id'], c['id'] + '_vulto'))
+        cartas.append(c)
 dados = dict(
     fonte='prototipos/arcvalion/kit/cartas.py',
     cartas=cartas,

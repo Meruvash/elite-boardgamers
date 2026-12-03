@@ -1410,6 +1410,329 @@
    ],
    "palavra": {},
    "frente": "golpe_de_guarda_2"
+  },
+  "estocada_rapida": {
+   "nome": "Estocada Rápida",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "estocada_rapida_vulto"
+  },
+  "estocada_rapida_vulto": {
+   "nome": "Cão de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 6,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "estocada_rapida"
+  },
+  "pergunta_certa": {
+   "nome": "Pergunta Certa",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "pergunta_certa_vulto"
+  },
+  "pergunta_certa_vulto": {
+   "nome": "Desertor de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8452,
+     0.5787,
+     0.8735
+    ],
+    "V": [
+     0.611,
+     0.8452,
+     0.6537,
+     0.8735
+    ],
+    "U": [
+     0.6801,
+     0.8452,
+     0.7228,
+     0.8735
+    ]
+   },
+   "frente": "pergunta_certa"
+  },
+  "ameaca_velada": {
+   "nome": "Ameaça Velada",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "ameaca_velada_vulto"
+  },
+  "ameaca_velada_vulto": {
+   "nome": "Menino da Ponte",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8452,
+     0.5787,
+     0.8735
+    ],
+    "V": [
+     0.611,
+     0.8452,
+     0.6537,
+     0.8735
+    ],
+    "U": [
+     0.6868,
+     0.8452,
+     0.7294,
+     0.8735
+    ]
+   },
+   "frente": "ameaca_velada"
+  },
+  "folego": {
+   "nome": "Fôlego",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "folego_vulto"
+  },
+  "folego_vulto": {
+   "nome": "Fogo-Fátuo",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 6,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "folego"
+  },
+  "troco_miudo": {
+   "nome": "Troco Miúdo",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "troco_miudo_vulto"
+  },
+  "troco_miudo_vulto": {
+   "nome": "Corvo Agourento",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 6,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "troco_miudo"
   }
  },
  "melhorias": {

@@ -28,7 +28,8 @@
     "pal": null,
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Investida",
@@ -65,7 +66,8 @@
     "caido": "Saqueador Cinzento",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Carroças em Barricada",
@@ -102,7 +104,8 @@
     "caido": "Mercenário da Cinza",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Trégua Armada",
@@ -131,7 +134,8 @@
     "pal": null,
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Palavra Mansa",
@@ -159,7 +163,8 @@
     "pal": null,
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "O Espelho do Amanhã",
@@ -196,7 +201,8 @@
     "caido": "Desertor Cinzento",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Proposta Selada",
@@ -233,7 +239,8 @@
     "caido": "Cobrador da Cinza",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Ouvir nas Tavernas",
@@ -270,7 +277,8 @@
     "caido": "Contrabandista Cinzento",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Bolsa de Viagem",
@@ -307,7 +315,8 @@
     "caido": "Voz do Rei-Cinza",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Golpe de Guarda",
@@ -335,7 +344,8 @@
     "pal": null,
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Lâmina de Aluguel",
@@ -363,7 +373,8 @@
     "pal": null,
     "habil": "Quem falhar contra ela descarta 1 carta da mão (ela sussurra).",
     "esp": "+2 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Grito de Guerra",
@@ -391,7 +402,8 @@
     "pal": null,
     "habil": "<b>Devastar:</b> cada mercador perde 1 Crédito (come a colheita).",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Escudo da Muralha",
@@ -419,7 +431,8 @@
     "pal": null,
     "habil": "Uma Sentinela que o vencer ganha +2 Prestígio (o menor derruba o maior).",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Conversa ao Pé do Fogo",
@@ -456,7 +469,8 @@
     "caido": "Usurário Cinzento",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "A Promessa Cumprida",
@@ -493,7 +507,8 @@
     "caido": "Filho Perdido",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Mapa das Brumas",
@@ -530,7 +545,8 @@
     "caido": "Saqueador Druvar",
     "caido_atk": 4,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Golpe do Caçador",
@@ -558,7 +574,8 @@
     "pal": null,
     "habil": "<b>Devastar:</b> o Relógio avança 1.",
     "esp": "+3 Crédito e 1 Espólio raro"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Carga ao Portão",
@@ -586,7 +603,8 @@
     "pal": null,
     "habil": "Voa: ataca qualquer Distrito, e as torres não a alcançam na estrada.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "A Palavra do Caçador",
@@ -623,7 +641,8 @@
     "caido": "Senhora da Guerra",
     "caido_atk": 4,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Aperto de Mão no Portão",
@@ -660,7 +679,8 @@
     "caido": "Cavaleiro da Cinza",
     "caido_atk": 5,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Estocada Rápida",
@@ -695,7 +715,8 @@
     "pal": null,
     "habil": "Matilha: entra na estrada junto com o próximo Vulto.",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Corte Duplo",
@@ -731,7 +752,8 @@
     "pal": null,
     "habil": "Rápido: anda 2 casas na estrada.",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Pergunta Certa",
@@ -781,7 +803,8 @@
     "caido": "Carrasco de Cinza",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Ameaça Velada",
@@ -826,7 +849,8 @@
     "caido": "Ladrão das Brumas",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Fôlego",
@@ -835,7 +859,7 @@
    "elem": "EU",
    "alc": "Aqui",
    "rar": "comum",
-   "molde": "mercador",
+   "molde": "espada",
    "ef": "<b>Espada +1</b> contra 1 Vulto. <b>Ganhe 1 ação.</b> <b>Esgota.</b>",
    "ap": [
     0,
@@ -862,7 +886,8 @@
     "pal": null,
     "habil": "Engana: quem falhar contra ele tem 1 ação a menos no próximo turno.",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Troco Miúdo",
@@ -899,7 +924,8 @@
     "pal": null,
     "habil": "Ao chegar, o mercador no Distrito perde 1 Crédito.",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": true
   },
   {
    "nome": "Escudo Erguido",
@@ -947,7 +973,8 @@
     "caido": "Carpideira das Brumas",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Promessa de Pão",
@@ -997,7 +1024,8 @@
     "caido": "Fome Cinzenta",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Lenha na Fogueira",
@@ -1043,7 +1071,8 @@
     "caido": "Ferreiro da Cinza",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Fúria Crescente",
@@ -1079,7 +1108,8 @@
     "pal": null,
     "habil": "Cada falha contra ele lhe dá +1 Ataque até ele cair.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Boa Prosa",
@@ -1123,7 +1153,8 @@
     "caido": "Juiz da Cinza",
     "caido_atk": 4,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Golpe e Recuo",
@@ -1159,7 +1190,8 @@
     "pal": null,
     "habil": "<b>Devastar:</b> o Distrito não recupera Integridade até o fim da onda.",
     "esp": "+2 Crédito e 1 Espólio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Bolsa Cheia",
@@ -1206,7 +1238,8 @@
     "caido": "Moleiro Cinzento",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Duas Línguas",
@@ -1251,7 +1284,8 @@
     "caido": "Capitão da Cinza",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Fogo Cruzado",
@@ -1286,7 +1320,8 @@
     "pal": null,
     "habil": "Ao chegar, 1 carta da sua mão, ao acaso, vai para o descarte.",
     "esp": "+2 Crédito e 1 Espólio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Lâmina Faminta",
@@ -1321,7 +1356,8 @@
     "pal": null,
     "habil": "<b>Devastar:</b> o Distrito vizinho também perde 1 de Integridade.",
     "esp": "+3 Crédito e 1 Espólio raro"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Voz do Arauto",
@@ -1371,7 +1407,8 @@
     "caido": "Juíza da Cinza",
     "caido_atk": 5,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Hora da Coragem",
@@ -1407,7 +1444,8 @@
     "pal": null,
     "habil": "Mil olhos: enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas. <b>Devastar:</b> o Relógio avança 1.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Martelo de Cerco",
@@ -1443,7 +1481,8 @@
     "pal": null,
     "habil": "Roedor: ao chegar, 1 carta do seu descarte sai do baralho até o fim da Etapa.",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Sangue Quente",
@@ -1478,7 +1517,8 @@
     "pal": null,
     "habil": "Azar: a primeira tentativa contra ele em cada turno rola 1 dado a menos.",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Palavra Guardada",
@@ -1524,7 +1564,8 @@
     "caido": "Coveiro da Cinza",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Olhar Firme",
@@ -1570,7 +1611,8 @@
     "caido": "Vela Apagada",
     "caido_atk": 2,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Pedras do Caminho",
@@ -1607,7 +1649,8 @@
     "pal": null,
     "habil": "Veneno: quem falhar contra ele perde 1 de Vida a mais.",
     "esp": "+1 Crédito e 1 Espólio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Moeda no Chão",
@@ -1652,7 +1695,8 @@
     "caido": "Aprendiz da Cinza",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Carga de Cavalaria",
@@ -1687,7 +1731,8 @@
     "pal": null,
     "habil": "Afoga: quem falhar contra ele descarta 1 carta da mão.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Desarmar",
@@ -1734,7 +1779,8 @@
     "caido": "Velha da Cinza",
     "caido_atk": 4,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Coro da Taverna",
@@ -1782,7 +1828,8 @@
     "caido": "Agiota da Cinza",
     "caido_atk": 3,
     "habil": ""
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Sangria",
@@ -1820,7 +1867,8 @@
     "pal": null,
     "habil": "Canto: ao chegar, a carta mais cara da sua mão custa 1 a mais neste turno.",
     "esp": "+2 Crédito e 1 Espólio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Fúria do Sangue",
@@ -1856,7 +1904,8 @@
     "pal": null,
     "habil": "Morto que volta: na primeira vez que a Vida dele zerar, ele volta com 3 de Vida.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
-   }
+   },
+   "arte": false
   },
   {
    "nome": "Acordo de Ouro",
@@ -1900,7 +1949,8 @@
     "caido": "Duquesa da Cinza",
     "caido_atk": 4,
     "habil": ""
-   }
+   },
+   "arte": false
   }
  ],
  "reserva": [],

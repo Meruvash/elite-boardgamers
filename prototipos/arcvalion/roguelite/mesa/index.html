@@ -341,7 +341,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const ICP = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia' };
   // cartas renderizadas pela sessão das cartas (kit_web, de kit/cartas.py): frentes, versos de Vulto, Rei-Cinza e melhorias
   // as cartas de oferta ainda não têm arte renderizada: usam a carta em texto (frente) e um painel (verso) até chegarem
-  const COM_IMG = new Set(M.D.cartas.filter(c => c.origem !== 'oferta').map(c => c.id));
+  const COM_IMG = new Set(M.D.cartas.filter(c => c.arte).map(c => c.id));
   let CX = null; fetch('cartas/manifesto.json').then(r => r.json()).then(j => { CX = j.cartas; }).catch(() => {});
   const FASE_CURTO = { crescimento: 'Cresc.', rapidas: 'Rápidas', invasao: 'Invasão', lentas: 'Lentas', mercado: 'Mercado', tempo: 'Tempo' };
   const FASE_NOME = { crescimento: 'Crescimento', rapidas: 'Rápidas', invasao: 'Invasão', lentas: 'Lentas', mercado: 'Mercado', tempo: 'Tempo', reabastecer: 'Tempo' };
