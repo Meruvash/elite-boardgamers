@@ -28,6 +28,7 @@
     vigilia: ['Sentinela', 'Guardião', 'Vigia-Mor'],
   };
   const PAL = ['C', 'V', 'U'];
+  const NIVEIS = { aprendiz: { nome: 'Aprendiz', de: 3 }, normal: { nome: 'Normal', de: 2 }, pesadelo: { nome: 'Pesadelo', de: 1 } };
   const NOME_IC = { E: 'Espada', C: 'Confiança', V: 'Valor', U: 'Urgência', X: 'Estrela da Manhã' };
 
   // ---------- o que cada carta de mercador faz (texto em kit/cartas.py) ----------
@@ -103,7 +104,10 @@
   function novaPartida(opt = {}) {
     UID = 1;
     const r = rng(opt.seed ?? 1);
-    const ini = embaralhar(D.cartas.filter(c => c.origem === 'inicial').map(c => novaCarta(c.id)), r);
+    // Jornada (roguelite por cima): a partida pode receber o baralho, o Crédito e o nível vindos de fora.
+    const base = opt.baralho || D.cartas.filter(c => c.origem === 'inicial').map(c => ({ id: c.id, mel: { sup: null, inf: null } }));
+    const ini = embaralhar(base.map(b => { const x = novaCarta(b.id); x.mel = { sup: b.mel?.sup || null, inf: b.mel?.inf || null }; if (b.ref != null) x.ref = b.ref; return x; }), r);
+    const tem = new Set(base.map(b => b.id));
     const dist = REGRAS.distritosTeste.map(id => {
       const d = D.distritos.find(x => x.id === id);
       return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: REGRAS.integridade, integMax: REGRAS.integridade, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
@@ -111,14 +115,14 @@
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
       r, seed: opt.seed ?? 1, estilo: opt.estilo || 'dados', rodada: 0, fase: 'inicio', acoes: 0,
-      vida: REGRAS.vida, credito: 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: 0, aliados: 0,
+      nivel: opt.nivel || null, vida: REGRAS.vida, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: 0,
       mao: ini.slice(0, REGRAS.maoInicial), brumas: ini.slice(REGRAS.maoInicial), descarte: [], jogadas: [],
       dist, merc: opt.distrito ?? 1,
       estrada: { campo: null, muralha: null, portao: null },
       invasao: embaralhar(D.invasao.slice(), r), invasaoDesc: [],
       relogio: 0, cinza: 0, rei: null, corridaGanha: false,
       mercado: [], mercadoPilha: embaralhar(D.melhorias.map(m => m.id), r), descontoMel: 0, espoliosGratis: 0,
-      oficios: { 1: embaralhar(D.cartas.filter(c => c.origem === 'guardiao').map(c => c.id), r), 2: embaralhar(D.cartas.filter(c => c.origem === 'vigiamor').map(c => c.id), r) },
+      oficios: { 1: embaralhar(D.cartas.filter(c => c.origem === 'guardiao' && !tem.has(c.id)).map(c => c.id), r), 2: embaralhar(D.cartas.filter(c => c.origem === 'vigiamor' && !tem.has(c.id)).map(c => c.id), r) },
       esperancaPilha: embaralhar(D.esperanca.map(e => e.id), r), pularExplorar: 0,
       rodadaF: {}, log: [], fim: null, motivo: null, vultosVencidos: 0, tentativas: 0,
     };
@@ -441,8 +445,9 @@
           if (/Devastar:.*Relógio avança 1/.test(v.habil.replace(/<[^>]+>/g, ''))) { P.relogio++; pas.push({ t: 'efeito', txt: `${v.nome}: o Relógio avança 1.` }); }
         });
       }
-      d.acamp.push(...op.vultos);
-      if (op.vultos.length) pas.push({ t: 'acampa', txt: `${op.vultos.map(v => v.nome).join(', ')} acampa(m) no ${d.nome}.` });
+      // o Sino ao Longe (Esperança revelada durante o Devastar) pode devolver a onda para a Muralha: aí ela não acampa
+      if (P.estrada.portao === op) d.acamp.push(...op.vultos);
+      if (op.vultos.length && P.estrada.portao === op) pas.push({ t: 'acampa', txt: `${op.vultos.map(v => v.nome).join(', ')} acampa(m) no ${d.nome}.` });
     }
     // Acampados em Distritos sem onda também atacam? INTERPRETAÇÃO: só no Devastar daquele Distrito (texto: "atacam em todo Devastar daquele Distrito").
     // 3. Construir (onda na Muralha ganha Fortificação)
@@ -455,7 +460,9 @@
         if (!P.invasao.length) { P.invasao = embaralhar(P.invasaoDesc.splice(0), P.r); }
         const ci = P.invasao.shift(); P.invasaoDesc.push(ci);
         const di = P.dist.findIndex(d => d.nome === ci.distrito);
-        const n = 1 + (P.relogio >= REGRAS.relogio - REGRAS.zonaVermelha ? 1 : 0);
+        // Nível solo (SISTEMA_DO_JOGO.md, Firme ou Ousado): Aprendiz traz 2 Vultos por rodada a partir da 3ª; Normal, a partir da 2ª; Pesadelo, desde a 1ª.
+        const dois = P.nivel && NIVEIS[P.nivel] ? P.rodada >= NIVEIS[P.nivel].de : false;
+        const n = 1 + (dois || P.relogio >= REGRAS.relogio - REGRAS.zonaVermelha ? 1 : 0);
         const vs = [];
         for (let k = 0; k < n; k++) { const c = tirarDasBrumas(P, pas); if (!c) break; const v = vultoDaCarta(c); if (ci.id === 'boatos_no_mercado') v.fort = 1; vs.push(v); }
         nova = { carta: ci, dist: di, vultos: vs };
@@ -592,10 +599,15 @@
     if (m) { P.fim = 'derrota'; P.motivo = m; registrar(P, `Derrota: ${m}`, 'fim'); }
     return !!P.fim;
   }
+  // Todas as cartas do jogador, onde estiverem (mão, Brumas, descarte, jogadas e as que ainda são Vultos na mesa)
+  function baralhoDe(P) {
+    const insts = [...P.mao, ...P.brumas, ...P.descarte, ...P.jogadas, ...vultosNaMesa(P).map(x => x.v.carta)];
+    return insts.map(c => ({ id: c.id, mel: { ...c.mel }, ref: c.ref ?? null }));
+  }
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
   G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, tentar, efeito, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
-    vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
+    NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

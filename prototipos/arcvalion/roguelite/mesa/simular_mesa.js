@@ -56,8 +56,8 @@ function mercado(P) {
   }
 }
 
-function partida(seed, estilo) {
-  const P = M.novaPartida({ seed, estilo, distrito: 1 });
+function partida(seed, estilo, extra = {}) {
+  const P = M.novaPartida({ seed, estilo, distrito: 1, ...extra });
   let guarda = 0;
   while (!P.fim && P.rodada <= 30 && guarda++ < 400) {
     if (P.fase === 'crescimento') {
@@ -80,8 +80,8 @@ function partida(seed, estilo) {
 }
 
 if (require.main === module) {
-  const N = +(process.argv[2] || 500), estilo = process.argv[3] || 'dados', s0 = +(process.argv[4] || 1);
-  const res = []; for (let s = 0; s < N; s++) res.push(partida(s0 + s * 7919, estilo));
+  const N = +(process.argv[2] || 500), estilo = process.argv[3] || 'dados', s0 = +(process.argv[4] || 1), nivel = process.argv[5] || null;
+  const res = []; for (let s = 0; s < N; s++) res.push(partida(s0 + s * 7919, estilo, { nivel }));
   const v = res.filter(x => x.v);
   const med = a => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
   console.log(`Estilo ${estilo}: vitórias ${(100 * v.length / N).toFixed(0)}% (${v.length}/${N})`);

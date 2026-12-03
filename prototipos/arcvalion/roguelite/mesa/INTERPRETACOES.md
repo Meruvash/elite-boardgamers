@@ -81,3 +81,7 @@ Fica fora: Casas e matérias-primas, Clientes de Selo, negociação à mesa, Ard
 - **O alcance pesa muito.** O mercador só anda pelo Chamar das Brumas e pela Investida; com o resto ele fica parado, e as cartas "Aqui" não alcançam o Vulto.
 - **O Rei-Cinza pode ficar inofensivo.** Duas Muralhas Reforçadas dão Defesa 5 a um Distrito, contra Ataque 5 do Rei. Sem Vultos chegando, a partida se arrasta. Em 1 de cada 3 partidas o robô não terminou em 30 rodadas.
 - Como reproduzir: `node mesa/simular_mesa.js 500 dados`.
+
+## Jornada (roguelite por cima)
+
+A proposta, os números e uma correção no Sino ao Longe estão em `mesa/JORNADA.md`.

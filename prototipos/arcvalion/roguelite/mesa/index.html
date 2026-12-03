@@ -117,11 +117,37 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .titulo h1 { margin: 0; font: 900 clamp(38px, 11vw, 58px)/1 var(--f-tit); letter-spacing: .04em; background: linear-gradient(#fff4cf, #f0c96a 45%, #a8742a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #1a0c04); }
 .titulo p { margin: 0; max-width: 34em; font: 500 15px/1.4 var(--f-txt); color: #d9cbb0; }
 .titulo .opc { width: min(100%, 380px); }
+/* Jornada */
+.jt { position: absolute; inset: 0; z-index: 65; overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) max(4vw, 14px) max(18px, env(safe-area-inset-bottom)); background: radial-gradient(100% 50% at 50% 0%, rgba(70,40,30,.55), rgba(18,13,22,.96) 70%), url(img/fundo.jpg) center top / cover; }
+.jt h1 { margin: 0; font: 900 28px/1.05 var(--f-tit); color: var(--ouro); letter-spacing: .02em; }
+.jt .sub { margin: 4px 0 12px; font: 500 15px/1.4 var(--f-txt); color: #d9cbb0; }
+.jt .rot { margin-top: 12px; }
+.jbar { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 800 16px var(--f-num); margin-bottom: 8px; }
+.jbar span { display: inline-flex; gap: 3px; align-items: center; }
+.trilha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0 10px; }
+.trilha div { padding: 6px 4px; border-radius: 8px; text-align: center; font: 700 11.5px/1.15 var(--f-ui); background: rgba(255,255,255,.05); color: #8d7f70; }
+.trilha div b { display: block; font: 900 13px var(--f-tit); }
+.trilha .ok { background: rgba(71,194,154,.14); color: #bff3df; } .trilha .agora { background: rgba(224,178,90,.18); color: #ffe6a6; box-shadow: inset 0 0 0 2px var(--latao); } .trilha .x { background: rgba(200,55,42,.18); color: #ffb0a0; }
+.mapa { position: relative; display: grid; gap: 22px; padding: 8px 0 4px; }
+.mapa::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: repeating-linear-gradient(var(--latao) 0 6px, transparent 6px 12px); opacity: .45; }
+.camada { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.camada.feita, .camada.depois { opacity: .5; }
+.no { display: grid; justify-items: center; gap: 4px; padding: 8px 4px 10px; border-radius: 14px; text-align: center; background: linear-gradient(#2c2030, #19121c); box-shadow: inset 0 0 0 1px rgba(224,178,90,.4); }
+.no .med { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #5a4020, #1e1408); box-shadow: inset 0 0 0 2px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
+.no .med img { width: 30px; height: 30px; object-fit: contain; }
+.no b { font: 800 15px/1.05 var(--f-num); color: #ffe6a6; } .no small { font: 500 11.5px/1.25 var(--f-ui); color: var(--creme2); }
+.camada.agora .no { box-shadow: inset 0 0 0 2px var(--ouro), 0 0 16px rgba(255,200,80,.22); }
+.no.esc { background: linear-gradient(#4a3a18, #241a08); }
+.marco { position: relative; justify-self: center; padding: 6px 14px; border-radius: 999px; font: 900 13px var(--f-tit); color: #1a1000; background: var(--latao); }
+.colecao { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.colecao .cm { width: 100%; } .colecao .cm.on { outline: 3px solid var(--ouro); outline-offset: 2px; border-radius: 8px; } .colecao .cm.fora { filter: brightness(.45) saturate(.4); }
+.hist { display: grid; gap: 6px; } .hist div { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.05); font: 600 14px/1.3 var(--f-ui); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 <div class="app" id="app"></div>
 <script src="dados_kit.js"></script>
 <script src="motor_mesa.js"></script>
+<script src="jornada.js"></script>
 <script>
 {
   const M = window.MESA, C = M.CARTA, $ = document.getElementById('app');
@@ -134,6 +160,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const FASE_NOME = { crescimento: 'Crescimento', rapidas: 'Rápidas', invasao: 'Invasão', lentas: 'Lentas', mercado: 'Mercado', tempo: 'Tempo', reabastecer: 'Tempo' };
   let P = null, U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] };
   let OPT = { estilo: 'dados', distrito: 1, seed: (Date.now() % 1e6) | 0 };
+  let J = null, JU = { tela: null, sel: null, alvo: null };  // Jornada (roguelite por cima)
+  const JR = window.JORNADA;
   try { const o = JSON.parse(localStorage.getItem('arc_mesa_opt') || 'null'); if (o) OPT = { ...OPT, ...o, seed: OPT.seed }; } catch (e) {}
 
   // ---------- cartas ----------
@@ -157,7 +185,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
   // ---------- tela principal ----------
   function render() {
-    if (!P) return titulo();
+    if (!P) return J ? jornadaTela() : titulo();
     const R = M.REGRAS, fase = P.fase, lim = M.limiteMao(P);
     const rel = Array.from({ length: R.relogio }, (_, i) => `<i class="${i < P.relogio ? 'on' : ''} ${i >= R.relogio - R.zonaVermelha ? 'verm' : ''}"></i>`).join('');
     const chip = f => `<b class="${(fase === f || (f === 'tempo' && fase === 'reabastecer')) ? 'on' : ''}">${FASE_CURTO[f]}</b>`;
@@ -177,7 +205,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="placar"><span>${IC('vida')}${P.vida}</span><span>${IC('credito')}${P.credito}</span><span>${IC('prestigio')}${P.prestigio}</span>
         <span>${IC('esperanca')}${P.esperanca}/4</span><span title="Suspeita">${IC('olhar')}${P.suspeita}</span>${P.aliados ? `<span>Aliados ${P.aliados}</span>` : ''}
         <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados · mão ${lim}</small></span></div>
-      <div class="relogio">Relógio ${rel} <span class="cinza">Rodada ${P.rodada} · Cinza ${P.cinza}/${R.reservaCinza}</span></div>
+      <div class="relogio">Relógio ${rel} <span class="cinza">${J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Rodada ${P.rodada} · Cinza ${P.cinza}/${R.reservaCinza}</span></div>
       <div class="fases"><div><div class="chips">${M.FASES.map(chip).join('')}</div>
         <div class="acoes">Ações ${Array.from({ length: 3 }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''}"></i>`).join('')}</div></div>
         <button class="btn" id="avancar" ${P.fim ? 'disabled' : ''}>${btn}</button></div>
@@ -256,7 +284,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       qa('[data-reab]').forEach(b => b.onclick = () => { const u = +b.dataset.reab, a = U.reab, i = a.indexOf(u); if (i >= 0) a.splice(i, 1); else if (P.mao.length + a.length < M.limiteMao(P)) a.push(u); render(); });
       q('#confirma')?.addEventListener('click', () => { M.reabastecer(P, U.reab); U.reab = []; U.folha = null; if (P.fim) U.folha = 'fim'; render(); });
     }
-    if (f === 'fim') { q('#denovo')?.addEventListener('click', () => { P = null; U.folha = null; OPT.seed = (Date.now() % 1e6) | 0; render(); }); }
+    if (f === 'fim') { q('#denovo')?.addEventListener('click', () => { P = null; U.folha = null; OPT.seed = (Date.now() % 1e6) | 0; render(); });
+      q('#jseguir')?.addEventListener('click', () => { JR.concluirTrecho(J, P); P = null; U.folha = null; JU = { tela: J.fim ? 'final' : 'mapa', sel: null, alvo: null }; render(); }); }
   }
 
   function crescHTML() {
@@ -357,7 +386,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="mini-stats"><div>Rodadas: ${P.rodada}</div><div>Placar: ${M.placar(P)}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Tentativas: ${P.tentativas}</div>
       <div>Vigília: ${M.REGRAS.vigilia[P.vigilia]}</div><div>Suspeita: ${P.suspeita}</div></div>
       <p style="font-size:13px;color:var(--creme2)">Placar = Prestígio ${P.prestigio} + Crédito ÷ 2 (${Math.floor(P.credito / 2)}) − Suspeita acima de 2.</p>
-      <div class="acoesf"><button class="btn sec" id="copiar">Copiar relatório</button><button class="btn" id="denovo">Jogar de novo</button></div>`;
+      <div class="acoesf"><button class="btn sec" id="copiar">Copiar relatório</button>${J ? `<button class="btn" id="jseguir">${v ? (J.trecho < 2 ? 'Seguir a Jornada' : 'Fim da Jornada') : 'Fim da Jornada'}</button>` : '<button class="btn" id="denovo">Jogar de novo</button>'}</div>`;
   }
 
   function relatorio() {
@@ -374,13 +403,95 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <button class="op ${OPT.estilo === 'firme' ? 'on' : ''}" data-est="firme"><b>Firme</b><small>Em teste: metade dos dados vira acerto, sem rolar.</small></button></div>
         <div class="rot"><span>Distrito inicial</span></div>
         <div class="opc" style="grid-template-columns:repeat(4,1fr);margin:0">${M.REGRAS.distritosTeste.map((id, i) => `<button class="op ${OPT.distrito === i ? 'on' : ''}" data-di="${i}"><b style="font-size:14px">${esc(M.D.distritos.find(d => d.id === id).nome)}</b></button>`).join('')}</div></div>
-      <button class="btn" id="jogar" style="min-width:220px">Começar a partida</button>
+      <button class="btn" id="jornada" style="min-width:240px">Começar a Jornada</button>
+      <small style="color:var(--creme2);max-width:30em">3 partidas seguidas, cada uma mais dura, com um mapa de paradas entre elas: melhorias, Ofícios e cartas novas. Proposta de roguelite por cima do Teste 1.</small>
+      <button class="btn sec" id="jogar" style="min-width:240px">Partida avulsa</button>
       <small style="color:var(--creme2)">Semente ${OPT.seed} · Regras: SISTEMA_DO_JOGO.md v0.2 · cartas de kit/cartas.py</small></div>`;
     $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); });
     $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); });
+    $.querySelector('#jornada').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} J = JR.novaJornada(OPT.seed, OPT.estilo); JU = { tela: 'trecho', sel: null, alvo: null }; render(); };
     $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida(OPT); U.folha = 'crescimento'; render(); };
   }
+  // ---------- Jornada ----------
+  const PIC = { ferreiro: 'fortificacao', guilda: 'reforco', mercado: 'credito', taverna: 'esperanca', poco: 'reves' };
+  const colInst = (c, i) => ({ id: c.id, mel: c.mel, uid: i });
+  function trilhaHTML() {
+    return `<div class="trilha">${JR.TRECHOS.map((t, i) => { const h = J.historico[i]; const cl = h ? (h.resultado === 'vitoria' ? 'ok' : 'x') : (i === J.trecho && !J.fim ? 'agora' : '');
+      return `<div class="${cl}"><b>${i + 1}</b>${esc(t.nome)}</div>`; }).join('')}</div>`;
+  }
+  function jbarHTML() { return `<div class="jbar"><span>${IC('credito')}${J.credito} Crédito</span><span>${IC('prestigio')}${J.prestigio} Prestígio</span><span>${IC('carta')}${J.baralho.length} cartas</span></div>`; }
+  function jornadaTela() {
+    const t = JU.tela; let h = '';
+    if (t === 'trecho') {
+      const tr = JR.TRECHOS[J.trecho], sobra = J.baralho.length > JR.MOCHILA;
+      if (!J.mochila) J.mochila = JR.sugerirMochila(J);
+      h = `<h1>Trecho ${J.trecho + 1} · ${esc(tr.nome)}</h1><p class="sub">${esc(tr.texto)} Vida, Vigília, Esperança e cidade voltam ao começo; o baralho, as melhorias e o Crédito vêm com você.</p>${trilhaHTML()}${jbarHTML()}
+        <div class="rot"><span>${sobra ? 'Mochila: leve 10 cartas' : 'Seu baralho'}</span><span>${J.mochila.length}/${Math.min(JR.MOCHILA, J.baralho.length)}</span></div>
+        ${sobra ? '<p class="sub" style="margin-top:0;font-size:13.5px">Toque para tirar ou pôr na Mochila. O resto fica na Carroça e volta no próximo Trecho. Baralho grande demais deixa a Vigília lenta.</p>' : ''}
+        <div class="colecao">${J.baralho.map((c, i) => cartaHTML(colInst(c, i), J.mochila.includes(i) ? (sobra ? 'on' : '') : 'fora', sobra ? `data-moc="${i}"` : 'tabindex="-1"')).join('')}</div>
+        <div class="acoesf"><button class="btn" id="jcomecar" ${J.mochila.length === Math.min(JR.MOCHILA, J.baralho.length) ? '' : 'disabled'}>Começar o Trecho ${J.trecho + 1}</button></div>`;
+    } else if (t === 'mapa') {
+      const ult = J.historico[J.historico.length - 1];
+      h = `<h1>A estrada até o Trecho ${J.trecho + 2}</h1><p class="sub">Você venceu “${esc(ult.nome)}” em ${ult.rodadas} rodadas. Escolha uma parada em cada trecho do caminho.</p>${trilhaHTML()}${jbarHTML()}
+        <div class="mapa"><span class="marco">Trecho ${J.trecho + 1} vencido</span>
+        ${J.mapa.map((cam, k) => `<div class="camada ${k < J.passo ? 'feita' : k === J.passo ? 'agora' : 'depois'}">${cam.map((tp, i) => `<button class="no" data-par="${i}" ${k === J.passo ? '' : 'disabled'}><span class="med"><img src="img/ic_${PIC[tp]}.png" alt=""></span><b>${esc(JR.PARADAS[tp].nome)}</b><small>${esc(JR.PARADAS[tp].texto)}</small></button>`).join('')}</div>`).join('')}
+        <span class="marco">Trecho ${J.trecho + 2}: ${esc(JR.TRECHOS[J.trecho + 1].nome)}</span></div>`;
+    } else if (t === 'parada') h = paradaHTML();
+    else if (t === 'final') {
+      const v = J.fim === 'vitoria';
+      h = `<h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Jornada terminou: o Rei-Cinza caiu três vezes' : `A Jornada parou no Trecho ${J.historico.length}`}</h1>${trilhaHTML()}
+        <div class="hist">${J.historico.map(x => `<div><b style="color:var(--latao)">Trecho ${x.trecho + 1} · ${esc(x.nome)}</b><br>${x.resultado === 'vitoria' ? 'Vitória' : 'Derrota'}: ${esc(x.motivo)} ${x.rodadas} rodadas, ${x.vultos} Vultos vencidos, Prestígio ${x.prestigio}, Suspeita ${x.suspeita}.</div>`).join('')}</div>
+        <div class="mini-stats" style="margin-top:8px"><div>Placar da Jornada: ${JR.placarFinal(J)}</div><div>Cartas no baralho: ${J.baralho.length}</div></div>
+        <p class="sub" style="font-size:13px">Placar = Prestígio somado dos Trechos (menos a Suspeita acima de 2 em cada um) + Crédito final ÷ 2.</p>
+        <div class="acoesf"><button class="btn sec" id="jcopiar">Copiar resumo</button><button class="btn" id="jnova">Nova Jornada</button></div>`;
+    }
+    $.innerHTML = `<div class="jt">${h}</div>`;
+    ligarJornada();
+  }
+  function paradaHTML() {
+    const p = J.parada, tp = JR.PARADAS[p.tipo];
+    let h = `<h1>${esc(tp.nome)}</h1><p class="sub">${esc(tp.texto)}</p>${jbarHTML()}`;
+    if (p.tipo === 'ferreiro' || p.tipo === 'mercado') {
+      const m = JU.sel ? M.MEL[JU.sel] : null;
+      h += `<div class="rot"><span>${p.tipo === 'ferreiro' ? (p.feito ? 'Melhoria encaixada' : 'Escolha a melhoria') : 'À venda'}</span></div>
+        <div class="fila">${p.ofertas.map(id => `<button class="cm ${JU.sel === id ? 'on' : ''}" data-jmel="${id}" ${p.feito ? 'disabled' : ''} aria-label="${esc(M.MEL[id].nome)}"><img src="cartas/mel/${id}.webp" alt="" style="height:auto"></button>`).join('') || '<small>Nada mais à venda.</small>'}</div>`;
+      if (m && !p.feito) {
+        const preco = p.tipo === 'mercado' ? m.custo : 0, cabe = J.credito >= preco;
+        h += `<p style="font-size:14px;margin:4px 0"><b>${esc(m.nome)}</b> (${esc(m.tipo)}, encaixe ${m.enc === 'sup' ? 'superior' : 'inferior'}) · ${preco ? preco + ' Crédito' : 'de graça'}<br>${esc(m.texto)} · No Vulto: ${esc(M.D.vulto_ganha[m.vu])}.</p>
+          ${cabe ? `<div class="rot"><span>Encaixar em qual carta?</span></div><div class="colecao">${J.baralho.map((c, i) => c.mel[m.enc] ? '' : cartaHTML(colInst(c, i), '', `data-jenc="${i}"`)).join('')}</div>` : '<p class="sub">Crédito insuficiente.</p>'}`;
+      }
+    } else if (p.tipo === 'guilda') {
+      h += p.feito ? '<p class="sub">A carta nova entrou no seu baralho.</p>' : `<div class="rot"><span>Escolha 1 Ofício</span></div><div class="colecao" style="grid-template-columns:repeat(2,minmax(0,150px))">${p.ofertas.map((id, i) => cartaHTML({ id, mel: { sup: null, inf: null }, uid: 1000 + i }, JU.sel === id ? 'on' : '', `data-jof="${id}"`, 'jogo')).join('')}</div>
+        ${JU.sel ? `<p style="font-size:14px"><b>${esc(C[JU.sel].nome)}</b>: ${semTag(C[JU.sel].ef)}<br><small style="color:var(--creme2)">Verso: ${esc(C[JU.sel].vulto.nome)} (${esc(C[JU.sel].vulto.fam)}).</small></p><div class="acoesf"><button class="btn" id="jrecrutar">Levar esta carta</button></div>` : ''}`;
+    } else if (p.tipo === 'taverna') h += '<p class="sub">Uma noite de conversa e moedas: +3 de Crédito já está na sua bolsa.</p>';
+    else if (p.tipo === 'poco') {
+      const pode = J.baralho.length > JR.MIN_BARALHO;
+      h += p.feito ? '<p class="sub">A carta foi para o fundo do poço.</p>' : !pode ? `<p class="sub">Seu baralho já está no mínimo (${JR.MIN_BARALHO} cartas).</p>` : `<div class="rot"><span>Toque na carta que vai embora</span></div><div class="colecao">${J.baralho.map((c, i) => cartaHTML(colInst(c, i), JU.alvo === i ? 'on' : '', `data-jtira="${i}"`)).join('')}</div>
+        ${JU.alvo != null ? `<div class="acoesf"><button class="btn" id="jtirar">Tirar ${esc(C[J.baralho[JU.alvo].id].nome)} para sempre</button></div>` : ''}`;
+    }
+    const ult = J.passo === J.mapa.length - 1;
+    h += `<div class="acoesf"><button class="btn ${p.feito || p.tipo === 'mercado' ? '' : 'sec'}" id="jseguir2">${p.feito || p.tipo === 'mercado' ? '' : 'Pular · '}${ult ? `Ir ao Trecho ${J.trecho + 2}` : 'Seguir viagem'}</button></div>`;
+    return h;
+  }
+  function ligarJornada() {
+    const q = s => $.querySelector(s), qa = s => $.querySelectorAll(s);
+    qa('[data-moc]').forEach(b => b.onclick = () => { JR.alternarMochila(J, +b.dataset.moc); render(); });
+    q('#jcomecar')?.addEventListener('click', () => { P = JR.iniciarTrecho(J, { distrito: OPT.distrito }); JU.tela = null; U.folha = 'crescimento'; render(); });
+    qa('[data-par]').forEach(b => b.onclick = () => { JR.escolherParada(J, +b.dataset.par); JU = { tela: 'parada', sel: null, alvo: null }; render(); });
+    qa('[data-jmel]').forEach(b => b.onclick = () => { JU.sel = b.dataset.jmel; render(); });
+    qa('[data-jenc]').forEach(b => b.onclick = () => { if (JR.encaixar(J, JU.sel, +b.dataset.jenc)) JU.sel = null; render(); });
+    qa('[data-jof]').forEach(b => b.onclick = () => { JU.sel = b.dataset.jof; render(); });
+    q('#jrecrutar')?.addEventListener('click', () => { JR.recrutarGuilda(J, JU.sel); JU.sel = null; render(); });
+    qa('[data-jtira]').forEach(b => b.onclick = () => { JU.alvo = +b.dataset.jtira; render(); });
+    q('#jtirar')?.addEventListener('click', () => { JR.tirarCarta(J, JU.alvo); JU.alvo = null; render(); });
+    q('#jseguir2')?.addEventListener('click', () => { JR.seguir(J); JU = { tela: J.mapa ? 'mapa' : 'trecho', sel: null, alvo: null }; render(); });
+    q('#jnova')?.addEventListener('click', () => { J = null; JU = { tela: null }; OPT.seed = (Date.now() % 1e6) | 0; render(); });
+    q('#jcopiar')?.addEventListener('click', async e => { const b = e.currentTarget; const txt = [`Arcvalion, Jornada (playtest digital). Semente ${J.seed}, estilo ${J.estilo}.`, ...J.historico.map(x => `Trecho ${x.trecho + 1} (${x.nome}): ${x.resultado}, ${x.motivo} ${x.rodadas} rodadas, Prestígio ${x.prestigio}.`), `Placar da Jornada: ${JR.placarFinal(J)}. Baralho: ${J.baralho.map(c => C[c.id].nome + (c.mel.sup || c.mel.inf ? ' (+' + [c.mel.sup, c.mel.inf].filter(Boolean).map(m => M.MEL[m].nome).join(', ') + ')' : '')).join('; ')}.`].join('\n');
+      try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; } catch (err) { b.textContent = 'Não deu para copiar'; } });
+  }
+  window.JORNADA_DEBUG = () => J;
   window.MESA_DEBUG = () => P;
+  window.MESA_DEBUG_FOLHA = f => { U.folha = f; render(); };  // só para os testes automáticos
   render();
 }
 </script>
