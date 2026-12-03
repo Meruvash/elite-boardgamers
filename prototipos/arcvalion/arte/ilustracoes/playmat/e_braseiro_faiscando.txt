@@ -1,0 +1,3 @@
+braseiro_aceso
+Use your image generation tool to EDIT the attached image (keep the exact same object, design, colors, framing, size, position and the flat solid #00FF00 green background) and save the result in the current directory as braseiro_faiscando.png. Only use the image generator, then save the file.
+Change: the fire flares up higher and throws many bright sparks and embers into the air above the brazier.
