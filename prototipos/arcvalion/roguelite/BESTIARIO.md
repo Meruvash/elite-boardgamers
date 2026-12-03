@@ -44,3 +44,7 @@ A regra de cada uma tem no máximo 20 palavras (lição do Balatro) e vem do que
 - Wolkodlak/Vukodlak (lobisomem eslavo) e Likho ficaram de fora por falta de fonte boa na pesquisa.
 - Fontes sobre os monstros de The Witcher e o folclore: [TIME](https://time.com/5753369/the-witcher-history-folklore), [Nerdist](https://nerdist.com/article/mythology-behind-witcher-season-one-monsters/), [Gizmodo](https://gizmodo.com/a-medievalist-s-guide-to-decoding-the-witchers-monsters-1840050180).
 - Arte: cada criatura vira carta no padrão das cartas do Arcvalion (a carta é o inimigo no jogo digital e no impresso). Os Vultos atuais (Cinzento, Uivante, Sentinela, Brutamontes, Lobo de Cinza, Vigia) podem continuar como os "sem nome" da Estrada ou ser trocados por estas.
+
+## Arte (gerada em 03/12/2026 pelo Codex)
+
+As 15 ilustrações estão em `arte/monstros/bestiario/` (PNG 1024×1536, retrato), com o pedido de cada uma em `p_<nome>.txt`, seguindo `arte/PROMPT_PADRAO.md` (paleta própria por criatura, referência de traço em preto e branco). A Nuckelavee foi refeita uma vez para ficar fiel à lenda (cavalo sem pele com tronco de homem nas costas).

@@ -29,6 +29,21 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | Carga ao Portão | amarelo-enxofre, preto e azul-ferro |
 | A Palavra do Caçador | verde-sálvia, branco-osso e violeta |
 | Aperto de Mão no Portão | terracota e sombra azul-petróleo |
+| Kikimora (bestiário) | lilás e branco-osso, sombra ameixa |
+| Rusalka (bestiário) | água-marinha e prata |
+| Estriga (bestiário) | ocre doentio e carvão, sombra violeta |
+| Cavalo-d'Água (bestiário) | azul-ardósia de tempestade e verde-alga |
+| Barrete Vermelho (bestiário) | pedra cinza e azul-ferro, barrete carmim |
+| Cão Negro (bestiário) | preto e névoa cinza, olhos verde-amarelos |
+| Senhora do Meio-Dia (bestiário) | ouro de trigo e branco, sombra cobalto |
+| Leshy (bestiário) | verde-musgo e líquen, olhos âmbar |
+| Vodianói (bestiário) | verde-azulado turvo e oliva |
+| Besta Ladradora (bestiário) | âmbar de outono e verde-petróleo |
+| Gato de Palug (bestiário) | cinza-azulado de maresia e areia |
+| Afanc (bestiário) | verde de lago e obsidiana, brilho turquesa |
+| Twrch Trwyth (bestiário) | roxo de urze e marrom de turfa, prata |
+| Zmei (bestiário) | jade esfumaçado e aço frio |
+| Nuckelavee (bestiário) | verde-mar doentio e preto, veias amarelas |
 
 ## Imagens de referência (03/12/2026)
 
