@@ -24,7 +24,7 @@
     limiteMao: [4, 5, 6],              // pacote das 4, regra 2
     // RITMO ROGUELITE (PROPOSTA do editor, 03/12/2026: "tem que ter carta disponível o tempo todo", combos estilo Slay the Spire).
     // Não está no SISTEMA_DO_JOGO.md. Com ritmo desligado, o jogo é o Teste 1 do kit sem mudança.
-    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true },
+    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true, bauCredito: 3 },
     recrutar: [null, 3, 4],            // Crédito por degrau (Sentinela não recruta: os Ofícios são do Guardião e do Vigia-Mor)
     torres: { balestra: { nome: 'Balestra', custo: 3 }, muralha: { nome: 'Muralha Reforçada', custo: 2 }, tenda: { nome: 'Tenda de Parlamento', custo: 3 } },
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
@@ -119,7 +119,7 @@
     const P = {
       r, seed: opt.seed ?? 1, estilo: opt.estilo || 'dados', rodada: 0, fase: 'inicio', acoes: 0,
       nivel: opt.nivel || null, vida: REGRAS.vida, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: 0,
-      ritmo: !!opt.ritmo, combo: 0,
+      ritmo: !!opt.ritmo, combo: 0, baus: [], bauAberto: null,
       mao: ini.slice(0, opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), brumas: ini.slice(opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), descarte: [], jogadas: [],
       dist, merc: opt.distrito ?? 1,
       estrada: { campo: null, muralha: null, portao: null },
@@ -371,7 +371,11 @@
     const recE = v.esp || '';
     if (cam === 'E' || v.caido) {
       const n = +((recE.match(/\+(\d) Crédito/) || [0, 0])[1]); if (n) { P.credito += n; txt.push(`+${n} Crédito.`); }
-      if (/Espólio/.test(recE)) { P.espoliosGratis++; txt.push('Ganha 1 Espólio (escolha no Mercado, de graça).'); }
+      if (/Espólio/.test(recE)) {
+        // Regras v0.3: o Espólio vira baú (modelo Vampire Crawlers); abre depois da luta. Vulto de nível 3 dá baú raro.
+        const raro = /^3/.test(CARTA[v.carta.id].vulto.nv || ''); P.baus.push({ raro });
+        txt.push(raro ? 'Ganha um baú raro de Espólio (abre depois da luta).' : 'Ganha um baú de Espólio (abre depois da luta).');
+      }
       if (/\+1 Esperança/.test(recE)) ganharEsperanca(P, 1, pas);
       if (/\+1 Prestígio/.test(recE)) P.prestigio++;
       if (v.fam === 'pessoa' && !v.caido) { P.prestigio -= 1; txt.push('Lutar com uma Pessoa custa 1 Prestígio.'); }
@@ -394,6 +398,23 @@
       if (of.length) { P.recompensa = of; txt.push('Estrada limpa: nenhum Vulto na mesa. Escolha uma carta nova como recompensa.'); }
     }
     pas.push({ t: 'vence', txt: txt.join(' ') }); registrar(P, txt.join(' '), 'vence');
+  }
+  // ---------- baús de Espólio (abrem depois da luta: com a estrada limpa ou no fim do Trecho) ----------
+  function abrirBau(P) {
+    if (P.bauAberto || !P.baus.length) return P.bauAberto;
+    const b = P.baus[0], pool = D.melhorias.filter(m => m.tipo === 'Espólio' && (!b.raro || m.custo >= 3)).map(m => m.id);
+    P.bauAberto = { raro: b.raro, ofertas: embaralhar(pool.slice(), P.r).slice(0, 3) }; return P.bauAberto;
+  }
+  function todasCartas(P) { return [...P.mao, ...P.brumas, ...P.descarte, ...P.jogadas, ...vultosNaMesa(P).map(x => x.v.carta)]; }
+  function encaixarBau(P, melId, uid) {
+    const b = P.bauAberto; if (!b || !b.ofertas.includes(melId)) return false;
+    const inst = todasCartas(P).find(c => c.uid === uid), m = MEL[melId]; if (!inst || inst.mel[m.enc]) return false;
+    inst.mel[m.enc] = melId; registrar(P, `Baú: ${m.nome} encaixada em ${CARTA[inst.id].nome}.`, 'vence');
+    P.baus.shift(); P.bauAberto = null; return true;
+  }
+  function trocarBau(P) {
+    if (!P.bauAberto) return false; const n = REGRAS.ritmo.bauCredito; P.credito += n;
+    registrar(P, `Baú trocado por ${n} Crédito.`, 'vence'); P.baus.shift(); P.bauAberto = null; return true;
   }
   // a carta escolhida entra no descarte (volta à mão na próxima compra); null = pular
   function escolherRecompensa(P, id) {
@@ -675,7 +696,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, tentar, efeito, escolherRecompensa, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, tentar, efeito, escolherRecompensa, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

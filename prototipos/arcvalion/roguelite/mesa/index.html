@@ -339,7 +339,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     timerToast = setTimeout(() => { U.toast = null; if (P && !U.folha && !U.invasao) render(); }, t.tentativa ? 2600 : 1900);
   }
   function depoisDaJogada() {
-    if (P.fim) { U.folha = 'fim'; return render(); }
+    if (P.fim) { U.folha = P.fim === 'vitoria' && P.baus.length ? 'bau' : 'fim'; return render(); }
     if (P.recompensa) { U.folha = 'recompensa'; U.rec = null; return render(); }
     render();
     if (P.acoes <= 0 || !P.mao.some(jogavel)) { clearTimeout(timerFim); timerFim = setTimeout(() => { if (P && !P.fim && !U.folha) encerrarTurno(); }, 1500); }
@@ -389,7 +389,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#mira-x')?.addEventListener('click', () => { U.mira = null; render(); });
     $.querySelector('#mira-ver')?.addEventListener('click', () => { U.sel = U.mira.uid; U.rasc = null; U.mira = null; U.folha = 'carta'; render(); });
     if (U.flash != null) { const el = $.querySelector(`.mesa .vc[data-v="${U.flash}"]`); if (el) el.classList.add('golpe'); U.flash = null; }
-    const veu = $.querySelector('.veu'); if (veu) { veu.onclick = e => { if (e.target === veu && !['fim', 'recompensa'].includes(U.folha)) fechar(); }; ligarFolha(); }
+    const veu = $.querySelector('.veu'); if (veu) { veu.onclick = e => { if (e.target === veu && !['fim', 'recompensa', 'bau'].includes(U.folha)) fechar(); }; ligarFolha(); }
   }
   function fechar() { U.folha = null; U.sel = null; U.rasc = null; U.res = null; render(); }
 
@@ -415,6 +415,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     else if (f === 'carta') h = cartaFolhaHTML();
     else if (f === 'resultado' || f === 'relatorio') h = resultadoHTML();
     else if (f === 'vulto') h = vultoFolhaHTML();
+    else if (f === 'bau') h = bauHTML();
     else if (f === 'recompensa') h = `<h2>Estrada limpa!</h2><p>Você venceu todos os Vultos da mesa. Recompensa: escolha 1 carta nova para o seu baralho. Ela entra no descarte e volta à mão no fim da rodada. O Vulto dela vem no verso.</p>
       <div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${(P.recompensa || []).map((id, i) => cartaHTML({ id, mel: { sup: null, inf: null }, uid: 2000 + i }, U.rec === id ? 'on' : '', `data-rec="${id}"`, 'jogo')).join('')}</div>
       ${U.rec ? `<p style="font-size:14px"><b>${esc(C[U.rec].nome)}</b> (${C[U.rec].custo} ação, ${C[U.rec].vel === 'R' ? 'Rápida' : 'Lenta'}): ${semTag(C[U.rec].ef)}<br><small style="color:var(--creme2)">Apoio: ${esc(C[U.rec].ap ? C[U.rec].ap[1] : '—')} · Verso: ${esc(C[U.rec].vulto.nome)}</small></p>` : ''}
@@ -445,9 +446,15 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       q('#usar')?.addEventListener('click', () => { const nome = C[P.mao.find(c => c.uid === U.sel).id].nome; const r = M.efeito(P, { uid: U.sel, alvo: U.rasc && U.rasc.alvo }); if (!r) return; U.res = { titulo: nome, passos: r.passos.map(p => p.txt) }; U.folha = P.fim ? 'fim' : 'relatorio'; U.sel = null; render(); });
     }
     if (f === 'resultado' || f === 'relatorio' || f === 'vulto' || f === 'rei') q('#ok')?.addEventListener('click', () => { if (P.recompensa && !P.fim) { U.folha = 'recompensa'; U.rec = null; U.res = null; return render(); } U.folha = P.fase === 'mercado' && f === 'relatorio' && U.res?.titulo !== 'Tempo' ? 'mercado' : null; U.res = null; if (P.fim) U.folha = 'fim'; if (P.fase === 'reabastecer' && !P.ritmo) { U.folha = 'reabastecer'; U.reab = []; } if (!P.fim && f === 'relatorio' && P.fase === 'crescimento' && !P.rodadaF.cresceu) U.folha = 'crescimento'; render(); });
+    if (f === 'bau') {
+      qa('[data-baumel]').forEach(b => b.onclick = () => { U.bauMel = b.dataset.baumel; render(); });
+      const prox = () => { U.bauMel = null; if (P.baus.length) { U.folha = 'bau'; return render(); } U.folha = null; depoisDaJogada(); };
+      qa('[data-bauenc]').forEach(b => b.onclick = () => { if (M.encaixarBau(P, U.bauMel, +b.dataset.bauenc)) prox(); });
+      q('#bau-troca')?.addEventListener('click', () => { M.trocarBau(P); prox(); });
+    }
     if (f === 'recompensa') {
       qa('[data-rec]').forEach(b => b.onclick = () => { U.rec = b.dataset.rec; render(); });
-      const sai = id => { M.escolherRecompensa(P, id); U.rec = null; U.folha = null; depoisDaJogada(); };
+      const sai = id => { M.escolherRecompensa(P, id); U.rec = null; U.folha = P.baus.length ? 'bau' : null; if (U.folha) return render(); depoisDaJogada(); };
       q('#rec-levar')?.addEventListener('click', () => sai(U.rec)); q('#rec-pular')?.addEventListener('click', () => sai(null));
     }
     if (f === 'mercado') {
@@ -568,6 +575,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="acoesf fixa"><button class="btn" id="confirma">${U.reab.length < Math.min(falta, P.descarte.length) ? 'Completar (o resto sai do descarte)' : 'Começar a próxima rodada'}</button></div>`;
   }
 
+  function bauHTML() {
+    const b = M.abrirBau(P); if (!b) return '';
+    const m = U.bauMel ? M.MEL[U.bauMel] : null;
+    const cartas = M.todasCartas(P).filter(c => m && !c.mel[m.enc]);
+    return `<h2>${b.raro ? 'Baú raro' : 'Baú de Espólio'}${P.baus.length > 1 ? ` · ${P.baus.length} baús` : ''}</h2><p>Escolha 1 Espólio e encaixe numa carta, ou troque o baú por ${M.REGRAS.ritmo.bauCredito} de Crédito.</p>
+      <div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${b.ofertas.map(id => `<button class="cm ${U.bauMel === id ? 'on' : ''}" data-baumel="${id}" aria-label="${esc(M.MEL[id].nome)}"><img src="cartas/mao/${id}_frente.webp" alt=""></button>`).join('')}</div>
+      ${m ? `<p style="font-size:14px;margin:6px 0"><b>${esc(m.nome)}</b>: ${esc(m.texto)} · No Vulto: ${esc(M.D.vulto_ganha[m.vu])}.</p><div class="rot"><span>Encaixar em qual carta?</span></div>
+        <div class="colecao">${cartas.map(c => cartaHTML(c, '', `data-bauenc="${c.uid}"`)).join('') || '<small>Nenhuma carta com o encaixe livre.</small>'}</div>` : ''}
+      <div class="acoesf fixa"><button class="btn sec" id="bau-troca">Trocar por ${M.REGRAS.ritmo.bauCredito} Crédito</button></div>`;
+  }
   function fimHTML() {
     const v = P.fim === 'vitoria';
     return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>

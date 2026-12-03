@@ -24,3 +24,10 @@ Veio da reclamação do editor sobre o fluxo, repassada pela sessão das cartas:
 - **Sem janela de Reforço.** O Combo faz esse papel.
 - **O turno acaba sozinho** quando a energia acaba ou nenhuma carta da mão serve. O botão "Encerrar turno" para antes.
 - **A Invasão roda sozinha** entre os turnos, num painel que fecha sozinho (ou com um toque). A mão volta a 5.
+
+## Regras v0.3, decididas pelo editor (repassadas pela sessão das cartas, 03/12/2026)
+
+- O Turno direto é **a regra** do jogo, no digital e no físico; o fluxo de 6 fases saiu.
+- **Baú de Espólio** (modelo Vampire Crawlers): vencer uma Criatura que dá Espólio guarda um baú, e um Vulto de nível 3 dá baú raro, só com Espólios de custo 3 ou mais.
+  - O baú abre depois da luta, quando a estrada fica limpa ou quando o Trecho é vencido, nunca no meio de um turno.
+  - Ao abrir: escolha 1 de 3 Espólios e encaixe numa carta, ou troque o baú por 3 de Crédito.
