@@ -128,3 +128,21 @@ REI=dict(nome='O Rei-Cinza',vida='12 por jogador, +2 por Cinza, +2 por Posto aci
   '<b>Ação:</b> depois de cada Invasão, devasta o Distrito com mais Integridade (Ataque menos Defesa).',
   '<b>Espada:</b> cai quando a Vida zera. O progresso fica de uma rodada para a outra.',
   '<b>Palavra (rendição):</b> Confiança 3, Valor 4 e Urgência 4 por jogador. Quem conseguir ganha 5 Prestígio.'])
+
+# ---------- Teste 2: Economia das Casas (modelo do Terraforming Mars) ----------
+# Papel de cada matéria-prima, copiado da estrutura do TM (não das regras nem dos nomes):
+#  desconto por tipo (aço 2, titânio 3) · acumular e converter no avanço global (plantas, calor) · sobra que se transforma (energia vira calor)
+CASAS=[
+ ('Therion','Forja','Ferro','Desconto','Vale <b>2 Crédito</b> ao pagar Espólios e a torre Balestra.'),
+ ('Druvar','Lanças','Madeira','Desconto','Vale <b>2 Crédito</b> ao pagar torres. <b>2 Madeira:</b> um Distrito recupera 1 de Integridade.'),
+ ('Lenmark','Pena','Pergaminho','Desconto','Vale <b>3 Crédito</b> ao pagar Preceitos e ao recrutar Ofícios.'),
+ ('Vhalden','Trigo','Grão','Acumular','<b>Banquete (5 Grão):</b> +1 Esperança e cada mercador no Distrito escolhido recupera 3 de Vida.'),
+ ('Sevrin','Chama','Cera','Acumular','<b>Vigília (5 Cera):</b> +2 Esperança, ou tire 2 de Suspeita.'),
+ ('Corwen','Água','Sal','Consumir','<b>1 Sal:</b> olhe as 3 próximas cartas das suas Brumas e reordene. <b>2 Sal:</b> Chame das Brumas sem gastar o Crescimento. Na Coleta, o Sal que sobrou conserva o Grão: cada 1 vira 1 Grão.'),
+]
+ECONOMIA=[
+ ('Coleta','No começo da rodada, receba a produção de cada Casa sua (o marcador na trilha de produção dela).'),
+ ('Produção','Selo da Casa: produção 1. Aliado posto numa Casa sua: +1 (no máximo 2 Aliados por Casa).'),
+ ('Mercado','Sem a Casa, compre 1 matéria-prima por 3 Crédito. Desconto só vale no tipo certo, como o aço e o titânio do Terraforming Mars.'),
+ ('Teste 2 (solo)','Entram 3 Casas sorteadas. Você começa com o selo de 1 delas. As outras 2 fecham vencendo o líder (Pessoa de nível 2) pela Palavra.'),
+]

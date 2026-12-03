@@ -98,6 +98,11 @@ P.append(folhas(inv + dis + esp + rei))
 bloco('Reserva (7)', 'Vultos reescalados para trocar versos depois do primeiro teste, com o Vigia dos Mil Olhos.')
 P.append(folhas([vulto(v) for v in K.RESERVA]))
 
+cas = [simples('ca', f'{c} · {m}', f'Casa · selo de {sel} · {papel}', u) for c, sel, m, papel, u in K.CASAS]
+eco = [simples('ec', t, 'Economia das Casas · Teste 2', x) for t, x in K.ECONOMIA]
+bloco('Teste 2: Economia das Casas (10)', '6 Casas e 4 cartas de regra. Use as fichas de matéria-prima e uma trilha de produção de 0 a 4 por Casa.')
+P.append(folhas(cas + eco))
+
 CSS = open('kit.css').read()
 doc = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Arcvalion Teste 1</title>'
        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800'
