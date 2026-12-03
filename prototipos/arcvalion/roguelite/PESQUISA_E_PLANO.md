@@ -75,3 +75,12 @@ Pesquisa feita em análises publicadas depois do lançamento, wikis de fãs e en
   - Ousado: Lâmina 51%, Arauto 54%, Mercador 62%.
   - Estrada antiga para comparação (`node simular.js 200 firme antiga`): Lâmina 51%, Arauto 35% (a Palavra subiu), Mercador 63%.
 - Onde se perde: o Arauto cai bastante na luta 1 (33 de 200, sem Aliados ainda); a Lâmina, na luta 3 (elites como Afanc e Gato de Palug); o Mercador, no chefe (o Twrch Trwyth com os Javalis pesa).
+
+## Pedido do editor (03/12/2026): o Discurso (mecânica de convencer pela fala)
+
+Ainda não feito. Entra depois da tela da luta.
+
+- **Multijogador:** um jogador faz um discurso falando de verdade (voz) para tentar convencer; os outros ouvem e votam se ele convenceu ou não. A inspiração é a reunião de votação de Among Us (só a mecânica de conversar e votar; nada de nome, arte ou visual do jogo).
+- **Solo:** o jogo transcreve o que a pessoa falou e um bot avalia se o discurso faria sentido ser aprovado.
+- Encaixe natural no Arcvalion: é a Palavra do Arauto (Confiança, Valor, Urgência). O discurso pode valer como uma jogada de Palavra num Vulto, com a nota do bot ou o voto da mesa somando ícones.
+- A conferir antes de construir (sem fonte ainda, não é fato): como o artefato publicado acessa o microfone (a página pede a capacidade de microfone) e a transcrição de voz no Safari do iPhone; qual serviço transcreve e julga no solo (a página pode perguntar ao Claude); como a voz chega aos outros jogadores no multijogador (o boardgame.io instalado cuida do estado e dos votos, não do áudio); privacidade (a fala de cada um não fica guardada).
