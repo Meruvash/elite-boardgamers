@@ -92,6 +92,37 @@ Leitura: com compra de 2 cartas e Esperança ao vencer, quem solta com juízo ga
 
 Comando: `SOLTA=1 SPREMIO=2 SESP=2` somado ao comando do pacote (`BOT=barato ESPP=1 TORRES=1 REFILP=1 KEEP=1 REL=8 FIM=1 GUARDA=toda CAIVOLTA=0 DANO1=1`). `SOLTA=2` é o robô afoito.
 
+## Em teste: atrapalhar o vizinho (3 ou mais jogadores)
+
+Aprovado para teste pelo autor em 03/12/2026. Referências: o conflito do Duna: Imperium – Uprising (recompensa por colocação, rodada de cartas de combate, Aliança que se rouba), Munchkin (mandar monstro para a luta do outro), Cutthroat Caverns e Castle Panic (luta em conjunto, ponto para quem mata), Dominion (Bruxa e Fosso). Fontes no documento do jogo.
+
+1. **Mandar o Vulto.** Uma vez por turno, gaste 1 ação: vire uma carta da mão para o lado do Vulto e ponha no Campo do Distrito de um jogador com Prestígio igual ou maior que o seu. Se o Vulto estiver vivo no fim da rodada seguinte, você ganha Prestígio igual ao nível dele. Se o dono do Distrito vencê-lo, ele leva a Recompensa e mais 1 de Prestígio. Freio: só 1 Vulto mandado seu vivo por vez. Não vale com o Rei-Cinza em campo.
+2. **Disputa.** Qualquer jogador ataca Vulto em qualquer Distrito. Quem tirou mais pontos dele leva a Recompensa; o 2º, se tirou algum, leva 1 de Prestígio.
+3. **Hora do Ardil.** Antes de resolver uma Disputa ou um Vulto mandado, cada envolvido, na ordem, joga um Ardil ou passa, até todos passarem seguidos. (Não simulado.)
+4. **Estandarte do Defensor.** Quem venceu mais Vultos tem o Estandarte: 2 de Prestígio no fim. Quem passar à frente toma.
+
+Simulação de 3 robôs (`simular_3j.py`, 3000 partidas por linha, duas sementes; base: 1 jogador explora por rodada, em rodízio, Muralhas a 2 Crédito). "Virada" = quem liderava na 6ª rodada não venceu.
+
+| Regras | Cidade vence | Rodadas | Virada | Distrito derrubado por Vulto mandado |
+| --- | --- | --- | --- | --- |
+| Base | 56 a 57% | 12 | 30% | – |
+| + Soltar o Vulto | 49 a 51% | 13 | 36 a 38% | – |
+| + Disputa | 88 a 89% | 11 | 17 a 18% | – |
+| + Estandarte | 88 a 89% | 11 | 21 a 24% | – |
+| + Mandar o Vulto, sem freio | 28 a 30% | 16 | 34 a 37% | 79 a 80% |
+| + Mandar, 1 vivo por vez | 42 a 43% | 15 | 25 a 27% | 51% |
+| + Mandar, Vulto mandado só saqueia (não ataca o Distrito) | 33 a 34% | 17 | 34 a 36% | 6 a 7% |
+| + Mandar, 1 vivo por vez e só saqueia | 44 a 46% | 15 a 16 | 23 a 28% | 6% |
+| + Mandar, robô afoito | 0% | 22 a 23 | 0% | 99% |
+
+Leitura:
+- A Disputa sozinha deixa a cidade forte demais (todo mundo ajuda a matar) e quem lidera dispara. O Mandar o Vulto compensa as duas coisas: a cidade volta para perto de 45% e as viradas sobem.
+- Sem freio, o Vulto mandado derruba Distrito em 4 de cada 5 partidas: vira briga, não jogo. O freio "1 vivo por vez" segura a cidade; o "só saqueia" quase zera os Distritos derrubados pela sabotagem.
+- Quem manda Vulto sem parar afunda a cidade: 0% de vitória. A derrota coletiva pune o abuso, como no Cutthroat Caverns e no Castle Panic.
+- A duração fica em 15 a 16 rodadas, um pouco acima da meta de 12 a 15.
+
+Limites: robôs simples, Prestígio só por nível de Vulto vencido, sem Ardil, sem Casas, sem melhorias. Os números comparam regras entre si; não preveem a mesa.
+
 ## Variantes para testar na mesa (uma por vez)
 
 | Variante | Regra |
