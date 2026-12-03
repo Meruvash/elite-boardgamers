@@ -130,10 +130,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font: 600 14px var(--f-ui); }
 .mini-stats div { padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,.05); }
 .log { font: 500 13px/1.35 var(--f-txt); color: #d9cbb0; } .log div { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.05); } .log b { color: var(--latao); font: 700 11px var(--f-ui); }
-.titulo { position: absolute; inset: 0; z-index: 70; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 20px max(5vw, 16px); text-align: center; background: radial-gradient(100% 60% at 50% 30%, rgba(60,30,30,.6), var(--noite)), url(img/fundo.jpg) center / cover; }
+.titulo { position: absolute; inset: 0; z-index: 70; overflow-y: auto; display: grid; align-content: start; justify-items: center; gap: 12px; padding: max(28px, 7vh, env(safe-area-inset-top)) max(5vw, 16px) 24px; text-align: center; background: radial-gradient(100% 60% at 50% 30%, rgba(60,30,30,.6), var(--noite)), url(img/fundo.jpg) center / cover; }
 .titulo h1 { margin: 0; font: 900 clamp(38px, 11vw, 58px)/1 var(--f-tit); letter-spacing: .04em; background: linear-gradient(#fff4cf, #f0c96a 45%, #a8742a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #1a0c04); }
 .titulo p { margin: 0; max-width: 34em; font: 500 15px/1.4 var(--f-txt); color: #d9cbb0; }
 .titulo .opc { width: min(100%, 380px); }
+.titulo .grande { width: min(100%, 340px); min-height: 56px; font-size: 18px; }
+.opcoes { width: min(100%, 380px); text-align: left; } .opcoes summary { cursor: pointer; text-align: center; font: 700 14px var(--f-ui); color: var(--latao); padding: 8px; }
+.opcoes[open] .opc { margin-top: 4px; }
 /* Jornada */
 .jt { position: absolute; inset: 0; z-index: 65; overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) max(4vw, 14px) max(18px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(18,13,22,.55), rgba(18,13,22,.88) 60%), url(img/mesa/mapa_jornada.webp) center top / cover; }
 .jt h1 { margin: 0; font: 900 28px/1.05 var(--f-tit); color: var(--ouro); letter-spacing: .02em; }
@@ -602,18 +605,20 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
   // ---------- título ----------
   function titulo() {
-    $.innerHTML = `<div class="titulo"><h1>ARCVALION</h1><p><b>Solo.</b> Vença os Vultos, recupere as cartas do verso deles e segure Valderren até o Rei-Cinza cair.</p>
-      <div class="opc"><div class="rot"><span>Estilo da tentativa</span></div>
-        <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.estilo === 'dados' ? 'on' : ''}" data-est="dados"><b>Dados</b><small>Rola os d20 da Vigília.</small></button>
-        <button class="op ${OPT.estilo === 'firme' ? 'on' : ''}" data-est="firme"><b>Firme</b><small>Em teste: metade dos dados vira acerto, sem rolar.</small></button></div>
+    // os botões de começar ficam logo abaixo do título (a tela do iPhone no Safari tem uns 660 px úteis); as opções vão para baixo
+    $.innerHTML = `<div class="titulo"><h1>ARCVALION</h1><p>Vença os Vultos, recupere as cartas do verso deles e segure Valderren até o Rei-Cinza cair.</p>
+      <button class="btn grande" id="jornada">Começar a Jornada</button>
+      <button class="btn sec grande" id="jogar">Partida rápida</button>
+      <small style="color:var(--creme2);max-width:30em">Jornada: 3 partidas seguidas, cada uma mais dura, com paradas entre elas (melhorias, cartas novas, Crédito).</small>
+      <details class="opcoes"><summary>Opções</summary>
+        <div class="rot"><span>Tentativa</span></div>
+        <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.estilo === 'dados' ? 'on' : ''}" data-est="dados"><b>Dados</b><small>Rola os d20.</small></button>
+        <button class="op ${OPT.estilo === 'firme' ? 'on' : ''}" data-est="firme"><b>Firme</b><small>Metade dos dados vira acerto, sem rolar.</small></button></div>
         <div class="rot"><span>Distrito inicial</span></div>
-        <div class="opc" style="grid-template-columns:repeat(4,1fr);margin:0">${M.REGRAS.distritosTeste.map((id, i) => `<button class="op ${OPT.distrito === i ? 'on' : ''}" data-di="${i}"><b style="font-size:14px">${esc(M.D.distritos.find(d => d.id === id).nome)}</b></button>`).join('')}</div></div>
-      <button class="btn" id="jornada" style="min-width:240px">Começar a Jornada</button>
-      <small style="color:var(--creme2);max-width:30em">3 partidas seguidas, cada uma mais dura, com um mapa de paradas entre elas: melhorias, Ofícios e cartas novas. Proposta de roguelite por cima do Teste 1.</small>
-      <button class="btn sec" id="jogar" style="min-width:240px">Partida avulsa</button>
-      <small style="color:var(--creme2)">Semente ${OPT.seed} · Regras: SISTEMA_DO_JOGO.md v0.2 · cartas de kit/cartas.py</small></div>`;
-    $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); });
-    $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); });
+        <div class="opc" style="grid-template-columns:repeat(4,1fr);margin:0">${M.REGRAS.distritosTeste.map((id, i) => `<button class="op ${OPT.distrito === i ? 'on' : ''}" data-di="${i}"><b style="font-size:14px">${esc(M.D.distritos.find(d => d.id === id).nome)}</b></button>`).join('')}</div>
+      </details></div>`;
+    $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); $.querySelector('.opcoes').open = true; });
+    $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); $.querySelector('.opcoes').open = true; });
     $.querySelector('#jornada').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} J = JR.novaJornada(OPT.seed, OPT.estilo, OPT.ritmo); JU = { tela: 'trecho', sel: null, alvo: null }; render(); };
     $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida({ ...OPT, ritmo: true }); M.comecarTurnoDireto(P); U.folha = null; render(); };
   }
