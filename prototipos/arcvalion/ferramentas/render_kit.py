@@ -41,7 +41,7 @@ def frente(f, grupo, n, total):
     i = f.get('id') or slug(f['nome'].replace(':', ''))
     m = f.get('molde') or MOLD[i]
     ap = f['ap']
-    return dict(kind='frente', id=i, mold=m, arte=arte(i), c=f['custo'], nm=f['nome'], s=f['vel'], e=f['elem'], r=f['alc'], x=f['ef'],
+    return dict(kind='frente', id=i, mold=m, arte=arte(slug(f['nome'].replace(':', ''))), c=f['custo'], nm=f['nome'], s=f['vel'], e=f['elem'], r=f['alc'], x=f['ef'],
                 ap=ap[1] if ap else '—', apc=ap[0] if ap else None, ar=f['ar'][1], arc=f['ar'][0],
                 tipo=f"Ação · {CAMINHO[m]} · {grupo}", rar=f.get('rar'), rod=f"{grupo} · {n:02d}/{total}")
 

@@ -1354,6 +1354,62 @@
     0.5371
    ],
    "palavra": {}
+  },
+  "golpe_de_guarda_2": {
+   "nome": "Golpe de Guarda",
+   "lado": "frente",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "golpe_de_guarda_2_vulto"
+  },
+  "golpe_de_guarda_2_vulto": {
+   "nome": "Sombra do Medo",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "golpe_de_guarda_2"
   }
  },
  "melhorias": {
