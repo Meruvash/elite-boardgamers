@@ -32,8 +32,8 @@ function lutar(chefe, legado, seed, elite) {
         atingiu = true; comRevide++;
         // REVIDE NA HORA: a mesma jogada tem de trazer o golpe de volta e tirar Vida
         const rv = r.passos.filter(p => p.t === 'revide' && p.nome === nomeRei);
-        if (!rv.length) falhas.push(`${nomeRei}, semente ${seed}, turno ${P.rodada}: você acertou o chefe e ele NÃO revidou na hora`);
-        else if (rv[0].dano < 1 || P.vida >= vAntes) falhas.push(`${nomeRei}, semente ${seed}, turno ${P.rodada}: o revide na hora não tirou Vida`);
+        if (!rv.length && !r.passos.some(p => /^Desnorteado/.test(p.txt || ''))) falhas.push(`${nomeRei}, semente ${seed}, turno ${P.rodada}: você acertou o chefe e ele NÃO revidou na hora`);
+        else if (rv.length && (rv[0].dano < 1 || P.vida >= vAntes)) falhas.push(`${nomeRei}, semente ${seed}, turno ${P.rodada}: o revide na hora não tirou Vida`);
       }
       if (P.audiencia && P.audiencia.aberta) { const ro = A.ROTEIRO[P.rei.id]; const v0 = P.vida; M.resolverAudiencia(P, [0, 0, 0], ro ? ro.resistencia : 6); if (!P.fim && P.vida >= v0) falhas.push(`${P.rei.nome}, semente ${seed}: recusou a Audiência e NÃO bateu`); }
     }

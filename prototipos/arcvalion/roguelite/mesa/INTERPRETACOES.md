@@ -102,3 +102,21 @@ Antes, trocar de caminho zerava o progresso. Agora, em Vultos (`MISTURA` em `mot
 - Vulto sem progresso nenhum: a carta só define o caminho, como antes. Trégua Armada e Duas Línguas continuam convertendo o progresso.
 - **Chefes ficaram na regra antiga** (trocar de caminho zera), porque Koschei, a Baba Yaga e a Audiência dependem dela. Decisão do autor pendente.
 - Mesa física: a regra é a mesma, com um marcador "Confuso +N" sobre o Vulto.
+
+## Misturar, segunda versão: sequência e chefes (04/12/2026)
+
+Decisão do autor: "A mecânica do confundir e ameaçar precisa combar: o uso de cartas consecutivas dá benefícios. Confundir apenas 3 e parar aí não dá a sensação que eu quero. Um bom combo de ameaça ou confundir pode deixar a luta até 10% mais fácil. Confundir e ameaçar servem para os chefes, com ressalva do Imortal, que tem que ter regra diferente para preservar a mecânica."
+
+**Confundir em sequência (sem teto).** Cada Confundir no mesmo alvo, no mesmo turno, soma +1 a mais que o anterior (o 2º dá +1 extra, o 3º dá +2 extra). A Espada seguinte gasta todo o Confuso como bônus, e:
+- gastou 3 ou mais: **Desnorteado**, o alvo não revida (o Vulto, neste turno; o chefe, esse golpe);
+- gastou 5 ou mais: **Atordoado**, você ganha +1 de energia.
+
+**Ameaçar em sequência.** Só a 1ª Ameaça do turno em cada alvo custa 1 de Confiança. Da 2ª em diante, a Urgência que sobra vira Valor (o cadeado já está aberto). Na 3ª: **Apavorado**, o Vulto não ataca, não anda e não revida neste turno; contra chefe, você ganha 2 de Guarda.
+
+**Chefes.** Nos chefes que conversam, Espada e Palavra andam juntas: nenhuma zera a outra. A mistura entra como bônus: Palavra num chefe ferido avança a conversa e também o confunde (1 de Confuso a cada 2 ícones que entraram, arredondando para baixo); Espada num chefe que já ouvia fere e também ameaça (1 de Urgência a cada 2 de dano, arredondando para baixo). A primeira versão de hoje travava o jogador: uma carta de Palavra no chefe fazia toda Espada seguinte só ameaçar, sem ferir. Por isso mudou.
+
+**Koschei, o Imortal.** Os dois caminhos também andam juntos nele, mas ele não se confunde nem se ameaça: quem guardou a morte longe do corpo não tem medo. A regra do ovo fica igual: complete uma trilha de Palavra para a Espada poder derrubá-lo.
+
+**Medição (robô, 400 Descidas, tudo no máximo; o robô é pouco confiável):** sem a mistura, 28% de vitória; com a mistura, 38%. A diferença é de 10 pontos, o teto pedido. Antes de hoje o robô marcava 8% a 13%: ele trocava de caminho no chefe e zerava o próprio progresso. Com os caminhos juntos no chefe isso acabou.
+
+Números em `MISTURA` (`motor_mesa.js`): `desnorteado: 3`, `atordoado: 5`, `sobraViraValor: 2` (a partir da 2ª Ameaça), `apavorado: 3`, `guardaApavorado: 2`.

@@ -30,13 +30,30 @@ P = mesa([['golpe_de_guarda', 'gancho_de_ferro']]); P.estrada.portao.vultos[0].v
   P = mesa2([['golpe_de_guarda', null], ['palavra_mansa', null], ['golpe_de_guarda', null]]); const ix = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), v = M.vultosNaMesa(P)[ix].v; v.vidaBase = 40; P.dadosFixos = Array(60).fill(1);
   joga(P, 0, ix); const d0 = v.prog.E; ok(d0 > 0 && v.caminho === 'E', 'Espada fere a Pessoa');
   const pv = M.previa(P, 9101, v.uid); ok(pv && pv.mist === 'confunde', 'a prévia avisa que a Palavra vai confundir');
-  x = joga(P, 1, ix); ok(v.prog.E === d0 && v.caminho === 'E' && v.confuso >= 1 && v.confuso <= M.MISTURA.confusoMax, 'Confundir: o dano fica e o Vulto fica Confuso (' + v.confuso + ')'); ok(x.r.modo === 'confunde' && !x.r.venceu, 'Confundir não vence nem pune');
+  x = joga(P, 1, ix); ok(v.prog.E === d0 && v.caminho === 'E' && v.confuso >= 1, 'Confundir: o dano fica e o Vulto fica Confuso (' + v.confuso + ')'); ok(x.r.modo === 'confunde' && !x.r.venceu, 'Confundir não vence nem pune');
   const cf = v.confuso, semBonus = M.previa(P, 9102, v.uid).min - cf; x = joga(P, 2, ix); ok(v.confuso === 0 && x.r.passos.some(q => /está confuso: \+/.test(q.txt || '')) && v.prog.E >= d0 + semBonus + cf, 'a próxima Espada ganha +' + cf + ' e a confusão acaba (dano ' + d0 + '→' + v.prog.E + ')');
   // Espada em Vulto sendo convencido: não zera a Palavra, +Urgência e −1 Confiança, sem dano
   P = mesa2([['palavra_mansa', null], ['proposta_selada', null], ['golpe_de_guarda', null]]); const i2 = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), w = M.vultosNaMesa(P)[i2].v; w.palBase = { C: 4, V: 4, U: 6 }; P.dadosFixos = Array(60).fill(9);
   joga(P, 0, i2); joga(P, 1, i2); const a = { ...w.prog }; ok(w.caminho === 'P' && a.C > 0, 'a Palavra avança (Confiança ' + a.C + ')');
   const pv2 = M.previa(P, 9102, w.uid); ok(pv2 && pv2.mist === 'ameaca' && pv2.uMin >= 1, 'a prévia avisa que a Espada vai ameaçar');
   x = joga(P, 2, i2); ok(x.r.modo === 'ameaca' && w.caminho === 'P' && w.prog.E === 0, 'Ameaçar: fica na Palavra e não fere'); ok(w.prog.U > a.U && w.prog.C === a.C - 1 && w.prog.V === a.V, `Ameaçar: Urgência ${a.U}→${w.prog.U}, Confiança ${a.C}→${w.prog.C}`);
+  // SEQUÊNCIA de Confundir: cada Confundir seguido soma +1 a mais; 3 ou mais tira o revide; 5 ou mais dá energia
+  P = mesa2([['palavra_mansa', null], ['palavra_mansa', null], ['palavra_mansa', null], ['golpe_de_guarda', null]]); { const k = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), z = M.vultosNaMesa(P)[k].v; z.vidaBase = 60; z.caminho = 'E'; z.prog.E = 3; P.dadosFixos = Array(60).fill(1);
+    joga(P, 0, k); const c1 = z.confuso; joga(P, 1, k); const c2 = z.confuso; joga(P, 2, k); const c3 = z.confuso; ok(c2 - c1 > c1 && c3 - c2 > c2 - c1, `Confundir em sequência cresce cada vez mais: ${c1}, ${c2}, ${c3}`); ok(c3 >= M.MISTURA.atordoado, 'três Confundir passam do Atordoado (' + c3 + ')');
+    const en = P.acoes, cu = M.custoDe(P, P.mao.find(q => q.uid === 9103)); x = joga(P, 3, k); ok(z.confuso === 0 && P.acoes === en - cu + 1, 'Atordoado: a Espada que gasta o Confuso dá +1 de energia'); ok(!P.rodadaF.feridos || !P.rodadaF.feridos.has(z.uid), 'Desnorteado: ele não revida neste turno'); }
+  // SEQUÊNCIA de Ameaçar: só a 1ª custa Confiança; da 2ª em diante a Urgência que sobra vira Valor; a 3ª apavora
+  P = mesa2([['palavra_mansa', null], ['golpe_de_guarda', null], ['golpe_de_guarda', null], ['golpe_de_guarda', null]]); { const k = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), z = M.vultosNaMesa(P)[k].v; z.palBase = { C: 3, V: 4, U: 2 }; z.caminho = 'P'; z.prog = { E: 0, C: 3, V: 0, U: 1 }; P.dadosFixos = Array(60).fill(1);
+    joga(P, 1, k); ok(z.prog.C === 2 && z.prog.U === 2 && z.prog.V === 0, 'a 1ª Ameaça custa 1 de Confiança e a sobra não vira Valor'); joga(P, 2, k); ok(z.prog.C === 2 && z.prog.V > 0, 'a 2ª Ameaça não custa Confiança e a Urgência que sobra vira Valor (' + z.prog.V + ')');
+    x = joga(P, 3, k); ok(x.r.venceu || P.rodadaF.naoDevasta.has(z.uid), 'a 3ª Ameaça apavora (ou já convenceu)'); }
+  // CHEFES: vale neles; no Koschei os dois caminhos andam juntos
+  { const R = DS.nova(4242, 'dados', null, 0); const acha = id => { for (let pf = 0; pf < DS.PROF.length; pf++) for (let sd = 1; sd < 400; sd++) { const Q = DS.nova(sd * 31, 'dados', null, 0); Q.prof = pf; if (DS.chefeDe(Q).id === id) return DS.chefeDe(Q); } };
+    for (const id of ['barqueiro', 'koschei']) { const ch = acha(id); ok(!!ch && !!ch.pal, 'achei o chefe ' + id + ' com Palavra'); if (!ch) continue;
+      const Q = mesa([['golpe_de_guarda', null], ['palavra_mansa', null], ['golpe_de_guarda', null]], true); Q.rei = { ...Q.rei, id: ch.id, nome: ch.nome, efeito: ch.efeito, pal: { ...ch.pal }, vida: 40, ovo: false, prog: { E: 0, C: 0, V: 0, U: 0 }, caminho: null }; Q.dadosFixos = Array(60).fill(1); Q.vida = Q.vidaMax = 60;
+      joga(Q, 0, 'rei'); const e0 = Q.rei.prog.E; ok(e0 > 0, id + ': a Espada fere');
+      Q.dadosFixos = Array(60).fill(9); const y = joga(Q, 1, 'rei'), pl = Q.rei.prog.C + Q.rei.prog.U + Q.rei.prog.V;
+      if (id === 'koschei') ok(Q.rei.prog.E === e0 && pl > 0 && !Q.rei.confuso, 'Koschei: a Palavra avança, o dano fica e ele não se confunde');
+      else { ok(Q.rei.prog.E === e0 && pl > 0 && Q.rei.confuso >= 1, id + ': no chefe ferido a Palavra avança e também confunde (Confuso ' + Q.rei.confuso + ')');
+        const u0 = Q.rei.prog.U, c0 = Q.rei.prog.C; Q.dadosFixos = Array(60).fill(1); joga(Q, 2, 'rei'); ok(Q.rei.prog.E > e0 && Q.rei.confuso === 0 && (Q.rei.prog.U > u0 || u0 >= Q.rei.pal.U) && Q.rei.prog.C === Math.max(0, c0 - 1), id + ': no chefe que ouvia a Espada fere e também ameaça'); } } }
   // Vulto sem progresso nenhum: a carta só troca o caminho, como sempre
   P = mesa([['golpe_de_guarda', null]]); ok(!M.misturaDe(M.vultosNaMesa(P)[0].v, 'E', false), 'sem progresso, não há mistura'); }
 
