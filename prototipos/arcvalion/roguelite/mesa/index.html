@@ -225,11 +225,20 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .toast .tt span { font: 600 14px var(--f-ui); color: var(--creme2); }
 .toast .tp { font: 800 16px var(--f-num); margin: 2px 0; }
 .toast ul { margin: 4px 0 0; padding-left: 18px; font: 500 13.5px/1.35 var(--f-txt); color: #d9cbb0; }
-.invasao { position: absolute; inset: 0; z-index: 55; display: grid; align-content: center; padding: 20px max(5vw, 16px); background: rgba(8,4,10,.86); animation: fade .2s; }
-.invasao h2 { margin: 0 0 8px; font: 900 26px var(--f-tit); color: #ff8a6a; }
-.invasao ul { margin: 0; padding-left: 18px; font: 500 15px/1.4 var(--f-txt); color: #e8d6b0; max-height: 64vh; overflow: hidden; }
-.invasao li { animation: sobe .3s ease-out backwards; margin: 3px 0; }
-.invasao small { margin-top: 10px; color: var(--creme2); font: 600 12px var(--f-ui); }
+.invasao { position: absolute; inset: 0; z-index: 55; overflow-y: auto; padding: max(16px, env(safe-area-inset-top)) max(4vw, 12px) max(16px, env(safe-area-inset-bottom)); background: rgba(8,4,10,.9); animation: fade .2s; }
+.iv-caixa { max-width: 520px; margin: 0 auto; display: grid; gap: 6px; }
+.invasao h2 { margin: 0; font: 900 24px var(--f-tit); color: #ffcf5a; text-align: center; }
+.invasao h3 { margin: 6px 0 0; font: 800 15px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: #ff8a6a; } .invasao h3.prox { color: #ffd76a; }
+.iv-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.iv-l { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.05); border-left: 5px solid #888; animation: sobe .35s ease-out backwards; }
+.iv-l b { display: block; font: 800 16.5px/1.2 var(--f-ui); color: #fff2dc; } .iv-l small { display: block; margin-top: 2px; font: 500 14px/1.3 var(--f-ui); color: #e3d2b4; }
+.iv-l.verm { border-color: #e2493a; background: rgba(226,73,58,.14); } .iv-l.verm.forte { background: rgba(226,73,58,.3); }
+.iv-l.amar { border-color: #ffcf5a; background: rgba(255,207,90,.1); } .iv-l.amar.forte { background: rgba(255,170,60,.24); border-color: #ff9a3a; }
+.iv-l.roxo { border-color: #a98cf0; background: rgba(169,140,240,.12); } .iv-l.laranja { border-color: #ff9a3a; background: rgba(255,154,58,.1); } .iv-l.verde { border-color: #47c29a; background: rgba(71,194,154,.12); }
+.iv-d { flex: none; width: 58px; height: 42px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); } .iv-d.ic { width: 36px; height: 36px; object-fit: contain; box-shadow: none; margin: 0 11px; } .iv-d.vazio { width: 0; }
+.iv-pe { position: sticky; bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); margin: 8px calc(-1 * max(4vw, 12px)) calc(-1 * max(16px, env(safe-area-inset-bottom))); padding: 14px max(4vw, 12px) max(16px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(8,4,10,0), rgba(8,4,10,.97) 30%); }
+.iv-ok { width: 100%; }
+
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
 /* clareza: intenção, frente, prévia, seleção, 3D */
@@ -549,9 +558,51 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     }
     return `<div class="toast" id="toast"><div class="tt"><b>${esc(t.titulo)}</b></div>${t.passos.length ? `<ul>${t.passos.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
   }
+  // Fim do turno, em linguagem simples: o que aconteceu (vermelho) e o que vai acontecer no próximo turno (amarelo).
+  // Cada linha tem a imagem do bairro, uma frase curta e o número que mudou. A tela só fecha no toque em "Entendi".
+  const nomeDist = n => String(n || '').replace(/^(o|a)\s+/i, '');
+  const FEM = new Set(['Forja', 'Muralha']);  // artigo de cada bairro: o Celeiro, o Mercado, a Forja, a Muralha
+  const oA = n => `${FEM.has(nomeDist(n)) ? 'a' : 'o'} ${nomeDist(n).toUpperCase()}`, doDa = n => `${FEM.has(nomeDist(n)) ? 'da' : 'do'} ${nomeDist(n)}`, noNa = n => `${FEM.has(nomeDist(n)) ? 'na' : 'no'} ${nomeDist(n)}`;
+  const OA = n => oA(n).replace(/^./, c => c.toUpperCase());
+  const oAm = n => `${FEM.has(nomeDist(n)) ? 'a' : 'o'} ${nomeDist(n)}`;  // "o Mercado", em minúscula normal
+  const distImg = nome => { const d = P.dist.find(x => x.nome === nome || x.nome === nomeDist(nome)); return d ? `<img class="iv-d" src="img/mesa/distrito_${d.id}.webp" alt="">` : ''; };
+  const linhaIv = (cor, img, txt, sub) => `<li class="iv-l ${cor}">${img || '<span class="iv-d vazio"></span>'}<div><b>${txt}</b>${sub ? `<small>${sub}</small>` : ''}</div></li>`;
+  function resumoInvasao(pas) {
+    const out = [];
+    pas.forEach(p => {
+      if (p.t === 'devastar') { const d = P.dist[p.di]; out.push(linhaIv('verm', distImg(d.nome), `Os Vultos atacaram ${oA(d.nome)}`, p.dano > 0 ? `Ataque ${p.ataque} contra Defesa ${p.def}: ${oAm(d.nome)} perdeu ${p.dano} de vida do bairro (sobra ${Math.max(0, d.integ)} de ${d.integMax}).` : `Ataque ${p.ataque} contra Defesa ${p.def}: a defesa segurou, ninguém perdeu nada.`)); }
+      else if (p.t === 'cai') { const d = P.dist[p.di]; out.push(linhaIv('verm forte', distImg(d.nome), `${OA(d.nome)} CAIU`, 'O bairro perdeu o bônus e as torres.')); }
+      else if (p.t === 'dano') out.push(linhaIv('verm', `<img class="iv-d ic" src="img/ic_vida.png" alt="">`, 'Você se feriu', esc(p.txt)));
+      else if (p.t === 'explorar') out.push(linhaIv('roxo', distImg(p.rumo), p.nomes && p.nomes.length ? `Chegaram Vultos novos: ${esc(p.nomes.join(' e '))}` : 'Chegou uma onda sem Vultos', `${p.nomes && p.nomes.length ? 'Entraram' : 'Entrou'} no CAMPO, a caminho ${doDa(p.rumo)}.${p.efeito ? ' ' + esc(p.efeito) : ''}`));
+      else if (p.t === 'acampa') out.push(linhaIv('laranja', distImg(p.distNome), `${esc(p.nomes.join(', '))} ${p.nomes.length > 1 ? 'acamparam' : 'acampou'} ${noNa(p.distNome)}`, p.nomes.length > 1 ? 'Ficam lá e somam força em todo ataque a esse bairro.' : 'Fica lá e soma força em todo ataque a esse bairro.'));
+      else if (p.t === 'fort' && p.ganha) out.push(linhaIv('laranja', `<img class="iv-d ic" src="img/ic_fortificacao.png" alt="">`, `${esc(p.nome)} ficou mais forte`, '+1 Fortificação: mais Vida e mais Ataque.'));
+      else if (p.t === 'rei') out.push(linhaIv('verm forte', P.rei && P.rei.img ? `<img class="iv-d" src="cartas/mao/${P.rei.img}.webp" alt="">` : '', 'O chefe chegou', esc(p.txt)));
+      else if (p.t === 'efeito' && /Esperan/.test(p.txt || '')) out.push(linhaIv('verde', `<img class="iv-d ic" src="img/ic_esperanca.png" alt="">`, 'A cidade resistiu', esc(p.txt)));
+    });
+    return out;
+  }
+  function previsaoInvasao() {
+    if (P.fim) return [];
+    const it = M.intencao(P), out = [], nomes = esp => { const o = P.estrada[esp]; return o && o.vultos.length ? o.vultos.map(v => v.nome).join(' e ') : ''; };
+    const muitos = esp => { const o = P.estrada[esp]; return o && o.vultos.length > 1; }, vb = (esp, um, varios) => muitos(esp) ? varios : um;
+    if (it.portao) { const x = it.portao; out.push(linhaIv(x.cai ? 'amar forte' : 'amar', distImg(x.distNome), `No PORTÃO: ${esc(nomes('portao'))} ${vb('portao', 'vai', 'vão')} atacar ${oA(x.distNome)}`,
+      `Ataque ${x.ataque} contra Defesa ${x.defesa}: ${x.dano > 0 ? `${oAm(x.distNome)} perde ${x.dano} de vida do bairro` : 'a defesa segura'}${x.cai ? ' e VAI CAIR' : ''}${x.mercAqui ? '. Você está lá e vai se ferir' : ''}. Para impedir, vença ${vb('portao', 'esse Vulto', 'esses Vultos')} neste turno.`)); }
+    if (it.muralha) out.push(linhaIv('amar', distImg(it.muralha.distNome), `Na MURALHA: ${esc(nomes('muralha'))} ${vb('muralha', 'vai ficar mais forte', 'vão ficar mais fortes')}`, `${vb('muralha', 'Ganha', 'Ganham')} +1 Fortificação. Depois ${vb('muralha', 'chega', 'chegam')} ao Portão para atacar ${oAm(it.muralha.distNome)}.`));
+    if (it.campo) out.push(linhaIv('amar', distImg(it.campo.distNome), `No CAMPO: ${esc(nomes('campo'))} ${vb('campo', 'vai andar', 'vão andar')}`, `${vb('campo', 'Segue', 'Seguem')} para a Muralha, a caminho ${doDa(it.campo.distNome)}.`));
+    if (it.rei) out.push(linhaIv('amar forte', distImg(it.rei.distNome), `O chefe vai atacar ${oA(it.rei.distNome)}`, `Ataque ${it.rei.ataque} contra Defesa ${it.rei.defesa}: ${it.rei.dano > 0 ? `${oAm(it.rei.distNome)} perde ${it.rei.dano} de vida do bairro` : 'a defesa segura'}.`));
+    if (!out.length) out.push(linhaIv('verde', '', 'A estrada está vazia', 'Nenhum ataque à vista no próximo turno.'));
+    return out;
+  }
   function invasaoHTML() {
     const iv = U.invasao; if (!iv) return '';
-    return `<div class="invasao" id="invasao"><h2>${P.fim ? 'Fim' : 'A Invasão avança'}</h2><ul>${iv.passos.map((t, i) => `<li style="animation-delay:${Math.min(i, 10) * 140}ms">${esc(t)}</li>`).join('')}</ul><small>Toque para continuar</small></div>`;
+    const aconteceu = iv.resumo.length ? iv.resumo : [linhaIv('verde', '', 'Nada atacou a cidade', 'Os Vultos não chegaram a nenhum bairro.')];
+    const atraso = k => `style="animation-delay:${k * 380}ms"`;
+    let k = 0;
+    return `<div class="invasao" id="invasao"><div class="iv-caixa">
+      <h2>${P.fim ? 'Fim da luta' : `Fim do turno ${P.rodada - 1}`}</h2>
+      <h3>O que aconteceu</h3><ul class="iv-lista">${aconteceu.map(x => x.replace('<li ', `<li ${atraso(k++)} `)).join('')}</ul>
+      ${iv.prox.length ? `<h3 class="prox">No próximo turno</h3><ul class="iv-lista">${iv.prox.map(x => x.replace('<li ', `<li ${atraso(k++)} `)).join('')}</ul>` : ''}
+      <div class="iv-pe"><button class="btn iv-ok" id="inv-ok">Entendi</button></div></div></div>`;
   }
   let timerToast = null, timerFim = null;
   function mostrarToast(t) {
@@ -683,14 +734,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (!P || P.fim) return;
     clearTimeout(timerFim); U.mira = null; U.toast = null;
     const pas = M.fimDoTurno(P);
-    U.invasao = { passos: pas.map(p => p.txt).filter(Boolean) };
+    U.invasao = { passos: pas.map(p => p.txt).filter(Boolean), resumo: resumoInvasao(pas), prox: previsaoInvasao() };
     Som.toca('sino');
     if (pas.some(p => p.t === 'devastar')) setTimeout(() => Som.toca('devastar'), 350);
     if (pas.some(p => p.t === 'explorar')) setTimeout(() => Som.toca('chega'), 800);
     if (pas.some(p => p.t === 'rei')) setTimeout(() => Som.toca('reiEntra'), 1100);
     if (pas.some(p => p.t === 'cai') || P.fim) { setTimeout(() => { Som.toca('boom'); tremer(true); }, 500); }
     render();
-    clearTimeout(timerToast); timerToast = setTimeout(fecharInvasao, Math.min(6000, 1600 + U.invasao.passos.length * 260));
+    clearTimeout(timerToast);  // não fecha sozinha: a pessoa lê no tempo dela e toca em "Entendi"
   }
   function fecharInvasao() {
     clearTimeout(timerToast); if (!U.invasao) return;
@@ -701,7 +752,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#ver-log')?.addEventListener('click', () => { U.folha = 'log'; render(); });
     $.querySelector('#encerrar')?.addEventListener('click', () => { Som.toca('encerrar'); encerrarTurno(); });
     $.querySelector('#toast')?.addEventListener('click', () => { U.toast = null; render(); });
-    $.querySelector('#invasao')?.addEventListener('click', fecharInvasao);
+    $.querySelector('#inv-ok')?.addEventListener('click', fecharInvasao);
     // toque na carta: efeito joga na hora; ataque com 1 alvo vai sozinho; com vários, toque no monstro
     // 1º toque seleciona a carta (ela sobe, mostra o que faz e o resultado previsto em cada alvo); tocar no alvo joga.
     // Tocar de novo na carta joga quando há um só alvo ou quando é carta de efeito. Segurar abre a carta inteira.
