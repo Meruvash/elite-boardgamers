@@ -267,7 +267,7 @@ CHEFES=[
 # revida (REVIDE) e entra depois de 2 ondas. P1 dificuldade 1; P2 e P3 os dois de dificuldade 2, sem repetir; P4 um de
 # dificuldade 3; P5 o Rei-Cinza da Descida (REI_DESCIDA). Elites: P2 Vodianói; P3 a P5 criaturas de dificuldade 3, sem repetir.
 REVIDE='<b>Revide:</b> se aguenta um golpe de Espada, bate de volta no fim do turno com o Ataque inteiro.'
-# Fúria (regra geral, fora da carta, 04/12/2026): todo chefe e toda Elite ganha +1 de Ataque a cada 2 turnos na mesa.
+# Ira (regra geral, fora da carta, 04/12/2026; era "Fúria", trocado para não confundir com Fúria Crescente e Fúria do Sangue): todo chefe e toda Elite ganha +1 de Ataque a cada 2 turnos na mesa.
 REI_DESCIDA=dict(id='rei_cinza_descida',nome='O Rei-Cinza',dificuldade='final',vida=20,atk=4,pal=dict(C=3,V=4,U=4),sala='sala_chefe_coracao',
   arte='04_rei_coroado',
   regras=['<b>Três fases:</b> ao cair, renasce com 16 de Vida e +1 de Ataque. Na metade dessa Vida, arde: cada carta jogada custa 1 de Vida, e ele não perde mais de 8 por turno.'],
