@@ -54,3 +54,13 @@ Os detalhes estão em `../PEDIDOS_DE_ARTE.md`, na seção "Descida pela Névoa".
   - a luta no escuro com +1 onda;
   - o prêmio por desvendar.
 - **Arte e sons:** chegaram em 04/12/2026 (`img/nevoa/` e os sons `passo_pedra`, `nevoa_abrindo`, `lanterna_acendendo`, `lanterna_falhando`).
+
+## Revisão do playtest (04/12/2026): caminhos e explicação
+O pessoal do playtest achou os ícones do mapa pouco claros, e muitas vezes o passo não tinha uma escolha que valesse a pena.
+- **Caminhos à moda do Slay the Spire:** de cada sala saem 2 ou 3 caminhos, sempre para baixo (diagonal esquerda, em frente, diagonal direita). Não se anda de lado nem se volta. Em 5.000 salas medidas: metade com 2 caminhos e metade com 3, e só 3 casos com dois caminhos do mesmo tipo.
+- **Escolhas diferentes:** na geração, 3 lajes vizinhas da mesma linha nunca repetem o tipo de sala.
+- **Corredor virou Passagem:** sem luta, devolve 2 de Óleo. É uma escolha segura, não uma sala vazia. A Fenda continua escondida numa Passagem.
+- **O que a lanterna mostra:** a laje iluminada diz o nome da sala (Luta, Elite, Baú...), com o ícone. O que já foi iluminado fica lembrado, apagado.
+- **Explicação:** a linha acima do mapa diz quantos caminhos há e quanto custa o passo; o botão "? Como funciona" abre a explicação completa (abre sozinho na primeira vez); a legenda embaixo do mapa diz o que cada sala dá.
+- **Desvendar:** conta toda sala que a lanterna iluminou. A meta subiu de 60% para 70% (andando ao acaso, sem Clarear, a média é 64%).
+- **Medição (robô, 300 Descidas):** sem Legado 4%, Legado completo 81% (antes: 7% e 83%).

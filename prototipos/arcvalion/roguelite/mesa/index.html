@@ -351,7 +351,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .dl.revelada.t-fenda { box-shadow: inset 0 0 0 2px #ffcf5a, 0 0 12px rgba(255,200,80,.5); }
 .dl img { position: relative; width: 56%; height: auto; } .dl img.rs { filter: drop-shadow(0 0 8px rgba(255,210,120,.8)); }
 .dl small { position: relative; padding: 1px 5px; border-radius: 5px; background: rgba(10,6,12,.62); font: 700 10.5px/1.1 var(--f-ui); color: var(--creme); text-shadow: 0 1px 2px #000; }
-.dl.rastro small { color: #ffe6a6; }
+.dl.rastro small { color: #ffe6a6; } .dl.visto { filter: saturate(.5) brightness(.7); } .dl.visto .nv { opacity: .65; } .dl.visto small { color: var(--creme2); }
 .dl.visitada::after { content: ''; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 2px rgba(143,255,214,.55); pointer-events: none; }
 .dl.pode { cursor: pointer; box-shadow: inset 0 0 0 2px var(--ouro), 0 0 14px rgba(255,200,80,.55); animation: pulsaLaje 1.1s ease-in-out infinite alternate; }
 @keyframes pulsaLaje { to { box-shadow: inset 0 0 0 2px #fff2c0, 0 0 22px rgba(255,200,80,.85); } }
@@ -375,7 +375,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .dm-sala.chefe img { width: 58px; height: 58px; background: radial-gradient(circle at 50% 35%, #7a1a10, #2a0805); box-shadow: inset 0 0 0 2px #ff7a4a; }
 .dm-sala.elite img { background: radial-gradient(circle at 50% 35%, #5a2a50, #1a0818); }
 @keyframes pulsaSala { to { transform: translate(-50%, -50%) scale(1.08); } }
-.dm-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 600 11.5px var(--f-ui); color: var(--creme2); margin-bottom: 70px; } .dm-leg img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
+.dm-leg { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px 10px; margin: 8px 0 70px; font: 500 12px/1.25 var(--f-ui); color: var(--creme2); } .dm-leg span { display: flex; gap: 5px; align-items: flex-start; min-width: 0; } .dm-leg img { flex: none; width: 20px; height: 20px; } .dm-leg b { color: var(--creme); margin-right: 2px; }
+.dl-dica { margin: 2px 0 6px; font: 500 13px/1.35 var(--f-ui); color: var(--creme2); } .dl-dica b { color: #ffe6a6; } .dl-dica svg.ic { width: 1em; height: 1em; vertical-align: -2px; }
+.dl-ajuda { margin-left: 4px; padding: 2px 8px; border-radius: 99px; border: 1px solid #8a6a3a; background: rgba(224,178,90,.12); color: var(--ouro); font: 700 12px var(--f-ui); cursor: pointer; }
+.veu.ajuda { position: fixed; } .ic-sala { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; color: #ffe6a6; } .ic-sala svg { width: 100%; height: 100%; } .dl .ic-sala { width: 46%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 0 8px rgba(255,210,120,.8)); position: relative; } .aj-leg .ic-sala { width: 30px; height: 30px; } .aj-leg { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin: 6px 0 12px; } .aj-leg div { display: flex; gap: 8px; align-items: flex-start; font: 500 13px/1.3 var(--f-ui); color: #d9cbb0; } .aj-leg img { flex: none; width: 30px; height: 30px; } .aj-leg b { display: block; color: var(--creme); }
 .lcarta { display: grid; gap: 3px; } .rar { font: 800 11px var(--f-ui); text-align: center; border-radius: 6px; padding: 1px 0; } .rar.comum { background: #3a3440; color: #d8d0e0; } .rar.incomum { background: #1f4a6a; color: #cfe8ff; } .rar.rara { background: #6a4a10; color: #ffe6a6; }
 .btn-topo span { display: inline-block; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .btn-topo { position: sticky; top: 0; z-index: 5; float: right; margin: 0 0 6px 8px; padding: 6px 12px; border-radius: 999px; font: 800 13px var(--f-ui); color: #fff2d0; background: radial-gradient(120% 150% at 50% 125%, #ff9040 0%, #c0381e 45%, #5e110a); box-shadow: inset 0 0 0 1px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
@@ -1251,7 +1254,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (v === 'rocha') return `<div class="dl rocha"></div>`;
       let miolo = '', rot = '', fundo = `img/nevoa/laje_nevoa_${(a * 3 + i) % 3 + 1}.webp`;
       if (v === 'revelada') { rot = DS.NO[s.tipo].nome; fundo = `img/nevoa/${SALA_IMG[s.tipo] || 'sala_corredor'}.webp`; }
-      else if (v === 'rastro') { const T = DS.RASTRO[s.tipo]; miolo = RASTRO_IMG[s.tipo] ? `<img class="rs" src="img/nevoa/${RASTRO_IMG[s.tipo]}.webp" alt="">` : ''; rot = T.nome; }
+      else if (v === 'rastro' || v === 'visto') { const tp = s.tipo === 'fenda' ? 'corredor' : s.tipo; miolo = icSala(tp, 'rs'); rot = DS.NO[tp].nome; }
       return `<button class="dl ${v} t-${v === 'revelada' ? s.tipo : 'x'} ${s.visitada ? 'visitada' : ''} ${aqui ? 'aqui' : ''} ${ok ? 'pode' : ''}" data-sala="${k}" ${ok ? '' : 'disabled'} aria-label="${esc(rot || 'Névoa')}" style="background-image:url(${fundo})">
         ${v === 'revelada' ? '' : '<span class="nv"></span>'}${miolo}${rot ? `<small>${esc(rot)}</small>` : ''}${aqui ? '<img class="peao" src="img/nevoa/peao_lanterna.webp" alt="">' : ''}</button>`;
     };
@@ -1263,9 +1266,25 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="dl-top"><span>Desvendado <b>${pct}%</b>${pct >= O.desvendar * 100 ? ' · prêmio extra no fundo' : ` · ${Math.round(O.desvendar * 100)}% dá prêmio extra`}</span>
         <button class="btn sec" id="d-clarear" ${DR.oleo < O.clarear ? 'disabled' : ''}>Clarear (${O.clarear} ${IC('oleo')})</button></div>
       ${DU.msg ? `<p class="dl-msg">${esc(DU.msg)}</p>` : ''}
-      <p class="sub" style="margin:2px 0 6px;font-size:13px">${DR.oleo ? 'Toque numa laje vizinha para andar (1 de Óleo). A lanterna mostra o rastro do que está ao lado.' : 'Sem Óleo: você anda no escuro, sem ver rastros, e cada luta traz 1 onda a mais.'}</p>
+      <p class="dl-dica">${DR.oleo ? `Escolha um dos <b>${pode.size} caminhos</b> que brilham abaixo de você. Cada passo gasta 1 ${IC('oleo')}. Não dá para voltar.` : 'Sem Óleo: você anda no escuro, sem ver o que tem nas salas, e cada luta traz 1 onda a mais.'} <button class="dl-ajuda" id="d-ajuda" aria-label="Como funciona o mapa">? Como funciona</button></p>
       <div class="dgrade ${DR.oleo ? '' : 'escuro'}" style="--lx:${DR.pos.i};--ly:${DR.pos.a}">${linhas}${chefe}</div>
-      <div class="dm-leg">${['luta', 'elite', 'bau', 'mascate', 'santuario', 'evento'].map(k => `<span><img src="img/nevoa/${RASTRO_IMG[k]}.webp" alt="">${DS.RASTRO[k].nome}: ${DS.NO[k].nome}</span>`).join('')}</div>`;
+      <div class="dm-leg">${LEG_SALAS.map(([k, t]) => `<span>${icSala(k)}<b>${DS.NO[k].nome}</b> ${t}</span>`).join('')}</div>${DU.ajuda ? ajudaMapaHTML() : ''}`;
+  }
+  // o que cada sala dá, em poucas palavras (legenda sempre visível embaixo do mapa)
+  const icSala = (k, cls = '') => RASTRO_IMG[k] ? `<img class="${cls}" src="img/nevoa/${RASTRO_IMG[k]}.webp" alt="">` : `<span class="ic-sala ${cls}">${IC('oleo')}</span>`;
+  const LEG_SALAS = [['luta', 'Vultos. Ganha carta e Crédito.'], ['elite', 'Inimigo forte. Prêmio maior.'], ['bau', 'Melhoria grátis e Óleo.'], ['mascate', 'Loja: cartas, melhorias, Óleo.'], ['santuario', 'Cura ou melhoria.'], ['evento', 'Uma escolha com história.'], ['corredor', 'Sem luta: +2 de Óleo.']];
+  function ajudaMapaHTML() {
+    return `<div class="veu ajuda"><div class="folha" role="dialog" aria-label="Como funciona a Descida">
+      <h2>Como funciona a Descida</h2>
+      <p><b>O objetivo:</b> descer até o fundo da Profundeza e vencer o chefe que espera lá. São 3 Profundezas.</p>
+      <p><b>Andar:</b> de cada sala saem 2 ou 3 caminhos, sempre para baixo (em frente ou na diagonal). As lajes que brilham são as que você pode escolher. Não dá para voltar nem andar de lado: pense no caminho inteiro.</p>
+      <p><b>A lanterna (${IC('oleo')} Óleo):</b> cada passo gasta 1. Com Óleo, a luz mostra o que tem nas salas logo abaixo. Sem Óleo, você anda no escuro, sem ver as salas, e as lutas ficam mais difíceis (1 onda a mais). Lutas, Baús, Santuários, Passagens e o Mascate devolvem Óleo.</p>
+      <p><b>Clarear (2 de Óleo):</b> a luz alcança 2 andares abaixo. Serve para planejar o caminho e é o único jeito de achar uma <b>Fenda</b>, um esconderijo dourado com carta rara.</p>
+      <p><b>Desvendar:</b> cada sala que a lanterna já iluminou conta. Chegando ao chefe com ${Math.round(DS.OLEO.desvendar * 100)}% ou mais desvendado, você ganha 3 cartas raras à escolha e +6 de Crédito.</p>
+      <div class="aj-leg">${LEG_SALAS.map(([k, t]) => `<div>${icSala(k)}<span><b>${DS.NO[k].nome}</b>${t}</span></div>`).join('')}
+        <div><img src="img/nevoa/chefe_brilho.webp" alt=""><span><b>Chefe</b>No fundo. Vença pela Espada ou convença pela Palavra.</span></div></div>
+      <p><b>A sua Vida passa de uma luta para a outra.</b> Cure no Santuário. Se cair, as Memórias da Descida ficam com você no Acampamento.</p>
+      <div class="acoesf fixa"><button class="btn" id="d-ajuda-ok">Entendi</button></div></div></div>`;
   }
   function noHTML() {
     const n = DR.no, tipo = n.tipo, NO = DS.NO[tipo];
@@ -1336,15 +1355,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function DS_bau(raro) { const pool = M.D.melhorias.filter(m => m.tipo === 'Espólio' && (!raro || m.custo >= 3)).map(m => m.id); const out = []; while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); return out; }
   function ligarDescida() {
     const q = s => $.querySelector(s), qa = s => $.querySelectorAll(s), n = DR.no;
-    q('#d-descer')?.addEventListener('click', () => { DU = { tela: 'mapa' }; render(); });
+    q('#d-descer')?.addEventListener('click', () => { let viu = false; try { viu = !!localStorage.getItem('arc_ajuda_mapa'); } catch (e) {} DU = { tela: 'mapa', ajuda: !viu }; render(); });
     q('#d-baralho')?.addEventListener('click', () => { DU.volta = DU.tela; DU.tela = 'baralho'; render(); });
     q('#d-voltar')?.addEventListener('click', () => { DU.tela = DU.volta || 'mapa'; render(); });
     q('#d-nova')?.addEventListener('click', () => { DR = null; novaDescida(); });
     q('#d-acamp')?.addEventListener('click', () => { DR = null; DU = { tela: 'acampamento' }; render(); });
     qa('[data-sala]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.sala.split(':').map(Number); const novaLaje = !DR.mapa[a][i].revelada, oleoAntes = DR.oleo;
       const n = DS.entrar(DR, a, i); if (!n) return; Som.toca('passo'); if (novaLaje) setTimeout(() => Som.toca('nevoa'), 120); if (oleoAntes > 0 && DR.oleo === 0) setTimeout(() => Som.toca('lanternaFalha'), 300);
-      if (n.vazia) { DU = { tela: 'mapa', msg: n.tipo === 'corredor' ? 'Corredor vazio. Só pedra fria e silêncio.' : '' }; return render(); }
+      if (n.vazia) { DU = { tela: 'mapa', msg: n.tipo === 'corredor' ? `Passagem tranquila: a lanterna descansa${n.oleo ? ` (+${n.oleo} de Óleo)` : ''}.` : '' }; return render(); }
       DU = { tela: 'no' }; render(); });
+    q('#d-ajuda')?.addEventListener('click', () => { DU.ajuda = true; render(); });
+    q('#d-ajuda-ok')?.addEventListener('click', () => { DU.ajuda = false; try { localStorage.setItem('arc_ajuda_mapa', '1'); } catch (e) {} render(); });
     q('#d-clarear')?.addEventListener('click', () => { const n = DS.clarear(DR); if (!n) return; Som.toca('lanterna'); setTimeout(() => Som.toca('nevoa'), 250); DU = { tela: 'mapa', msg: n.some(x => x.tipo === 'fenda') ? 'A luz encontrou uma Fenda escondida!' : n.length ? `A luz revelou ${n.length} ${n.length === 1 ? 'sala' : 'salas'}.` : 'Nada novo à vista.' }; render(); });
     q('#d-reabastecer')?.addEventListener('click', () => { DS.reabastecer(DR); n.pend = {}; Som.toca('lanterna'); render(); });
     q('#d-loleo')?.addEventListener('click', () => { if (DS.comprarOleo(DR)) Som.toca('credito'); render(); });

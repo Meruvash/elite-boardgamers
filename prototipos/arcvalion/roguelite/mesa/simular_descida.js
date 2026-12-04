@@ -20,9 +20,11 @@ function run(seed) {
   const R = DS.nova(seed, 'dados', globalThis.LEG_SIM || null, globalThis.DENS_SIM || 0);
   for (let passo = 0; passo < 200 && !R.fim; passo++) {
     // mapa da Névoa: prefere descer; vai ao santuário quando a Vida está baixa; evita lajes já visitadas
+    // a luta final (o Rei-Cinza) acontece na mesma câmara, sem andar
+    if (R.no && R.no.final) { const P = jogarLuta(DS.iniciarLuta(R)); DS.concluirLuta(R, P); if (R.fim) break; DS.seguir(R); continue; }
     const op = DS.opcoesDoMapa(R); const sal = op.map(o => R.mapa[o.a][o.i]);
     let k = sal.findIndex(s => R.vida < 7 && s.tipo === 'santuario' && !s.visitada);
-    if (k < 0) { const ord = op.map((o, i) => ({ i, nota: o.a * 10 - (sal[i].visitada ? 5 : 0) + Math.random() })).sort((x, y) => y.nota - x.nota); k = ord[0].i; }
+    if (k < 0) { const ord = op.map((o, i) => ({ i, nota: Math.random() + (sal[i].tipo === 'luta' ? 0.3 : 0) })).sort((x, y) => y.nota - x.nota); k = ord[0].i; }
     const no = DS.entrar(R, op[k].a, op[k].i); if (!no || no.vazia) continue; const tipo = no.tipo;
     if (['luta', 'elite', 'chefe'].includes(tipo)) { const P = jogarLuta(DS.iniciarLuta(R)); DS.concluirLuta(R, P); if (R.fim) break; if (R.no.premio.cartas[0]) DS.pegarCarta(R, R.no.premio.cartas[0]); }
     else if (tipo === 'santuario') DS.descansar(R);
