@@ -76,11 +76,12 @@ def rei():
 
 
 def chefe(C):
-    return dict(kind='vulto', id=C['id'], mold='vulto', arte=arte(C['id']), desloc=.4, nivel='★', nome=C['nome'], fita='GUARDIÃO',
-                fitaSub=C['profundeza'], tipo='Vulto · Chefe da Descida', caminho='Espada ou Palavra',
+    a = os.path.join(ILU, 'chefes', C['id'] + '.png')
+    return dict(kind='vulto', id=C['id'], mold='vulto', arte=a if os.path.exists(a) else arte(C['id']), desloc=.4, nivel='★', nome=C['nome'], fita='GUARDIÃO',
+                fitaSub=f"dificuldade {C['dificuldade']}", tipo='Vulto · Chefe da Descida', caminho='Espada ou Palavra' if C['pal'] else 'só Espada',
                 texto=''.join(f'<p>{r}</p>' for r in C['regras']) + f'<p class="obj">“{C["fala"]}”</p>',
                 esp='Cai quando a Vida zera.', pal=C['pal'], social='Rendição: o guardião deixa você passar.',
-                palTxt='', rod='Chefe da Descida', vida=C['vida'], ataque=C['atk'], familia='Chefe', sem_entalhe=True)
+                palTxt='Não ouve. Não negocia. Só cai pela Espada.', rod='Chefe da Descida', vida=C['vida'], ataque=C['atk'], familia='Chefe', sem_entalhe=True)
 
 
 def dados():
