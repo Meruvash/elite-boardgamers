@@ -13,6 +13,7 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 - Se usar as artes de referência, só para o traço: elas puxam a cor para vermelho e marrom.
 - Nenhum personagem com visual de herói conhecido (cabelo espetado preto, capa vermelha rasgada, braço enfaixado e dentes cerrados lembram o Guts, de Berserk).
 
+- Coroa só no Rei-Cinza (autor, 04/12/2026): nenhum outro personagem usa coroa, nem os líderes das Casas. Nos prompts de nobre ou líder, escreva "no crown, no circlet, no tiara".
 - Nenhuma arte repete a paleta dominante da anterior na mesma leva.
 - Vermelho, marrom e cinza já dominam as artes de Lâmina de Aluguel e Grito de Guerra; as próximas pedem outra dominante ("no dominant red or brown").
 - A luz da cena manda na paleta (aurora, meio-dia, vela, noite, névoa de enxofre), para a cor ter motivo.
