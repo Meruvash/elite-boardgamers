@@ -64,3 +64,16 @@ Conclusão: o problema não é a ampliação, é a proporção da carta. A carta
 ## Próximo passo sugerido
 
 Uma opção "Letra grande" nas Opções, como recomendam as diretrizes de jogos (o jogador escolhe). Ainda não foi feita.
+
+## Segunda rodada: letra maior no jogo inteiro (04/12/2026)
+
+Pedido do autor: "já aplica o aumento do tamanho da letra em todos os textos do jogo. Para ficar com certeza de que o povo vai conseguir ler. Tem que ficar agradável para leitura no celular."
+
+- **185 tamanhos mudados** no estilo do jogo, em duas faixas, sem trocar nenhuma fonte:
+  - **texto de leitura** (histórias, dilemas, explicações; Source Serif 4): tudo o que tinha de 12 a 15 px foi para 18 px; 16 e 17 px foram para 19 px; 18 e 19 px foram para 20 px;
+  - **rótulos, botões e números** (Barlow): 12 para 14 px, 13 para 15, 14 para 16, 15 para 17, 16 e 17 para 18.
+- **Piso novo: 14 px** (era 12). Só rótulos curtos ficam em 14 px (por exemplo "2 dados", "Memórias").
+- **Carta ampliada em tela baixa:** com menos de 700 px de altura a carta escolhida agora ocupa 53% da altura (era 44%). O texto do efeito foi de cerca de 11 px para 13 px em 600 de altura, e de 12 para 14 px em 660. Em 844 continua em 17 px.
+- **Ajustes de encaixe:** título "PORTÃO" não fica mais debaixo do braseiro; a faixa "Acampamento:" cabe em uma linha; em tela baixa as etiquetas de intenção dos Vultos ficam 1 px menores para as barras de Palavra não sumirem.
+- **Como foi conferido:** um robô novo (auditoria da letra) passa por 29 telas (título, mesa, carta ampliada, registro, rolagem, resumo do turno, abertura, dilema, mapa, baralho, luta, Elite, baú, Mascate, Santuário, Mistério, Acampamento e abas) em 844 e 600 de altura e acusa texto cortado, saindo da tela, menor que o piso ou botão fora da tela. Resultado: nenhum.
+- **O que não mudou:** o texto impresso nas cartas pequenas (mão, vitrine do Mascate, prêmios). Ali a leitura é pela carta ampliada ou pelo texto que aparece ao tocar, agora em 18 px.
