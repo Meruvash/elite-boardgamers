@@ -714,11 +714,11 @@
       }
       // o Sino ao Longe (Esperança revelada durante o Devastar) pode devolver a onda para a Muralha: aí ela não acampa
       if (P.estrada.portao === op) d.acamp.push(...op.vultos);
-      if (op.vultos.length && P.estrada.portao === op) pas.push({ t: 'acampa', txt: `${op.vultos.map(v => v.nome).join(', ')} acampa(m) no ${d.nome}.` });
+      if (op.vultos.length && P.estrada.portao === op) pas.push({ t: 'acampa', distNome: d.nome, nomes: op.vultos.map(v => v.nome), txt: `${op.vultos.map(v => v.nome).join(', ')} acampa(m) no ${d.nome}.` });
     }
     // Acampados em Distritos sem onda também atacam? INTERPRETAÇÃO: só no Devastar daquele Distrito (texto: "atacam em todo Devastar daquele Distrito").
     // 3. Construir (onda na Muralha ganha Fortificação)
-    if (P.estrada.muralha) P.estrada.muralha.vultos.forEach(v => { v.fort++; pas.push({ t: 'fort', txt: `${v.nome} ganha 1 Fortificação.` }); });
+    if (P.estrada.muralha) P.estrada.muralha.vultos.forEach(v => { v.fort++; pas.push({ t: 'fort', nome: v.nome, ganha: true, txt: `${v.nome} ganha 1 Fortificação.` }); });
     // 4. Explorar (para quando o Rei-Cinza entra)
     let nova = null;
     if (!P.rei && !(P.encontro && P.ondasRest <= 0)) {
@@ -734,7 +734,7 @@
         const vs = [];
         for (let k = 0; k < n; k++) { const c = tirarDasBrumas(P, pas); if (!c) break; const v = vultoDaCarta(c); if (ci.id === 'boatos_no_mercado') v.fort = 1; if (P.encontro && P.encontro.elite) v.fort++; vs.push(v); }
         nova = { carta: ci, dist: di, vultos: vs };
-        pas.push({ t: 'explorar', txt: `Explorar: ${ci.nome} (rumo ao ${ci.distrito})${vs.length ? ' com ' + vs.map(v => v.nome).join(' e ') : ', sem Vultos'}.${ci.efeito ? ' ' + ci.efeito : ''}` });
+        pas.push({ t: 'explorar', rumo: ci.distrito, nomes: vs.map(v => v.nome), efeito: ci.efeito || '', txt: `Explorar: ${ci.nome} (rumo ao ${ci.distrito})${vs.length ? ' com ' + vs.map(v => v.nome).join(' e ') : ', sem Vultos'}.${ci.efeito ? ' ' + ci.efeito : ''}` });
       }
     }
     // 5. a estrada anda
@@ -756,11 +756,11 @@
     const def = d.defesa + d.defTemp + d.defPerm + torreMur;
     const dano = Math.max(0, ataque - def) + (ataque > def ? extra : 0);
     d.integ -= dano;
-    pas.push({ t: 'devastar', di, txt: `${titulo}: Ataque ${ataque} contra Defesa ${def}: −${dano} Integridade.` });
+    pas.push({ t: 'devastar', di, ataque, def, dano, txt: `${titulo}: Ataque ${ataque} contra Defesa ${def}: −${dano} Integridade.` });
     if (dano > 0 && P.merc === di) { P.vida -= 1; pas.push({ t: 'dano', txt: 'O mercador estava lá: −1 Vida.' }); }
     if (dano === 0 && ataque > 0) { ganharEsperanca(P, 1, pas); pas.push({ t: 'efeito', txt: `${d.nome} aguentou sem perder Integridade: +1 Esperança.` }); }
     if (dano === 0 && P.rodadaF.semDevastar.has(di)) { ganharEsperanca(P, 1, pas); }
-    if (d.integ <= 0 && !d.caido) { d.integ = 0; d.caido = true; d.torres = []; P.cinza++; pas.push({ t: 'cai', txt: `${d.nome} caiu: perde o bônus e as torres. +1 Cinza no Rei-Cinza (${P.cinza}).` });
+    if (d.integ <= 0 && !d.caido) { d.integ = 0; d.caido = true; d.torres = []; P.cinza++; pas.push({ t: 'cai', di, txt: `${d.nome} caiu: perde o bônus e as torres. +1 Cinza no Rei-Cinza (${P.cinza}).` });
       if (P.encontro) { P.vida -= REGRAS.ritmo.danoQueda; pas.push({ t: 'dano', txt: `A queda do ${d.nome} fere você: −${REGRAS.ritmo.danoQueda} de Vida.` }); } }
   }
 
