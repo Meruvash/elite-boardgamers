@@ -95,9 +95,9 @@
           temas: [['nevoa', 'cinza', 'rei'], ['floresta', 'arvore', 'cabana', 'casa', 'sua terra'], ['fome', 'frio', 'inverno', 'escuro', 'morrer'], ['hoje', 'noite', 'antes', 'ultim']] },
       ],
       reacao: ['Ela ri com os dentes de ferro. “Tolo. Vai para o forno.”', 'Ela coça o queixo. “Hum. Não é de todo burro.”', 'Ela solta o pilão. “Você respondeu como gente sabida. Faz tempo que não vejo isso.”'],
-      conversao: '“Cumpriu a tarefa, então leve o que é seu.” A Baba Yaga tira da cerca uma caveira com olhos de brasa e entrega a você como lanterna. Ela agora é sua Aliada.',
+      conversao: '“Cumpriu a tarefa, então leve o que é seu.” A Baba Yaga tira da cerca uma caveira com olhos de brasa e acende uma lanterna; depois tira do avental um novelo de linha vermelha e põe na sua mão. Ela agora é sua Aliada.',
       recusa: '“Errou a tarefa.” A cabana bate as pernas, e o pilão desce com força.',
-      poder: { id: 'lanterna_da_cerca', texto: 'A lanterna da cerca da Baba Yaga: +3 de Óleo máximo e a lanterna cheia.' },
+      poder: { id: 'novelo_da_velha', texto: 'A Baba Yaga dá um novelo que rola na frente: no mapa da próxima Profundeza, a cada passo, as salas que você pode alcançar nos 2 andares de baixo aparecem sem névoa.' },
     },
     cavaleiro_verde: {
       resistencia: 7,
@@ -111,9 +111,9 @@
           temas: [['nevoa', 'cinza', 'rei'], ['inverno', 'frio', 'nao vai voltar', 'nunca mais', 'acabar'], ['ano', 'estac', 'ciclo', 'roda'], ['agora', 'hoje', 'antes', 'ultim']] },
       ],
       reacao: ['Ele bate o machado no chão. “Fala de criança. O golpe é meu.”', 'Ele inclina a cabeça. “Bem dito, em parte.”', 'Ele gargalha e tira o elmo de folhas. “Isso é falar como gente de palavra!”'],
-      conversao: '“Fica com a minha cinta verde. Quem a usa não cai fácil.” O Cavaleiro Verde a amarra na sua cintura. Ele agora é seu Aliado.',
+      conversao: '“Fica com o meu cinto verde. Quem o usa não cai fácil.” O Cavaleiro Verde o amarra na sua cintura. Ele agora é seu Aliado.',
       recusa: '“Então recebe o golpe que te devo.” O machado desce.',
-      poder: { id: 'cinta_verde', texto: 'A cinta verde do Cavaleiro: +1 de Guarda em todo turno pelo resto da Descida.' },
+      poder: { id: 'cinto_verde', texto: 'O Cavaleiro Verde dá o cinto verde: uma vez por luta, o primeiro golpe que te deixaria com 0 de Vida te deixa com 1.' },
     },
     koschei: {
       resistencia: 7,
@@ -127,9 +127,9 @@
           temas: [['nevoa', 'cinza', 'rei'], ['ovo', 'agulha', 'achei', 'encontrei', 'na minha mao'], ['outro', 'outros', 'proximo', 'alguem pior', 'depois de mim'], ['agora', 'hoje', 'ultim', 'chance']] },
       ],
       reacao: ['Ele boceja. “Mais um que quer viver para sempre no meu lugar.”', 'Os dedos dele param de tamborilar. “Continue.”', 'Ele se inclina para a frente pela primeira vez em séculos. “Ninguém nunca me ofereceu isso.”'],
-      conversao: '“Guarde a agulha com você. Se um dia eu trair, quebre.” Koschei põe a agulha na sua mão. Ele agora é seu Aliado.',
+      conversao: '“Guarde o ovo com você. Se um dia eu trair, quebre.” Koschei põe o ovo na sua mão. Ele agora é seu Aliado.',
       recusa: '“Você é só mais um ladrão de ovos.” A mão de ossos fecha no ar, e a sua força some.',
-      poder: { id: 'agulha', texto: 'A agulha de Koschei: +1 de energia no primeiro turno de cada luta.' },
+      poder: { id: 'ovo_guardado', texto: 'Koschei te confia o ovo: na próxima luta, a sua Vida não cai abaixo de 1 até o fim do 2º turno.' },
     },
     arawn: {
       resistencia: 7,
@@ -143,9 +143,9 @@
           temas: [['nevoa', 'cinza', 'rei'], ['fronteira', 'portao', 'passag', 'entre os mundos', 'os dois mundos'], ['seu mundo', 'sua terra', 'annwn', 'reino'], ['agora', 'hoje', 'ultim', 'antes']] },
       ],
       reacao: ['Os cães rosnam. “Fala de presa.”', 'Ele acaricia a cabeça de um cão. “Hum. Pode ser.”', 'A matilha deita aos seus pés. “Fala como quem já foi meu amigo.”'],
-      conversao: '“Leve dois dos meus cães. Eles reconhecem amigo.” Dois cães brancos de orelhas vermelhas vão para o seu lado. Arawn agora é seu Aliado.',
+      conversao: '“Leve um dos meus cães. Ele reconhece amigo.” Um cão branco de orelhas vermelhas vem para o seu lado. Arawn agora é seu Aliado.',
       recusa: '“Então seja a caça.” A matilha avança.',
-      poder: { id: 'caes_de_annwn', texto: 'Dois cães da matilha de Arawn: +2 Aliados.' },
+      poder: { id: 'cao_branco', texto: 'Um Cão Branco de Arawn te acompanha: no início de cada luta, ele causa 2 de dano ao Vulto mais à frente.' },
     },
   };
 

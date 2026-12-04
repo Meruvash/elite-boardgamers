@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-043719";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var v="20261204-051737";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -342,8 +342,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mesa.playmat.masmorra { background: radial-gradient(120% 60% at 50% 100%, rgba(255,150,60,.12), transparent 60%), linear-gradient(rgba(10,7,12,.25), rgba(10,7,12,.45)), url(img/descida/fundo_masmorra.webp) center / cover; background-attachment: local, local, local; }
 .jt.descida.prof0 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_criptas.webp) center top / cover; }
 .jt.descida.prof1 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_rio.webp) center top / cover; }
-.jt.descida.prof2 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_coracao.webp) center top / cover; }
-.jt.descida.prof0 .prof-cap, .jt.descida.prof1 .prof-cap, .jt.descida.prof2 .prof-cap { margin-top: 34vh; }
+.jt.descida.prof2 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_rio.webp) center top / cover; }
+.jt.descida.prof3 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_criptas.webp) center top / cover; }
+.jt.descida.prof4 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_coracao.webp) center top / cover; }
+.jt.descida.prof0 .prof-cap, .jt.descida.prof1 .prof-cap, .jt.descida.prof2 .prof-cap, .jt.descida.prof3 .prof-cap, .jt.descida.prof4 .prof-cap { margin-top: 34vh; }
 .jt.descida.fundo { background: linear-gradient(rgba(10,7,12,.55), rgba(10,7,12,.88) 55%), url(img/descida/fundo_masmorra.webp) center top / cover; }
 .jt.descida { background: linear-gradient(rgba(10,7,12,.6), rgba(10,7,12,.9) 55%), url(img/playmat/playmat_superficie.webp) center top / cover; }
 .prof-cap { font: 800 12px var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--latao); margin-bottom: 4px; }
@@ -440,7 +442,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // arte da Descida pela Névoa (kit_web/descida, sessão das cartas): salas reveladas, rastros e câmaras dos chefes
   const SALA_IMG = { luta: 'sala_luta', elite: 'sala_elite', bau: 'sala_bau', mascate: 'sala_mascate', santuario: 'sala_santuario', evento: 'sala_misterio', fenda: 'sala_fenda', corredor: 'sala_corredor', entrada: 'sala_escada' };
   const RASTRO_IMG = { luta: 'rastro_garras', elite: 'rastro_marcas', bau: 'rastro_metal', mascate: 'rastro_moedas', santuario: 'rastro_brasa', evento: 'rastro_eco' };
-  const CHEFE_SALA = ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_coracao'], CORTE = ['corte_criptas', 'corte_rio', 'corte_coracao'];
+  const CHEFE_SALA = ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_rio', 'sala_chefe_criptas', 'sala_chefe_coracao'], CORTE = ['corte_criptas', 'corte_rio', 'corte_rio', 'corte_criptas', 'corte_coracao'];
   const ICP = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia' };
   // cartas renderizadas pela sessão das cartas (kit_web, de kit/cartas.py): frentes, versos de Vulto, Rei-Cinza e melhorias
   // as cartas de oferta ainda não têm arte renderizada: usam a carta em texto (frente) e um painel (verso) até chegarem
@@ -529,7 +531,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const guarda = P.rei && M.guardaAberta(P);
     const reiMini = P.rei && !guarda ? `<button class="reimini" data-v="rei" aria-label="${esc(P.rei.nome)}: guarda ativa">${P.rei.img ? `<img src="cartas/mao/${P.rei.img}.webp" alt="">` : ''}
       <span><b>${esc(P.rei.nome)}</b><small>${IC('vida')}${P.rei.vida - P.rei.prog.E} ${IC('ataque')}${P.rei.atk} · guarda ativa: vença os Vultos da estrada primeiro</small></span></button>` : '';
-    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [P.rei.efeito === 'ovo' ? (P.rei.ovo ? 'Ovo achado' : 'Ovo escondido') : '', ['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
+    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [P.rei.efeito === 'ovo' ? (P.rei.ovo ? 'Ovo achado' : 'Ovo escondido') : '', P.rei.fase ? `Fase ${P.rei.fase} de 3` : '', P.rei.barco && P.rei.barco.length ? `Barco: ${P.rei.barco.length} ${P.rei.barco.length === 1 ? 'carta' : 'cartas'}` : '', M.tetoRei(P) ? `Máx. ${M.tetoRei(P)} por turno` : '', ['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
       <small>${M.guardaAberta(P) ? `Guarda aberta: ataque ${esc(P.rei.nome)}!` : 'Guarda ativa: vença os Vultos da estrada primeiro.'}</small></div>` : '';
     const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
@@ -632,14 +634,23 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (it.muralha) out.push(linhaIv('amar', distImg(it.muralha.distNome), `Na MURALHA: ${esc(nomes('muralha'))} ${vb('muralha', 'vai ficar mais forte', 'vão ficar mais fortes')}`, `${vb('muralha', 'Ganha', 'Ganham')} +1 Fortificação. Depois ${vb('muralha', 'chega', 'chegam')} ao Portão para atacar ${oAm(it.muralha.distNome)}.`));
     if (it.campo) out.push(linhaIv('amar', distImg(it.campo.distNome), `No CAMPO: ${esc(nomes('campo'))} ${vb('campo', 'vai andar', 'vão andar')}`, `${vb('campo', 'Segue', 'Seguem')} para a Muralha, a caminho ${doDa(it.campo.distNome)}.`));
     if (P.rei) {
-      const rimg = P.rei.img ? `<img class="iv-d" src="cartas/mao/${P.rei.img}.webp" alt="">` : '', golpes = P.rei.cabecas || 1, ataca = !(P.ritmo && P.rodada % M.REGRAS.ritmo.reiCada !== 0);
+      const rimg = P.rei.img ? `<img class="iv-d" src="cartas/mao/${P.rei.img}.webp" alt="">` : '', golpes = P.rei.cabecas || 1, ataca = !M.atkReiMod(P).pula && !(P.ritmo && !(P.encontro && P.encontro.chefe) && P.rodada % M.REGRAS.ritmo.reiCada !== 0);
       if (P.rei.efeito === 'bafo_negro') out.push(linhaIv('verm forte', rimg, 'Bafo negro: você vai perder 2 de Vida', 'No fim de todo turno, e a Defesa não segura.'));
       if (P.rei.efeito === 'meio_dia') out.push(linhaIv('amar forte', rimg, 'Pergunta do meio-dia', 'Se você encerrar o turno com ação sobrando, perde 2 de Vida.'));
       const md = M.atkReiMod(P), atkP = Math.max(0, P.rei.atk + md.n);
       if (P.rei.efeito === 'tarefa') out.push(linhaIv(md.n < 0 ? 'verde' : 'amar forte', rimg, md.n < 0 ? 'Tarefa cumprida: o ataque dela cai 2' : 'Tarefa: jogue uma carta de Palavra', md.n < 0 ? 'Você jogou Palavra neste turno.' : 'Sem nenhuma carta de Palavra neste turno, ela ataca com +2. Com uma, ataca com −2.'));
       if (P.rei.efeito === 'golpe_por_golpe') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Golpe por golpe: o próximo ataque dele tem +3' : 'Golpe por golpe', md.n > 0 ? 'Você tirou 6 ou mais de Vida dele no turno passado.' : `Se você tirar 6 ou mais de Vida dele num turno, o próximo ataque dele tem +3. Neste turno: ${P.rodadaF.danoRei || 0}.`));
       if (P.rei.efeito === 'ovo' && !P.rei.ovo) out.push(linhaIv('amar', rimg, 'A morte no ovo', 'A Espada não derruba Koschei: a Vida dele para em 1. Complete uma trilha de Palavra nele (Confiança, Valor ou Urgência) para achar o ovo.'));
-      if (P.rei.efeito === 'matilha') out.push(linhaIv('amar', rimg, 'A matilha', 'No começo de cada turno, se não houver Cão Branco na estrada, entra um. Com ele na estrada, Arawn tem Guarda.'));
+      if (P.rodadaF.reiFerido) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai revidar: −${M.revideRei(P)} de Vida`, 'Você acertou o chefe e ele ficou de pé. Cartas de Defesa dão Guarda.'));
+      if (md.pula) out.push(linhaIv('verde', rimg, `${esc(P.rei.nome)} descansa`, 'Depois do sol a pino, ela não ataca neste turno.'));
+      else if (P.rei.efeito === 'meio_dia') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Sol a pino: o ataque dela vem em dobro' : 'Sol a pino', md.n > 0 ? 'A cada 3 turnos, ela ataca em dobro. No turno seguinte, descansa.' : `A cada 3 turnos, ela ataca em dobro (o próximo é no turno ${Math.ceil((P.rodada + 1) / 3) * 3}).`));
+      if (P.rei.efeito === 'lamento' && !P.rei.fase2) out.push(linhaIv('amar', rimg, 'Pranto', 'Na metade da Vida, ela recupera 4 e chama 2 Vultos.'));
+      if (P.rei.efeito === 'tarefa') out.push(linhaIv('amar', rimg, P.rei.fase2 ? 'O caldeirão' : 'O caldeirão (na metade da Vida)', P.rei.fase2 ? 'Todo turno sem carta de Palavra, ela recupera 2 de Vida.' : 'Na metade da Vida, ela bebe e recupera 6. Depois, cura 2 a cada turno sem Palavra.'));
+      if (P.rei.efeito === 'golpe_por_golpe' && !P.rei.voltou) out.push(linhaIv('amar', rimg, 'A cabeça volta', 'Na primeira vez que cair, ele se levanta com metade da Vida.'));
+      if (P.rei.efeito === 'pedagio') out.push(linhaIv('amar', rimg, 'Moeda na boca', `No começo de cada turno, ele leva 1 carta da sua mão para o barco. Todas voltam quando ele cair.${P.rodadaF.barcoLevou ? ` Neste turno levou: ${esc(P.rodadaF.barcoLevou)}.` : ''}`));
+      if (P.rei.efeito === 'rei_fases') out.push(linhaIv(P.rei.fase === 3 ? 'verm forte' : 'amar', rimg, P.rei.fase === 3 ? 'Ele arde: cada carta custa 1 de Vida' : (P.rei.fase || 1) === 1 ? 'Fase 1 de 3' : 'Fase 2 de 3', P.rei.fase === 3 ? 'E ele não perde mais de 8 de Vida por turno.' : (P.rei.fase || 1) === 1 ? 'Ao cair, ele renasce com Vida quase cheia e +1 de Ataque.' : 'Na metade desta Vida, ele arde: cada carta jogada custa 1 de Vida.'));
+      if (P.rei.efeito === 'ovo') out.push(linhaIv('amar', rimg, 'Imortal', `Ele não perde mais de 8 de Vida por turno. Neste turno: ${P.rodadaF.danoRei || 0}.`));
+      if (P.rei.efeito === 'matilha') out.push(linhaIv('amar', rimg, 'A matilha', 'No começo de cada turno, se não houver Cão Branco na estrada, entra um, e os Cães na estrada ganham +1 de Ataque. Com um Cão na estrada, Arawn tem Guarda.'));
       if (P.rei.fora >= P.rodada) out.push(linhaIv('amar', rimg, `${esc(P.rei.nome)} está fugindo`, 'Fora da mesa neste turno: não pode ser atacado. Volta no próximo.'));
       else if (ataca && M.guardaAberta(P)) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `Com a guarda aberta, o chefe bate em você.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
     }
@@ -1392,7 +1403,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     q('#d-clarear')?.addEventListener('click', () => { const n = DS.clarear(DR); if (!n) return; Som.toca('lanterna'); setTimeout(() => Som.toca('nevoa'), 250); DU = { tela: 'mapa', msg: n.some(x => x.tipo === 'fenda') ? 'A luz encontrou uma Fenda escondida!' : n.length ? `A luz revelou ${n.length} ${n.length === 1 ? 'sala' : 'salas'}.` : 'Nada novo à vista.' }; render(); });
     q('#d-reabastecer')?.addEventListener('click', () => { DS.reabastecer(DR); n.pend = {}; Som.toca('lanterna'); render(); });
     q('#d-loleo')?.addEventListener('click', () => { if (DS.comprarOleo(DR)) Som.toca('credito'); render(); });
-    q('#d-lutar')?.addEventListener('click', () => { P = DS.iniciarLuta(DR, { distrito: OPT.distrito }); U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] }; Som.toca('encerrar'); render(); });
+    q('#d-lutar')?.addEventListener('click', () => { P = DS.iniciarLuta(DR, { distrito: OPT.distrito }); U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] }; Som.toca('encerrar'); const av = [P.avisoCao, P.ovoAte ? 'O ovo de Koschei: até o fim do 2º turno, a sua Vida não cai abaixo de 1.' : ''].filter(Boolean); if (av.length) mostrarToast({ titulo: 'Seus Aliados', passos: av }); render(); });
     q('#d-seguir')?.addEventListener('click', () => { const antes = DR.prof; DS.seguir(DR); DU = { tela: DR.fim ? 'final' : DR.no && DR.no.final ? 'no' : DR.prof !== antes ? 'prof' : 'mapa' }; render(); });
     qa('[data-ev]').forEach(b => b.onclick = () => { DS.aplicarEvento(DR, +b.dataset.ev); render(); });
     q('#d-descansar')?.addEventListener('click', () => { DS.descansar(DR); n.pend = {}; Som.toca('efeito'); render(); });
