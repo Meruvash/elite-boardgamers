@@ -81,7 +81,9 @@
   const ESP = { ...PRECEITO, escudo_de_carvalho: { guarda: 2 }, couraca_amassada: { guarda: 3 }, escudo_de_ferro_batido: { guarda: 1 }, elmo_de_vigia: { compra: 1 }, botas_de_estrada: { coringa: true },
     cinto_de_couro_cru: { vitAcao: 1 }, bainha_oleada: { custo: -1 }, amuleto_de_ervas: { vitCura: 2 }, anel_de_guilda: { elo: true }, gancho_de_ferro: { volta: true } };
   const espDe = (inst, k) => { let s = 0; for (const l of ['sup', 'inf']) { const e = inst.mel && inst.mel[l] && ESP[inst.mel[l]]; if (e && e[k]) s += e[k] === true ? 1 : e[k]; } return s; };
-  function custoBase(P, inst) { const c = CARTA[inst.id], d = P.rodadaF && P.rodadaF.desconto; if (inst.pronta === P.rodada) return 0; return Math.max(0, c.custo + espDe(inst, 'custo') - (d && MOLDE(inst.id) === d.molde ? d.n : 0)); }
+  // FORJA (Oficina do Arauto, Etapa 2): mel.forja = 'afiada' (+1 Espada), 'clara' (+1 ícone à escolha), 'leve' ou 'breve' (custa 1 a menos na 1ª vez em cada luta)
+  const forjaLeve = inst => !!(inst.mel && (inst.mel.forja === 'leve' || inst.mel.forja === 'breve') && !inst.forjaUsada);
+  function custoBase(P, inst) { const c = CARTA[inst.id], d = P.rodadaF && P.rodadaF.desconto; if (inst.pronta === P.rodada) return 0; return Math.max(0, c.custo + espDe(inst, 'custo') - (forjaLeve(inst) ? 1 : 0) - (d && MOLDE(inst.id) === d.molde ? d.n : 0)); }
   // O Elo (combo por ícones, 04/12/2026; COMBO.md): a carta que tem um ícone em comum com a carta jogada antes dela
   // custa 1 a menos. Cada ícone (Espada, Confiança, Valor, Urgência) só faz elo uma vez por turno: para seguir a corrente,
   // é preciso trocar de ícone, e as cartas com 2 ou 3 ícones são as pontes. Os 4 elos no mesmo turno fecham a Corrente: +1 de energia e 1 carta.
@@ -179,7 +181,7 @@
     const r = rng(opt.seed ?? 1);
     // Jornada (roguelite por cima): a partida pode receber o baralho, o Crédito e o nível vindos de fora.
     const base = opt.baralho || baralhoInicial(!!opt.ritmo);
-    const ini = embaralhar(base.map(b => { const x = novaCarta(b.id); x.mel = { sup: b.mel?.sup || null, inf: b.mel?.inf || null }; if (b.ref != null) x.ref = b.ref; if (b.cresce) x.cresce = b.cresce; return x; }), r);
+    const ini = embaralhar(base.map(b => { const x = novaCarta(b.id); x.mel = { sup: b.mel?.sup || null, inf: b.mel?.inf || null }; if (b.mel?.forja) x.mel.forja = b.mel.forja; if (b.ref != null) x.ref = b.ref; if (b.cresce) x.cresce = b.cresce; return x; }), r);
     const tem = new Set(base.map(b => b.id));
     const dist = REGRAS.distritosTeste.map(id => {
       const d = D.distritos.find(x => x.id === id);
@@ -343,7 +345,7 @@
     else if (v.caminho && v.caminho !== cam) { v.prog = { E: 0, C: 0, V: 0, U: 0 }; pas.push({ t: 'zera', txt: 'Trocou de caminho: o progresso zerou.' }); }
     if (!modo) v.caminho = cam;
     const jog = P.rodadaF.jogou, molde = MOLDE(inst.id), primeira = jog.total === 0;
-    const elo = eloDe(P, inst), deg = degrauDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++; batida(P, pas); registrarElo(P, inst, elo, pas); registrarEscada(P, inst, deg);
+    const elo = eloDe(P, inst), deg = degrauDe(P, inst); P.acoes -= custoDe(P, inst); if (forjaLeve(inst)) { inst.forjaUsada = true; pas.push({ t: 'efeito', txt: 'Forja: esta carta custou 1 a menos (1ª vez nesta luta).' }); } P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++; batida(P, pas); registrarElo(P, inst, elo, pas); registrarEscada(P, inst, deg);
     if (deg) pas.push({ t: 'combo', txt: `Escada, degrau ${deg}: +${deg} ${cam === 'E' ? 'de Espada' : (deg === 1 ? 'ícone que falta' : 'ícones que faltam')}.` });
     const comboAntes = P.combo;
     if (ef.perde_vida) { P.vida -= ef.perde_vida; pas.push({ t: 'dano', txt: `${c.nome}: −${ef.perde_vida} de Vida.` }); }
@@ -609,7 +611,7 @@
     }
   }
   function melSoma(inst, k) {
-    let s = 0;
+    let s = 0; const fj = inst.mel && inst.mel.forja; if ((fj === 'afiada' && k === 'E') || (fj === 'clara' && k === 'T')) s++;
     for (const lado of ['sup', 'inf']) { const m = inst.mel[lado] && MEL[inst.mel[lado]]; if (!m) continue; for (const [n, i] of m.fr) { if (!n) continue; if ((IC_MEL[i] || i) === k || i === k) s += +n; } }
     return s;
   }
@@ -849,7 +851,7 @@
       const extra = P.rodadaF.moeda > 0 ? ef.moeda : 0; P.credito += ef.cred + extra;
       pas.push({ t: 'efeito', txt: `Bolsa de Viagem: +${ef.cred + extra} Crédito.` });
     } else if (ef.efeito === 'vicio') pas.push({ t: 'efeito', txt: 'Medo de Insistir jogado: vai para o descarte (conta 1 Ampulheta).' });
-    batida(P, pas); const elo = eloDe(P, inst), deg = degrauDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.descarte.push(inst); registrarElo(P, inst, elo, pas); registrarEscada(P, inst, deg); P.rodadaF.jogou[MOLDE(inst.id)]++; P.rodadaF.jogou.total++;
+    batida(P, pas); const elo = eloDe(P, inst), deg = degrauDe(P, inst); P.acoes -= custoDe(P, inst); if (forjaLeve(inst)) { inst.forjaUsada = true; pas.push({ t: 'efeito', txt: 'Forja: esta carta custou 1 a menos (1ª vez nesta luta).' }); } P.mao.splice(i, 1); P.descarte.push(inst); registrarElo(P, inst, elo, pas); registrarEscada(P, inst, deg); P.rodadaF.jogou[MOLDE(inst.id)]++; P.rodadaF.jogou.total++;
     if (MOEDA(c)) P.rodadaF.moeda++;
     if (inst.mel.sup === 'cinto_de_fivela_de_bronze') P.credito++;
     pas.forEach(p => registrar(P, p.txt));
