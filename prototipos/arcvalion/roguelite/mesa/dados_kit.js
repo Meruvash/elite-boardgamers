@@ -2592,7 +2592,7 @@
     "vida": 10,
     "atk": 4,
     "pal": null,
-    "habil": "Fúria: ganha +1 de Ataque cada vez que é ferido e fica de pé.",
+    "habil": "Raiva: ganha +1 de Ataque cada vez que é ferido e fica de pé.",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
    "arte": true

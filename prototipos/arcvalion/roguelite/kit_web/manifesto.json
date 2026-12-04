@@ -3895,6 +3895,1051 @@
     0.5371
    ],
    "palavra": {}
+  },
+  "finta": {
+   "nome": "Finta",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "finta_vulto"
+  },
+  "finta_vulto": {
+   "nome": "Rato de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 6,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "finta"
+  },
+  "meia_palavra": {
+   "nome": "Meia Palavra",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "meia_palavra_vulto"
+  },
+  "meia_palavra_vulto": {
+   "nome": "Aprendiz de Escriba",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6801,
+     0.8491,
+     0.7228,
+     0.8774
+    ]
+   },
+   "frente": "meia_palavra"
+  },
+  "ataduras": {
+   "nome": "Ataduras",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "ataduras_vulto"
+  },
+  "ataduras_vulto": {
+   "nome": "Curandeira da Vila",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6801,
+     0.8491,
+     0.7228,
+     0.8774
+    ]
+   },
+   "frente": "ataduras"
+  },
+  "parede_de_escudos": {
+   "nome": "Parede de Escudos",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "parede_de_escudos_vulto"
+  },
+  "parede_de_escudos_vulto": {
+   "nome": "Besouro de Ferrugem",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "parede_de_escudos"
+  },
+  "escuta_paciente": {
+   "nome": "Escuta Paciente",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "escuta_paciente_vulto"
+  },
+  "escuta_paciente_vulto": {
+   "nome": "Pastor sem Rebanho",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6868,
+     0.8491,
+     0.7294,
+     0.8774
+    ]
+   },
+   "frente": "escuta_paciente"
+  },
+  "golpe_de_misericordia": {
+   "nome": "Golpe de Misericórdia",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "golpe_de_misericordia_vulto"
+  },
+  "golpe_de_misericordia_vulto": {
+   "nome": "Urso da Fuligem",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "golpe_de_misericordia"
+  },
+  "contragolpe": {
+   "nome": "Contragolpe",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "contragolpe_vulto"
+  },
+  "contragolpe_vulto": {
+   "nome": "Javali de Brasa",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "contragolpe"
+  },
+  "espinhos_da_muralha": {
+   "nome": "Espinhos da Muralha",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "espinhos_da_muralha_vulto"
+  },
+  "espinhos_da_muralha_vulto": {
+   "nome": "Ouriço de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "espinhos_da_muralha"
+  },
+  "degrau_por_degrau": {
+   "nome": "Degrau por Degrau",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "degrau_por_degrau_vulto"
+  },
+  "degrau_por_degrau_vulto": {
+   "nome": "Cabra do Penhasco",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "degrau_por_degrau"
+  },
+  "mudanca_de_passo": {
+   "nome": "Mudança de Passo",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "mudanca_de_passo_vulto"
+  },
+  "mudanca_de_passo_vulto": {
+   "nome": "Dançarina da Feira",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6868,
+     0.8491,
+     0.7294,
+     0.8774
+    ]
+   },
+   "frente": "mudanca_de_passo"
+  },
+  "argumento_em_tres_tempos": {
+   "nome": "Argumento em Três Tempos",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "argumento_em_tres_tempos_vulto"
+  },
+  "argumento_em_tres_tempos_vulto": {
+   "nome": "Juiz Deposto",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8496,
+     0.5787,
+     0.8779
+    ],
+    "V": [
+     0.611,
+     0.8496,
+     0.6537,
+     0.8779
+    ],
+    "U": [
+     0.686,
+     0.8496,
+     0.7287,
+     0.8779
+    ]
+   },
+   "frente": "argumento_em_tres_tempos"
+  },
+  "muralha_viva": {
+   "nome": "Muralha Viva",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "muralha_viva_vulto"
+  },
+  "muralha_viva_vulto": {
+   "nome": "Golem de Entulho",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "muralha_viva"
+  },
+  "tempestade_de_aco": {
+   "nome": "Tempestade de Aço",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "tempestade_de_aco_vulto"
+  },
+  "tempestade_de_aco_vulto": {
+   "nome": "Enxame de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "tempestade_de_aco"
+  },
+  "mestre_de_armas": {
+   "nome": "Mestre de Armas",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "mestre_de_armas_vulto"
+  },
+  "mestre_de_armas_vulto": {
+   "nome": "Capitão Aposentado",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 12,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "mestre_de_armas"
+  },
+  "machado_do_carrasco": {
+   "nome": "Machado do Carrasco",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "machado_do_carrasco_vulto"
+  },
+  "machado_do_carrasco_vulto": {
+   "nome": "Touro de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "machado_do_carrasco"
+  },
+  "juramento_publico": {
+   "nome": "Juramento Público",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "juramento_publico_vulto"
+  },
+  "juramento_publico_vulto": {
+   "nome": "Arauto Banido",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 13,
+   "ataque_base": 4,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8496,
+     0.5787,
+     0.8779
+    ],
+    "V": [
+     0.6132,
+     0.8496,
+     0.6559,
+     0.8779
+    ],
+    "U": [
+     0.689,
+     0.8496,
+     0.7316,
+     0.8779
+    ]
+   },
+   "frente": "juramento_publico"
   }
  },
  "melhorias": {
