@@ -141,6 +141,34 @@
     512,
     512
    ]
+  },
+  "sala_chefe_baba_yaga": {
+   "arquivo": "descida/sala_chefe_baba_yaga.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_cavaleiro": {
+   "arquivo": "descida/sala_chefe_cavaleiro.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_koschei": {
+   "arquivo": "descida/sala_chefe_koschei.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_arawn": {
+   "arquivo": "descida/sala_chefe_arawn.webp",
+   "tamanho": [
+    512,
+    512
+   ]
   }
  },
  "rastro": {
