@@ -27,7 +27,7 @@
     { nome: 'A Floresta sem Sol', nivel: 'normal',
       intro: 'Raízes descem do teto como uma floresta de cabeça para baixo. Aqui embaixo vivem as lendas que fugiram do mundo de cima.',
       chefe: null },
-    { nome: 'O Coração da Névoa', nivel: 'pesadelo',
+    { nome: 'O Coração da Névoa', nivel: 'normal',
       intro: 'Aqui a Névoa nasce. Cada passo pesa. No fundo, um trono de cinza espera quem o mereça.',
       chefe: { id: 'rei_cinza', nome: 'O Rei-Cinza', vida: 20, atk: 4, pal: { C: 3, V: 4, U: 4 }, efeito: 'rei_fases', img: 'rei_cinza_descida',
         habil: 'Três fases. Ao cair pela primeira vez, renasce com 4 de Vida a menos e +1 de Ataque. Na metade da segunda vida, arde: cada carta que você joga custa 1 de Vida, e ele não perde mais de 8 por turno.',
@@ -51,7 +51,7 @@
   const ELITES = (D.elites || []).map(c => ({ id: c.id, img: c.id, nome: c.nome, dificuldade: c.dificuldade, vida: c.vida, atk: c.atk, pal: null, efeito: EFEITO[c.id] || null, elite: true,
     habil: semTag((c.regras || []).join(' ')), fala: `“${c.fala}”`, vitoria: c.vitoria || 'A criatura cai. O caminho se abre.', sala: c.sala || SALA_ELITE[c.id] || 'sala_chefe_criptas' }));
   // dificuldade de cada Profundeza (5 Profundezas; a última é sempre o Rei-Cinza)
-  const DIF_PROF = [1, 2, 2, 3, null], DIF_ELITE = [null, 2, 3, 3, 3];
+  const DIF_PROF = [1, 2, 2, 3, null], DIF_ELITE = [null, 2, 3, 3, null];
   function sortearSemRepetir(R, pool, difs) { const usados = new Set(); return difs.map(dif => { if (!dif) return null; let p = pool.filter(c => c.dificuldade === dif && !usados.has(c.id)); if (!p.length) p = pool.filter(c => c.dificuldade === dif); if (!p.length) return null; const c = p[Math.floor(R.r() * p.length)]; usados.add(c.id); return c; }); }
   function sortearElites(R) { return sortearSemRepetir(R, ELITES, DIF_ELITE); }
   function eliteDe(R, prof = R.prof) { return (R.elites && R.elites[prof]) || null; }
@@ -108,14 +108,31 @@
 
   // legado: os níveis comprados no Acampamento (legado.js); densidade: 0 a 3 (Densidade da Névoa)
   function nova(seed = 1, estilo = 'dados', legado = null, densidade = 0) {
-    const r = M.rng(seed), n = id => (legado && legado.niveis && legado.niveis[id]) || 0;
-    const vmax = VIDA_MAX + 2 * n('vida') - (densidade >= 3 ? 2 : 0);
-    const R = { seed, r, estilo, densidade, leg: { guarda: n('guarda'), faisca: n('faisca'), brasa: 0.02 * n('brasa'), lanterna: n('lanterna') > 0 },
+    const LG = G.LEGADO || (typeof require !== 'undefined' ? require('./legado.js') : null);
+    const r = M.rng(seed), fx = LG ? LG.efeitos(legado || {}) : {};
+    const vmax = VIDA_MAX + (fx.vida || 0) - (densidade >= 3 ? 2 : 0);
+    const R = { seed, r, estilo, densidade, fx, aspecto: fx.aspecto ? fx.aspecto.id : null, convertidosIds: [], desvendouPremios: 0,
+      leg: { guarda: fx.guarda || 0, faisca: fx.faisca || 0, brasa: fx.brasa || 0, lanterna: !!fx.lanterna, peleGrossa: fx.peleGrossa || 0, maoExtra: fx.maoExtra || 0, eloExtra: fx.eloExtra || 0, vozFirme: fx.vozFirme || 0 },
       vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
-      prof: 0, vida: vmax, vidaMax: vmax, credito: 4 * n('bolsa'), aliados: n('aliados'), poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + 2 * n('oleo') - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + 2 * n('oleo'), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
+      prof: 0, vida: vmax, vidaMax: vmax, credito: fx.credito || 0, aliados: fx.aliados || 0, poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + (fx.oleo || 0) - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + (fx.oleo || 0), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
     R.chefes = sortearChefes(R); R.elites = sortearElites(R);
-    if (n('heranca')) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
+    for (let k = 0; k < (fx.heranca || 0); k++) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
+    // Baralho Enxuto: tira as cartas iniciais mais fracas
+    ['golpe_de_guarda_2', 'ouvir_nas_tavernas'].slice(0, fx.enxuto || 0).forEach(id => { const i = R.baralho.findIndex(c => c.id === id); if (i >= 0) R.baralho.splice(i, 1); });
+    // a Lembrança equipada: o poder do chefe convencido desde o começo (Nv2: +1 Aliado; Nv3: +2 de Vida máxima)
+    if (fx.lembranca) { const lm = fx.lembranca; if (lm.id === 'rei_cinza') { R.credito += 6; R.aliados += 1; } else aplicarPoder(R, lm.id, true); if (lm.nv >= 2) R.aliados += 1; if (lm.nv >= 3) { R.vidaMax += 2; R.vida += 2; } R.lembranca = lm; }
     novoMapa(R); return R;
+  }
+  // o poder de um chefe convencido (na Audiência ou pela Lembrança equipada)
+  function aplicarPoder(R, chefeId, inicio) {
+    const A = G.AUDIENCIA || (typeof require !== 'undefined' ? require('./audiencia.js') : null); const pd = A && A.ROTEIRO[chefeId] && A.ROTEIRO[chefeId].poder; if (!pd) return null;
+    R.poderes.push(pd.id);
+    if (pd.id === 'travessia_paga') R.passosGratis = 3;
+    if (pd.id === 'sombra_do_meio_dia') { R.vidaMax += 2; R.vida += 2; }
+    if (pd.id === 'novelo_da_velha') R.novelo = inicio ? 0 : R.prof + 1;
+    if (pd.id === 'ovo_guardado') R.ovoGuardado = true;
+    if (pd.id === 'cinto_verde') R.cintoUnico = !!inicio;  // como Lembrança, o cinto segura 1 vez por Descida
+    return pd;
   }
   function sortear(R, arr, n) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
   // pesos das salas (o caminho imita o Slay the Spire: de cada sala saem 2 ou 3 caminhos para baixo, todos diferentes)
@@ -144,12 +161,12 @@
     const perto = (x, t) => g[x.a].some(y => y !== x && Math.abs(y.c - x.c) <= 2 && y.tipo === t);
     if (!meio.some(x => x.tipo === 'santuario' && x.a >= 4)) { const k = sortear(R, meio.filter(x => x.a >= 4 && !perto(x, 'santuario')), 1)[0]; if (k) k.tipo = 'santuario'; }
     meio.filter(x => x.tipo === 'mascate').slice(2).forEach(x => { x.tipo = ['luta', 'evento', 'bau'].find(t => !perto(x, t)) || 'luta'; });
-    const corr = sortear(R, meio.filter(x => x.tipo === 'corredor' && x.a >= 2), 1 + (R.r() < 0.5 ? 1 : 0));
+    const corr = sortear(R, meio.filter(x => x.tipo === 'corredor' && x.a >= 2), 1 + (R.r() < 0.5 ? 1 : 0) + ((R.fx && R.fx.fendaExtra) || 0));
     corr.forEach(x => { x.tipo = 'fenda'; });
     g[0][ent].revelada = g[0][ent].visitada = true;
     return g;
   }
-  function novoMapa(R) { R.mapa = gerarMapa(R); const e = R.mapa[0].find(x => x.tipo === 'entrada'); R.pos = { a: 0, i: e.c }; R.no = null; iluminar(R); }
+  function novoMapa(R) { R.mapa = gerarMapa(R); const e = R.mapa[0].find(x => x.tipo === 'entrada'); R.pos = { a: 0, i: e.c }; R.no = null; const fx = R.fx || {}; R.passosGratis = (R.passosGratis || 0) + (fx.passosProf || 0); R.tochaLivre = !!fx.tocha; iluminar(R); }
   // para onde se pode andar: as 3 lajes de baixo (diagonal esquerda, reto, diagonal direita); nas bordas, 2. Não se volta nem se anda de lado.
   function vizinhas(R) {
     const { a, i } = R.pos, out = [];
@@ -169,8 +186,8 @@
   }
   // Clarear: a luz cresce e revela as salas dos 2 andares de baixo que você pode alcançar (é o único jeito de ver uma Fenda)
   function clarear(R) {
-    if (R.oleo < OLEO.clarear) return false;
-    R.oleo -= OLEO.clarear; const n = [];
+    if (!R.tochaLivre && R.oleo < OLEO.clarear) return false;
+    if (R.tochaLivre) R.tochaLivre = false; else R.oleo -= OLEO.clarear; const n = [];
     R.mapa.forEach(l => l.forEach(s => { if (!s.revelada && s.tipo !== 'rocha' && s.tipo !== 'chefe' && s.a > R.pos.a && s.a - R.pos.a <= 2 && Math.abs(s.c - R.pos.i) <= s.a - R.pos.a) { s.revelada = true; n.push(s); } }));
     return n;
   }
@@ -198,23 +215,25 @@
     if (s.tipo === 'fenda') R.fendas++;
     if (s.tipo === 'fenda') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.custo >= 3).map(m => m.id), 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
     if (s.tipo === 'evento') R.no.evento = EVENTOS[Math.floor(R.r() * EVENTOS.length)];
-    if (s.tipo === 'mascate') R.no.loja = { cartas: sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 3), mel: sortear(R, D.melhorias.map(m => m.id), 3), removeu: false };
+    if (s.tipo === 'mascate') R.no.loja = { cartas: sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: sortear(R, D.melhorias.map(m => m.id), 3), removeu: false };
     if (s.tipo === 'bau') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; }
     if (s.tipo === 'santuario') R.no.forja = sortear(R, D.melhorias.map(m => m.id), 3);
     return R.no;
   }
   // a luta da sala atual
+  // A Névoa engrossa: chefes e Elites ganham Vida a cada Profundeza abaixo da primeira (meta do autor: tudo no máximo, perto de 40%)
+  const VIDA_PROF = 0;
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
-    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ira: R.prof >= 3 ? 1 : 2, ondas: (R.prof === PROF.length - 1 ? 4 : 3) + esc, chefe: (R.densidade || 0) >= 2 ? { ...ch, vida: ch.vida + 5 } : ch, nivel: P0.nivel, audiencia: !!ch.pal }; }
-    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 3 + esc, chefe: el, eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
+    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ira: 2, ondas: (R.prof === PROF.length - 1 ? 2 : 3) + esc, chefe: { ...ch, vida: ch.vida + VIDA_PROF * R.prof + ((R.densidade || 0) >= 2 ? 5 : 0) }, nivel: P0.nivel, audiencia: !!ch.pal }; }
+    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 3 + esc, chefe: { ...el, vida: el.vida + VIDA_PROF * R.prof }, eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
   function iniciarLuta(R, extra = {}) {
     const e = encontroDe(R);
     const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, aliados: R.aliados, poderes: R.poderes,
-      guardaTurno: (R.leg && R.leg.guarda) || 0, faisca: (R.leg && R.leg.faisca) || 0, brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
+      guardaTurno: (R.leg && R.leg.guarda) || 0, faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: (R.leg && R.leg.peleGrossa) || 0, cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: (R.leg && R.leg.maoExtra) || 0, eloExtra: (R.leg && R.leg.eloExtra) || 0, aspecto: (R.fx && R.fx.aspecto) || null, brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
     if (R.ovoGuardado) { P.ovoAte = 2; R.ovoGuardado = false; }
     if (R.poderes.includes('cao_branco')) M.caoDeArawn(P);
     M.comecarTurnoDireto(P); return P;
@@ -224,27 +243,30 @@
     const s = R.mapa[R.pos.a][R.pos.i];
     R.historico.push({ prof: R.prof, andar: R.pos.a, tipo: s.tipo, resultado: P.fim, motivo: P.motivo, turnos: P.rodada });
     R.vida = Math.max(0, P.vida); R.credito = P.credito; R.aliados = P.aliados;
-    R.vultosVencidos += P.vultosVencidos || 0; if (P.convertido) R.convertidos++; if (P.lanternaUsada) R.lanternaUsada = true; R.baralho = M.baralhoDe(P).map(c => ({ id: c.id, mel: c.mel }));
+    R.vultosVencidos += P.vultosVencidos || 0; if (P.convertido) R.convertidos++; if (P.lanternaUsada) R.lanternaUsada = true; if (P.cintoUsado && R.cintoUnico) R.cintoGasto = true; R.baralho = M.baralhoDe(P).map(c => ({ id: c.id, mel: c.mel }));
     if (P.fim !== 'vitoria') { R.fim = 'derrota'; return R; }
     R.lutas++;
-    const cred = s.tipo === 'chefe' ? 10 : s.tipo === 'elite' ? 6 : 3;
+    const fx = R.fx || {};
+    const cred = (s.tipo === 'chefe' ? 10 : s.tipo === 'elite' ? 6 : 3) + (fx.aspecto && fx.aspecto.id === 'mascate' ? 2 * fx.aspecto.nv : 0);
     R.credito += cred;
+    if (fx.curaLuta) R.vida = Math.min(R.vidaMax, R.vida + fx.curaLuta);
+    if (fx.oleoLuta) R.oleo = Math.min(R.oleoMax, R.oleo + fx.oleoLuta);
+    if (P.convertido) R.convertidosIds.push(P.convertido);
     const oleo = s.tipo === 'elite' ? OLEO.elite : s.tipo === 'chefe' ? 0 : OLEO.luta;
     R.oleo = Math.min(R.oleoMax, R.oleo + oleo);
     const desv = s.tipo === 'chefe' && R.no && R.no.desvendou >= OLEO.desvendar * 100 ? R.no.desvendou : 0;
     const pr = { credito: cred + (desv ? 6 : 0), oleo, cartas: desv ? sortear(R, CARTAS_POR_RAR.rara, 3) : ofertaCartas(R, s.tipo), baus: P.baus.length + (s.tipo === 'elite' ? 1 : 0), raro: s.tipo === 'elite' || s.tipo === 'chefe', escolheu: false, desvendou: desv };
-    if (desv) R.credito += 6;
+    if (desv) { R.credito += 6; R.desvendouPremios++; }
     if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
     // chefe convencido na Audiência: vira Aliado e dá o seu poder para o resto da Descida
-    if (P.convertido) { const A = G.AUDIENCIA || (typeof require !== 'undefined' ? require('./audiencia.js') : null); const pd = A && A.ROTEIRO[P.convertido] && A.ROTEIRO[P.convertido].poder;
-      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; if (pd.id === 'sombra_do_meio_dia') { R.vidaMax += 2; R.vida += 2; } if (pd.id === 'novelo_da_velha') R.novelo = R.prof + 1; if (pd.id === 'ovo_guardado') R.ovoGuardado = true; } }
+    if (P.convertido) { pr.convertido = P.convertido; const pd = aplicarPoder(R, P.convertido, false); if (pd) pr.poder = pd.texto; }
     R.no = { tipo: s.tipo, premio: pr, feito: false };
     return R;
   }
   // a raridade das cartas oferecidas sobe com a profundidade (o baralho fica melhor à medida que se desce)
   function ofertaCartas(R, tipo) {
     const out = [];
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < 3 + ((R.fx && R.fx.escolhaExtra) || 0); k++) {
       const x = R.r(), fundo = R.prof * 0.2 + (tipo === 'elite' ? 0.25 : 0) + (tipo === 'chefe' ? 0.5 : 0);
       const rar = x < 0.12 + fundo * 0.6 ? 'rara' : x < 0.55 + fundo * 0.3 ? 'incomum' : 'comum';
       const pool = CARTAS_POR_RAR[rar].filter(id => !out.includes(id));
@@ -257,11 +279,11 @@
   function trocarCarta(R, k, id) { if (!R.baralho[k]) return false; R.baralho[k] = { id, mel: { sup: null, inf: null } }; return true; }
   function tirarCarta(R, k) { if (R.baralho.length <= 6 || !R.baralho[k]) return false; R.baralho.splice(k, 1); return true; }
   function encaixar(R, melId, k) { const m = M.MEL[melId], c = R.baralho[k]; if (!c || c.mel[m.enc]) return false; c.mel[m.enc] = melId; return true; }
-  function comprarCarta(R, id) { const L = R.no.loja; if (!L || !L.cartas.includes(id)) return false; const p = precoCarta(id); if (R.credito < p) return false; R.credito -= p; L.cartas = L.cartas.filter(x => x !== id); pegarCarta(R, id); return true; }
-  function precoCarta(id) { return { comum: 3, incomum: 5, rara: 8 }[raridade(id)]; }
+  function comprarCarta(R, id) { const L = R.no.loja; if (!L || !L.cartas.includes(id)) return false; const p = precoCarta(id, R); if (R.credito < p) return false; R.credito -= p; L.cartas = L.cartas.filter(x => x !== id); pegarCarta(R, id); return true; }
+  function precoCarta(id, R) { return Math.max(1, { comum: 3, incomum: 5, rara: 8 }[raridade(id)] - ((R && R.fx && R.fx.descontoMascate) || 0)); }
   function comprarMel(R, melId, k) { const L = R.no.loja; if (!L || !L.mel.includes(melId)) return false; const m = M.MEL[melId]; if (R.credito < m.custo || !encaixar(R, melId, k)) return false; R.credito -= m.custo; L.mel = L.mel.filter(x => x !== melId); return true; }
   function removerNaLoja(R, k) { const L = R.no.loja; if (!L || L.removeu || R.credito < 4 || !tirarCarta(R, k)) return false; R.credito -= 4; L.removeu = true; return true; }
-  function descansar(R) { R.vida = Math.min(R.vidaMax, R.vida + 4); R.no.feito = true; }
+  function descansar(R) { R.vida = Math.min(R.vidaMax, R.vida + 4 + ((R.fx && R.fx.santuarioExtra) || 0)); R.no.feito = true; }
   function reabastecer(R) { R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.santuario); R.no.feito = true; }
   function comprarOleo(R) { const L = R.no.loja; if (!L || L.oleo || R.credito < OLEO.mascatePreco) return false; R.credito -= OLEO.mascatePreco; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.mascateQtd); L.oleo = true; return true; }
   function aplicarEvento(R, oi) {
