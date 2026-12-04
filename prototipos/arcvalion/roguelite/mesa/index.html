@@ -315,7 +315,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .req { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 3px 2px 0; } .req.so-e { font: 800 10.5px var(--f-ui); color: #ffb08a; align-items: center; } .req.so-e .ic { width: 1.1em; height: 1.1em; }
 .rq { display: inline-flex; align-items: center; gap: 1px; padding: 1px 4px; border-radius: 6px; background: rgba(10,6,12,.85); box-shadow: inset 0 0 0 1px #5a4a3a; font: 800 11.5px var(--f-num); color: #f3e6c8; } .rq .ic { width: 1.15em; height: 1.15em; }
 .rq.ok { box-shadow: inset 0 0 0 1.5px #5fd39a; color: #8fffd6; } .rq.sobe { box-shadow: inset 0 0 0 2px #ffd35a, 0 0 8px rgba(255,210,90,.7); } .rq b { margin-left: 2px; color: #ffd35a; }
-.mao .cm.elo { filter: drop-shadow(0 0 7px rgba(95,211,154,.95)); } .mao .cm .elo-b { position: absolute; left: 50%; top: 24%; display: inline-flex; align-items: center; gap: 2px; pointer-events: none; transform: translateX(-50%); z-index: 5; white-space: nowrap; padding: 1px 6px; border-radius: 999px; background: #1f6b45; box-shadow: 0 0 0 1.5px #8fffd6, 0 0 10px rgba(95,211,154,.8); font: 800 10.5px var(--f-ui); color: #eafff4; } .elo-b .ic { width: 1.2em; height: 1.2em; }
+.mao .cm.elo { filter: drop-shadow(0 0 7px rgba(95,211,154,.95)); } .mao .cm { position: relative; } .deg-b { position: absolute; left: 3%; top: 14%; z-index: 5; pointer-events: none; padding: 1px 6px; border-radius: 999px; background: linear-gradient(#ffe27a, #d79a1e); box-shadow: 0 0 0 1.5px #5a3a08, 0 0 10px rgba(255,200,70,.9); font: 900 13px var(--f-num); color: #3a2304; } .corrente small { white-space: nowrap; } .corrente .esc { margin-left: 6px; padding-left: 6px; border-left: 1px solid #5a4a3a; color: #ffd35a; } .mao .cm .elo-b { position: absolute; left: 50%; top: 24%; display: inline-flex; align-items: center; gap: 2px; pointer-events: none; transform: translateX(-50%); z-index: 5; white-space: nowrap; padding: 1px 6px; border-radius: 999px; background: #1f6b45; box-shadow: 0 0 0 1.5px #8fffd6, 0 0 10px rgba(95,211,154,.8); font: 800 10.5px var(--f-ui); color: #eafff4; } .elo-b .ic { width: 1.2em; height: 1.2em; }
 .mao .cm { position: relative; }
 .corrente { display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: 999px; border: 0; background: rgba(10,6,12,.7); box-shadow: inset 0 0 0 1px #5a4a3a; color: var(--creme2); cursor: pointer; } .corrente i { display: inline-grid; width: 18px; height: 18px; place-items: center; opacity: .35; filter: grayscale(1); } .corrente i .ic { width: 16px; height: 16px; }
 .corrente i.usado { opacity: 1; filter: none; } .corrente i.pede { opacity: 1; filter: none; border-radius: 50%; box-shadow: 0 0 0 1.5px #8fffd6; animation: pulsaLaje 1s ease-in-out infinite alternate; } .corrente small { margin-left: 3px; font: 800 11px var(--f-ui); } .corrente.fechou { box-shadow: inset 0 0 0 1.5px #ffd35a, 0 0 10px rgba(255,210,90,.6); color: #ffd35a; }
@@ -540,7 +540,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
         ${U.mira ? selecaoHTML()
           : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span>${correnteHTML()}<span>Descarte <b>${P.descarte.length}</b></span></div>`}
-        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '')); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
+        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c); return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : '')).replace(/<\/button>$/, deg ? `<span class="deg-b">▲+${deg}</span></button>` : '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
     const mesaEl = $.querySelector('.mesa');
     if (mesaEl) {
@@ -559,7 +559,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function correnteHTML() {
     if (!P.ritmo) return '';
     const rf = P.rodadaF || {}, n = rf.nElos || 0, ult = rf.ultimaElem || '', max = M.ELO_MAX;
-    return `<button class="corrente ${rf.corrente ? 'fechou' : ''}" id="ver-elo" title="Elo: como combar">${ult && n < max ? ['E', 'C', 'M', 'U'].filter(k => ult.includes(k)).map(k => `<i class="pede">${IC(ICE[k])}</i>`).join('') : ''}<small>${rf.corrente ? 'Corrente!' : `Elo ${n}/${max}`}</small></button>`;
+    return `<button class="corrente ${rf.corrente ? 'fechou' : ''}" id="ver-elo" title="Elo: como combar">${ult && n < max ? ['E', 'C', 'M', 'U'].filter(k => ult.includes(k)).map(k => `<i class="pede">${IC(ICE[k])}</i>`).join('') : ''}<small>${rf.corrente ? 'Corrente!' : `Elo ${n}/${max}`}</small>${rf.escada ? `<small class="esc">Escada ▲${rf.escada.deg}</small>` : ''}</button>`;
   }
   function selecaoHTML() {
     const inst = P.mao.find(c => c.uid === U.mira.uid); if (!inst) return '';
@@ -958,12 +958,15 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <h2>O Rei-Cinza</h2><p>${M.guardaAberta(P) ? 'Guarda aberta: pode ser atacado.' : 'Guarda ativa: não pode ser atacado enquanto houver Vulto na estrada ou Acampado.'} Rendição: ${['C', 'V', 'U'].map(k => `${NOME1[k]} ${P.rei.pal[k]}`).join(', ')}.</p><div class="acoesf fixa"><button class="btn" id="ok">Voltar</button></div>`;
     else if (f === 'mercado') h = mercadoHTML();
     else if (f === 'reabastecer') h = reabHTML();
-    else if (f === 'elo') h = `<h2>O Elo: como combar</h2>
+    else if (f === 'elo') h = `<h2>Os combos: Elo e Escada</h2>
       <p>Cada carta tem ícones no canto esquerdo: ${IC('espada')} Espada, ${IC('confianca')} Confiança, ${IC('valor')} Valor, ${IC('urgencia')} Urgência.</p>
       <p><b>Elo:</b> se a carta tem um ícone igual a um ícone da carta que você jogou logo antes, ela <b>custa 1 a menos</b>. A carta com elo brilha em verde na mão.</p>
       <p><b>Dá para encadear:</b> cada carta com elo passa os ícones dela para a próxima. Até <b>${M.ELO_MAX} elos por turno</b>. As cartas com 2 ou 3 ícones são as pontes entre Espada e Palavra.</p>
       <p><b>Corrente:</b> fechando os ${M.ELO_MAX} elos no mesmo turno, você ganha <b>1 carta</b>.</p>
       <p>A barra mostra os ícones que a próxima carta precisa ter.</p>
+      <h2 style="margin-top:10px">A Escada: combo pelo número</h2>
+      <p>Jogue as cartas <b>em ordem crescente de custo</b> (o número no canto): 0, depois 1, depois 2. Cada degrau dá <b>+1</b> à carta: na Espada, +1 de dano; na <b>Palavra, +1 ícone que falta</b>. Até ${M.ESCADA_MAX} degraus.</p>
+      <p>Custo igual mantém o degrau. Custo menor recomeça a escada. A carta que sobe a escada mostra <b>▲+1</b>, <b>▲+2</b>... no canto; a do Elo brilha em verde. As duas juntas valem as duas coisas.</p>
       <p>Exemplo: Golpe (${IC('espada')}) → carta com ${IC('espada')}${IC('urgencia')} custa 1 a menos → carta com ${IC('urgencia')} custa 1 a menos → mais uma com ${IC('urgencia')}, mais 1 a menos.</p>
       <div class="acoesf fixa"><button class="btn" id="fechar">Entendi</button></div>`;
     else if (f === 'log') h = `<h2>Registro da partida</h2><div class="acoesf"><button class="btn sec" id="copiar">Copiar relatório</button><button class="btn sec" id="fechar">Voltar</button></div><div class="log">${P.log.slice().reverse().map(l => `<div><b>R${l.r} · ${FASE_NOME[l.fase] || l.fase}</b> ${esc(l.txt)}</div>`).join('')}</div>`;

@@ -78,3 +78,29 @@ O autor só conseguia fazer 1 elo por turno. Com "cada ícone só 1 vez", uma se
 - **Exemplo testado:** Golpe de Guarda (custa 1) → Carroças (elo, custa 0) → Golpe de Guarda (elo, custa 0) → Investida (elo, custa 1). São 4 cartas num turno de 3 de energia, e ainda sobra energia.
 - **A rolagem de dados** voltou ao tempo antigo, mais rápido (pedido do autor). O texto do resultado continua dizendo o que saiu.
 - **Para segurar a meta de 35%,** a Ira de todo turno voltou a valer nas Profundezas 4 e 5. Com o Legado completo, o robô fecha 38% das Descidas.
+
+## A Escada: combo pelo número de custo (04/12/2026)
+**O pedido do autor:** pesquisar o Vampire Crawlers e usar o número de custo das cartas para combar, inclusive com cartas de Palavra. O Elo e a Escada valem juntos.
+
+**O que pesquisamos (fontes consultadas em 04/12/2026):**
+- O Vampire Crawlers (poncle, lançado em 21/04/2026) faz o combo pela ordem de custo de mana. Jogando 0 → 1 → 2 → 3, cada carta multiplica a próxima.
+  - Custo igual não quebra a corrente.
+  - Os Curingas (custo "W") entram em qualquer ponto.
+  - Fontes: [Wikipédia](https://en.wikipedia.org/wiki/Vampire_Crawlers), [guia da TurboTurn (games.gg, 22/04/2026)](https://games.gg/vampire-crawlers-the-turbo-wildcard-from-vampire-survivors/guides/vampire-crawlers-turboturn-guide/), [review da GameBrief](https://www.gamebrief.net/blog/vampire-crawlers-review).
+- Os multiplicadores exatos vêm de um guia de fã e não fecham entre si. Usamos só a ideia de gênero; os números são do Arcvalion.
+
+**A regra:**
+- Vale o custo **impresso** na carta. O desconto do Elo não muda o degrau, então os dois combos somam.
+- **Custo maior** que a carta anterior sobe 1 degrau. **Custo igual** mantém o degrau. **Custo menor** recomeça a escada. O máximo é 3 degraus.
+- Cada carta ganha **+1 por degrau**:
+  - Espada: +1 de dano por degrau.
+  - Palavra: +1 ícone que falta (como a Estrela) por degrau.
+  - Cartas de efeito sobem a escada, mas não ganham bônus.
+
+**Na tela:** a carta que vai subir a escada mostra **▲+1**, **▲+2** no canto. A barra mostra "Escada ▲N" ao lado do Elo. A explicação abre ao tocar na barra.
+
+**Exemplo testado:** Bolsa de Viagem (0) → Palavra Mansa (1, +1 ícone) → Proposta Selada (2, +2 ícones).
+
+**Medição rápida (o robô não planeja a ordem):** com o Legado completo, 37%. Uma pessoa que usa a Escada de propósito deve ganhar mais. Se ficar fácil demais no teste do autor, a primeira alavanca é a Ira.
+
+**Cartas Curinga:** ainda não existem. São uma ideia para depois: entram em qualquer degrau e viram prêmio de baú ou da Fenda.
