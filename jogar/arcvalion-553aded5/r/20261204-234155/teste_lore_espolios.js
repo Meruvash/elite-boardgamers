@@ -72,6 +72,30 @@ P = mesa([['golpe_de_guarda', 'gancho_de_ferro']]); P.estrada.portao.vultos[0].v
   // a oferta traz os dois tipos
   let mist = 0; for (let sd = 1; sd <= 60; sd++) { const R = DS.nova(sd * 13, 'dados', null, 0); const o = DS.sortearEsp(R, 3), tp = new Set(o.map(id => M.MEL[id].tipo)); if (tp.size === 2) mist++; } ok(mist === 60, 'toda oferta de 3 tem Espólio e Preceito (' + mist + ' de 60)'); }
 
+// ---------- Etapa 2: matérias-primas das Casas, Oficina do Arauto e forja ----------
+{ const R = DS.nova(77, 'dados', null, 0); ok(DS.MP_ORDEM.length === 6 && DS.MP_ORDEM.every(k => R.mp[k] === 0), 'a Descida começa com as 6 matérias-primas em zero');
+  DS.aplicarEvento(R, 0); ok(R.mp.cera === 1 && R.no.mp && R.no.mp.cera === 1, 'dilema resolvido: +1 Cera'); DS.seguir(R);
+  for (const [tipo, k, n] of [['bau', 'sal', DS.MP_GANHO.bau], ['santuario', 'grao', DS.MP_GANHO.santuario], ['fenda', 'sal', DS.MP_GANHO.fenda]]) { const antes = R.mp[k], op = DS.opcoesDoMapa(R)[0]; R.mapa[op.a][op.i].tipo = tipo; DS.entrar(R, op.a, op.i); ok(R.mp[k] === antes + n, `${tipo}: +${n} ${DS.MP[k].nome}`); R.no = null; }
+  // luta: Madeira sem perder bairro; Ferro com 2 Vultos pela Espada; Pergaminho por Pessoa convencida; guardião dá 2 da Casa dele
+  { const op = DS.opcoesDoMapa(R)[0]; R.mapa[op.a][op.i].tipo = 'luta'; DS.entrar(R, op.a, op.i); const PL = DS.iniciarLuta(R), m0 = { ...R.mp }; PL.fim = 'vitoria'; PL.vultosVencidos = 3; PL.aliados = (R.aliados || 0) + 1; DS.concluirLuta(R, PL);
+    ok(R.mp.ferro === m0.ferro + 1 && R.mp.pergaminho === m0.pergaminho + 1 && R.mp.madeira === m0.madeira + 1 && R.no.premio.mp.madeira === 1, 'luta: +1 Ferro (2 pela Espada), +1 Pergaminho (1 convencido), +1 Madeira (nenhum bairro caiu)'); R.no = null; }
+  // Oficina
+  R.mp = { ferro: 6, pergaminho: 6, madeira: 10, grao: 5, sal: 5, cera: 10 };
+  const esp = DS.ofiCartas(R, DS.OFICINA.find(o => o.id === 'afiada')), pal = DS.ofiCartas(R, DS.OFICINA.find(o => o.id === 'clara'));
+  ok(DS.oficina(R, 'afiada', esp[0].k) && R.baralho[esp[0].k].mel.forja === 'afiada' && R.mp.ferro === 3, 'Forjar Afiada: gasta 3 de Ferro e marca a carta'); ok(!DS.oficina(R, 'leve', esp[0].k), 'cada carta só é forjada uma vez');
+  ok(DS.oficina(R, 'leve', esp[1].k) && R.mp.ferro === 0, 'Forjar Leve'); ok(DS.oficina(R, 'clara', pal[0].k) && DS.oficina(R, 'breve', pal[1].k) && R.mp.pergaminho === 0, 'Redigir Clara e Breve');
+  ok(DS.oficina(R, 'escora') && DS.oficina(R, 'escora') && !DS.oficina(R, 'escora') && R.mp.madeira === 0 && R.ofi.escora === 2, 'Escorar: 4 e depois 6 de Madeira, no máximo 2');
+  const vm = R.vidaMax; R.vida = 5; ok(DS.oficina(R, 'banquete') && R.vidaMax === vm + 2 && R.vida === 11, 'Banquete: +6 de Vida e +2 de Vida máxima'); R.oleo = 2; ok(DS.oficina(R, 'provisao') && R.oleo === 5, 'Provisão: +3 de Óleo');
+  ok(DS.oficina(R, 'rastro') && R.rastroSal && R.mp.sal === 0, 'Rastro de sal marcado para a próxima luta'); ok(DS.oficina(R, 'vigilia') && DS.oficina(R, 'vigilia') && R.mp.cera === 0 && R.ofi.vigilia === 2, 'Vigília: 4 e depois 6 de Cera');
+  // os efeitos chegam à luta
+  { const op = DS.opcoesDoMapa(R)[0]; R.mapa[op.a][op.i].tipo = 'luta'; DS.entrar(R, op.a, op.i); const R0 = DS.nova(77, 'dados', null, 0), mao0 = M.REGRAS.ritmo.maoInicial; const PL = DS.iniciarLuta(R);
+    ok(PL.mao.length === mao0 + 2, 'Vigília ×2: 2 cartas a mais na mão inicial (' + PL.mao.length + ')'); ok(PL.leg && PL.leg.mel && PL.leg.mel.sorte >= 1 && !R.rastroSal, 'Rastro de sal: +1 dado nesta luta, e só nesta');
+    const todas = [...PL.mao, ...PL.brumas, ...PL.descarte, ...M.vultosNaMesa(PL).map(q => q.v.carta).filter(Boolean)], af = todas.find(c => c.mel.forja === 'afiada'), lv = todas.find(c => c.mel.forja === 'leve'), cl = todas.find(c => c.mel.forja === 'clara');
+    ok(af && lv && cl, 'as cartas forjadas entram na luta'); if (af && lv && cl) { ok(M.MEL && true, ''); const semF = { ...lv, mel: { sup: null, inf: null }, uid: 99999 };
+      ok(M.custoDe(PL, lv) === Math.max(0, M.custoDe(PL, semF) - 1), 'Leve: custa 1 a menos'); lv.forjaUsada = true; ok(M.custoDe(PL, lv) === M.custoDe(PL, semF), 'Leve: só na primeira vez da luta'); } }
+  { const Q = DS.nova(78, 'dados', null, 0); DS.aplicarEvento(Q, 0); DS.seguir(Q); const op = DS.opcoesDoMapa(Q)[0]; Q.mapa[op.a][op.i].tipo = 'mascate'; DS.entrar(Q, op.a, op.i); Q.credito = 7; ok(DS.cambio(Q, 'ferro') && DS.cambio(Q, 'cera') && !DS.cambio(Q, 'sal') && Q.credito === 1 && Q.mp.ferro === 1, 'câmbio do Mascate: 3 de Crédito por 1 matéria-prima'); }
+  for (const id of Object.keys(DS.MP_GUARDIAO)) ok(id === 'rei_cinza' || DS.MP[DS.MP_GUARDIAO[id]], 'guardião ' + id + ' entrega matéria-prima de uma Casa'); }
+
 // ---------- Dilemas ----------
 const D = DS.DILEMAS, chefes = ['carpideira', 'senhora_meio_dia', 'barqueiro', 'baba_yaga', 'cavaleiro_verde', 'koschei', 'arawn', 'rei_cinza'];
 for (const id of chefes) {

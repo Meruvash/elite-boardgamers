@@ -114,7 +114,7 @@
     const vmax = VIDA_MAX + (fx.vida || 0) - (densidade >= 3 ? 2 : 0);
     const R = { mels: {}, seed, r, estilo, densidade, fx, aspecto: fx.aspecto ? fx.aspecto.id : null, convertidosIds: [], desvendouPremios: 0, ganhos: { chaves: 0, pedras: 0, cinza: 0 },
       leg: { guarda: fx.guarda || 0, faisca: fx.faisca || 0, brasa: fx.brasa || 0, lanterna: !!fx.lanterna, peleGrossa: fx.peleGrossa || 0, maoExtra: fx.maoExtra || 0, eloExtra: fx.eloExtra || 0, vozFirme: fx.vozFirme || 0 },
-      vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
+      mp: { grao: 0, sal: 0, ferro: 0, pergaminho: 0, madeira: 0, cera: 0 }, ofi: { escora: 0, vigilia: 0, banquete: 0 }, vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
       prof: 0, vida: vmax, vidaMax: vmax, credito: fx.credito || 0, aliados: fx.aliados || 0, poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + (fx.oleo || 0) - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + (fx.oleo || 0), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
     R.chefes = sortearChefes(R); R.elites = sortearElites(R);
     for (let k = 0; k < (fx.heranca || 0); k++) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
@@ -1071,6 +1071,56 @@
     const id = chefeDe(R).id, f = ((R.dil || {}).feitos || []).filter(x => x.chefe === id).pop(); if (!f) return null;
     const dl = (DILEMAS[id] || []).find(x => x.id === f.id), o = dl && dl.opcoes[f.op]; return o && o.eco ? { titulo: dl.titulo, eco: o.eco } : null;
   }
+  // ---------- AS MATÉRIAS-PRIMAS DAS CASAS E A OFICINA DO ARAUTO (PROFUNDIDADE.md, Etapa 2; 04/12/2026) ----------
+  // Pedido do autor: os recursos das seis Casas da lore original (SISTEMA_DO_JOGO.md, linhas 735-779) são ganhos durante a partida e
+  // gastos para deixar o personagem mais forte. Cada um tem a sua fonte e o seu uso; o Crédito continua, como coringa (3 Crédito = 1 no Mascate).
+  const MP = {
+    ferro: { nome: 'Ferro', casa: 'Therion', fonte: 'Vencer 2 ou mais Vultos pela Espada numa luta; Elites.' },
+    pergaminho: { nome: 'Pergaminho', casa: 'Lenmark', fonte: 'Cada Pessoa convencida numa luta (até 2).' },
+    madeira: { nome: 'Madeira', casa: 'Druvar', fonte: 'Vencer uma luta sem perder nenhum bairro.' },
+    grao: { nome: 'Grão', casa: 'Vhalden', fonte: 'Santuários.' },
+    sal: { nome: 'Sal', casa: 'Corwen', fonte: 'Baús e Fendas.' },
+    cera: { nome: 'Cera', casa: 'Sevrin', fonte: 'Cada dilema resolvido.' },
+  };
+  const MP_ORDEM = ['ferro', 'pergaminho', 'madeira', 'grao', 'sal', 'cera'];
+  // o guardião vencido entrega 2 da matéria-prima da Casa que manda no bairro de cima dele (fonte fixa: dá para escolher a rota)
+  const MP_GUARDIAO = { carpideira: 'grao', senhora_meio_dia: 'grao', barqueiro: 'sal', baba_yaga: 'ferro', cavaleiro_verde: 'madeira', koschei: 'cera', arawn: 'pergaminho', rei_cinza: null };
+  const MP_GANHO = { ferroVultos: 2, pergaminhoMax: 2, elite: 1, santuario: 2, bau: 1, fenda: 2, dilema: 1, guardiao: 2, cambio: 3 };
+  const mpDe = R => (R.mp = R.mp || { grao: 0, sal: 0, ferro: 0, pergaminho: 0, madeira: 0, cera: 0 });
+  function ganharMP(R, ganho) { const m = mpDe(R), out = {}; for (const k in ganho) if (ganho[k] > 0 && MP[k]) { m[k] += ganho[k]; out[k] = ganho[k]; } return out; }
+  const mpTxt = g => MP_ORDEM.filter(k => g && g[k]).map(k => `+${g[k]} ${MP[k].nome}`).join(', ');
+  // A OFICINA: o que cada matéria-prima compra. Vale até o fim da Descida.
+  const ofiDe = R => (R.ofi = R.ofi || { escora: 0, vigilia: 0, banquete: 0 });
+  const ehEspada = c => M.EF[c.id] && M.EF[c.id].cam !== 'P', ehPalavra = c => M.EF[c.id] && M.EF[c.id].cam !== 'E';
+  const OFICINA = [
+    { id: 'afiada', mp: 'ferro', custo: 3, carta: ehEspada, nome: 'Forjar: Afiada', txt: 'Uma carta de Espada ganha +1 de Espada.' },
+    { id: 'leve', mp: 'ferro', custo: 3, carta: ehEspada, nome: 'Forjar: Leve', txt: 'Uma carta de Espada custa 1 a menos na primeira vez em cada luta.' },
+    { id: 'clara', mp: 'pergaminho', custo: 3, carta: ehPalavra, nome: 'Redigir: Clara', txt: 'Uma carta de Palavra ganha +1 ícone à escolha.' },
+    { id: 'breve', mp: 'pergaminho', custo: 3, carta: ehPalavra, nome: 'Redigir: Breve', txt: 'Uma carta de Palavra custa 1 a menos na primeira vez em cada luta.' },
+    { id: 'escora', mp: 'madeira', custo: R => 4 + 2 * ofiDe(R).escora, max: 2, nome: 'Escorar', txt: '+1 de Guarda no começo de todo turno.' },
+    { id: 'banquete', mp: 'grao', custo: 5, nome: 'Banquete', txt: 'Recupere 6 de Vida e ganhe +2 de Vida máxima.' },
+    { id: 'provisao', mp: 'sal', custo: 2, nome: 'Provisão', txt: '+3 de Óleo.', pode: R => R.oleo < R.oleoMax },
+    { id: 'rastro', mp: 'sal', custo: 3, nome: 'Rastro de sal', txt: 'Na próxima luta, +1 dado em toda tentativa.', pode: R => !R.rastroSal },
+    { id: 'vigilia', mp: 'cera', custo: R => 4 + 2 * ofiDe(R).vigilia, max: 2, nome: 'Vigília', txt: '+1 carta na mão inicial de cada luta.' },
+  ];
+  const ofiCusto = (R, o) => typeof o.custo === 'function' ? o.custo(R) : o.custo;
+  const ofiCartas = (R, o) => o.carta ? R.baralho.map((c, k) => ({ c, k })).filter(x => o.carta(x.c) && !x.c.mel.forja) : null;
+  function ofiPode(R, o) { if (mpDe(R)[o.mp] < ofiCusto(R, o)) return false; if (o.max && ofiDe(R)[o.id] >= o.max) return false; if (o.pode && !o.pode(R)) return false; if (o.carta && !ofiCartas(R, o).length) return false; return true; }
+  // faz uma obra da Oficina; para as de carta, k é a posição da carta no baralho
+  function oficina(R, id, k) {
+    const o = OFICINA.find(x => x.id === id); if (!o || !ofiPode(R, o)) return false;
+    if (o.carta) { const c = R.baralho[k]; if (!c || !o.carta(c) || c.mel.forja) return false; c.mel.forja = id; }
+    const custo = ofiCusto(R, o); mpDe(R)[o.mp] -= custo;
+    if (id === 'escora' || id === 'vigilia') ofiDe(R)[id]++;
+    if (id === 'banquete') { ofiDe(R).banquete++; R.vidaMax += 2; R.vida = Math.min(R.vidaMax, R.vida + 6); }
+    if (id === 'provisao') R.oleo = Math.min(R.oleoMax, R.oleo + 3);
+    if (id === 'rastro') R.rastroSal = true;
+    return true;
+  }
+  // câmbio do Mascate: 3 de Crédito por 1 matéria-prima à escolha ("caro de propósito", como no documento original)
+  function cambio(R, k) { if (!MP[k] || !R.no || !R.no.loja || R.credito < MP_GANHO.cambio) return false; R.credito -= MP_GANHO.cambio; mpDe(R)[k]++; return true; }
+  const FORJA_NOME = { afiada: 'Afiada', leve: 'Leve', clara: 'Clara', breve: 'Breve' };
+
   const DILEMAS_POR_PROF = 2;
   function proximoDilema(R) {
     const d = dilEstado(R), id = chefeDe(R).id, lista = DILEMAS[id] || []; d.ordem = d.ordem || {};
@@ -1102,12 +1152,12 @@
     // o guardião: se falta um dilema da história dele, ele acontece na porta, antes da luta
     if (s.tipo === 'chefe') { if (proximoDilema(R)) return abrirDilema(R, { portaChefe: true, escuro }); return noChefe(R, escuro); }
     R.no = { tipo: s.tipo, feito: false, escuro };
-    if (s.tipo === 'fenda') { R.fendas++; R.no.moedas = ganhar(R, MOEDAS.fenda); }
+    if (s.tipo === 'fenda') { R.fendas++; R.no.moedas = ganhar(R, MOEDAS.fenda); R.no.mp = ganharMP(R, { sal: MP_GANHO.fenda }); }
     if (s.tipo === 'fenda') { R.no.premio = { mel: oferecerBau(R, 3, 2), esp: oferecerEsp(R, 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
     if (s.tipo === 'evento') { const dl = proximoDilema(R); R.no.evento = dl ? { ...dl, dilema: true, chefeId: chefeDe(R).id } : eventoComum(R); }
     if (s.tipo === 'mascate') R.no.loja = { cartas: [...sortear(R, CARTAS_POR_RAR.rara, 1), ...sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 6)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: sortearEsp(R, 2), mels: oferecerMel(R, 3, 0), removeu: false };  // o Mascate sempre traz 1 carta rara e 3 melhorias
-    if (s.tipo === 'bau') { R.no.premio = { mel: oferecerBau(R, 3, 0), esp: oferecerEsp(R, 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); }
-    if (s.tipo === 'santuario') R.no.forja = oferecerMel(R, 3, 1);
+    if (s.tipo === 'bau') { R.no.premio = { mel: oferecerBau(R, 3, 0), esp: oferecerEsp(R, 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); R.no.mp = ganharMP(R, { sal: MP_GANHO.bau }); }
+    if (s.tipo === 'santuario') { R.no.forja = oferecerMel(R, 3, 1); R.no.mp = ganharMP(R, { grao: MP_GANHO.santuario }); }
     return R.no;
   }
   // a luta da sala atual
@@ -1138,7 +1188,8 @@
   function iniciarLuta(R, extra = {}) {
     const e = encontroDe(R);
     const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, aliados: R.aliados, poderes: R.poderes,
-      guardaTurno: ((R.leg && R.leg.guarda) || 0) + melValor(R, 'escudo'), faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: ((R.leg && R.leg.peleGrossa) || 0) + melValor(R, 'sangue'), cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: ((R.leg && R.leg.maoExtra) || 0) + melValor(R, 'mao'), eloExtra: ((R.leg && R.leg.eloExtra) || 0) + melValor(R, 'elo'), aspecto: (R.fx && R.fx.aspecto) || null, mel: melDaLuta(R), brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
+      guardaTurno: ((R.leg && R.leg.guarda) || 0) + melValor(R, 'escudo') + ((R.ofi && R.ofi.escora) || 0), faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: ((R.leg && R.leg.peleGrossa) || 0) + melValor(R, 'sangue'), cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: ((R.leg && R.leg.maoExtra) || 0) + melValor(R, 'mao') + ((R.ofi && R.ofi.vigilia) || 0), eloExtra: ((R.leg && R.leg.eloExtra) || 0) + melValor(R, 'elo'), aspecto: (R.fx && R.fx.aspecto) || null, mel: melDaLuta(R), brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
+    if (R.rastroSal) { P.leg = P.leg || {}; P.leg.mel = { ...(P.leg.mel || {}) }; P.leg.mel.sorte = (P.leg.mel.sorte || 0) + 1; P.rastroSal = true; R.rastroSal = false; }
     if (R.ovoGuardado) { P.ovoAte = 2; R.ovoGuardado = false; }
     if (R.poderes.includes('cao_branco')) M.caoDeArawn(P);
     M.entrarChefeJa(P);
@@ -1148,6 +1199,7 @@
   function concluirLuta(R, P) {
     const s = R.mapa[R.pos.a][R.pos.i];
     R.historico.push({ prof: R.prof, andar: R.pos.a, tipo: s.tipo, resultado: P.fim, motivo: P.motivo, turnos: P.rodada });
+    const aliados0 = R.aliados || 0;
     R.vida = Math.max(0, P.vida); R.credito = P.credito; R.aliados = P.aliados;
     R.vultosVencidos += P.vultosVencidos || 0; if (P.convertido) R.convertidos++; if (P.lanternaUsada) R.lanternaUsada = true; if (P.cintoUsado && R.cintoUnico) R.cintoGasto = true; R.baralho = M.baralhoDe(P).map(c => ({ id: c.id, mel: c.mel }));
     if (P.fim !== 'vitoria') { R.fim = 'derrota'; return R; }
@@ -1169,6 +1221,13 @@
     if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
     // chefe convencido na Audiência: vira Aliado e dá o seu poder para o resto da Descida
     if (P.convertido) { pr.convertido = P.convertido; const pd = aplicarPoder(R, P.convertido, false); if (pd) pr.poder = pd.texto; }
+    // matérias-primas das Casas: o jeito de vencer é que decide o que vem
+    { const conv = Math.max(0, (P.aliados || 0) - aliados0), esp = Math.max(0, (P.vultosVencidos || 0) - conv), g = {};
+      if (esp >= MP_GANHO.ferroVultos) g.ferro = 1; if (s.tipo === 'elite') g.ferro = (g.ferro || 0) + MP_GANHO.elite;
+      if (conv) g.pergaminho = Math.min(MP_GANHO.pergaminhoMax, conv);
+      if (!(P.dist || []).some(d => d.caido)) g.madeira = 1;
+      if (s.tipo === 'chefe') { const k = MP_GUARDIAO[chefeDe(R).id]; if (k) g[k] = (g[k] || 0) + MP_GANHO.guardiao; }
+      pr.mp = ganharMP(R, g); }
     R.no = { tipo: s.tipo, premio: pr, feito: false };
     return R;
   }
@@ -1230,7 +1289,7 @@
       if (o.depois) d.pend.push({ em: d.passos + o.depois.em, txt: o.depois.txt, ef: o.depois.ef || {}, titulo: ev.titulo });
       if (o.chefe) { const m = d.chefe[ev.chefeId] = d.chefe[ev.chefeId] || { vida: 0, atk: 0, resist: 0 }; for (const k of ['vida', 'atk', 'resist']) m[k] += o.chefe[k] || 0; }
       if (o.eco) (d.ecos[ev.chefeId] = d.ecos[ev.chefeId] || []).push(o.eco);
-      R.no.res = o.res || ''; R.no.volta = !!o.depois;
+      R.no.res = o.res || ''; R.no.volta = !!o.depois; R.no.mp = ganharMP(R, { cera: MP_GANHO.dilema });
     } else if (o.res) R.no.res = o.res;
     R.no.feito = true; R.no.pend = pend; return pend;
   }
@@ -1249,6 +1308,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { MP, MP_ORDEM, MP_GUARDIAO, MP_GANHO, mpDe, mpTxt, ganharMP, OFICINA, ofiCusto, ofiCartas, ofiPode, oficina, cambio, FORJA_NOME, ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
