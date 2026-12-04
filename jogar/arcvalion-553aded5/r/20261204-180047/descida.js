@@ -111,7 +111,7 @@
     const LG = G.LEGADO || (typeof require !== 'undefined' ? require('./legado.js') : null);
     const r = M.rng(seed), fx = LG ? LG.efeitos(legado || {}) : {};
     const vmax = VIDA_MAX + (fx.vida || 0) - (densidade >= 3 ? 2 : 0);
-    const R = { seed, r, estilo, densidade, fx, aspecto: fx.aspecto ? fx.aspecto.id : null, convertidosIds: [], desvendouPremios: 0, ganhos: { chaves: 0, pedras: 0, cinza: 0 },
+    const R = { mels: {}, seed, r, estilo, densidade, fx, aspecto: fx.aspecto ? fx.aspecto.id : null, convertidosIds: [], desvendouPremios: 0, ganhos: { chaves: 0, pedras: 0, cinza: 0 },
       leg: { guarda: fx.guarda || 0, faisca: fx.faisca || 0, brasa: fx.brasa || 0, lanterna: !!fx.lanterna, peleGrossa: fx.peleGrossa || 0, maoExtra: fx.maoExtra || 0, eloExtra: fx.eloExtra || 0, vozFirme: fx.vozFirme || 0 },
       vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
       prof: 0, vida: vmax, vidaMax: vmax, credito: fx.credito || 0, aliados: fx.aliados || 0, poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + (fx.oleo || 0) - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + (fx.oleo || 0), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
@@ -134,6 +134,63 @@
     if (rei) g.cinza += 3 + (convertido ? 3 : 0);
     return g;
   }
+  // ---------- MELHORIAS DA DESCIDA (04/12/2026; MELHORIAS.md) ----------
+  // Modelo novo, com ideias de gênero das bênçãos do Hades (a mesma bênção em raridades que crescem) e das relíquias do
+  // Slay the Spire (efeito passivo, vale para a Descida inteira). Cada melhoria vale para TODAS as lutas, sem encaixar em carta.
+  // Bronze, Prata e Ouro são a mesma melhoria com números maiores; pegar de novo sobe um nível. As Raras são únicas.
+  const NIVEL_NOME = ['', 'Bronze', 'Prata', 'Ouro'];
+  const MELS = [
+    { id: 'coracao', nome: 'Coração de Carvalho', ic: 'vida', v: [4, 7, 10], txt: n => `+${n} de Vida máxima (e cura ${n} agora).` },
+    { id: 'escudo', nome: 'Escudo de Ferro', ic: 'defesa', v: [1, 2, 3], txt: n => `+${n} de Guarda no começo de todo turno.` },
+    { id: 'lamina', nome: 'Lâmina Afiada', ic: 'espada', v: [2, 3, 4], txt: n => `A 1ª carta de Espada de cada turno causa +${n} de dano.` },
+    { id: 'lingua', nome: 'Língua de Prata', ic: 'confianca', v: [1, 2, 3], txt: n => `A 1ª carta de Palavra de cada turno ganha +${n} ${n === 1 ? 'ícone' : 'ícones'} do que falta.` },
+    { id: 'folego', nome: 'Fôlego de Guerra', ic: 'acao', v: [1, 2, 3], txt: n => `+1 de energia ${n === 1 ? 'no 1º turno' : `nos ${n} primeiros turnos`} de cada luta.` },
+    { id: 'mao', nome: 'Mão Rápida', ic: 'carta', v: [1, 2, 3], txt: n => `Começa cada luta com +${n} ${n === 1 ? 'carta' : 'cartas'} na mão.` },
+    { id: 'sangue', nome: 'Sangue Frio', ic: 'ataque', v: [1, 2, 3], txt: n => `O revide dos Vultos bate ${n} a menos.` },
+    { id: 'couro', nome: 'Couro Grosso', ic: 'fortificacao', v: [1, 2, 3], txt: n => `O ataque do chefe no fim do turno bate ${n} a menos (mínimo 1).` },
+    { id: 'bolsa', nome: 'Bolsa Funda', ic: 'credito', v: [2, 3, 4], txt: n => `+${n} de Crédito a cada luta vencida.` },
+    { id: 'curandeiro', nome: 'Mãos de Curandeiro', ic: 'esperanca', v: [2, 3, 4], txt: n => `Cura ${n} de Vida ao vencer cada luta.` },
+    { id: 'elo', nome: 'Elo de Aço', ic: 'reforco', v: [1, 2, 3], txt: n => `+${n} ${n === 1 ? 'Elo' : 'Elos'} por turno (mais cartas com desconto).` },
+    { id: 'latao', nome: 'Lanterna de Latão', ic: 'oleo', v: [3, 5, 7], txt: n => `+${n} de Óleo máximo, e enche a lanterna agora.` },
+    { id: 'coroa', rara: true, nome: 'Coroa de Brasa', ic: 'acao', txt: () => 'O 1º Vulto que você vence em cada turno dá +1 de energia.' },
+    { id: 'eco', rara: true, nome: 'Eco da Névoa', ic: 'carta', txt: () => 'A 1ª carta de ataque que você joga em cada turno volta para a sua mão.' },
+    { id: 'degrau', rara: true, nome: 'Degrau de Ouro', ic: 'estrela_da_manha', txt: () => 'A Escada vale em dobro: +2 por degrau, em vez de +1.' },
+    { id: 'corrente', rara: true, nome: 'Corrente Dourada', ic: 'reforco', txt: () => 'Fechar a Corrente do Elo dá +1 de energia, além da carta.' },
+    { id: 'espelho', rara: true, nome: 'Escudo Espelhado', ic: 'defesa', txt: () => 'Toda vez que o chefe ataca você, ele perde 2 de Vida.' },
+    { id: 'sorte', rara: true, nome: 'Sorte do Mercador', ic: 'estrela_da_manha', txt: () => '+1 dado em toda tentativa, de Espada e de Palavra.' },
+  ];
+  const MEL = Object.fromEntries(MELS.map(m => [m.id, m]));
+  const PRECO_MEL = { 1: 6, 2: 10, 3: 15, rara: 16 };
+  const melTexto = (id, nv) => (MEL[id].rara ? MEL[id].txt() : MEL[id].txt(MEL[id].v[nv - 1]));
+  const melRotulo = (id, nv) => (MEL[id].rara ? 'Rara' : NIVEL_NOME[nv]);
+  const melPreco = (id, nv) => (MEL[id].rara ? PRECO_MEL.rara : PRECO_MEL[nv]);
+  // 3 opções diferentes. Quem você já tem aparece um nível acima (para subir); o resto vem em Bronze, Prata ou Ouro pela sorte,
+  // e a sorte melhora com a Profundeza e com a fonte (qualidade: 0 baú e loja, 1 Elite e Santuário, 2 Fenda e chefe).
+  function oferecerMel(R, n = 3, qualidade = 0) {
+    const out = [], q = qualidade + R.prof * 0.5;
+    const pool = sortear(R, MELS.filter(m => (R.mels[m.id] || 0) < (m.rara ? 1 : 3)), MELS.length);
+    for (const m of pool) {
+      if (out.length >= n) break;
+      if (m.rara) { if (R.r() < 0.10 + 0.07 * q) out.push({ id: m.id, nv: 1 }); continue; }
+      const tem = R.mels[m.id] || 0, x = R.r();
+      const nv = tem ? tem + 1 : (x < 0.06 + 0.06 * q ? 3 : x < 0.30 + 0.12 * q ? 2 : 1);
+      out.push({ id: m.id, nv: Math.min(3, nv) });
+    }
+    for (const m of pool) { if (out.length >= n) break; if (!m.rara && !out.some(o => o.id === m.id)) out.push({ id: m.id, nv: Math.min(3, (R.mels[m.id] || 0) + 1) }); }
+    return out;
+  }
+  function pegarMel(R, o) {
+    const m = MEL[o.id]; if (!m) return false; const antes = R.mels[o.id] || 0; if (o.nv <= antes) return false;
+    R.mels[o.id] = o.nv;
+    if (o.id === 'coracao') { const d = m.v[o.nv - 1] - (antes ? m.v[antes - 1] : 0); R.vidaMax += d; R.vida = Math.min(R.vidaMax, R.vida + m.v[o.nv - 1]); }
+    if (o.id === 'latao') { const d = m.v[o.nv - 1] - (antes ? m.v[antes - 1] : 0); R.oleoMax += d; R.oleo = R.oleoMax; }
+    return true;
+  }
+  const melValor = (R, id) => { const nv = R.mels[id] || 0; return nv ? (MEL[id].rara ? 1 : MEL[id].v[nv - 1]) : 0; };
+  // o que o motor da luta precisa saber
+  function melDaLuta(R) { const o = {}; ['lamina', 'lingua', 'folego', 'couro', 'coroa', 'eco', 'degrau', 'corrente', 'espelho', 'sorte'].forEach(k => { const v = melValor(R, k); if (v) o[k] = v; }); return o; }
+  function comprarMelNova(R, i) { const L = R.no.loja, o = L && L.mels && L.mels[i]; if (!o || o.vendida) return false; const p = melPreco(o.id, o.nv); if (R.credito < p || !pegarMel(R, o)) return false; R.credito -= p; o.vendida = true; return true; }
+  function curarNaLoja(R) { const L = R.no.loja; if (!L || L.curou || R.credito < 4 || R.vida >= R.vidaMax) return false; R.credito -= 4; R.vida = Math.min(R.vidaMax, R.vida + 5); L.curou = true; return true; }
   // o poder de um chefe convencido (na Audiência ou pela Lembrança equipada)
   function aplicarPoder(R, chefeId, inicio) {
     const A = G.AUDIENCIA || (typeof require !== 'undefined' ? require('./audiencia.js') : null); const pd = A && A.ROTEIRO[chefeId] && A.ROTEIRO[chefeId].poder; if (!pd) return null;
@@ -224,11 +281,11 @@
     R.no = { tipo: s.tipo, feito: false, escuro };
     if (s.tipo === 'chefe') { R.no.desvendou = Math.round(desvendado(R) * 100); R.desvendouPts += Math.round(R.no.desvendou / 10); }
     if (s.tipo === 'fenda') { R.fendas++; R.no.moedas = ganhar(R, MOEDAS.fenda); }
-    if (s.tipo === 'fenda') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.custo >= 3).map(m => m.id), 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
+    if (s.tipo === 'fenda') { R.no.premio = { mel: oferecerMel(R, 3, 2) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
     if (s.tipo === 'evento') R.no.evento = EVENTOS[Math.floor(R.r() * EVENTOS.length)];
-    if (s.tipo === 'mascate') R.no.loja = { cartas: sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: sortear(R, D.melhorias.map(m => m.id), 3), removeu: false };
-    if (s.tipo === 'bau') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); }
-    if (s.tipo === 'santuario') R.no.forja = sortear(R, D.melhorias.map(m => m.id), 3);
+    if (s.tipo === 'mascate') R.no.loja = { cartas: [...sortear(R, CARTAS_POR_RAR.rara, 1), ...sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 6)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: [], mels: oferecerMel(R, 3, 0), removeu: false };  // o Mascate sempre traz 1 carta rara e 3 melhorias
+    if (s.tipo === 'bau') { R.no.premio = { mel: oferecerMel(R, 3, 0) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); }
+    if (s.tipo === 'santuario') R.no.forja = oferecerMel(R, 3, 1);
     return R.no;
   }
   // a luta da sala atual
@@ -259,7 +316,7 @@
   function iniciarLuta(R, extra = {}) {
     const e = encontroDe(R);
     const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, aliados: R.aliados, poderes: R.poderes,
-      guardaTurno: (R.leg && R.leg.guarda) || 0, faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: (R.leg && R.leg.peleGrossa) || 0, cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: (R.leg && R.leg.maoExtra) || 0, eloExtra: (R.leg && R.leg.eloExtra) || 0, aspecto: (R.fx && R.fx.aspecto) || null, brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
+      guardaTurno: ((R.leg && R.leg.guarda) || 0) + melValor(R, 'escudo'), faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: ((R.leg && R.leg.peleGrossa) || 0) + melValor(R, 'sangue'), cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: ((R.leg && R.leg.maoExtra) || 0) + melValor(R, 'mao'), eloExtra: ((R.leg && R.leg.eloExtra) || 0) + melValor(R, 'elo'), aspecto: (R.fx && R.fx.aspecto) || null, mel: melDaLuta(R), brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
     if (R.ovoGuardado) { P.ovoAte = 2; R.ovoGuardado = false; }
     if (R.poderes.includes('cao_branco')) M.caoDeArawn(P);
     M.entrarChefeJa(P);
@@ -274,7 +331,8 @@
     if (P.fim !== 'vitoria') { R.fim = 'derrota'; return R; }
     R.lutas++;
     const fx = R.fx || {};
-    const cred = (s.tipo === 'chefe' ? 10 : s.tipo === 'elite' ? 6 : 3) + (fx.aspecto && fx.aspecto.id === 'mascate' ? 2 * fx.aspecto.nv : 0);
+    const cred = (s.tipo === 'chefe' ? 10 : s.tipo === 'elite' ? 6 : 3) + (fx.aspecto && fx.aspecto.id === 'mascate' ? 2 * fx.aspecto.nv : 0) + melValor(R, 'bolsa');
+    if (melValor(R, 'curandeiro')) R.vida = Math.min(R.vidaMax, R.vida + melValor(R, 'curandeiro'));
     R.credito += cred;
     if (fx.curaLuta) R.vida = Math.min(R.vidaMax, R.vida + fx.curaLuta);
     if (fx.oleoLuta) R.oleo = Math.min(R.oleoMax, R.oleo + fx.oleoLuta);
@@ -320,7 +378,7 @@
     if (ef.oleo) R.oleo = Math.min(R.oleoMax, R.oleo + ef.oleo);
     if (ef.vida) R.vida = Math.max(1, Math.min(R.vidaMax, R.vida + ef.vida));
     if (ef.credito) R.credito = Math.max(0, R.credito + ef.credito);
-    if (ef.melhoria) pend.mel = sortear(R, D.melhorias.map(m => m.id), 3);
+    if (ef.melhoria) pend.mel = oferecerMel(R, 3, 1);
     if (ef.bau) pend.mel = sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3);
     if (ef.carta) pend.cartas = ofertaCartas(R, 'luta');
     if (ef.rara) { const id = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, id); pend.ganhou = id; }
@@ -339,6 +397,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
