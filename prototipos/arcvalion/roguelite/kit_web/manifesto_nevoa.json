@@ -106,6 +106,41 @@
     512,
     512
    ]
+  },
+  "sala_chefe_meio_dia": {
+   "arquivo": "descida/sala_chefe_meio_dia.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_vodianoi": {
+   "arquivo": "descida/sala_chefe_vodianoi.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_twrch": {
+   "arquivo": "descida/sala_chefe_twrch.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_zmei": {
+   "arquivo": "descida/sala_chefe_zmei.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_nuckelavee": {
+   "arquivo": "descida/sala_chefe_nuckelavee.webp",
+   "tamanho": [
+    512,
+    512
+   ]
   }
  },
  "rastro": {

@@ -54,3 +54,26 @@ Antes desses ajustes, as Descidas do robô morriam quase todas nas Criptas. O qu
 - **Partida rápida:** passou a usar o nível Normal; o robô vence 65%.
 
 Comando: `node mesa/simular_descida.js 200`.
+
+## Chefes sorteados por dificuldade (pedido do autor, 04/12/2026)
+- **Sorteio:** a cada partida, o guardião de cada Profundeza é sorteado entre os chefes da dificuldade dela, com a semente da partida (a mesma semente dá os mesmos chefes):
+  - Profundeza 1: dificuldade 1;
+  - Profundeza 2: dificuldade 2;
+  - Profundeza 3: dificuldade 3.
+- **Rei-Cinza:** fica fora do sorteio. É sempre a luta final, logo depois do guardião da Profundeza 3, e mantém Vida 20, Ataque 4 e Palavra C3 V4 U4.
+- **Na mesa física:** embaralhe os chefes de cada dificuldade e tire um por Profundeza.
+
+| Dificuldade | Chefe | Vida/Ataque | Palavra | Regra |
+| --- | --- | --- | --- | --- |
+| 1 | A Carpideira da Névoa | 13/3 | C2 V2 U3 | Lamento: com Vulto na estrada, recupera 2 de Vida por turno |
+| 1 | A Senhora do Meio-Dia | 12/3 | C2 V1 U3 | Pergunta do meio-dia: encerrar o turno com ação sobrando custa 2 de Vida |
+| 2 | O Barqueiro sem Rosto | 17/4 | C3 V3 U3 | Pedágio: 1 Crédito por turno; sem Crédito, 1 de Vida |
+| 2 | O Vodianói | 18/4 | não negocia | Afoga: quando ataca, se você não ganhou Defesa no turno, −2 de Vida a mais |
+| 3 | Twrch Trwyth, o Javali-Rei | 22/5 | não negocia | Fuga: na 1ª vez que chega à metade da Vida, sai da mesa por 1 turno e deixa 2 Javalis (4 de Vida, 2 de Ataque, só Espada) |
+| 3 | O Zmei de Três Cabeças | 21/2 ×3 | não negocia | Três cabeças: ataca 3 vezes; a cada 7 de dano sofrido, perde uma cabeça |
+| 3 | O Nuckelavee | 20/4 | não negocia | Bafo negro: −2 de Vida no fim de todo turno, e a Defesa não segura |
+
+- **Chefes que não negociam:** só caem pela Espada. O jogo não deixa jogar Palavra neles, e não há Audiência.
+- **Audiência da Senhora do Meio-Dia:** ganhou roteiro próprio (`audiencia.js`). Resistência 5. Convertida, dá +2 de Vida máxima pelo resto da Descida.
+- **Câmara no mapa da Névoa:** a câmara do chefe troca conforme o sorteio (campo `sala`).
+- **Medição** (simulador, robô): sem Legado, 2% de Descidas completas (3 de 150); com o Legado completo, 68% (41 de 60). Sempre 4 lutas de chefe até o fim.

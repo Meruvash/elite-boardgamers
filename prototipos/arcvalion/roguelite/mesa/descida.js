@@ -29,6 +29,17 @@
         vitoria: 'O Rei-Cinza se desfaz em cinza fria. A Névoa recua, e pela primeira vez em anos amanhece sobre Valderren.' } },
   ];
 
+  // Chefes sorteados por dificuldade (kit/cartas.py, CHEFES; pedido de 04/12/2026): a Profundeza 1 tira um chefe de
+  // dificuldade 1, a 2 um de dificuldade 2, a 3 um de dificuldade 3. O Rei-Cinza fica fora do sorteio: é sempre a luta final,
+  // depois do guardião da Profundeza 3. O sorteio usa a semente da partida (a mesma semente dá os mesmos chefes).
+  const EFEITO = { carpideira: 'lamento', barqueiro: 'pedagio', senhora_meio_dia: 'meio_dia', vodianoi: 'afoga', twrch_trwyth: 'fuga', zmei: 'tres_cabecas', nuckelavee: 'bafo_negro' };
+  const VITORIA_ANTIGA = { carpideira: 'Os choros cessam. Atrás do véu de lágrimas, uma escada desce para o Rio de Cinza.', barqueiro: 'O barco encalha. Na outra margem, a Névoa pulsa como um coração.' };
+  const semTag = t => String(t || '').replace(/<[^>]+>/g, '');
+  const CHEFES = (D.chefes || []).map(c => ({ id: c.id, img: c.id, nome: c.nome, dificuldade: c.dificuldade, vida: c.vida, atk: c.atk, pal: c.pal || null, efeito: EFEITO[c.id] || null,
+    habil: semTag((c.regras || []).join(' ')), fala: `“${c.fala}”`.replace(/^“\(/, '(').replace(/\)”$/, ')'), vitoria: c.vitoria || VITORIA_ANTIGA[c.id] || 'O guardião cai. A escada para baixo se abre.', sala: c.sala || 'sala_chefe_criptas' }));
+  function sortearChefes(R) { return [1, 2, 3].map(dif => { const pool = CHEFES.filter(c => c.dificuldade === dif); return pool.length ? pool[Math.floor(R.r() * pool.length)] : PROF[dif - 1].chefe; }); }
+  // o chefe que espera no fundo da Profundeza atual (ou o Rei-Cinza, na luta final)
+  function chefeDe(R, prof = R.prof) { return R.reiFinal && prof === PROF.length - 1 ? { ...PROF[PROF.length - 1].chefe, sala: 'sala_chefe_coracao' } : (R.chefes && R.chefes[prof]) || PROF[prof].chefe; }
   const NO = {
     luta: { nome: 'Luta', texto: 'Vultos no caminho.', icone: 'ataque' },
     elite: { nome: 'Elite', texto: 'Vultos fortificados. Melhor prêmio.', icone: 'fortificacao' },
@@ -83,6 +94,7 @@
     const R = { seed, r, estilo, densidade, leg: { guarda: n('guarda'), faisca: n('faisca'), brasa: 0.02 * n('brasa'), lanterna: n('lanterna') > 0 },
       vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
       prof: 0, vida: vmax, vidaMax: vmax, credito: 4 * n('bolsa'), aliados: n('aliados'), poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + 2 * n('oleo') - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + 2 * n('oleo'), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
+    R.chefes = sortearChefes(R);
     if (n('heranca')) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
     novoMapa(R); return R;
   }
@@ -168,7 +180,7 @@
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
-    if (s.tipo === 'chefe') return { ondas: 3 + esc, chefe: (R.densidade || 0) >= 2 ? { ...P0.chefe, vida: P0.chefe.vida + 5 } : P0.chefe, nivel: P0.nivel, audiencia: true };
+    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ondas: R.reiFinal ? 2 + esc : 3 + esc, chefe: (R.densidade || 0) >= 2 ? { ...ch, vida: ch.vida + 5 } : ch, nivel: P0.nivel, audiencia: !!ch.pal }; }
     if (s.tipo === 'elite') return { ondas: 4 + esc, elite: true, nivel: P0.nivel };
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
@@ -196,7 +208,7 @@
     if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
     // chefe convencido na Audiência: vira Aliado e dá o seu poder para o resto da Descida
     if (P.convertido) { const A = G.AUDIENCIA || (typeof require !== 'undefined' ? require('./audiencia.js') : null); const pd = A && A.ROTEIRO[P.convertido] && A.ROTEIRO[P.convertido].poder;
-      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; } }
+      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; if (pd.id === 'sombra_do_meio_dia') { R.vidaMax += 2; R.vida += 2; } } }
     R.no = { tipo: s.tipo, premio: pr, feito: false };
     return R;
   }
@@ -239,12 +251,14 @@
   function seguir(R) {
     const s = R.mapa[R.pos.a][R.pos.i];
     if (s.tipo === 'chefe') {
+      // depois do guardião da Profundeza 3, o Rei-Cinza (sempre o chefe final)
+      if (R.prof === PROF.length - 1 && !R.reiFinal) { R.reiFinal = true; R.no = { tipo: 'chefe', feito: false, final: true }; return R; }
       if (R.prof === PROF.length - 1) { R.fim = 'vitoria'; return R; }
       R.prof++; novoMapa(R); R.novaProf = true; return R;
     }
     R.no = null; return R;
   }
 
-  G.DESCIDA = { PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { chefeDe, CHEFES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -3495,6 +3495,155 @@
      0.8789
     ]
    }
+  },
+  "senhora_meio_dia": {
+   "nome": "A Senhora do Meio-Dia",
+   "lado": "vulto",
+   "vida_base": 12,
+   "ataque_base": 3,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8506,
+     0.5787,
+     0.8789
+    ],
+    "V": [
+     0.611,
+     0.8506,
+     0.6537,
+     0.8789
+    ],
+    "U": [
+     0.6801,
+     0.8506,
+     0.7228,
+     0.8789
+    ]
+   }
+  },
+  "vodianoi": {
+   "nome": "O Vodianói",
+   "lado": "vulto",
+   "vida_base": 18,
+   "ataque_base": 4,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {}
+  },
+  "twrch_trwyth": {
+   "nome": "Twrch Trwyth, o Javali-Rei",
+   "lado": "vulto",
+   "vida_base": 22,
+   "ataque_base": 5,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {}
+  },
+  "zmei": {
+   "nome": "O Zmei de Três Cabeças",
+   "lado": "vulto",
+   "vida_base": 21,
+   "ataque_base": 2,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {}
+  },
+  "nuckelavee": {
+   "nome": "O Nuckelavee",
+   "lado": "vulto",
+   "vida_base": 20,
+   "ataque_base": 4,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {}
   }
  },
  "melhorias": {
