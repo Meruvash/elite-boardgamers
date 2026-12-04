@@ -106,3 +106,48 @@ Comando: `node mesa/simular_descida.js 200`.
   - sem Legado, 4% de Descidas completas; com metade do Legado, 33%;
   - com o Legado completo, 80% (300 Descidas, já com o mapa novo e os poderes ligados à lenda).
   - Os chefes que mais derrubam sem Legado são Arawn (70% das lutas contra ele) e Koschei (50%). Com o Legado completo, 7% e 12%.
+
+## Chefes mais fortes e 5 Profundezas (pedido do autor, 04/12/2026)
+O retorno do playtest: os chefes estavam fracos e 3 Profundezas eram pouco. Pesquisamos os chefes do Slay the Spire (fontes e datas na conversa de 04/12/2026: The Guardian, Slime Boss, Hexaghost, Bronze Automaton, Awakened One, Time Eater e Corrupt Heart). Usamos só as ideias de gênero: revide, segunda fase, cura, golpe anunciado, roubo de carta, teto de dano por turno e dano por carta jogada.
+
+**Para todo chefe e toda Elite:**
+- ataca todo turno (antes, a cada 2);
+- revida: se você acerta pela Espada e ele fica de pé, no fim do turno ele bate em você com o Ataque menos 1;
+- entra depois de 2 ondas de Vultos (antes, 3).
+
+**5 Profundezas:**
+
+| Profundeza | Nome | Chefe sorteado | Elite |
+| --- | --- | --- | --- |
+| 1 | As Criptas sob Valderren | dificuldade 1 | Vultos fortificados |
+| 2 | O Rio de Cinza | dificuldade 2 | Vodianói |
+| 3 | Os Salões Afundados | o outro de dificuldade 2 | criatura de dificuldade 3 |
+| 4 | A Floresta sem Sol | dificuldade 3 | criatura de dificuldade 3 |
+| 5 | O Coração da Névoa (nível Pesadelo) | o Rei-Cinza | criatura de dificuldade 3 |
+
+Na mesa física: o chefe não se repete na mesma Descida; as Elites também não, enquanto houver outras no monte.
+
+**A mecânica nova de cada chefe:**
+
+| Chefe | Mecânica nova | Inspiração de gênero |
+| --- | --- | --- |
+| Carpideira | Pranto: na metade da Vida, recupera 4 e chama 2 Vultos | o Slime que se divide |
+| Senhora do Meio-Dia | Sol a pino: a cada 3 turnos ataca em dobro; no turno seguinte, descansa | o golpe carregado anunciado |
+| Barqueiro | Moeda na boca: no começo de cada turno leva 1 carta da sua mão para o barco; todas voltam quando ele cai | os orbes que roubam carta |
+| Baba Yaga | O caldeirão: na metade da Vida, recupera 6; depois, recupera 2 a cada turno sem carta de Palavra | cura no meio da luta |
+| Cavaleiro Verde | A cabeça volta: na primeira vez que cai, se levanta com metade da Vida | a segunda forma |
+| Koschei | Imortal: não perde mais de 8 de Vida por turno | o teto de dano por turno |
+| Arawn | A caçada: os Cães Brancos na estrada ganham +1 de Ataque a cada turno | crescer com o tempo |
+| Rei-Cinza | 3 fases: ao cair, renasce com 16 de Vida e +1 de Ataque; na metade dessa vida, arde: cada carta jogada custa 1 de Vida e ele não perde mais de 8 por turno | segunda forma, dano por carta e teto de dano |
+
+**Acampamento ampliado** (a Descida rende mais Memórias): Coração Endurecido vai a 8 níveis (88, 115, 145); Escudo Velho ganha o 3º nível (85); Primeira Faísca ganha o 3º nível (95). Tudo somado: 1.206 Memórias, cerca de 13 a 15 Descidas.
+
+**Medição (robô, 300 Descidas; o robô joga pior que uma pessoa):**
+
+| Situação | Descidas completas | Memórias por Descida |
+| --- | --- | --- |
+| Sem Legado | 0% | cerca de 41 |
+| Metade do Legado | 1% a 2% | cerca de 86 |
+| Legado completo | cerca de 42% | cerca de 188 |
+
+Onde o robô com o Legado completo mais cai: chefe da Profundeza 4 e o Rei-Cinza.

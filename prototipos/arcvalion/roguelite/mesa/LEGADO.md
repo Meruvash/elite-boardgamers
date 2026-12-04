@@ -47,17 +47,17 @@ A soma é multiplicada pela Densidade da Névoa.
 
 | Melhoria | Efeito por nível | Custos |
 | --- | --- | --- |
-| Coração Endurecido | +2 de Vida máxima | 8, 16, 28, 44, 64 |
+| Coração Endurecido | +2 de Vida máxima | 8, 16, 28, 44, 64, 88, 115, 145 |
 | Bolsa Herdada | +4 de Crédito no começo | 5, 12, 22 |
 | Lanterna Maior | +2 de Óleo no começo e no máximo | 6, 14, 26 |
 | Nomes Lembrados | +1 Aliado no começo | 12, 28, 50 |
-| Escudo Velho | +1 de Guarda em todo turno | 18, 45 |
-| Primeira Faísca | +1 de energia no 1º turno de cada luta | 20, 50 |
+| Escudo Velho | +1 de Guarda em todo turno | 18, 45, 85 |
+| Primeira Faísca | +1 de energia no 1º turno de cada luta | 20, 50, 95 |
 | Brasa Viva | +2% de Vultos de Brasa | 15, 35, 60 |
 | Carta Herdada | começa com 1 carta rara sorteada | 30 |
 | A Última Lanterna | 1 vez por Descida, ao cair, levanta com metade da Vida | 70 |
 
-Tudo somado custa 678 Memórias, cerca de 12 a 15 Descidas.
+Tudo somado custa 1.206 Memórias, cerca de 13 a 15 Descidas (revisto com as 5 Profundezas; ver DESCIDA.md).
 
 ## O desafio por escolha: a Densidade da Névoa
 Cada nível se libera vencendo a Descida no nível anterior e soma os efeitos dos de baixo:

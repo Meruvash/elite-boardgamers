@@ -7,12 +7,12 @@
 
   // melhorias permanentes: cada nível custa mais (como no Rogue Legacy, comprar encarece)
   const MELHORIAS = [
-    { id: 'vida', nome: 'Coração Endurecido', texto: '+2 de Vida máxima', custos: [8, 16, 28, 44, 64] },
+    { id: 'vida', nome: 'Coração Endurecido', texto: '+2 de Vida máxima', custos: [8, 16, 28, 44, 64, 88, 115, 145] },
     { id: 'bolsa', nome: 'Bolsa Herdada', texto: '+4 de Crédito no começo da Descida', custos: [5, 12, 22] },
     { id: 'oleo', nome: 'Lanterna Maior', texto: '+2 de Óleo no começo e +2 no máximo da lanterna', custos: [6, 14, 26] },
     { id: 'aliados', nome: 'Nomes Lembrados', texto: 'Começa a Descida com +1 Aliado', custos: [12, 28, 50] },
-    { id: 'guarda', nome: 'Escudo Velho', texto: '+1 de Guarda no começo de cada turno (segura o revide)', custos: [18, 45] },
-    { id: 'faisca', nome: 'Primeira Faísca', texto: '+1 de energia no primeiro turno de cada luta', custos: [20, 50] },
+    { id: 'guarda', nome: 'Escudo Velho', texto: '+1 de Guarda no começo de cada turno (segura o revide)', custos: [18, 45, 85] },
+    { id: 'faisca', nome: 'Primeira Faísca', texto: '+1 de energia no primeiro turno de cada luta', custos: [20, 50, 95] },
     { id: 'brasa', nome: 'Brasa Viva', texto: '+2% de Vultos de Brasa', custos: [15, 35, 60] },
     { id: 'heranca', nome: 'Carta Herdada', texto: 'Começa a Descida com 1 carta rara sorteada', custos: [30] },
     { id: 'lanterna', nome: 'A Última Lanterna', texto: '1 vez por Descida, ao cair, você levanta com metade da Vida', custos: [70] },
@@ -56,7 +56,7 @@
     if (R.memEntregue) return R.memEntregue;
     const m = memoriasDa(R); R.memEntregue = m;
     L.memorias += m.total; L.total += m.total; L.descidas++;
-    L.melhorProf = Math.max(L.melhorProf, R.fim === 'vitoria' ? 3 : R.prof);
+    L.melhorProf = Math.max(L.melhorProf, R.fim === 'vitoria' ? R.prof + 1 : R.prof);
     if (R.fim === 'vitoria') { L.vitorias++; if ((R.densidade || 0) >= L.densidadeMax && L.densidadeMax < DENSIDADE.length - 1) L.densidadeMax = (R.densidade || 0) + 1; }
     salvar(L); return m;
   }
