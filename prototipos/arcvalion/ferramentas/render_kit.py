@@ -92,7 +92,20 @@ def dados():
             a = frente(f, grupo, n, len(lst)); L.append(a); L.append(verso(v, a['id'], grupo))
     L.append(rei())
     L += [chefe(C) for C in K.CHEFES + [K.REI_DESCIDA]] + [chefe(C, True) for C in K.ELITES]
+    L.append(sombra_de_treino())
     return L
+
+
+def sombra_de_treino():
+    # Chefe só do tutorial digital (pedido da sessão do jogo, 04/12/2026; especificação em mesa/TREINO.md).
+    # Não é carta do jogo físico: não entra em K.CHEFES.
+    C = dict(id='sombra_de_treino', nome='Sombra de Treino', dificuldade='treino', vida=30, atk=3, pal=None,
+             regras=['<b>Boneco do pátio:</b> a Névoa entrou no espantalho de treino da guarda. Serve para aprender a lutar.'],
+             fala='Bata. Eu aguento. É para isso que sirvo.')
+    c = chefe(C)
+    c.update(arte=os.path.join(ILU, 'tutorial', 'sombra_de_treino.png'), fita='TREINO', fitaSub='tutorial', tipo='Vulto · Treino',
+             rod='Só no tutorial', familia='Chefe')
+    return c
 
 
 def cantos(img, raio=72):
