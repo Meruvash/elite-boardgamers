@@ -400,7 +400,7 @@
     if (venceu) vencer(P, v, al, cam, ef, inst, pas);
     else falhar(P, v, cam, rei, inst, defRef, semPena, pas);
     // Revide: o Vulto que você atacou e continua de pé bate em você no fim do turno
-    if (rei && !venceu && P.rei) { chefeReage(P, pas); if (cam === 'E' && P.ritmo && REGRAS.ritmo.revide) P.rodadaF.reiFerido = true; }
+    if (rei && !venceu && P.rei) { chefeReage(P, pas); if (P.ritmo && REGRAS.ritmo.revide) P.rodadaF.reiFerido = true; }
     if (!venceu && !rei && P.ritmo && REGRAS.ritmo.revide) { (P.rodadaF.feridos = P.rodadaF.feridos || new Set()).add(v.uid); }
     if (P.ritmo) P.combo = comboAntes + (ef.combo_conta || 1);
     efeitosDepois(P, inst, ef, v, al, venceu, cam, primeira, pas);
@@ -854,7 +854,7 @@
       const mod = atkReiMod(P); if (mod.txt) pas.push({ t: 'efeito', txt: mod.txt });
       const atk = Math.max(0, P.rei.atk + mod.n); if (P.rei.efeito === 'golpe_por_golpe') P.rei.ira = false;
       for (let g = 0; g < golpes; g++) {
-        if (P.ritmo && REGRAS.ritmo.revide && guardaAberta(P)) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
+        if (P.ritmo && REGRAS.ritmo.revide && (guardaAberta(P) || (P.encontro && P.encontro.chefe))) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
         else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
       }
       // Afoga (Vodianói): se você não ganhou Defesa neste turno, −2 de Vida a mais

@@ -207,7 +207,7 @@
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
-    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ira: R.prof >= 3 ? 1 : 2, ondas: (R.prof === PROF.length - 1 ? 4 : 3) + esc, chefe: (R.densidade || 0) >= 2 ? { ...ch, vida: ch.vida + 5 } : ch, nivel: P0.nivel, audiencia: !!ch.pal }; }
+    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ira: R.prof >= 4 ? 1 : 2, ondas: (R.prof === PROF.length - 1 ? 4 : 3) + esc, chefe: (R.densidade || 0) >= 2 ? { ...ch, vida: ch.vida + 5 } : ch, nivel: P0.nivel, audiencia: !!ch.pal }; }
     if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 3 + esc, chefe: el, eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
