@@ -210,3 +210,39 @@ O autor voltou a relatar o chefe parado e sem revidar, mesmo depois da correçã
 Antes da correção, o teste achava 503 falhas; agora, nenhuma. A publicação roda os dois testes e é cancelada se qualquer um falhar.
 
 **No navegador, jogando cartas** (Carpideira, Barqueiro e Koschei em 844 px; Carpideira em 600 px): em todos os turnos a tela de fim de turno mostrou "atacou você" e "atacou a cidade", e "revidou" em todo turno em que o chefe foi acertado.
+
+## O chefe bate NA TELA, revida na hora e tem mais Vida (04/12/2026)
+O autor explicou o que faltava: não havia animação do chefe batendo, o revide não aparecia na hora ("ele fica parado apanhando até morrer") e a Vida do chefe era baixa ("morre como um monstro normal"). O golpe existia no motor, mas só aparecia como uma linha de texto no resumo do fim do turno.
+
+**Revide na hora:**
+- Toda carta que acerta o chefe ou a Elite (Espada ou Palavra) e não o derruba leva um golpe de volta **imediatamente**: 1 de Vida (+1 na Densidade 2 ou mais).
+- A carta do chefe mostra o selo "REVIDA −1 NA HORA".
+- O revide no fim do turno deixou de existir na Descida. Na partida rápida, o Rei-Cinza continua revidando no fim do turno.
+
+**A animação do golpe** (no revide e no ataque de todo fim de turno):
+- A carta do chefe avança no meio da tela, com um corte vermelho.
+- A tela treme, toca o som do golpe e aparece "−N de Vida" grande, com "revida!" ou "ataca você!".
+- Dura cerca de 1,2 segundo; tocar na tela pula.
+- No fim do turno, a animação vem antes do resumo.
+- Com "reduzir movimento" ligado no aparelho, aparece parada.
+
+**Vida:**
+- Chefes: ×1,5. Carpideira 20, Senhora 18, Barqueiro 26, Baba Yaga 24, Cavaleiro Verde 33, Koschei 30, Arawn 32.
+- Elites: ×1,25.
+- A Palavra dos chefes sobe 50% (a Carpideira pede 3, 3 e 5).
+- O Rei-Cinza fica com 20, porque as 3 fases já multiplicam a Vida dele.
+- As regras que dependem da Vida acompanham em proporção: Pranto e Caldeirão curam 30% da Vida, o Imortal limita o dano a 30% por turno, o Cavaleiro se irrita com 25% e o Zmei perde uma cabeça a cada terço.
+- A carta impressa traz os números da mesa física. O número grande na carta, a faixa do chefe e a tela da sala mostram os números do digital.
+
+**Para a luta mais longa não ficar impossível:**
+- A Ira passou a +1 de Ataque a cada 3 turnos.
+- O chefe traz 1 onda de Vultos a mais, além das 2 iniciais.
+
+**Testes:**
+- `teste_chefes_jogando.js` agora confere o revide na mesma jogada: 11.400 cartas acertaram chefes sem derrubar, e todas levaram o revide com dano.
+- No navegador (844 e 600 px), a animação apareceu no revide e no fim do turno, e a Vida caiu nas duas.
+
+**Medição rápida do robô (o autor avisou que o robô joga mal; o teste dele decide):**
+- Sem nada no Acampamento, passa do 1º chefe em pouco mais da metade das vezes.
+- Com tudo no máximo, completa cerca de 7% das Descidas. Antes desta mudança eram cerca de 19%, contra o teto de 40%.
+- Se o autor achar duro demais no fim, a primeira alavanca é a Ira.
