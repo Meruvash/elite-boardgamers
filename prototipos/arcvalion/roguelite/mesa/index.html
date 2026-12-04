@@ -178,6 +178,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 @keyframes pulsa { to { filter: drop-shadow(0 0 14px rgba(255,140,60,1)); } }
 .acg h4 { margin: 4px 0; font: 700 11px var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: #c99aff; }
 .acl { display: flex; gap: 8px; overflow-x: auto; } .acl .vc { width: 26%; flex: none; }
+.reimini { position: relative; z-index: 5; display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border-radius: 10px; text-align: left; background: linear-gradient(90deg, rgba(90,20,16,.85), rgba(30,10,12,.75)); box-shadow: inset 0 0 0 1px #a5432c; color: #ffd0b8; }
+.reimini img { width: 34px; height: 46px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; filter: saturate(.7) brightness(.8); }
+.reimini b { display: block; font: 800 14px var(--f-ui); color: #ffb08a; } .reimini small { display: block; font: 600 12px/1.2 var(--f-ui); color: #e8b8a0; } .reimini .ic { width: 1.1em; height: 1.1em; vertical-align: -2px; }
 .reirow { display: grid; justify-items: center; gap: 4px; } .reirow .vc { width: 46%; } .reirow small { font: 700 12px var(--f-ui); color: #ffb08a; }
 .cidade2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .dc { display: grid; gap: 2px; justify-items: start; padding: 5px 6px; border-radius: 8px; text-align: left; background: linear-gradient(rgba(40,30,44,.92), rgba(22,16,26,.94)); box-shadow: inset 0 0 0 1px rgba(224,178,90,.35); font: 800 12px var(--f-num); }
@@ -461,7 +464,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       return `<button class="dt ${d.caido ? 'caido' : ''} ${P.merc === i ? 'aqui' : ''} ${alvoInv ? 'ameacado' : ''}" data-d="${i}" aria-label="${esc(d.nome)}, Integridade ${d.integ}, Defesa ${def}">
         <img src="img/mesa/distrito_${d.id}.webp" alt=""><span class="dbar"><span class="integ">${Array.from({ length: d.integMax }, (_, k) => `<i class="${k < d.integ ? 'on' : ''}"></i>`).join('')}</span><span>${IC('defesa')}${def}</span></span>
         ${d.torres.length ? `<span class="dtor">${d.torres.map(t => `<img src="img/mesa/${TORRE_IMG[t]}.webp" alt="">`).join('')}</span>` : ''}${d.caido ? '<span class="dcai">Caiu</span>' : ''}${alvoInv && INT.portao.dano ? `<span class="dhit">−${INT.portao.dano}</span>` : ''}</button>`; }).join('');
-    const rei = P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
+    // com a guarda fechada, o chefe fica numa faixa fina no alto e os Vultos da estrada ficam no centro da tela
+    const guarda = P.rei && M.guardaAberta(P);
+    const reiMini = P.rei && !guarda ? `<button class="reimini" data-v="rei" aria-label="${esc(P.rei.nome)}: guarda ativa">${P.rei.img ? `<img src="cartas/mao/${P.rei.img}.webp" alt="">` : ''}
+      <span><b>${esc(P.rei.nome)}</b><small>${IC('vida')}${P.rei.vida - P.rei.prog.E} ${IC('ataque')}${P.rei.atk} · guarda ativa: vença os Vultos da estrada primeiro</small></span></button>` : '';
+    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
       <small>${M.guardaAberta(P) ? `Guarda aberta: ataque ${esc(P.rei.nome)}!` : 'Guarda ativa: vença os Vultos da estrada primeiro.'}</small></div>` : '';
     const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
@@ -480,6 +487,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
           : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>`}
         <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao'))).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
+    const mesaEl = $.querySelector('.mesa');
+    if (mesaEl) {
+      // a mesa guarda a rolagem entre as jogadas; quando a guarda do chefe abre, a tela vai até ele uma vez
+      if (guarda && !U.guardaVista) { U.guardaVista = true; mesaEl.scrollTop = 0; }
+      else mesaEl.scrollTop = U.mesaScroll || 0;
+      mesaEl.addEventListener('scroll', () => { U.mesaScroll = mesaEl.scrollTop; }, { passive: true });
+    }
+    if (!P.rei) U.guardaVista = false;
     ligar();
   }
 
@@ -692,6 +707,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         U.mira = { uid, alvos: new Set(alvos.map(a => a.esp === 'rei' ? 'rei' : a.v.uid)) }; Som.toca('sel'); render();
       };
     });
+    $.querySelector('.mesa .reimini')?.addEventListener('click', () => { U.mira = null; U.folha = 'rei'; render(); });
     $.querySelectorAll('.mesa .vc').forEach(b => b.onclick = () => {
       const id = b.dataset.v === 'rei' ? 'rei' : +b.dataset.v;
       if (U.mira && U.mira.alvos.has(id)) return jogar(U.mira.uid, id);
