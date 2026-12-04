@@ -111,7 +111,7 @@
     const LG = G.LEGADO || (typeof require !== 'undefined' ? require('./legado.js') : null);
     const r = M.rng(seed), fx = LG ? LG.efeitos(legado || {}) : {};
     const vmax = VIDA_MAX + (fx.vida || 0) - (densidade >= 3 ? 2 : 0);
-    const R = { seed, r, estilo, densidade, fx, aspecto: fx.aspecto ? fx.aspecto.id : null, convertidosIds: [], desvendouPremios: 0,
+    const R = { seed, r, estilo, densidade, fx, aspecto: fx.aspecto ? fx.aspecto.id : null, convertidosIds: [], desvendouPremios: 0, ganhos: { chaves: 0, pedras: 0, cinza: 0 },
       leg: { guarda: fx.guarda || 0, faisca: fx.faisca || 0, brasa: fx.brasa || 0, lanterna: !!fx.lanterna, peleGrossa: fx.peleGrossa || 0, maoExtra: fx.maoExtra || 0, eloExtra: fx.eloExtra || 0, vozFirme: fx.vozFirme || 0 },
       vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
       prof: 0, vida: vmax, vidaMax: vmax, credito: fx.credito || 0, aliados: fx.aliados || 0, poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + (fx.oleo || 0) - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + (fx.oleo || 0), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
@@ -122,6 +122,17 @@
     // a Lembrança equipada: o poder do chefe convencido desde o começo (Nv2: +1 Aliado; Nv3: +2 de Vida máxima)
     if (fx.lembranca) { const lm = fx.lembranca; if (lm.id === 'rei_cinza') { R.credito += 6; R.aliados += 1; } else aplicarPoder(R, lm.id, true); if (lm.nv >= 2) R.aliados += 1; if (lm.nv >= 3) { R.vidaMax += 2; R.vida += 2; } R.lembranca = lm; }
     novoMapa(R); return R;
+  }
+  // Moedas do Acampamento ganhas durante a Descida (LEGADO.md), do mais comum ao mais raro. Ficam com você mesmo se cair.
+  //   Pedras da Névoa: +1 por luta vencida, +2 por baú, +3 por Elite, +3 por Fenda, +2 pelo prêmio de Névoa desvendada
+  //   Chaves de Ferro: +1 por Elite, +2 por chefe vencido, +1 a mais se ele foi convencido
+  //   Cinza Fria:      +1 por chefe convencido, +1 por chefe vencido da Profundeza 3 em diante, +3 pelo Rei-Cinza (+3 se convencido)
+  const MOEDAS = { luta: { pedras: 1 }, bau: { pedras: 2 }, elite: { pedras: 3, chaves: 1 }, fenda: { pedras: 3 }, desvendar: { pedras: 2 } };
+  function ganhar(R, g) { const out = {}; for (const k in g) if (g[k]) { R.ganhos[k] = (R.ganhos[k] || 0) + g[k]; out[k] = g[k]; } return out; }
+  function ganhoDoChefe(R, convertido) {
+    const rei = R.prof === PROF.length - 1, g = { chaves: 2 + (convertido ? 1 : 0), cinza: (convertido ? 1 : 0) + (R.prof >= 2 ? 1 : 0) };
+    if (rei) g.cinza += 3 + (convertido ? 3 : 0);
+    return g;
   }
   // o poder de um chefe convencido (na Audiência ou pela Lembrança equipada)
   function aplicarPoder(R, chefeId, inicio) {
@@ -212,11 +223,11 @@
     if (jaFeita || s.tipo === 'corredor' || s.tipo === 'entrada') { R.no = null; return { tipo: s.tipo, vazia: true }; }
     R.no = { tipo: s.tipo, feito: false, escuro };
     if (s.tipo === 'chefe') { R.no.desvendou = Math.round(desvendado(R) * 100); R.desvendouPts += Math.round(R.no.desvendou / 10); }
-    if (s.tipo === 'fenda') R.fendas++;
+    if (s.tipo === 'fenda') { R.fendas++; R.no.moedas = ganhar(R, MOEDAS.fenda); }
     if (s.tipo === 'fenda') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.custo >= 3).map(m => m.id), 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
     if (s.tipo === 'evento') R.no.evento = EVENTOS[Math.floor(R.r() * EVENTOS.length)];
     if (s.tipo === 'mascate') R.no.loja = { cartas: sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: sortear(R, D.melhorias.map(m => m.id), 3), removeu: false };
-    if (s.tipo === 'bau') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; }
+    if (s.tipo === 'bau') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); }
     if (s.tipo === 'santuario') R.no.forja = sortear(R, D.melhorias.map(m => m.id), 3);
     return R.no;
   }
@@ -258,6 +269,8 @@
     const desv = s.tipo === 'chefe' && R.no && R.no.desvendou >= OLEO.desvendar * 100 ? R.no.desvendou : 0;
     const pr = { credito: cred + (desv ? 6 : 0), oleo, cartas: desv ? sortear(R, CARTAS_POR_RAR.rara, 3) : ofertaCartas(R, s.tipo), baus: P.baus.length + (s.tipo === 'elite' ? 1 : 0), raro: s.tipo === 'elite' || s.tipo === 'chefe', escolheu: false, desvendou: desv };
     if (desv) { R.credito += 6; R.desvendouPremios++; }
+    pr.moedas = ganhar(R, s.tipo === 'chefe' ? ganhoDoChefe(R, !!P.convertido) : s.tipo === 'elite' ? MOEDAS.elite : MOEDAS.luta);
+    if (desv) { const d = ganhar(R, MOEDAS.desvendar); pr.moedas.pedras = (pr.moedas.pedras || 0) + d.pedras; }
     if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
     // chefe convencido na Audiência: vira Aliado e dá o seu poder para o resto da Descida
     if (P.convertido) { pr.convertido = P.convertido; const pd = aplicarPoder(R, P.convertido, false); if (pd) pr.poder = pd.texto; }
@@ -311,6 +324,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -170,3 +170,46 @@ Usamos só as ideias de gênero. Os nomes, o tema e os números são do Arcvalio
 O robô quase nunca vence o Rei-Cinza pela Espada, e uma pessoa joga melhor. A estimativa é que um jogador no máximo fique perto do teto de 40%. O teste do autor decide o ajuste fino.
 
 **Quem já tinha Legado:** os níveis comprados continuam. O Coração Endurecido passa a dar +1 de Vida por nível, em vez de +2.
+
+
+## As moedas caem durante a Descida (04/12/2026)
+**O pedido do autor:** as moedas do Acampamento precisam aparecer e ser ganhas durante a partida, das mais frequentes às mais raras, para que toda derrota deixe o personagem mais forte.
+
+| Moeda | Frequência | Como cai na Descida |
+| --- | --- | --- |
+| Memórias | toda sala | como antes, contadas no fim da Descida |
+| Pedras da Névoa | frequente | +1 por luta vencida, +2 por baú, +3 por Elite, +3 por Fenda, +2 pelo prêmio de Névoa desvendada |
+| Chaves de Ferro | média | +1 por Elite, +2 por chefe vencido, +1 a mais se ele foi convencido |
+| Cinza Fria | rara | +1 por chefe convencido, +1 por chefe vencido da Profundeza 3 em diante, +3 pelo Rei-Cinza (+3 se convencido) |
+
+**Na tela:**
+- Embaixo da barra do mapa, a linha "Para o Acampamento" mostra o que a Descida já rendeu.
+- O prêmio de cada luta, baú e Fenda diz o que caiu.
+- A tela final soma tudo.
+- **O que foi ganho fica com você mesmo se cair.**
+
+**A renda medida (robô, 150 Descidas por linha; o autor respondendo mediano na Audiência):**
+
+| Momento da progressão | Memórias | Pedras | Chaves | Cinza Fria |
+| --- | --- | --- | --- | --- |
+| Começo (nada comprado) | 82 | 11,7 | 4,6 | 1,35 |
+| Meio | 121 | 17,1 | 7,5 | 2,5 |
+| Fim (quase tudo) | 192 | 26,8 | 12,4 | 5,3 |
+
+**Os custos foram recalibrados para cerca de 200 Descidas:**
+
+| Moeda | Custo para maximizar tudo | Renda média por Descida | Descidas |
+| --- | --- | --- | --- |
+| Memórias | 25.165 | cerca de 130 | cerca de 194 |
+| Pedras da Névoa | 3.440 | cerca de 18 | cerca de 191 |
+| Chaves de Ferro | 1.560 | cerca de 8 | cerca de 195 |
+| Cinza Fria | 594 | cerca de 3 | cerca de 198 |
+
+Os novos custos:
+- Fogueira: ×1,4.
+- Obras: ×6,5 em Pedras e ×1,4 em Memórias.
+- Fileiras da Fogueira: 40 e 120 Chaves. Cada versão alternativa: 50 Chaves.
+- Lembranças: 35 e 90 Chaves, mais 210 e 560 Memórias.
+- Aspectos: 13, 26, 40, 53 e 66 de Cinza Fria, mais Memórias.
+
+As Profecias dão um pouco a mais e encurtam a conta em algumas Descidas.
