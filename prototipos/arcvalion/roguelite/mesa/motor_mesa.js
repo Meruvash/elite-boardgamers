@@ -81,15 +81,17 @@
   const ICONES = id => [...new Set((CARTA[id].elem || '').split(''))];
   function eloDe(P, inst) {
     const rf = P.rodadaF; if (!P.ritmo || REGRAS.ritmo.elo === false || !rf || !rf.ultimaElem || custoBase(P, inst) <= 0) return null;
-    return ICONES(inst.id).find(k => rf.ultimaElem.includes(k) && !(rf.elos && rf.elos.has(k))) || null;
+    if ((rf.nElos || 0) >= ELO_MAX) return null;
+    return ICONES(inst.id).find(k => rf.ultimaElem.includes(k)) || null;
   }
+  const ELO_MAX = 3;  // até 3 elos por turno (revisto a pedido do autor: dava para combar só 1 vez)
   function custoDe(P, inst) { return Math.max(0, custoBase(P, inst) - (eloDe(P, inst) ? 1 : 0)); }
   const NOME_ELO = { E: 'Espada', C: 'Confiança', M: 'Valor', U: 'Urgência' };
   function registrarElo(P, inst, elo, pas) {
     const rf = P.rodadaF; rf.elos = rf.elos || new Set();
-    if (elo) { rf.elos.add(elo); pas.push({ t: 'combo', txt: `Elo de ${NOME_ELO[elo]}: ${CARTA[inst.id].nome} custou 1 a menos.` }); }
+    if (elo) { rf.elos.add(elo); rf.nElos = (rf.nElos || 0) + 1; pas.push({ t: 'combo', txt: `Elo de ${NOME_ELO[elo]}: ${CARTA[inst.id].nome} custou 1 a menos.` }); }
     rf.ultimaElem = ICONES(inst.id).join('');
-    if (rf.elos.size >= 4 && !rf.corrente) { rf.corrente = true; P.acoes++; comprar(P, 1, pas); pas.push({ t: 'energia', txt: 'Corrente completa (os 4 elos): +1 de energia e 1 carta.' }); }
+    if ((rf.nElos || 0) >= ELO_MAX && !rf.corrente) { rf.corrente = true; comprar(P, 1, pas); pas.push({ t: 'energia', txt: `Corrente completa (${ELO_MAX} elos): +1 carta.` }); }
   }
   // "Compre 1 carta": 1 carta do descarte, ao acaso (sem descarte, das Brumas)
   function comprar(P, n, pas) { let k = 0; for (let j = 0; j < n; j++) { let c = null; if (P.descarte.length) c = P.descarte.splice(Math.floor(P.r() * P.descarte.length), 1)[0]; else c = tirarDasBrumas(P, pas); if (!c) break; P.mao.push(c); k++; } if (k && pas) pas.push({ t: 'compra', txt: `Comprou ${k} carta${k > 1 ? 's' : ''}.` }); return k; }
@@ -1048,7 +1050,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

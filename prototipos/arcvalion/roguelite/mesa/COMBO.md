@@ -69,3 +69,12 @@ Usamos só as ideias de gênero. O Elo usa os ícones que já estão impressos n
 **Para compensar,** os chefes ficaram mais duros. Eles revidam com o Ataque inteiro e ganham Ira (o nome evita confusão com as cartas Fúria Crescente e Fúria do Sangue): +1 de Ataque a cada 2 turnos na mesa.
 
 Descidas completas: sem Legado, 1%; metade, 7%; Legado completo, cerca de 51%.
+
+### Revisão do Elo (04/12/2026, playtest do autor)
+O autor só conseguia fazer 1 elo por turno. Com "cada ícone só 1 vez", uma sequência de Espadas parava no segundo golpe.
+- **Agora:** o mesmo ícone pode encadear de novo, até **3 elos por turno**. A carta com elo passa os ícones dela para a próxima.
+- **Corrente:** fechar os 3 elos dá +1 carta (não dá mais energia).
+- **Na tela:** a barra mostra os ícones que a próxima carta precisa ter e a contagem "Elo N/3". A carta com elo brilha em verde, sem texto.
+- **Exemplo testado:** Golpe de Guarda (custa 1) → Carroças (elo, custa 0) → Golpe de Guarda (elo, custa 0) → Investida (elo, custa 1). São 4 cartas num turno de 3 de energia, e ainda sobra energia.
+- **A rolagem de dados** voltou ao tempo antigo, mais rápido (pedido do autor). O texto do resultado continua dizendo o que saiu.
+- **Para segurar a meta de 35%,** a Ira de todo turno voltou a valer nas Profundezas 4 e 5. Com o Legado completo, o robô fecha 38% das Descidas.
