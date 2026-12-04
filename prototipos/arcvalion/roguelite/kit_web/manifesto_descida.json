@@ -1,0 +1,19 @@
+{
+ "fundo_masmorra": {
+  "arquivo": "tela/fundo_masmorra.webp (1170×2532) e jogo/fundo_masmorra.webp (585)",
+  "nota": "Fundo das lutas da Descida; o meio do chão fica livre para as peças."
+ },
+ "abertura_criptas": {
+  "arquivo": "tela/abertura_criptas.webp (1170×2532) e jogo/abertura_criptas.webp (585)",
+  "nota": "Profundeza 1: As Criptas sob Valderren (guardião: carpideira)."
+ },
+ "abertura_rio": {
+  "arquivo": "tela/abertura_rio.webp (1170×2532) e jogo/abertura_rio.webp (585)",
+  "nota": "Profundeza 2: O Rio de Cinza (guardião: barqueiro)."
+ },
+ "abertura_coracao": {
+  "arquivo": "tela/abertura_coracao.webp (1170×2532) e jogo/abertura_coracao.webp (585)",
+  "nota": "Profundeza 3: O Coração da Névoa (guardião: rei_cinza)."
+ },
+ "_nota": "Telas em pé, sem texto: o jogo escreve por cima. Cortadas para cobrir 1170×2532 a partir de 1024×1536."
+}

@@ -753,7 +753,7 @@
     "habil": "Rápido: anda 2 casas na estrada.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Pergunta Certa",
@@ -974,7 +974,7 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Promessa de Pão",
@@ -1025,7 +1025,7 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Lenha na Fogueira",
@@ -1072,7 +1072,7 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Fúria Crescente",
@@ -1109,7 +1109,7 @@
     "habil": "Cada falha contra ele lhe dá +1 Ataque até ele cair.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Boa Prosa",
@@ -1154,7 +1154,7 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Golpe e Recuo",
@@ -1191,7 +1191,7 @@
     "habil": "<b>Devastar:</b> o Distrito não recupera Integridade até o fim da onda.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Bolsa Cheia",
@@ -1239,7 +1239,7 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Duas Línguas",
@@ -1285,7 +1285,7 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Fogo Cruzado",
@@ -1321,7 +1321,7 @@
     "habil": "Ao chegar, 1 carta da sua mão, ao acaso, vai para o descarte.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Lâmina Faminta",
@@ -1357,7 +1357,7 @@
     "habil": "<b>Devastar:</b> o Distrito vizinho também perde 1 de Integridade.",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Voz do Arauto",
@@ -1408,7 +1408,7 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Hora da Coragem",
@@ -1445,7 +1445,7 @@
     "habil": "Mil olhos: enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas. <b>Devastar:</b> o Relógio avança 1.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Martelo de Cerco",
@@ -1482,7 +1482,7 @@
     "habil": "Roedor: ao chegar, 1 carta do seu descarte sai do baralho até o fim da Etapa.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Sangue Quente",
@@ -1518,7 +1518,7 @@
     "habil": "Azar: a primeira tentativa contra ele em cada turno rola 1 dado a menos.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Palavra Guardada",
@@ -1565,7 +1565,7 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Olhar Firme",
@@ -1612,7 +1612,7 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Pedras do Caminho",
@@ -1650,7 +1650,7 @@
     "habil": "Veneno: quem falhar contra ele perde 1 de Vida a mais.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Moeda no Chão",
@@ -1696,7 +1696,7 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Carga de Cavalaria",
@@ -1732,7 +1732,7 @@
     "habil": "Afoga: quem falhar contra ele descarta 1 carta da mão.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Desarmar",
@@ -1780,7 +1780,7 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Coro da Taverna",
@@ -1829,7 +1829,7 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Sangria",
@@ -1868,7 +1868,7 @@
     "habil": "Canto: ao chegar, a carta mais cara da sua mão custa 1 a mais neste turno.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Fúria do Sangue",
@@ -1905,7 +1905,7 @@
     "habil": "Morto que volta: na primeira vez que a Vida dele zerar, ele volta com 3 de Vida.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Acordo de Ouro",
@@ -1950,7 +1950,7 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   }
  ],
  "reserva": [],

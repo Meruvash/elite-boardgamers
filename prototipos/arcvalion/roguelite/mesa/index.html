@@ -286,11 +286,18 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .etp { color: #ffe6a6; font-weight: 800; }
 .cm .preco { position: absolute; right: 4px; bottom: 4px; padding: 0 6px; border-radius: 6px; font: 900 13px var(--f-num); color: #1a1000; background: var(--ouro); }
 /* a Descida */
+.mesa.playmat.masmorra { background: radial-gradient(120% 60% at 50% 100%, rgba(255,150,60,.12), transparent 60%), linear-gradient(rgba(10,7,12,.25), rgba(10,7,12,.45)), url(img/descida/fundo_masmorra.webp) center / cover; background-attachment: local, local, local; }
+.jt.descida.prof0 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_criptas.webp) center top / cover; }
+.jt.descida.prof1 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_rio.webp) center top / cover; }
+.jt.descida.prof2 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_coracao.webp) center top / cover; }
+.jt.descida.prof0 .prof-cap, .jt.descida.prof1 .prof-cap, .jt.descida.prof2 .prof-cap { margin-top: 34vh; }
+.jt.descida.fundo { background: linear-gradient(rgba(10,7,12,.55), rgba(10,7,12,.88) 55%), url(img/descida/fundo_masmorra.webp) center top / cover; }
 .jt.descida { background: linear-gradient(rgba(10,7,12,.6), rgba(10,7,12,.9) 55%), url(img/playmat/playmat_superficie.webp) center top / cover; }
 .prof-cap { font: 800 12px var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--latao); margin-bottom: 4px; }
 .lore { font-style: italic; color: #e6d6b6 !important; }
 .chefe-teaser, .chefe-card { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: linear-gradient(#3a1010, #1a0808); box-shadow: inset 0 0 0 1px #a5432c; font: 600 14px/1.35 var(--f-ui); color: #ffd0b8; }
 .chefe-teaser small, .chefe-card small { display: block; margin-top: 4px; color: #e8b8a0; font-weight: 500; }
+.chefe-img { display: block; width: min(62%, 300px); margin: 4px auto 0; border-radius: 4.5%; box-shadow: 0 0 0 2px #a5432c, 0 0 28px rgba(200,60,40,.55), 0 10px 24px rgba(0,0,0,.7); }
 .chefe-card b { font: 900 20px var(--f-tit); color: #ffb08a; } .chefe-card p { margin: 6px 0; font-size: 15px; }
 .dbar-baralho { display: inline-flex; gap: 3px; align-items: center; font: 800 16px var(--f-num); color: var(--ouro); text-decoration: underline; }
 .dmapa { position: relative; margin: 4px 0 10px; }
@@ -428,7 +435,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <span>${IC('esperanca')}${P.esperanca}/4</span>${P.suspeita ? `<span title="Suspeita">${IC('olhar')}${P.suspeita}</span>` : ''}
         <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados</small></span></div>
       <div class="relogio">Relógio ${rel} <span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `ondas ${P.ondasRest}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">Etapa ${P.etapa.n}: ${P.etapa.vencidos}/${R.ritmo.etapa}</b>`} · <button id="ver-log">Registro</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
-      <div class="mesa playmat">
+      <div class="mesa playmat ${DR && !DR.fim ? 'masmorra' : ''}">
         <button class="brinq sino" id="sino" aria-label="Sino da Muralha (enfeite)"><img src="img/playmat/brinquedo_sino_${(U.sinoN || 0) >= 6 ? 'rachado' : 'parado'}.webp" alt=""></button><button class="brinq braseiro" id="braseiro" aria-label="Braseiro (enfeite)"><img src="img/playmat/brinquedo_braseiro_aceso.webp" alt=""></button><button class="brinq corvo" id="corvo" aria-label="Corvo (enfeite)"><img src="img/playmat/brinquedo_corvo_pousado.webp" alt=""></button>
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
@@ -833,7 +840,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const NOME1 = { C: 'Confiança', V: 'Valor', U: 'Urgência' };
   // verso impresso + números vivos nas caixas do manifesto (círculos de Vida e Ataque, faixa de marcas)
   function versoHTML(inst, vida, atk, marcas) {
-    const id = inst ? inst.id + '_vulto' : 'rei_cinza', cx = CX && CX[id];
+    const id = inst ? inst.id + '_vulto' : (P && P.rei && P.rei.img) || 'rei_cinza', cx = CX && CX[id];
     const pos = b => b ? `left:${b[0] * 100}%;top:${b[1] * 100}%;width:${(b[2] - b[0]) * 100}%;height:${(b[3] - b[1]) * 100}%` : '';
     const mel = inst ? ['sup', 'inf'].map(k => inst.mel[k] ? `<img src="cartas/jogo/${inst.mel[k]}_verso.webp" alt="">` : '').join('') : '';
     const mk = marcas.filter(Boolean);
@@ -843,7 +850,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       ${pal ? `<div class="cp-pal">${['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${pal[k]}`).join(' ')}</div>` : '<div></div>'}${mk.length ? `<div class="cp-mk">${mk.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div>`; }
     return `<div class="verso">${mel}<img src="cartas/jogo/${id}.webp" alt="">${cx ? `<span class="num" style="${pos(cx.vida)}">${vida}</span><span class="num" style="${pos(cx.ataque)}">${atk}</span>${mk.length ? `<span class="marcas" style="${pos(cx.marcas)}">${mk.map(t => `<span>${t}</span>`).join('')}</span>` : ''}` : ''}</div>`;
   }
-  // o chefe: o Rei-Cinza usa a carta impressa; os outros chefes da Descida usam um painel próprio até a arte chegar
+  // o chefe: usa a carta impressa (rei_cinza, carpideira, barqueiro); um chefe sem arte usa um painel próprio
   function chefeHTML(vida, atk, marcas) {
     if (!P.rei || P.rei.img || !P.rei.id || P.rei.id === 'rei_cinza') return versoHTML(null, vida, atk, marcas);
     const mk = marcas.filter(Boolean);
@@ -997,7 +1004,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <div class="mini-stats" style="margin-top:8px"><div>Lutas vencidas: ${DR.lutas}</div><div>Cartas no baralho: ${DR.baralho.length}</div></div>
         <div class="acoesf fixa"><button class="btn" id="d-nova">Nova Descida</button></div>`;
     }
-    $.innerHTML = `<div class="jt descida">${h}</div>`;
+    $.innerHTML = `<div class="jt descida ${t === 'prof' ? 'prof' + DR.prof : 'fundo'}">${h}</div>`;
     ligarDescida(); botaoNoTopo($.querySelector('.jt'));
     if (t === 'mapa') { const el = $.querySelector('.dm-sala.pode'); if (el) el.scrollIntoView({ block: 'center' }); }
   }
@@ -1017,7 +1024,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     let h = `<h1>${esc(NO.nome)}</h1>${dBarra()}`;
     if (tipo === 'luta' || tipo === 'elite' || tipo === 'chefe') {
       const e = DS.encontroDe(DR), pf = DS.PROF[DR.prof];
-      if (tipo === 'chefe') h += `<div class="chefe-card"><b>${esc(pf.chefe.nome)}</b><p class="lore">${esc(pf.chefe.fala)}</p><small>${esc(pf.chefe.habil)} Vida ${pf.chefe.vida}, Ataque ${pf.chefe.atk}. Entra depois de ${e.ondas} ondas de Vultos.</small></div>`;
+      if (tipo === 'chefe') h += `${pf.chefe.img ? `<img class="chefe-img" src="cartas/jogo/${pf.chefe.img}.webp" alt="${esc(pf.chefe.nome)}">` : ''}${pf.chefe.img ? `<p class="sub" style="text-align:center">Vida ${pf.chefe.vida}, Ataque ${pf.chefe.atk}. Entra depois de ${e.ondas} ondas de Vultos.</p>` : `<div class="chefe-card"><b>${esc(pf.chefe.nome)}</b><p class="lore">${esc(pf.chefe.fala)}</p><small>${esc(pf.chefe.habil)} Vida ${pf.chefe.vida}, Ataque ${pf.chefe.atk}. Entra depois de ${e.ondas} ondas de Vultos.</small></div>`}`;
       else h += `<p class="sub">${tipo === 'elite' ? `Vultos fortificados (+1 Fortificação cada). ${e.ondas} ondas. Prêmio: carta melhor, um baú e 6 de Crédito.` : `${e.ondas} ondas de Vultos sobem pelo corredor rumo a Valderren. Vença todos. Prêmio: carta nova e 3 de Crédito.`}</p>`;
       h += `<p class="sub" style="font-size:13px">Sua Vida passa de uma luta para a outra. Cada Distrito que cai custa ${M.REGRAS.ritmo.danoQueda} de Vida.</p><div class="acoesf fixa"><button class="btn" id="d-lutar">${tipo === 'chefe' ? 'Enfrentar' : 'Lutar'}</button></div>`;
     } else if (tipo === 'evento') {
