@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-192440",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261204-193503",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -620,7 +620,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // ---------- tela principal ----------
   function render() {
     if (!P) return DR ? (Som.laco('mapa'), descidaTela()) : DU.tela === 'acampamento' ? (Som.laco('mapa'), acampamentoTela()) : J ? jornadaTela() : (Som.laco('titulo'), titulo());
-    Som.laco('luta');
+    Som.laco('luta'); soltarArrasto();
     if (P.treino && P.fim) return treinoFimTela();
     // a Audiência pendente abre sozinha assim que a tela fica livre (não importa por qual caminho a Palavra completou)
     if (P.audiencia && P.audiencia.aberta && !P.fim && !U.folha && !U.toast && !U.invasao && !U.ocupado) { clearTimeout(timerFim); U.aud = { i: -1, notas: [], res: [], txt: '' }; U.folha = 'audiencia'; }
@@ -717,12 +717,23 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function leituraHTML(inst) { const c = C[inst.id]; return c && c.leitura ? `<img class="leitura-img" src="cartas/leitura/${inst.id}.webp" alt="" draggable="false">` : ''; }
   function naoDaHTML() { const t = selecaoHTML(); return t ? `<span class="nao-da">${esc(t)}</span>` : ''; }
   // 3D: a carta inclina com o dedo e ganha um brilho que segue o toque; segurar abre a carta inteira
+  // A CARTA ARRASTADA NUNCA FICA PRESA (bug relatado pelo autor, 04/12/2026): a carta que segue o dedo mora fora da tela do jogo.
+  // Se a tela se redesenhava no meio do arrasto (um aviso sumindo, o fim de uma animação), a carta original era trocada, o "soltar"
+  // nunca chegava e a cópia ficava parada por cima da mesa a partida toda. Agora qualquer fim de toque, redesenho, perda de foco
+  // ou troca de aba apaga a cópia, aconteça o que acontecer.
+  function soltarArrasto() {
+    document.querySelectorAll('.cm-voa').forEach(x => x.remove());
+    document.querySelectorAll('.mao .cm.saiu').forEach(x => x.classList.remove('saiu'));
+    document.querySelectorAll('.mesa .vc.sob').forEach(x => x.classList.remove('sob'));
+  }
+  ['pointerup', 'pointercancel', 'blur', 'pagehide'].forEach(t => addEventListener(t, () => setTimeout(soltarArrasto, 0)));
+  document.addEventListener('visibilitychange', soltarArrasto); document.addEventListener('lostpointercapture', () => setTimeout(soltarArrasto, 0), true);
   function ligarTilt(el) {
     let t0 = 0, timer = null, ini = null, voa = null, alvos = null, uid = 0;
     const mover = e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty('--ry', `${(x - .5) * 22}deg`); el.style.setProperty('--rx', `${(.5 - y) * 22}deg`); el.style.setProperty('--gx', `${x * 100}%`); el.style.setProperty('--gy', `${y * 100}%`); };
     const sob = e => { const t = document.elementFromPoint(e.clientX, e.clientY), v = t && t.closest('.mesa .vc'); return v && alvos.has(v.dataset.v === 'rei' ? 'rei' : +v.dataset.v) ? v : null; };
-    const limpa = () => { if (voa) voa.remove(); voa = null; el.classList.remove('saiu'); $.querySelectorAll('.mesa .vc').forEach(v => v.classList.remove('alvo', 'apaga', 'sob')); };
+    const limpa = () => { if (voa) voa.remove(); voa = null; soltarArrasto(); el.classList.remove('saiu'); $.querySelectorAll('.mesa .vc').forEach(v => v.classList.remove('alvo', 'apaga', 'sob')); };
     el.addEventListener('pointerdown', e => {
       // o × da carta ampliada solta na hora (antes de a carta inclinar e o toque cair fora dele)
       if (e.target.closest && e.target.closest('.solta')) { e.preventDefault(); U.mira = null; const come = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener('click', come, true); }; document.addEventListener('click', come, true); setTimeout(() => document.removeEventListener('click', come, true), 200); return render(); }
@@ -730,6 +741,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       clearTimeout(timer); timer = setTimeout(() => { if (voa) return; U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
     // ARRASTAR (como no Hearthstone e no Slay the Spire): puxar a carta para cima solta ela da mão; largar em cima do alvo joga
     el.addEventListener('pointermove', e => {
+      if (voa && !voa.isConnected) { voa = null; ini = null; return; }  // o arrasto foi cancelado por fora (redesenho, perda de foco)
       if (!ini || U.ocupado || (P.treino && TR)) { if (el.classList.contains('inclina')) mover(e); return; }
       if (!voa) {
         if (ini.y - e.clientY < 22 || Math.abs(e.clientX - ini.x) > ini.y - e.clientY + 30) { if (el.classList.contains('inclina')) mover(e); return; }
@@ -745,6 +757,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const solta = e => {
       clearTimeout(timer); el.classList.remove('inclina'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); ini = null;
       if (!voa) return;
+      if (!voa.isConnected || !el.isConnected) { voa = null; return soltarArrasto(); }
       let s = e && e.type === 'pointerup' ? sob(e) : null; const mesaR = $.querySelector('.mesa').getBoundingClientRect();
       // um alvo só: largar a carta em qualquer ponto da mesa já vale
       if (!s && e && e.type === 'pointerup' && alvos.size === 1 && e.clientY < mesaR.bottom) { const id = [...alvos][0]; s = $.querySelector(`.mesa .vc[data-v="${id}"]`); }

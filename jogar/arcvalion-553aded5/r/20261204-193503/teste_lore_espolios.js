@@ -27,11 +27,15 @@ P = mesa([['golpe_de_guarda', 'gancho_de_ferro']]); P.estrada.portao.vultos[0].v
 // ---------- Dilemas ----------
 const D = DS.DILEMAS, chefes = ['carpideira', 'senhora_meio_dia', 'barqueiro', 'baba_yaga', 'cavaleiro_verde', 'koschei', 'arawn', 'rei_cinza'];
 for (const id of chefes) {
-  ok(D[id] && D[id].length === 2, 'dois dilemas para ' + id);
+  ok(D[id] && D[id].length >= 7, 'pelo menos 7 dilemas para ' + id + ' (tem ' + (D[id] || []).length + ')'); ok(new Set((D[id] || []).map(x => x.id)).size === (D[id] || []).length, 'ids sem repetir em ' + id);
   for (const d of D[id] || []) { ok(d.opcoes.length === 3, d.id + ': 3 opções');
     d.opcoes.forEach((o, i) => { ok(o.txt && o.res && o.eco && o.chefe, `${d.id} opção ${i + 1}: texto, resultado, eco e efeito no guardião`); ok(Object.values(o.chefe).some(v => v), `${d.id} opção ${i + 1}: muda a luta`); });
-    ok(d.opcoes.some(o => o.depois), d.id + ': pelo menos uma consequência adiada'); }
+    ok(d.opcoes.some(o => o.depois), d.id + ': pelo menos uma consequência adiada'); ok(d.titulo && d.local && d.texto.length > 120, d.id + ': título, local e texto'); }
 }
+// o sorteio: em 300 partidas, todo dilema de todo guardião aparece, e as duas histórias de uma Profundeza nunca são a mesma
+{ const visto = {}; let repetiu = 0;
+  for (let sd = 1; sd <= 300; sd++) { const R = DS.nova(sd * 7919, 'dados', null, 0); for (let pf = 0; pf < DS.PROF.length; pf++) { R.prof = pf; const idc = DS.chefeDe(R).id; const a = DS.proximoDilema(R); R.dil.n[pf] = 1; const b = DS.proximoDilema(R); R.dil.n[pf] = 2; const c = DS.proximoDilema(R); if (!a || !b || a.id === b.id) repetiu++; if (c) repetiu++; (visto[idc] = visto[idc] || new Set()).add(a.id).add(b.id); } }
+  ok(!repetiu, 'cada Profundeza sorteia 2 dilemas diferentes e só 2'); for (const id of chefes) ok(visto[id] && visto[id].size === D[id].length, `todos os dilemas de ${id} aparecem no sorteio (${visto[id] ? visto[id].size : 0} de ${D[id].length})`); }
 // o motor: a Descida abre com o 1º dilema; a consequência volta salas adiante; o guardião muda
 const R = DS.nova(4242, 'dados', null, 0); const ch = DS.chefeDe(R);
 ok(R.no && R.no.evento && R.no.evento.dilema && R.no.inicioProf, 'a Profundeza abre com o 1º dilema do guardião');
