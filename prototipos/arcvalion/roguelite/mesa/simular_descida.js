@@ -10,7 +10,7 @@ function jogarLuta(P) {
           if (!melhor || nota > melhor.nota) melhor = { uid: c.uid, alvo: id, nota }; } }
       if (!melhor) break; M.tentar(P, { uid: melhor.uid, alvo: melhor.alvo, reforcos: [] });
       // Audiência: o robô responde como um jogador mediano (nota 1 em cada uma das 3 objeções)
-      if (P.audiencia && P.audiencia.aberta) { const A = require('./audiencia.js'), ro = A.ROTEIRO[P.rei.id]; M.resolverAudiencia(P, [1, 1, 1], ro ? ro.resistencia : 6); }
+      if (P.audiencia && P.audiencia.aberta) { const A = require('./audiencia.js'), ro = A.ROTEIRO[P.rei.id]; M.resolverAudiencia(P, (process.env.NOTAS || '1,1,1').split(',').map(Number), ro ? ro.resistencia : 6); }
     }
     if (!P.fim) M.fimDoTurno(P);
   }

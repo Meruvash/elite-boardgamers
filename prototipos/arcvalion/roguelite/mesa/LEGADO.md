@@ -1,6 +1,10 @@
 # Risco, recompensa e o Legado (04/12/2026)
 
-> **Diretriz do autor (04/12/2026): com todas as melhorias do Acampamento (Densidade 0), a Descida completa deve ficar perto de 35%.** É o ponto de equilíbrio do jogo. Toda mudança de regra ou de números deve ser medida no simulador contra esta meta (`node mem.js`, legado completo, 600 Descidas).
+> **Diretriz do autor (revista em 04/12/2026):**
+> - maximizar todo o Acampamento leva **cerca de 200 Descidas**;
+> - **com tudo no máximo, a chance de vencer o Rei-Cinza fica perto de 40%, e esse é o teto.**
+>
+> A diretriz anterior (35% com as melhorias antigas) foi substituída por esta.
 
 ## O pedido do editor
 Um jogo difícil, com risco e recompensa altos, que dá vontade de tentar de novo. Quem morre precisa voltar mais forte: a morte tem que ajudar o jogador a evoluir. É o elemento roguelite.
@@ -84,3 +88,85 @@ Cada nível se libera vencendo a Descida no nível anterior e soma os efeitos do
 | Legado completo, Densidade 3 | 15% | 135 |
 
 O Legado é guardado no navegador do aparelho (`localStorage`, chave `arc_legado`). Limpar os dados do navegador apaga o Legado.
+
+
+## O Acampamento 2.0 (04/12/2026)
+**O pedido do autor:** usar as mecânicas de progressão do Hades no Acampamento. Maximizar tudo deve levar cerca de 200 partidas e, com tudo no máximo, vencer o último chefe deve ficar perto de 40%, no máximo.
+
+**O que pesquisamos (fontes consultadas em 04/12/2026):**
+- **Espelho da Noite:** talentos comprados com Escuridão, cada um com uma versão alternativa.
+  - Os talentos se abrem em pares com Chaves Ctônicas: 5, 10, 20 e 30.
+  - Refazer tudo custa 1 Chave e devolve a Escuridão.
+  - Fontes: [Fextralife](https://hades.wiki.fextralife.com/Mirror+of+the+Night), [Prima](https://primagames.com/gaming/hades-guide-mirror-of-night-upgrades-fated-list-of-prophecies), [GameSkinny](https://www.gameskinny.com/tips/how-to-reset-the-mirror-of-night-in-hades/), [Chave Ctônica](https://hades.fandom.com/wiki/Chthonic_Key).
+- **Néctar e Lembranças:** presentear personagens rende Lembranças; você equipa uma por tentativa. Fonte: [RPG Site](https://www.rpgsite.net/feature/10266-hades-nectar-guide-who-to-gift-nectar-to-for-keepsakes).
+- **Sangue de Titã:** vem dos chefes e abre os Aspectos das armas, 4 por arma, com níveis. Fonte: [Prima, itens](https://primagames.com/gaming/hades-items-guide-nectars-keys-ambrosia-titan-blood-and-more/2).
+- **Gemas e o Empreiteiro:** reformam a casa com melhorias de jogo. Fonte: [Prima, Empreiteiro](https://primagames.com/gaming/hades-guide-house-of-hades-house-contractor-upgrades/2).
+- **Profecias:** objetivos que pagam as moedas raras. Fonte: [TheGamer](https://www.thegamer.com/hades-best-rewards-fated-list-minor-prophecies/).
+
+Usamos só as ideias de gênero. Os nomes, o tema e os números são do Arcvalion.
+
+**As moedas e o que compram:**
+
+| Moeda | De onde vem | O que compra |
+| --- | --- | --- |
+| Memórias | toda Descida | Fogueira dos Nomes; também entra nas Obras, nas Lembranças e nos Aspectos |
+| Chaves de Ferro | 1 por chefe vencido ou convencido; Profecias | abrir as fileiras 2 (10 Chaves) e 3 (30), abrir cada versão alternativa (12), refazer a Fogueira (1), subir Lembranças (8 e 20) |
+| Pedras da Névoa | 3 por Fenda, 1 por Elite, 1 por prêmio de Névoa desvendada; Profecias | as Obras do Acampamento |
+| Cinza Fria | 3 por vitória sobre o Rei-Cinza, 5 se ele for convencido; Profecias | os Aspectos do baralho (3, 6, 9, 12 e 15 por nível) |
+
+**A Fogueira dos Nomes** (cada talento tem uma versão alternativa; os níveis comprados valem para a versão escolhida):
+
+| Talento | Versão alternativa | Níveis |
+| --- | --- | --- |
+| Coração Endurecido: +1 de Vida máxima por nível | Fôlego: +1 de Vida por luta vencida | 10 |
+| Bolsa Herdada: +4 de Crédito | Faro do Mascate: cartas 1 mais baratas | 5 |
+| Lanterna Maior: +2 de Óleo | Pés Leves: +1 passo grátis por Profundeza | 5 |
+| Nomes Lembrados: +1 Aliado | Voz Firme: o chefe resiste 1 a menos na Audiência | 5 |
+| Escudo Velho: +1 de Guarda por turno | Pele Grossa: o revide dos Vultos bate 1 a menos | 3 |
+| Primeira Faísca: +1 de energia no 1º turno | Mão Cheia: +1 carta na 1ª mão | 3 |
+| Brasa Viva: +2% de Vultos de Brasa | Elo Longo: +1 Elo por turno | 5 |
+| Carta Herdada: 1 carta rara | Baralho Enxuto: começa sem 1 carta fraca | 2 |
+| A Última Lanterna | (não tem) | 1 |
+
+**Lembranças:** cada chefe convencido na Audiência deixa uma. Você leva 1 por Descida e tem o poder daquele chefe desde o começo.
+- Nível 2: +1 Aliado. Nível 3: +2 de Vida máxima.
+- O cinto verde, como Lembrança, segura a queda só 1 vez por Descida.
+- A Lembrança do Rei-Cinza (a coroa) dá +6 de Crédito e +1 Aliado.
+
+**Obras:**
+- Mesa de Mapas: +1 carta para escolher nos prêmios.
+- Poço de Água Limpa: o Santuário cura +2, até 3 níveis.
+- Barraca do Mascate: +1 carta à venda, até 2 níveis.
+- Prensa de Óleo: +1 de Óleo por luta, até 2 níveis.
+- Tocheiro: 1 Clarear grátis por Profundeza.
+- Mapa dos Esconderijos: +1 Fenda por Profundeza.
+
+**Aspectos (leve 1 por Descida):**
+- Espadachim: +1 de dano na 1ª Espada de cada turno; +2 no nível 3, +3 no nível 5.
+- Negociante: o mesmo, em ícones na 1ª Palavra de cada turno.
+- Mascate: +2 de Crédito por luta, por nível.
+
+**Profecias:** 22 objetivos, como convencer cada chefe, vencer com cada Aspecto e vencer em cada Densidade.
+
+**As contas dos 200 partidas:**
+- Tudo somado custa cerca de 18 mil Memórias, 360 Chaves, 530 Pedras e 135 Cinza Fria.
+- O freio é a Cinza Fria, que só sai do Rei-Cinza (e de algumas Profecias). É ela que leva a progressão completa para perto de 200 Descidas.
+- Sobram Memórias no fim: a Densidade da Névoa multiplica o ganho para quem quer acelerar.
+
+**Os ajustes de dificuldade para o teto de 40%:**
+- **Audiência:** votam no máximo 3 Aliados. O Rei-Cinza resiste 9. Convencer o Rei exige responder bem as três objeções.
+- **Ira:** a cada 2 turnos para todos os chefes. O Rei-Cinza não tem Ira: as 3 fases são a fúria dele.
+- **Profundeza 5:** sem Elite-criatura. O Rei-Cinza entra depois de 2 ondas.
+- **Talentos:** os mais fortes ficaram com níveis menores. O Coração passou a dar +1 por nível, o Escudo e a Faísca vão até 3 níveis, e os Aspectos sobem de 2 em 2 níveis.
+
+**Medição (robô; o autor avisou que o robô joga pior que uma pessoa):**
+
+| Situação | Resultado |
+| --- | --- |
+| Tudo no máximo, respostas medianas na Audiência | cerca de 20% a 25% de Descidas completas |
+| Melhorias antigas completas (meio do caminho) | cerca de 1% |
+| Sem Legado | 0% |
+
+O robô quase nunca vence o Rei-Cinza pela Espada, e uma pessoa joga melhor. A estimativa é que um jogador no máximo fique perto do teto de 40%. O teste do autor decide o ajuste fino.
+
+**Quem já tinha Legado:** os níveis comprados continuam. O Coração Endurecido passa a dar +1 de Vida por nível, em vez de +2.
