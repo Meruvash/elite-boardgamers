@@ -24,7 +24,7 @@ Não copiamos nenhum dos dois. Usamos só a ideia de gênero: **informação esc
 4. **Clarear.** Por 2 de Óleo, a luz cresce por um momento e revela por inteiro as salas até 2 lajes de distância. Assim você sabe exatamente o que te espera e pode achar **Fendas**: salas secretas com prêmio bom, que só aparecem quando você clareia.
 5. **Sem Óleo, a Névoa aperta.** Você continua andando, mas no escuro: não vê rastro nenhum, e cada luta ganha 1 onda de Vultos a mais. É a pressão para não ficar vagando à toa.
 6. **Recompensa por desvendar.** Ao chegar à escada do chefe, quem revelou pelo menos 60% da profundeza ganha um prêmio extra, como uma carta rara ou Crédito. Explorar vale a pena, mas custa Óleo e Vida.
-7. **O Óleo vem de:** baús, Mascate (vende Óleo), santuário (Descansar ou Reabastecer a lanterna), eventos e Vultos vencidos com a Espada (pouco).
+7. **O Óleo vem de:** baús (+2), Mascate (+3 por 2 de Crédito), santuário (Reabastecer, +5), o evento da Lanterna Esquecida (+4) e lutas vencidas (+1; elite +2).
 
 ### Por que fica diferente de Slay the Spire
 - O mapa não é um grafo visível de antemão: você decide com informação parcial.
@@ -35,10 +35,22 @@ Não copiamos nenhum dos dois. Usamos só a ideia de gênero: **informação esc
 ### Números iniciais (para calibrar jogando)
 - Óleo inicial: 10; máximo: 15.
 - Passo: 1. Clarear: 2.
-- Óleo da Espada: +1 a cada 2 Vultos vencidos com ela.
+- Luta vencida: +1 de Óleo; elite: +2.
 - Sem Óleo: +1 onda por luta.
 - Fendas: 1 ou 2 por profundeza.
-- Prêmio por revelar 60%: 1 carta rara ou 6 de Crédito, à escolha.
+- Prêmio por revelar 60%: depois de vencer o chefe, as 3 cartas oferecidas são raras e vem +6 de Crédito.
 
 ## Arte pedida (sessão das cartas)
 Os detalhes estão em `../PEDIDOS_DE_ARTE.md`, na seção "Descida pela Névoa".
+
+## Estado (04/12/2026)
+- **Já está no jogo** (`descida.js` e `index.html`, peças provisórias em CSS):
+  - a grade de 4×7 lajes com Névoa;
+  - os rastros;
+  - o Óleo;
+  - Clarear;
+  - as Fendas;
+  - a câmara do chefe com os olhos brilhando;
+  - a luta no escuro com +1 onda;
+  - o prêmio por desvendar.
+- **Falta:** trocar as peças provisórias pela arte de `kit_web/descida/` quando chegar.
