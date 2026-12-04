@@ -193,6 +193,32 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .lg-m .btn { flex: none; min-width: 64px; padding: 8px 10px; font: 800 15px var(--f-ui); text-transform: none; }
 .lg-pips { display: flex; gap: 3px; margin-top: 4px; } .lg-pips i { width: 14px; height: 6px; border-radius: 3px; background: #2a2030; box-shadow: inset 0 0 0 1px #6b5530; } .lg-pips i.on { background: var(--ouro); }
 .lg-max { font: 800 12px var(--f-ui); color: #8fffd6; }
+.tut { position: fixed; inset: 0; z-index: 9500; } .tut-foco { position: fixed; border-radius: 12px; box-shadow: 0 0 0 3px #ffd35a, 0 0 0 9999px rgba(6,3,9,.78); transition: all .25s ease; pointer-events: none; }
+.tut-cx { position: fixed; left: 12px; right: 12px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(#2e2233, #18101c); box-shadow: 0 8px 24px rgba(0,0,0,.7), inset 0 0 0 1.5px #8a6a3a; color: var(--creme); animation: sobe .2s ease-out; }
+.tut-cx small { font: 700 11px var(--f-ui); color: var(--creme2); } .tut-cx b { display: block; margin: 1px 0 3px; font: 900 19px var(--f-tit); color: var(--ouro); } .tut-cx p { margin: 0 0 10px; font: 500 15px/1.4 var(--f-txt); color: #e6dac4; }
+.tut-cx div { display: flex; gap: 8px; justify-content: flex-end; } .tut-cx button { padding: 9px 16px; border: 0; border-radius: 10px; font: 800 14px var(--f-ui); cursor: pointer; } .tut-pular { background: transparent; color: var(--creme2); } .tut-prox { background: linear-gradient(#c8452a, #8a2414); color: #fff; box-shadow: inset 0 0 0 1.5px var(--ouro); }
+.pop-combo { position: fixed; left: 0; right: 0; bottom: 38%; z-index: 8000; display: flex; justify-content: center; gap: 10px; pointer-events: none; }
+.pop-combo span { display: grid; justify-items: center; padding: 6px 14px; border-radius: 12px; background: rgba(10,6,12,.9); font: 700 12px var(--f-ui); color: #fff; animation: popSobe 1.25s cubic-bezier(.2,.9,.3,1) forwards; }
+.pop-combo b { font: 900 22px/1 var(--f-tit); letter-spacing: .03em; } .pop-combo .elo { box-shadow: inset 0 0 0 2px #5fd39a, 0 0 18px rgba(95,211,154,.8); } .pop-combo .elo b { color: #8fffd6; } .pop-combo .esc { box-shadow: inset 0 0 0 2px #fff, 0 0 18px rgba(255,255,255,.7); } .pop-combo .cor { box-shadow: inset 0 0 0 2px #ffd35a, 0 0 18px rgba(255,210,90,.8); } .pop-combo .cor b { color: #ffd35a; }
+@keyframes popSobe { 0% { transform: translateY(24px) scale(.5); opacity: 0; } 18% { transform: translateY(0) scale(1.12); opacity: 1; } 30% { transform: scale(1); } 80% { opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+.placar .vida-cai { animation: vidaCai .7s ease-out; } @keyframes vidaCai { 0%, 40% { color: #ff5a3a; transform: scale(1.45); text-shadow: 0 0 12px #ff3a1a; } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pop-combo span, .placar .vida-cai, .tut-foco, .mao .cm .custo-novo, .mao .cm .forca-mais { animation: none !important; transition: none !important; } }
+.combo-dica { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; width: 100%; margin: 2px 0 0; padding: 3px 8px; border: 0; border-radius: 8px; background: rgba(10,6,12,.72); box-shadow: inset 0 0 0 1px #4a3a2a; color: var(--creme2); font: 600 12px/1.25 var(--f-ui); text-align: left; cursor: pointer; }
+.combo-dica .ic { width: 1.15em; height: 1.15em; vertical-align: -3px; } .combo-dica .d-elo { color: #8fffd6; } .combo-dica .d-esc { color: #fff; } .combo-dica i { margin-left: auto; width: 16px; height: 16px; border-radius: 50%; background: #4a3a2a; color: var(--ouro); font: 800 11px/16px var(--f-ui); text-align: center; font-style: normal; }
+.mao .cm .custo-novo { position: absolute; left: 1.5%; top: 1%; z-index: 6; width: 23%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5fe0a0, #17794a); box-shadow: 0 0 0 2px #eafff4, 0 0 10px rgba(95,211,154,.9); font: 900 15px var(--f-num); color: #fff; text-shadow: 0 1px 2px #000; pointer-events: none; animation: popCusto .35s cubic-bezier(.2,1.6,.4,1); }
+.mao .cm .forca-mais { position: absolute; right: 3%; top: 1.5%; z-index: 6; padding: 0 5px; border-radius: 8px; background: #fff; color: #2a1a08; font: 900 12px var(--f-num); box-shadow: 0 0 8px rgba(255,255,255,.9); pointer-events: none; animation: popCusto .35s cubic-bezier(.2,1.6,.4,1); }
+@keyframes popCusto { from { transform: scale(.2); opacity: 0; } }
+.selbar .custo s { opacity: .6; } .selbar .custo .cn { color: #8fffd6; } .sl-pal { margin-top: 2px; font: 600 12px/1.3 var(--f-ui); color: #cfe9ff; } .sl-pal b { color: #fff; }
+.rq.tranca { opacity: .55; } .rq .cad { font-style: normal; font-size: 9px; margin-left: 1px; }
+.mels-op { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; } .mels-lista { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin-bottom: 8px; }
+.melp { --cor: #b87333; --fundo: #2a1a10; position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; padding: 18px 6px 8px; border: 0; border-radius: 12px; background: linear-gradient(var(--fundo), #140d16); box-shadow: inset 0 0 0 2px var(--cor), 0 3px 10px rgba(0,0,0,.5); color: var(--creme); text-align: center; cursor: pointer; }
+.melp.prata { --cor: #cfd6de; --fundo: #232a33; } .melp.ouro { --cor: #ffd35a; --fundo: #33280c; } .melp.rara { --cor: #c58bff; --fundo: #2a1640; box-shadow: inset 0 0 0 2px var(--cor), 0 0 14px rgba(197,139,255,.55); }
+.melp-n { position: absolute; top: 0; left: 50%; transform: translate(-50%, -35%); padding: 1px 8px; border-radius: 999px; background: var(--cor); color: #1a1008; font: 900 10.5px var(--f-ui); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.melp-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,.35); box-shadow: inset 0 0 0 1.5px var(--cor); } .melp-ic .ic { width: 24px; height: 24px; }
+.melp b { font: 800 13px/1.15 var(--f-ui); color: #ffe6a6; } .melp small { font: 500 11.5px/1.25 var(--f-ui); color: #e6dac4; } .melp em { font: 700 10.5px var(--f-ui); font-style: normal; color: #8fffd6; }
+.melp.on { transform: translateY(-3px); box-shadow: inset 0 0 0 3px #fff, 0 0 16px var(--cor); } .melp-ok, .melp-preco { display: inline-flex; align-items: center; gap: 2px; margin-top: 2px; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.45); font: 800 11px var(--f-ui); font-style: normal; color: #fff; } .melp-preco .ic { width: 1.1em; height: 1.1em; }
+.melp.caro { opacity: .6; } .melp.tenho { cursor: default; padding-top: 16px; } .melp:disabled { opacity: 1; }
+.mels-b .mb { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1a1016; box-shadow: inset 0 0 0 1.5px #b87333; } .mels-b .mb.prata { box-shadow: inset 0 0 0 1.5px #cfd6de; } .mels-b .mb.ouro { box-shadow: inset 0 0 0 1.5px #ffd35a; } .mels-b .mb.rara { box-shadow: inset 0 0 0 1.5px #c58bff, 0 0 6px #c58bff; } .mels-b .mb .ic { width: 13px; height: 13px; } .mels-b small { font-weight: 500; }
 .jbar2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -2px 0 6px; font: 600 12px var(--f-ui); color: var(--creme2); } .jbar2 span { display: inline-flex; align-items: center; gap: 3px; color: var(--creme); font-weight: 800; } .jbar2 .mo { width: 13px; height: 13px; }
 .moedas-ganho { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; color: var(--creme2); } .moedas-ganho .mg { display: inline-flex; align-items: center; gap: 4px; } .moedas-ganho b { color: #8fffd6; } .moedas-ganho .mo { width: 15px; height: 15px; } .titulo .versao { font: 600 11px var(--f-ui); color: #8d7f70; }
 .lg-moedas { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin: 6px 0 8px; } .lg-moeda { display: grid; justify-items: center; padding: 6px 2px; border-radius: 10px; background: rgba(20,14,24,.85); box-shadow: inset 0 0 0 1px #4a3a2a; } .lg-moeda b { font: 900 18px var(--f-num); color: var(--ouro); } .lg-moeda small { font: 600 11px var(--f-ui); color: var(--creme2); } .lg-moeda .ic { width: 1.3em; height: 1.3em; }
@@ -495,7 +521,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (!pal) return `<div class="req so-e">${IC('espada')} Só Espada</div>`;
     const pv = U.mira && (alvoId === 'rei' ? U.mira.alvos.has('rei') : U.mira.alvos.has(alvoId)) ? M.previa(P, U.mira.uid, alvoId) : null;
     const sobe = pv && pv.cam !== 'E' ? pv.base : null, emP = v.caminho === 'P';
-    const chips = ['C', 'V', 'U'].filter(k => pal[k]).map(k => { const t = emP ? v.prog[k] : 0, ok = t >= pal[k]; return `<span class="rq rq-${k} ${ok ? 'ok' : ''} ${sobe && sobe[k] ? 'sobe' : ''}">${IC(ICP[k])}${t}/${pal[k]}${sobe && sobe[k] ? `<b>+${sobe[k]}</b>` : ''}</span>`; }).join('');
+    const uCheia = !pal.U || (emP ? v.prog.U : 0) >= pal.U;
+    const chips = ['U', 'C', 'V'].filter(k => pal[k]).map(k => { const t = emP ? v.prog[k] : 0, ok = t >= pal[k], tranca = k === 'V' && !uCheia;
+      return `<span class="rq rq-${k} ${ok ? 'ok' : ''} ${tranca ? 'tranca' : ''} ${sobe && sobe[k] ? 'sobe' : ''}" title="${tranca ? 'O Valor só conta depois da Urgência cheia' : ''}">${IC(ICP[k])}${t}/${pal[k]}${tranca ? '<i class="cad">🔒</i>' : ''}${sobe && sobe[k] ? `<b>+${sobe[k]}</b>` : ''}</span>`; }).join('');
     return `<div class="req">${chips}${pv && pv.cam !== 'E' && pv.qualquer ? `<span class="rq sobe">★<b>+${pv.qualquer}</b></span>` : ''}</div>`;
   }
   function vultoCarta(v, frente) {
@@ -544,10 +572,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <small>${M.guardaAberta(P) ? `Guarda aberta: ataque ${esc(P.rei.nome)}!` : 'Guarda ativa: vença os Vultos da estrada primeiro.'}</small></div>` : '';
     const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
-      <div class="placar"><span>${IC('vida')}${P.vida}</span><span>${IC('credito')}${P.credito}</span><span>${IC('prestigio')}${P.prestigio}</span>
+      <div class="placar"><span class="${U.vidaAnt != null && P.vida < U.vidaAnt ? 'vida-cai' : ''}" data-v="${(U.vidaAnt = P.vida)}">${IC('vida')}${P.vida}</span><span>${IC('credito')}${P.credito}</span><span>${IC('prestigio')}${P.prestigio}</span>
         <span>${IC('esperanca')}${P.esperanca}/4</span>${P.encontro ? `<span title="Aliados">${IC('reforco')}${P.aliados}</span>` : ''}${P.suspeita ? `<span title="Suspeita">${IC('olhar')}${P.suspeita}</span>` : ''}
         <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados</small></span></div>
-      <div class="relogio">Relógio ${rel} <span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `ondas ${P.ondasRest}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">Etapa ${P.etapa.n}: ${P.etapa.vencidos}/${R.ritmo.etapa}</b>`} · <button id="ver-log">Registro</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
+      <div class="relogio">Relógio ${rel} <span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `ondas ${P.ondasRest}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">Etapa ${P.etapa.n}: ${P.etapa.vencidos}/${R.ritmo.etapa}</b>`} · <button id="ver-log">Registro</button> · <button id="ver-tut">Ajuda</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
       <div class="mesa playmat ${DR && !DR.fim ? 'masmorra' : ''}">
         <button class="brinq sino" id="sino" aria-label="Sino da Muralha (enfeite)"><img src="img/playmat/brinquedo_sino_${(U.sinoN || 0) >= 6 ? 'rachado' : 'parado'}.webp" alt=""></button><button class="brinq braseiro" id="braseiro" aria-label="Braseiro (enfeite)"><img src="img/playmat/brinquedo_braseiro_aceso.webp" alt=""></button><button class="brinq corvo" id="corvo" aria-label="Corvo (enfeite)"><img src="img/playmat/brinquedo_corvo_pousado.webp" alt=""></button>
         ${rei}<div class="arena">${ondas}</div>${acamp}
@@ -556,8 +584,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="base"><div class="orbe ${P.acoes > R.ritmo.acoes ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${R.ritmo.acoes}</small><span class="pips">${Array.from({ length: Math.max(R.ritmo.acoes, P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= R.ritmo.acoes ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
         ${U.mira ? selecaoHTML()
-          : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span>${correnteHTML()}<span>Descarte <b>${P.descarte.length}</b></span></div>`}
-        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c); return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : '')); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
+          : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
+        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c), cn = M.custoDe(P, c), cb = C[c.id].custo; return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : '')).replace(/<\/button>$/, (cn !== cb ? `<span class="custo-novo" aria-label="custa ${cn} agora">${cn}</span>` : '') + (deg ? `<span class="forca-mais">+${deg * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)}</span>` : '') + '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
     const mesaEl = $.querySelector('.mesa');
     if (mesaEl) {
@@ -573,10 +601,24 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // faixa da carta selecionada: o que ela faz, em palavras simples, e como jogar
   // o Elo: os 4 ícones do turno (aceso = já fez elo) e o ícone da última carta, que é o que a próxima precisa ter
   const ICE = { E: 'espada', C: 'confianca', M: 'valor', U: 'urgencia' };
+  // a dica de combo: diz em palavras o que jogar AGORA para combar (pedido do playtest: os combos não estavam intuitivos)
   function correnteHTML() {
     if (!P.ritmo) return '';
-    const rf = P.rodadaF || {}, n = rf.nElos || 0, ult = rf.ultimaElem || '', max = M.ELO_MAX;
-    return `<button class="corrente ${rf.corrente ? 'fechou' : ''}" id="ver-elo" title="Elo: como combar">${ult && n < max ? ['E', 'C', 'M', 'U'].filter(k => ult.includes(k)).map(k => `<i class="pede">${IC(ICE[k])}</i>`).join('') : ''}<small>${rf.corrente ? 'Corrente!' : `Elo ${n}/${max}`}</small>${rf.escada ? `<small class="esc">Escada ▲${rf.escada.deg}</small>` : ''}</button>`;
+    const rf = P.rodadaF || {}, n = rf.nElos || 0, ult = rf.ultimaElem || '', max = M.eloMax(P), esc0 = rf.escada;
+    const ics = ['E', 'C', 'M', 'U'].filter(k => ult.includes(k)).map(k => IC(ICE[k])).join('');
+    const elo = !ult ? 'Jogue uma carta para começar o combo' : n >= max ? `Elo: ${max} de ${max} feitos neste turno` : `<b class="d-elo">Carta com ${ics} custa 1 a menos</b>`;
+    const esca = !esc0 ? '' : esc0.ult >= 2 ? '' : `<b class="d-esc">Carta de custo ${esc0.ult + 1}${esc0.ult + 1 < 2 ? ' ou 2' : ''} ganha +${Math.min(M.ESCADA_MAX, esc0.deg + 1) * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)} de força</b>`;
+    return `<button class="combo-dica" id="ver-elo" title="Como combar">${rf.corrente ? '<b class="d-esc">Corrente fechada!</b> ' : ''}<span>${elo}</span>${esca ? `<span>${esca}</span>` : ''}<i>?</i></button>`;
+  }
+  // Palavra em palavras: o que falta para convencer o Vulto da frente e se esta carta ajuda
+  function ajudaPalavra(inst, ef) {
+    if (ef.cam !== 'P' && ef.cam !== 'EP') return '';
+    const NOME = { U: 'Urgência', C: 'Confiança', V: 'Valor' };
+    const al = M.alvosDe(P, inst).filter(x => x.esp === 'rei' ? P.rei.pal : M.palV(x.v)); if (!al.length) return '<div class="sl-pal">Nenhum inimigo aqui aceita Palavra agora.</div>';
+    const a = al[0], rei = a.esp === 'rei', pal = rei ? P.rei.pal : M.palV(a.v), pr = a.v.caminho === 'P' ? a.v.prog : { U: 0, C: 0, V: 0 };
+    const falta = ['U', 'C', 'V'].filter(k => pal[k] > pr[k]).map(k => `${pal[k] - pr[k]} de ${NOME[k]}`);
+    const pv = M.previa(P, inst.uid, rei ? 'rei' : a.v.uid), da = pv && pv.base ? ['U', 'C', 'V'].filter(k => pv.base[k]).map(k => `+${pv.base[k]} ${NOME[k]}`).concat(pv.qualquer ? [`+${pv.qualquer} do que faltar`] : []) : [];
+    return `<div class="sl-pal"><b>Para convencer ${esc(rei ? P.rei.nome : a.v.nome)}</b> falta: ${falta.join(', ') || 'nada'}.${da.length ? ` Esta carta dá ${da.join(' e ')}${pv.dados ? `, mais ${pv.dados} ${pv.dados === 1 ? 'dado' : 'dados'}` : ''}.` : ''}${pal.V > pr.V && pal.U > pr.U ? ' O Valor só conta depois da Urgência cheia.' : ''}</div>`;
   }
   function selecaoHTML() {
     const inst = P.mao.find(c => c.uid === U.mira.uid); if (!inst) return '';
@@ -586,8 +628,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       : efeitoSimples ? 'Toque em Jogar (ou na carta de novo).' : n === 0 ? (P.rei && !M.guardaAberta(P) ? 'Sem alvo: o Rei-Cinza está protegido pela Guarda.' : 'Sem alvo para esta carta agora.')
       : n === 1 ? 'Toque no monstro que brilha (ou na carta de novo).' : `Toque num dos ${n} monstros que brilham.`;
     const tag = ef.cam === 'E' ? '<span class="kw e">Espada</span>' : ef.cam === 'P' ? '<span class="kw p">Palavra</span>' : '<span class="kw x">Efeito</span>';
-    return `<div class="selbar"><div class="sl1">${tag}<b>${esc(c.nome)}</b><span class="custo">${c.custo} ⚡</span>${P.combo && ef.cam ? `<span class="kw c">Combo +${Math.min(M.REGRAS.ritmo.comboMax, P.combo)}</span>` : ''}</div>
-      <div class="sl2">${esc(semTag(c.ef))}</div><div class="sl3"><span>${como}</span><span>${pode && (efeitoSimples || n === 1) ? '<button id="sel-jogar">Jogar</button> · ' : ''}<button id="sel-ver">Ver carta</button> · <button id="mira-x">×</button></span></div></div>`;
+    return `<div class="selbar"><div class="sl1">${tag}<b>${esc(c.nome)}</b><span class="custo">${M.custoDe(P, inst) !== c.custo ? `<s>${c.custo}</s> <b class="cn">${M.custoDe(P, inst)}</b>` : c.custo} ⚡</span>${P.combo && ef.cam ? `<span class="kw c">Combo +${Math.min(M.REGRAS.ritmo.comboMax, P.combo)}</span>` : ''}</div>
+      <div class="sl2">${esc(semTag(c.ef))}</div>${ajudaPalavra(inst, ef)}<div class="sl3"><span>${como}</span><span>${pode && (efeitoSimples || n === 1) ? '<button id="sel-jogar">Jogar</button> · ' : ''}<button id="sel-ver">Ver carta</button> · <button id="mira-x">×</button></span></div></div>`;
   }
   // 3D: a carta inclina com o dedo e ganha um brilho que segue o toque; segurar abre a carta inteira
   function ligarTilt(el) {
@@ -722,7 +764,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       const d = r.passos.find(p => p.t === 'dados');
       if (d && d.rol.length && d.rol[0].n != null && !U.pulaDados) { U.ocupado = true; return rolarDados(d, () => { U.ocupado = false; posTentativa(r); depoisDaJogada(); }); }
       posTentativa(r);
-    } else { const r = M.efeito(P, { uid, alvo }); if (!r) return render(); mostrarToast({ titulo: nome, passos: r.passos.map(p => p.txt).filter(Boolean) }); Som.toca(ef.efeito === 'credito' ? 'credito' : ef.efeito === 'defesa' ? 'defesa' : 'efeito'); }
+    } else { const r = M.efeito(P, { uid, alvo }); if (!r) return render(); popCombo(r.passos); mostrarToast({ titulo: nome, passos: r.passos.map(p => p.txt).filter(Boolean) }); Som.toca(ef.efeito === 'credito' ? 'credito' : ef.efeito === 'defesa' ? 'defesa' : 'efeito'); }
     depoisDaJogada();
   }
   // a rolagem aparece na mesa: os d20 caem girando, param no número e mostram a face; os que contam acendem
@@ -762,7 +804,49 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const rv = r && r.rei && r.passos.filter(p => p.t === 'revide'); if (!rv || !rv.length) { if (fim) fim(); return; }
     golpeDoChefe(rv[0].nome, P.rei && P.rei.img, rv.reduce((a, p) => a + p.dano, 0), `${rv[0].nome} revida!`, fim);
   }
+  // TUTORIAL GUIADO (pedido do playtest, 04/12/2026): na 1ª luta, um foco de luz passa por cada parte da tela com uma frase curta.
+  const TUT = [
+    ['.orbe', 'Energia', 'Você tem 3 de energia por turno. Cada carta gasta o número que está no canto dela.'],
+    ['#mao', 'Sua mão', 'Toque numa carta e depois no monstro que brilhar. Carta vermelha é Espada: tira Vida. Carta azul é Palavra: convence.'],
+    ['.mesa .vc:not(.rei)', 'Os Vultos', 'Eles descem a estrada: Campo, Muralha, Portão. Quem chega ao Portão ataca a cidade no fim do turno. Vença antes.'],
+    ['.mesa .req', 'Espada ou Palavra', 'Pela Espada, zere a Vida (o número grande). Pela Palavra, encha estes 3: Urgência, Confiança e Valor. O Valor só conta depois da Urgência cheia. Quem é convencido vira Aliado.'],
+    ['.combo-dica', 'Combos', 'Esta linha diz o que jogar agora para combar. Elo (brilho verde): ícone igual ao da carta anterior custa 1 a menos. Escada (brilho branco): custo maior que o da anterior ganha +1 de força.'],
+    ['#rei, .reimini', 'O chefe', 'O chefe bate em você e na cidade todo turno, e revida na hora cada carta que o acerta. Ele só pode ser atacado quando não houver Vultos na estrada.'],
+    ['#encerrar', 'Encerrar o turno', 'Quando acabar a energia, encerre. Os Vultos feridos revidam e os do Portão atacam. Sua Vida passa de uma luta para a outra.'],
+  ];
+  let tutAberto = false;
+  function tutorial(forcar) {
+    if (tutAberto || !P || P.fim) return;
+    let visto = false; try { visto = !!localStorage.getItem('arc_tutorial'); } catch (e) {}
+    if (visto && !forcar) return;
+    const passos = TUT.filter(t => $.querySelector(t[0])); if (!passos.length) return;
+    tutAberto = true; let i = 0;
+    const ov = document.createElement('div'); ov.className = 'tut'; document.body.appendChild(ov);
+    const fim = () => { tutAberto = false; ov.remove(); try { localStorage.setItem('arc_tutorial', '1'); } catch (e) {} };
+    const mostra = () => {
+      const [sel, tit, txt] = passos[i], el = $.querySelector(sel); if (!el) { if (++i >= passos.length) return fim(); return mostra(); }
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = el.getBoundingClientRect(), m = 6, H = innerHeight, emBaixo = r.top + r.height / 2 < H / 2;
+      ov.innerHTML = `<div class="tut-foco" style="left:${r.left - m}px;top:${r.top - m}px;width:${r.width + 2 * m}px;height:${r.height + 2 * m}px"></div>
+        <div class="tut-cx" style="${emBaixo ? `top:${Math.min(H - 190, r.bottom + 14)}px` : `bottom:${Math.min(H - 190, H - r.top + 14)}px`}"><small>${i + 1} de ${passos.length}</small><b>${tit}</b><p>${txt}</p>
+        <div><button class="tut-pular">Pular</button><button class="tut-prox">${i === passos.length - 1 ? 'Começar' : 'Próximo'}</button></div></div>`;
+      ov.querySelector('.tut-pular').onclick = fim; ov.querySelector('.tut-prox').onclick = () => { if (++i >= passos.length) fim(); else mostra(); };
+    };
+    mostra();
+  }
+  // o combo aparece na tela: "ELO −1", "ESCADA +2", "CORRENTE!"
+  function popCombo(passos) {
+    const t = (passos || []).filter(p => p.t === 'combo' || p.t === 'energia').map(p => p.txt || '');
+    const itens = [];
+    if (t.some(x => x.startsWith('Elo de'))) itens.push(['elo', 'ELO', 'custou 1 a menos']);
+    const e = t.find(x => x.startsWith('Escada')); if (e) itens.push(['esc', 'ESCADA', (e.match(/\+\d+/) || [''])[0] + ' de força']);
+    if (t.some(x => x.startsWith('Corrente completa'))) itens.push(['cor', 'CORRENTE!', '+1 carta']);
+    if (!itens.length) return;
+    const d = document.createElement('div'); d.className = 'pop-combo'; d.innerHTML = itens.map(([c, a, b]) => `<span class="${c}"><b>${a}</b>${b}</span>`).join('');
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1300);
+  }
   function posTentativa(r) {
+    popCombo(r.passos);
     revideNaTela(r);
     mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid;
     const pr = r.passos.find(p => p.t === 'progresso');
@@ -864,6 +948,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function ligar() {
     $.querySelector('#ver-log')?.addEventListener('click', () => { U.folha = 'log'; render(); });
     $.querySelector('#ver-elo')?.addEventListener('click', () => { U.folha = 'elo'; render(); });
+    $.querySelector('#ver-tut')?.addEventListener('click', () => tutorial(true));
+    if (DR && !U.folha && !U.toast && !U.invasao && !U.ocupado && !U.mira) setTimeout(() => tutorial(false), 350);
     $.querySelector('#encerrar')?.addEventListener('click', () => { Som.toca('encerrar'); encerrarTurno(); });
     $.querySelector('#toast')?.addEventListener('click', () => { U.toast = null; render(); });
     $.querySelector('#invasao')?.addEventListener('click', fecharInvasao);
@@ -1366,7 +1452,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const ICO_NO = { luta: 'ataque', elite: 'fortificacao', mascate: 'credito', santuario: 'esperanca', bau: 'facanha', evento: 'olhar', chefe: 'reves' };
   const RAR_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara' };
   const dInst = (c, k) => ({ id: c.id, mel: c.mel, uid: 5000 + k });
-  function dBarra() { return `<div class="jbar"><span>${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span>${IC('credito')}${DR.credito}</span><span class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span title="Aliados">${IC('reforco')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button></div>${moedasBarra()}`; }
+  function dBarra() { return `<div class="jbar"><span>${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span>${IC('credito')}${DR.credito}</span><span class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span title="Aliados">${IC('reforco')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button></div>${melsBarra()}${moedasBarra()}`; }
+  function melsBarra() { const ids = Object.keys(DR.mels || {}); return ids.length ? `<div class="jbar2 mels-b">Melhorias: ${ids.map(id => `<span class="mb ${DS.MEL[id].rara ? 'rara' : ['', 'bronze', 'prata', 'ouro'][DR.mels[id]]}" title="${esc(DS.MEL[id].nome)}: ${esc(DS.melTexto(id, DR.mels[id]))}">${IC(DS.MEL[id].ic)}</span>`).join('')} <small>(veja no baralho)</small></div>` : ''; }
   // o que esta Descida já rendeu para o Acampamento (fica com você mesmo se cair)
   function moedasBarra() { const g = DR.ganhos || {}; return `<div class="jbar2" title="Vai para o Acampamento, mesmo se você cair">Para o Acampamento: <span><i class="mo pedra"></i>${g.pedras || 0} Pedras</span><span><i class="mo chave"></i>${g.chaves || 0} Chaves</span><span><i class="mo cinza"></i>${g.cinza || 0} Cinza</span></div>`; }
   const NOME_MOEDA = { pedras: ['Pedra da Névoa', 'Pedras da Névoa'], chaves: ['Chave de Ferro', 'Chaves de Ferro'], cinza: ['Cinza Fria', 'Cinza Fria'] };
@@ -1382,7 +1469,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     } else if (t === 'mapa') h = mapaHTML();
     else if (t === 'no') h = noHTML();
     else if (t === 'premio') h = premioHTML();
-    else if (t === 'baralho') h = `<h1>Seu baralho</h1>${dBarra()}<p class="sub">${DR.baralho.length} cartas. Elas ficam com você a Descida inteira; o Mascate e alguns eventos deixam tirar uma.</p>${escolherCartaDoBaralho('data-dver')}<div class="acoesf fixa"><button class="btn" id="d-voltar">Voltar</button></div>`;
+    else if (t === 'baralho') h = `<h1>Seu baralho</h1>${dBarra()}<p class="sub">${DR.baralho.length} cartas. Elas ficam com você a Descida inteira; o Mascate e alguns eventos deixam tirar uma.</p>${minhasMelsHTML()}${escolherCartaDoBaralho('data-dver')}<div class="acoesf fixa"><button class="btn" id="d-voltar">Voltar</button></div>`;
     else if (t === 'final') {
       const v = DR.fim === 'vitoria';
       h = `<img class="fimimg" style="margin:0 0 10px;width:100%;border-radius:12px" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Névoa recua' : 'A Névoa venceu'}</h1>
@@ -1463,15 +1550,15 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       const L = n.loja, sel = DU.lsel;
       h += `<p class="sub lore">Um mascate de capuz arma a banca num nicho da parede. “Moedas valem mais aqui embaixo, viajante.”</p>
         <div class="rot"><span>Cartas</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${L.cartas.map((id, i) => `<div class="lcarta">${cartaHTML({ id, mel: { sup: null, inf: null }, uid: 6000 + i }, sel && sel.id === id ? 'on' : '', `data-dlc="${id}"`, 'jogo')}<span class="rar ${DS.raridade(id)}">${RAR_NOME[DS.raridade(id)]} · ${DS.precoCarta(id)}</span></div>`).join('') || '<small>Esgotado.</small>'}</div>
-        <div class="rot"><span>Melhorias (encaixe numa carta)</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${L.mel.map(id => `<button class="cm ${sel && sel.id === id ? 'on' : ''}" data-dlm="${id}"><img src="cartas/mao/${id}_frente.webp" alt=""></button>`).join('') || '<small>Esgotado.</small>'}</div>
-        <div class="acoesf"><button class="btn sec" id="d-lrem" ${L.removeu || DR.credito < 4 ? 'disabled' : ''}>Tirar 1 carta do baralho (4)</button><button class="btn sec" id="d-loleo" ${L.oleo || DR.credito < DS.OLEO.mascatePreco || DR.oleo >= DR.oleoMax ? 'disabled' : ''}>${L.oleo ? 'Óleo vendido' : `+${DS.OLEO.mascateQtd} Óleo por ${DS.OLEO.mascatePreco} Crédito`}</button></div>`;
+        <div class="rot"><span>Melhorias: toque 2× para comprar</span></div><div class="mels-op">${(L.mels || []).map((o, i) => o.vendida ? '' : melHTML(o, `data-dlmel="${i}" ${DR.credito < DS.melPreco(o.id, o.nv) ? 'data-caro="1"' : ''}`, (DU.lmel === i ? 'on ' : '') + (DR.credito < DS.melPreco(o.id, o.nv) ? 'caro' : ''), `<i class="melp-preco">${IC('credito')}${DS.melPreco(o.id, o.nv)}${DU.lmel === i ? (DR.credito < DS.melPreco(o.id, o.nv) ? ' · falta Crédito' : ' · toque de novo') : ''}</i>`)).join('') || '<small>Esgotado.</small>'}</div>
+        <div class="acoesf"><button class="btn sec" id="d-lcura" ${L.curou || DR.credito < 4 || DR.vida >= DR.vidaMax ? 'disabled' : ''}>${L.curou ? 'Curativo vendido' : '+5 de Vida por 4 Crédito'}</button><button class="btn sec" id="d-lrem" ${L.removeu || DR.credito < 4 ? 'disabled' : ''}>Tirar 1 carta do baralho (4)</button><button class="btn sec" id="d-loleo" ${L.oleo || DR.credito < DS.OLEO.mascatePreco || DR.oleo >= DR.oleoMax ? 'disabled' : ''}>${L.oleo ? 'Óleo vendido' : `+${DS.OLEO.mascateQtd} Óleo por ${DS.OLEO.mascatePreco} Crédito`}</button></div>`;
       if (sel && sel.tipo === 'carta') { const c = C[sel.id]; h += `<p style="font-size:14px"><b>${esc(c.nome)}</b>: ${semTag(M.TEXTO_NOVO[sel.id] || c.ef)}</p><div class="acoesf"><button class="btn" id="d-lcomprar" ${DR.credito < DS.precoCarta(sel.id) ? 'disabled' : ''}>Comprar por ${DS.precoCarta(sel.id)}</button></div>`; }
       if (sel && sel.tipo === 'mel') { const m = M.MEL[sel.id]; h += `<p style="font-size:14px"><b>${esc(m.nome)}</b> · ${m.custo}: ${esc(m.texto)}</p>${DR.credito < m.custo ? '<p class="sub">Crédito insuficiente.</p>' : `<div class="rot"><span>Em qual carta?</span></div>${escolherCartaDoBaralho('data-dlenc', c => !c.mel[m.enc])}`}`; }
       if (sel && sel.tipo === 'remover') h += `<div class="rot"><span>Qual carta sai?</span></div>${escolherCartaDoBaralho('data-dlrem')}`;
       h += '<div class="acoesf fixa"><button class="btn" id="d-seguir">Voltar ao mapa</button></div>';
     } else if (tipo === 'santuario') {
       if (!n.feito) h += `<p class="sub lore">Uma fonte de água limpa, a única que você viu aqui embaixo. Alguém entalhou uma bigorna ao lado.</p>
-        <div class="opc"><button class="op" id="d-descansar"><b>Descansar: +4 de Vida</b><small>Você tem ${DR.vida} de ${DR.vidaMax}.</small></button><button class="op" id="d-forjar"><b>Forjar: 1 melhoria de graça</b><small>Escolha 1 de 3 e encaixe numa carta.</small></button><button class="op" id="d-reabastecer"><b>Reabastecer a lanterna: +${DS.OLEO.santuario} de Óleo</b><small>Você tem ${DR.oleo} de ${DR.oleoMax}.</small></button></div>`;
+        <div class="opc"><button class="op" id="d-descansar"><b>Descansar: +4 de Vida</b><small>Você tem ${DR.vida} de ${DR.vidaMax}.</small></button><button class="op" id="d-forjar"><b>Forjar: 1 melhoria de graça</b><small>Escolha 1 de 3. Vale em todas as lutas.</small></button><button class="op" id="d-reabastecer"><b>Reabastecer a lanterna: +${DS.OLEO.santuario} de Óleo</b><small>Você tem ${DR.oleo} de ${DR.oleoMax}.</small></button></div>`;
       else h += pendHTML(n.pend) + (pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>');
     } else if (tipo === 'fenda') {
       if (!n.pend) n.pend = { mel: n.premio.mel, ganhou: n.fendaCarta };
@@ -1484,14 +1571,22 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // pendências: escolher melhoria e carta onde encaixar, escolher carta nova, tirar carta
   function pendAberto(p) { return p && ((p.mel && !p.melFeito) || (p.cartas && !p.cartaFeita) || (p.troca && !p.trocaFeita) || (p.remover && !p.removeu)); }
+  // painel de uma melhoria nova: nome, nível (cor), o que faz em uma frase e, se for subir, de onde para onde
+  function melHTML(o, attr, cls = '', extra = '') {
+    const m = DS.MEL[o.id], tem = (DR.mels && DR.mels[o.id]) || 0, tier = m.rara ? 'rara' : ['', 'bronze', 'prata', 'ouro'][o.nv];
+    return `<button class="melp ${tier} ${cls}" ${attr}><span class="melp-n">${DS.melRotulo(o.id, o.nv)}</span><span class="melp-ic">${IC(m.ic)}</span><b>${esc(m.nome)}</b><small>${esc(DS.melTexto(o.id, o.nv))}</small>${tem && !m.rara ? `<em>Sobe de ${DS.NIVEL_NOME[tem]} para ${DS.NIVEL_NOME[o.nv]}</em>` : ''}${extra}</button>`;
+  }
+  function minhasMelsHTML() {
+    const ids = Object.keys(DR.mels || {}); if (!ids.length) return '';
+    return `<div class="rot"><span>Suas melhorias (valem em todas as lutas)</span></div><div class="mels-lista">${ids.map(id => melHTML({ id, nv: DR.mels[id] }, 'disabled', 'tenho')).join('')}</div>`;
+  }
   function pendHTML(p) {
     if (!p) return '';
     let h = '';
     if (p.ganhou) h += `<p class="sub">Ganhou <b>${esc(C[p.ganhou].nome)}</b> (rara).</p>`;
-    if (p.mel && !p.melFeito) { const m = DU.pmel ? M.MEL[DU.pmel] : null;
-      h += `<div class="rot"><span>Escolha a melhoria</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${p.mel.map(id => `<button class="cm ${DU.pmel === id ? 'on' : ''}" data-pmel="${id}"><img src="cartas/mao/${id}_frente.webp" alt=""></button>`).join('')}</div>`;
-      h += `<div class="acoesf"><button class="btn sec" id="p-melpular">Pular melhoria</button></div>`;
-      if (m) h += `<p style="font-size:14px"><b>${esc(m.nome)}</b>: ${esc(m.texto)}</p><div class="rot"><span>Em qual carta?</span></div>${escolherCartaDoBaralho('data-penc', c => !c.mel[m.enc])}`; }
+    if (p.mel && !p.melFeito) {
+      h += `<div class="rot"><span>Escolha 1 melhoria: toque 2× na que você quer</span></div><p class="sub" style="font-size:12.5px;margin:0 0 4px">Vale em todas as lutas desta Descida. Pegar a mesma de novo sobe o nível: Bronze, Prata, Ouro.</p><div class="mels-op">${p.mel.map((o, i) => melHTML(o, `data-pmel="${i}"`, DU.pmel === i ? 'on' : '', DU.pmel === i ? '<i class="melp-ok">Toque de novo para levar</i>' : '')).join('')}</div>`;
+      h += `<div class="acoesf"><button class="btn sec" id="p-melpular">Pular melhoria</button></div>`; }
     if (p.cartas && !p.cartaFeita) h += `<div class="rot"><span>Carta nova: toque 2× na que você quer</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${p.cartas.map((id, i) => `<div class="lcarta">${cartaHTML({ id, mel: { sup: null, inf: null }, uid: 7000 + i }, DU.pcarta === id ? 'on armada' : '', `data-pcarta="${id}"`, 'jogo')}<span class="rar ${DS.raridade(id)}">${DU.pcarta === id ? 'Toque de novo para levar' : RAR_NOME[DS.raridade(id)]}</span></div>`).join('')}</div>
       ${DU.pcarta ? `<p style="font-size:14px;margin:4px 0"><b>${esc(C[DU.pcarta].nome)}</b> (${C[DU.pcarta].custo} ⚡): ${semTag(M.TEXTO_NOVO[DU.pcarta] || C[DU.pcarta].ef)}</p>` : ''}<div class="acoesf"><button class="btn sec" id="p-pular">Não quero carta nova</button></div>`;
     if (p.troca && !p.trocaFeita) h += `<div class="troca-tit"><b>${esc(C[p.troca].nome)}</b> entrou no baralho. Quer tirar uma antiga no lugar? Toque 2× na que sai.</div>
@@ -1510,7 +1605,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (!pendAberto(n.pend) && !(n.pend.baus > 0)) h += `<div class="acoesf fixa"><button class="btn" id="d-seguir">${n.tipo === 'chefe' ? (DR.prof === DS.PROF.length - 1 ? 'Ver o fim' : 'Descer mais') : 'Voltar ao mapa'}</button></div>`;
     return h;
   }
-  function DS_bau(raro) { const pool = M.D.melhorias.filter(m => m.tipo === 'Espólio' && (!raro || m.custo >= 3)).map(m => m.id); const out = []; while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); return out; }
+  function DS_bau(raro) { return DS.oferecerMel(DR, 3, raro ? 1 : 0); const pool = [], out = []; while (false) out.push(0); return out; }
   function ligarDescida() {
     const q = s => $.querySelector(s), qa = s => $.querySelectorAll(s), n = DR.no;
     q('#d-descer')?.addEventListener('click', () => { let viu = false; try { viu = !!localStorage.getItem('arc_ajuda_mapa'); } catch (e) {} DU = { tela: 'mapa', ajuda: !viu }; render(); });
@@ -1527,6 +1622,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     q('#d-clarear')?.addEventListener('click', () => { const n = DS.clarear(DR); if (!n) return; Som.toca('lanterna'); setTimeout(() => Som.toca('nevoa'), 250); DU = { tela: 'mapa', msg: n.some(x => x.tipo === 'fenda') ? 'A luz encontrou uma Fenda escondida!' : n.length ? `A luz revelou ${n.length} ${n.length === 1 ? 'sala' : 'salas'}.` : 'Nada novo à vista.' }; render(); });
     q('#d-reabastecer')?.addEventListener('click', () => { DS.reabastecer(DR); n.pend = {}; Som.toca('lanterna'); render(); });
     q('#d-loleo')?.addEventListener('click', () => { if (DS.comprarOleo(DR)) Som.toca('credito'); render(); });
+    q('#d-lcura')?.addEventListener('click', () => { if (DS.curarNaLoja(DR)) Som.toca('credito'); render(); });
+    qa('[data-dlmel]').forEach(b => b.onclick = () => { const i = +b.dataset.dlmel; if (DU.lmel !== i) { DU.lmel = i; DU.lsel = null; Som.toca('clique'); return render(); } if (DS.comprarMelNova(DR, i)) { Som.toca('credito'); DU.lmel = null; } render(); });
     q('#d-lutar')?.addEventListener('click', () => { P = DS.iniciarLuta(DR, { distrito: OPT.distrito }); U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] }; Som.toca('encerrar'); const av = [P.avisoCao, P.ovoAte ? 'O ovo de Koschei: até o fim do 2º turno, a sua Vida não cai abaixo de 1.' : ''].filter(Boolean); if (av.length) mostrarToast({ titulo: 'Seus Aliados', passos: av }); render(); });
     q('#d-seguir')?.addEventListener('click', () => { const antes = DR.prof; DS.seguir(DR); DU = { tela: DR.fim ? 'final' : DR.no && DR.no.final ? 'no' : DR.prof !== antes ? 'prof' : 'mapa' }; render(); });
     qa('[data-ev]').forEach(b => b.onclick = () => { DS.aplicarEvento(DR, +b.dataset.ev); render(); });
@@ -1535,7 +1632,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     q('#d-forjar')?.addEventListener('click', () => { n.feito = true; n.pend = { mel: n.forja }; render(); });
     // pendências
     const p = n && (n.pend);
-    qa('[data-pmel]').forEach(b => b.onclick = () => { DU.pmel = b.dataset.pmel; render(); });
+    qa('[data-pmel]').forEach(b => b.onclick = () => { const i = +b.dataset.pmel;
+      if (DU.pmel !== i) { DU.pmel = i; Som.toca('clique'); return render(); }
+      if (DS.pegarMel(DR, p.mel[i])) { Som.toca('credito'); p.melFeito = true; DU.pmel = null; if (p.baus > 0) { p.mel = DS_bau(n.premio && n.premio.raro); p.melFeito = false; p.baus--; } }
+      render(); });
     qa('[data-penc]').forEach(b => b.onclick = () => { if (DS.encaixar(DR, DU.pmel, +b.dataset.penc)) { Som.toca('credito'); p.melFeito = true; DU.pmel = null; if (p.baus > 0) { p.mel = DS_bau(n.premio && n.premio.raro); p.melFeito = false; p.baus--; } } render(); });
     // carta nova: 1º toque mostra, 2º toque leva; depois, troca opcional por uma antiga (2 toques na que sai)
     qa('[data-pcarta]').forEach(b => b.onclick = () => { const id = b.dataset.pcarta;

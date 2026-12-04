@@ -26,8 +26,12 @@ function run(seed) {
     let k = sal.findIndex(s => R.vida < 7 && s.tipo === 'santuario' && !s.visitada);
     if (k < 0) { const ord = op.map((o, i) => ({ i, nota: Math.random() + (sal[i].tipo === 'luta' ? 0.3 : 0) })).sort((x, y) => y.nota - x.nota); k = ord[0].i; }
     const no = DS.entrar(R, op[k].a, op[k].i); if (!no || no.vazia) continue; const tipo = no.tipo;
-    if (['luta', 'elite', 'chefe'].includes(tipo)) { const P = jogarLuta(DS.iniciarLuta(R)); DS.concluirLuta(R, P); if (R.fim) break; if (R.no.premio.cartas[0]) DS.pegarCarta(R, R.no.premio.cartas[0]); }
-    else if (tipo === 'santuario') DS.descansar(R);
+    // melhorias novas: o robô pega uma ao acaso das 3 (uma pessoa escolhe melhor)
+    const pegaMel = ops => { if (!globalThis.SEM_MEL && ops && ops.length) DS.pegarMel(R, ops[Math.floor(Math.random() * ops.length)]); };
+    if (['luta', 'elite', 'chefe'].includes(tipo)) { const P = jogarLuta(DS.iniciarLuta(R)); DS.concluirLuta(R, P); if (R.fim) break; if (R.no.premio.cartas[0]) DS.pegarCarta(R, R.no.premio.cartas[0]); for (let b = 0; b < (R.no.premio.baus || 0); b++) pegaMel(DS.oferecerMel(R, 3, R.no.premio.raro ? 1 : 0)); }
+    else if (tipo === 'santuario') { if (R.vida < R.vidaMax - 3) DS.descansar(R); else pegaMel(R.no.forja); }
+    else if (tipo === 'bau' || tipo === 'fenda') pegaMel(R.no.premio && R.no.premio.mel);
+    else if (tipo === 'mascate') { const L = R.no.loja; if (!globalThis.SEM_MEL) (L.mels || []).forEach((o, i) => DS.comprarMelNova(R, i)); }
     else if (tipo === 'evento') DS.aplicarEvento(R, Math.min(1, R.no.evento.opcoes.length - 1));
     DS.seguir(R);
   }
