@@ -99,11 +99,12 @@
 
   const ANDARES = 7; // 0 = entrada, 1..5 salas, 6 = câmara do chefe
   const VIDA_MAX = 16;
+  // REGRA DO AUTOR (04/12/2026): carta ou Espólio sem arte não entra no jogo. Quando a arte chega e o gerar_dados.py roda, entra sozinho.
   // raridade das cartas oferecidas: as 30 de OFERTA (kit/cartas.py, campo rar) mais os Ofícios do Guardião (incomuns) e do Vigia-Mor (raros)
   const CARTAS_POR_RAR = {
-    comum: D.cartas.filter(c => !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && c.origem === 'oferta' && c.rar === 'comum').map(c => c.id),
-    incomum: D.cartas.filter(c => !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'incomum') || c.origem === 'guardiao').map(c => c.id),
-    rara: D.cartas.filter(c => !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'rara') || c.origem === 'vigiamor').map(c => c.id),
+    comum: D.cartas.filter(c => c.arte && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && c.origem === 'oferta' && c.rar === 'comum').map(c => c.id),
+    incomum: D.cartas.filter(c => c.arte && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'incomum') || c.origem === 'guardiao').map(c => c.id),
+    rara: D.cartas.filter(c => c.arte && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'rara') || c.origem === 'vigiamor').map(c => c.id),
   };
 
   // legado: os níveis comprados no Acampamento (legado.js); densidade: 0 a 3 (Densidade da Névoa)
@@ -171,9 +172,10 @@
     const pool = sortear(R, MELS.filter(m => (R.mels[m.id] || 0) < (m.rara ? 1 : 3)), MELS.length);
     for (const m of pool) {
       if (out.length >= n) break;
-      if (m.rara) { if (R.r() < 0.10 + 0.07 * q) out.push({ id: m.id, nv: 1 }); continue; }
+      // Raras e Ouro são raríssimas (pedido do autor, 04/12/2026: "está sendo dado de graça"): 1,5% por rara num baú da 1ª Profundeza
+      if (m.rara) { if (R.r() < 0.015 + 0.01 * q) out.push({ id: m.id, nv: 1 }); continue; }
       const tem = R.mels[m.id] || 0, x = R.r();
-      const nv = tem ? tem + 1 : (x < 0.06 + 0.06 * q ? 3 : x < 0.30 + 0.12 * q ? 2 : 1);
+      const nv = tem ? tem + 1 : (x < 0.005 + 0.01 * q ? 3 : x < 0.12 + 0.06 * q ? 2 : 1);
       out.push({ id: m.id, nv: Math.min(3, nv) });
     }
     for (const m of pool) { if (out.length >= n) break; if (!m.rara && !out.some(o => o.id === m.id)) out.push({ id: m.id, nv: Math.min(3, (R.mels[m.id] || 0) + 1) }); }
@@ -579,7 +581,7 @@
   const precoEsp = id => M.MEL[id].custo * 2;
   function sortearEsp(R, n) {
     const livres = enc => R.baralho.some(c => !c.mel[enc]);
-    let pool = D.melhorias.filter(m => livres(m.enc)).map(m => m.id); const out = [];
+    let pool = D.melhorias.filter(m => m.arte && livres(m.enc)).map(m => m.id); const out = [];
     while (out.length < n && pool.length) { const pesos = pool.map(id => espRaro(id) ? 0.5 : 1), tot = pesos.reduce((a, b) => a + b, 0); let x = R.r() * tot, k = 0; while (k < pool.length - 1 && (x -= pesos[k]) > 0) k++; out.push(pool[k]); pool = pool.filter(id => id !== out[out.length - 1]); }
     return out;
   }

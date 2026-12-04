@@ -1988,7 +1988,7 @@
     "habil": "Foge: se ficar de pé no fim do turno, volta 1 casa na estrada.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Meia Palavra",
@@ -2037,7 +2037,7 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Ataduras",
@@ -2087,7 +2087,7 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Parede de Escudos",
@@ -2127,7 +2127,7 @@
     "habil": "Casca: o primeiro golpe de Espada nele em cada turno perde 1.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Escuta Paciente",
@@ -2177,7 +2177,7 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Contragolpe",
@@ -2216,7 +2216,7 @@
     "habil": "Investe: se chegar ao Portão, ataca com +1.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Espinhos da Muralha",
@@ -2256,7 +2256,7 @@
     "habil": "Espinhos: quem falhar na Espada contra ele perde 1 de Vida a mais.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Degrau por Degrau",
@@ -2294,7 +2294,7 @@
     "habil": "Salta: ignora a primeira Fortificação tirada dela.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Mudança de Passo",
@@ -2341,7 +2341,7 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Golpe de Misericórdia",
@@ -2379,7 +2379,7 @@
     "habil": "Pesado: não anda no turno em que foi ferido.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Argumento em Três Tempos",
@@ -2430,7 +2430,7 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Muralha Viva",
@@ -2470,7 +2470,7 @@
     "habil": "Maciço: Espada de 3 ou menos não o fere.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Tempestade de Aço",
@@ -2508,7 +2508,7 @@
     "habil": "Muitos: cada golpe de Espada nele tira no máximo 4.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Mestre de Armas",
@@ -2556,7 +2556,7 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Machado do Carrasco",
@@ -2595,7 +2595,7 @@
     "habil": "Fúria: ganha +1 de Ataque cada vez que é ferido e fica de pé.",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Juramento Público",
@@ -2647,7 +2647,7 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": false
+   "arte": true
   }
  ],
  "reserva": [],
@@ -2806,7 +2806,8 @@
    "cor": "E",
    "texto": "+1 Espada nesta carta.",
    "vu": "V",
-   "id": "lamina_do_ferreiro"
+   "id": "lamina_do_ferreiro",
+   "arte": true
   },
   {
    "nome": "Lâmina Dentada",
@@ -2822,7 +2823,8 @@
    "cor": "E",
    "texto": "+2 Espada nesta carta. Raro.",
    "vu": "A",
-   "id": "lamina_dentada"
+   "id": "lamina_dentada",
+   "arte": true
   },
   {
    "nome": "Escudo de Carvalho",
@@ -2839,7 +2841,8 @@
    "texto": "Ao jogar esta carta, ganhe 2 de Guarda.",
    "vu": "V",
    "texto_fisico": "Ao falhar na Espada, +2 Defesa contra o golpe do Vulto.",
-   "id": "escudo_de_carvalho"
+   "id": "escudo_de_carvalho",
+   "arte": true
   },
   {
    "nome": "Escudo de Ferro Batido",
@@ -2860,7 +2863,8 @@
    "texto": "+1 Espada e, ao jogar, 1 de Guarda. Raro.",
    "vu": "A",
    "texto_fisico": "+1 Espada e, ao falhar, +1 Defesa. Raro.",
-   "id": "escudo_de_ferro_batido"
+   "id": "escudo_de_ferro_batido",
+   "arte": true
   },
   {
    "nome": "Elmo Rachado",
@@ -2876,7 +2880,8 @@
    "cor": "D",
    "texto": "+1 dado nas tentativas de Espada com esta carta.",
    "vu": "V",
-   "id": "elmo_rachado"
+   "id": "elmo_rachado",
+   "arte": true
   },
   {
    "nome": "Elmo de Vigia",
@@ -2897,7 +2902,8 @@
    "texto": "+1 Espada. Na primeira vez em cada turno que jogar esta carta, compre 1 carta. Raro.",
    "vu": "A",
    "texto_fisico": "+1 Espada. Ao jogar, olhe a próxima carta de Invasão. Raro.",
-   "id": "elmo_de_vigia"
+   "id": "elmo_de_vigia",
+   "arte": true
   },
   {
    "nome": "Couraça Amassada",
@@ -2914,7 +2920,8 @@
    "texto": "Ao jogar esta carta, ganhe 3 de Guarda.",
    "vu": "V",
    "texto_fisico": "Ao falhar na Espada, +3 Defesa contra o golpe do Vulto.",
-   "id": "couraca_amassada"
+   "id": "couraca_amassada",
+   "arte": true
   },
   {
    "nome": "Botas de Estrada",
@@ -2931,7 +2938,8 @@
    "texto": "Esta carta sempre sobe 1 degrau da Escada, seja qual for o custo.",
    "vu": "A",
    "texto_fisico": "O Alcance sobe um passo: Aqui, Vizinho, Qualquer.",
-   "id": "botas_de_estrada"
+   "id": "botas_de_estrada",
+   "arte": true
   },
   {
    "nome": "Cinto de Couro Cru",
@@ -2949,7 +2957,8 @@
    "vu": "V",
    "rot": "reforço",
    "texto_fisico": "Quando esta carta for Reforço, soma 1 a mais.",
-   "id": "cinto_de_couro_cru"
+   "id": "cinto_de_couro_cru",
+   "arte": true
   },
   {
    "nome": "Cinto de Fivela de Bronze",
@@ -2965,7 +2974,8 @@
    "cor": "G",
    "texto": "+1 Crédito toda vez que você jogar esta carta. Raro.",
    "vu": "V",
-   "id": "cinto_de_fivela_de_bronze"
+   "id": "cinto_de_fivela_de_bronze",
+   "arte": true
   },
   {
    "nome": "A Porta Aberta",
@@ -2985,7 +2995,8 @@
    "cor": "C",
    "texto": "+1 Confiança. Ao jogar, olhe a próxima carta das suas Brumas. (Guia, Lei 8)",
    "vu": "C",
-   "id": "a_porta_aberta"
+   "id": "a_porta_aberta",
+   "arte": true
   },
   {
    "nome": "O Fio de Ariadne",
@@ -3005,7 +3016,8 @@
    "cor": "C",
    "texto": "+1 Confiança e +1 dado nas tentativas de Palavra. (Guia, Lei 9)",
    "vu": "C",
-   "id": "o_fio_de_ariadne"
+   "id": "o_fio_de_ariadne",
+   "arte": true
   },
   {
    "nome": "O Peso do Silêncio",
@@ -3025,7 +3037,8 @@
    "cor": "U",
    "texto": "+1 Urgência e +1 dado nas tentativas de Palavra. (Guia, Lei 12)",
    "vu": "U",
-   "id": "o_peso_do_silencio"
+   "id": "o_peso_do_silencio",
+   "arte": true
   },
   {
    "nome": "O Sinal Verde",
@@ -3041,7 +3054,8 @@
    "cor": "T",
    "texto": "+1 ícone da Palavra, do tipo que você escolher. (Guia, Lei 13)",
    "vu": "U",
-   "id": "o_sinal_verde"
+   "id": "o_sinal_verde",
+   "arte": true
   },
   {
    "nome": "A Sombra do Vizinho",
@@ -3057,7 +3071,8 @@
    "cor": "U",
    "texto": "+2 Urgência. (Guia, Lei 19)",
    "vu": "U",
-   "id": "a_sombra_do_vizinho"
+   "id": "a_sombra_do_vizinho",
+   "arte": true
   },
   {
    "nome": "O Caminho Desenhado",
@@ -3077,7 +3092,8 @@
    "cor": "M",
    "texto": "+1 Valor e +1 Urgência. (Guia, Lei 20)",
    "vu": "M",
-   "id": "o_caminho_desenhado"
+   "id": "o_caminho_desenhado",
+   "arte": true
   },
   {
    "nome": "O Alívio Vendido",
@@ -3093,7 +3109,8 @@
    "cor": "M",
    "texto": "+2 Valor. O Valor só conta com a Urgência cheia. (Guia, Lei 21)",
    "vu": "M",
-   "id": "o_alivio_vendido"
+   "id": "o_alivio_vendido",
+   "arte": true
   },
   {
    "nome": "A Acusação Honesta",
@@ -3109,7 +3126,8 @@
    "cor": "C",
    "texto": "+2 Confiança. (Guia, Lei 23)",
    "vu": "C",
-   "id": "a_acusacao_honesta"
+   "id": "a_acusacao_honesta",
+   "arte": true
   },
   {
    "nome": "Bainha Oleada",
@@ -3126,7 +3144,8 @@
    "texto": "Esta carta custa 1 a menos (mínimo 0). Raro.",
    "vu": "A",
    "id": "bainha_oleada",
-   "novo": true
+   "novo": true,
+   "arte": false
   },
   {
    "nome": "Amuleto de Ervas",
@@ -3143,7 +3162,8 @@
    "texto": "Quando esta carta vencer um Vulto, recupere 2 de Vida.",
    "vu": "V",
    "id": "amuleto_de_ervas",
-   "novo": true
+   "novo": true,
+   "arte": false
   },
   {
    "nome": "Anel de Guilda",
@@ -3160,7 +3180,8 @@
    "texto": "Esta carta faz Elo com qualquer carta jogada antes dela.",
    "vu": "V",
    "id": "anel_de_guilda",
-   "novo": true
+   "novo": true,
+   "arte": false
   },
   {
    "nome": "Gancho de Ferro",
@@ -3177,7 +3198,8 @@
    "texto": "Na primeira vez que você jogar esta carta em cada luta, ela volta para a sua mão. Raro.",
    "vu": "A",
    "id": "gancho_de_ferro",
-   "novo": true
+   "novo": true,
+   "arte": false
   }
  ],
  "rei": {

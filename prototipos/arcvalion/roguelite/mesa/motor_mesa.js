@@ -192,8 +192,8 @@
       estrada: { campo: null, muralha: null, portao: null },
       invasao: embaralhar(D.invasao.slice(), r), invasaoDesc: [],
       relogio: 0, cinza: 0, rei: null, corridaGanha: false,
-      mercado: [], mercadoPilha: embaralhar(D.melhorias.map(m => m.id), r), descontoMel: 0, espoliosGratis: 0,
-      oficios: { 1: embaralhar(D.cartas.filter(c => (c.origem === 'guardiao' || c.origem === 'oferta') && !tem.has(c.id)).map(c => c.id), r), 2: embaralhar(D.cartas.filter(c => c.origem === 'vigiamor' && !tem.has(c.id)).map(c => c.id), r) },
+      mercado: [], mercadoPilha: embaralhar(D.melhorias.filter(m => m.arte !== false).map(m => m.id), r), descontoMel: 0, espoliosGratis: 0,
+      oficios: { 1: embaralhar(D.cartas.filter(c => c.arte !== false && (c.origem === 'guardiao' || c.origem === 'oferta') && !tem.has(c.id)).map(c => c.id), r), 2: embaralhar(D.cartas.filter(c => c.arte !== false && c.origem === 'vigiamor' && !tem.has(c.id)).map(c => c.id), r) },
       esperancaPilha: embaralhar(D.esperanca.map(e => e.id), r), pularExplorar: 0,
       rodadaF: {}, log: [], fim: null, motivo: null, vultosVencidos: 0, tentativas: 0,
     };

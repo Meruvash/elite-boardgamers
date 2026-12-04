@@ -43,7 +43,8 @@ dados = dict(
     invasao=[dict(id=slug(n), nome=n, distrito=d, efeito=e) for n, d, e in K.INVASAO],
     distritos=[dict(id=slug(n), nome=n, bonus=b, defesa=df, teste=t) for n, b, df, t in K.DISTRITOS],
     esperanca=[dict(id=slug(n), nome=n, efeito=e) for n, e in K.ESPERANCA],
-    melhorias=[dict(m, id=slug(m['nome'])) for m in K.MELHORIAS] + ESP_NOVOS,
+    # REGRA DO AUTOR (04/12/2026): nada entra no jogo sem arte. 'arte' diz se a imagem já está na mesa.
+    melhorias=[dict(m, arte=os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cartas', 'mao', m['id'] + '_frente.webp'))) for m in [dict(m, id=slug(m['nome'])) for m in K.MELHORIAS] + ESP_NOVOS],
     rei=K.REI,
     vulto_ganha={k: v[0] for k, v in K.VULTO_GANHA.items()},
     regra_encaixe=K.REGRA_ENCAIXE,
