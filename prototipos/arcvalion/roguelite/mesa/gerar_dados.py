@@ -34,6 +34,7 @@ dados = dict(
     vulto_ganha={k: v[0] for k, v in K.VULTO_GANHA.items()},
     regra_encaixe=K.REGRA_ENCAIXE,
     chefes=getattr(K, 'CHEFES', []),
+    elites=getattr(K, 'ELITES', []),
 )
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dados_kit.js')
 with open(out, 'w', encoding='utf-8') as f:

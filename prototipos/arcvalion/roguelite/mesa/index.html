@@ -460,7 +460,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   addEventListener('resize', () => { if (P && !U.folha) render(); });
   function marcasDe(v) { const pal = M.palV(v);
     return [v.caminho === 'P' && pal ? ['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${v.prog[k]}/${pal[k]}`).join(' ') : '', v.fort ? `+${v.fort} Fort.` : '', v.caido ? 'Caído' : '']; }
-  function javaliHTML(v, resta) { return `<div class="verso chefep vultop"><div class="cp-nome">${esc(v.nome)}</div><div class="cp-arte" style="background:url(cartas/jogo/twrch_trwyth.webp) 50% 22% / 160% auto"><span></span></div><div class="cp-num"><b>${IC('vida')}${resta}</b><b>${IC('ataque')}${M.atkV(v)}</b></div><div class="cp-txt">${esc(v.habil)}</div><div></div></div>`; }
+  function javaliHTML(v, resta) { return `<div class="verso chefep vultop"><div class="cp-nome">${esc(v.nome)}</div><div class="cp-arte" style="background:url(cartas/jogo/${v.arte || 'twrch_trwyth'}.webp) ${v.pos || '50% 22%'} / ${v.tam || '160%'} auto"><span></span></div><div class="cp-num"><b>${IC('vida')}${resta}</b><b>${IC('ataque')}${M.atkV(v)}</b></div><div class="cp-txt">${esc(v.habil)}</div><div></div></div>`; }
   function vultoCarta(v, frente) {
     const alvo = U.mira && U.mira.alvos.has(v.uid), vida = M.vidaV(v), resta = v.caminho === 'E' ? vida - v.prog.E : vida;
     return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
@@ -469,7 +469,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function previaBadge(uid, alvo) {
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
     const pct = Math.round(pv.chance * 100);
-    if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b> de ${pv.resta}<small>${pct >= 100 ? 'vence!' : `vence ${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
+    if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b> de ${pv.resta}<small>${pv.ovo ? 'não cai: ache o ovo' : pct >= 100 ? 'vence!' : `vence ${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
     const g = ['C', 'V', 'U'].filter(k => pv.base[k]).map(k => `${IC(ICP[k])}+${pv.base[k]}`).join(' ');
     return `<span class="prev p"><b>${g || 'só dados'}</b>${pv.qualquer ? ` +${pv.qualquer}★` : ''}<small>${pct >= 100 ? 'vence!' : pct ? `vence ${pct}%` : `+${pv.dados} dados`}${pv.zera ? ' · zera a Espada' : ''}</small></span>`;
   }
@@ -503,7 +503,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const guarda = P.rei && M.guardaAberta(P);
     const reiMini = P.rei && !guarda ? `<button class="reimini" data-v="rei" aria-label="${esc(P.rei.nome)}: guarda ativa">${P.rei.img ? `<img src="cartas/mao/${P.rei.img}.webp" alt="">` : ''}
       <span><b>${esc(P.rei.nome)}</b><small>${IC('vida')}${P.rei.vida - P.rei.prog.E} ${IC('ataque')}${P.rei.atk} · guarda ativa: vença os Vultos da estrada primeiro</small></span></button>` : '';
-    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
+    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [P.rei.efeito === 'ovo' ? (P.rei.ovo ? 'Ovo achado' : 'Ovo escondido') : '', ['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
       <small>${M.guardaAberta(P) ? `Guarda aberta: ataque ${esc(P.rei.nome)}!` : 'Guarda ativa: vença os Vultos da estrada primeiro.'}</small></div>` : '';
     const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
@@ -609,8 +609,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       const rimg = P.rei.img ? `<img class="iv-d" src="cartas/mao/${P.rei.img}.webp" alt="">` : '', golpes = P.rei.cabecas || 1, ataca = !(P.ritmo && P.rodada % M.REGRAS.ritmo.reiCada !== 0);
       if (P.rei.efeito === 'bafo_negro') out.push(linhaIv('verm forte', rimg, 'Bafo negro: você vai perder 2 de Vida', 'No fim de todo turno, e a Defesa não segura.'));
       if (P.rei.efeito === 'meio_dia') out.push(linhaIv('amar forte', rimg, 'Pergunta do meio-dia', 'Se você encerrar o turno com ação sobrando, perde 2 de Vida.'));
+      const md = M.atkReiMod(P), atkP = Math.max(0, P.rei.atk + md.n);
+      if (P.rei.efeito === 'tarefa') out.push(linhaIv(md.n < 0 ? 'verde' : 'amar forte', rimg, md.n < 0 ? 'Tarefa cumprida: o ataque dela cai 2' : 'Tarefa: jogue uma carta de Palavra', md.n < 0 ? 'Você jogou Palavra neste turno.' : 'Sem nenhuma carta de Palavra neste turno, ela ataca com +2. Com uma, ataca com −2.'));
+      if (P.rei.efeito === 'golpe_por_golpe') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Golpe por golpe: o próximo ataque dele tem +3' : 'Golpe por golpe', md.n > 0 ? 'Você tirou 6 ou mais de Vida dele no turno passado.' : `Se você tirar 6 ou mais de Vida dele num turno, o próximo ataque dele tem +3. Neste turno: ${P.rodadaF.danoRei || 0}.`));
+      if (P.rei.efeito === 'ovo' && !P.rei.ovo) out.push(linhaIv('amar', rimg, 'A morte no ovo', 'A Espada não derruba Koschei: a Vida dele para em 1. Complete uma trilha de Palavra nele (Confiança, Valor ou Urgência) para achar o ovo.'));
+      if (P.rei.efeito === 'matilha') out.push(linhaIv('amar', rimg, 'A matilha', 'No começo de cada turno, se não houver Cão Branco na estrada, entra um. Com ele na estrada, Arawn tem Guarda.'));
       if (P.rei.fora >= P.rodada) out.push(linhaIv('amar', rimg, `${esc(P.rei.nome)} está fugindo`, 'Fora da mesa neste turno: não pode ser atacado. Volta no próximo.'));
-      else if (ataca && M.guardaAberta(P)) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${P.rei.atk}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `Com a guarda aberta, o chefe bate em você.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
+      else if (ataca && M.guardaAberta(P)) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `Com a guarda aberta, o chefe bate em você.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
     }
     if (it.rei && P.rei && !M.guardaAberta(P) && !(P.rei.fora >= P.rodada)) out.push(linhaIv('amar forte', distImg(it.rei.distNome), `O chefe vai atacar ${oA(it.rei.distNome)}`, `Ataque ${it.rei.ataque} contra Defesa ${it.rei.defesa}: ${it.rei.dano > 0 ? `${oAm(it.rei.distNome)} perde ${it.rei.dano} de vida do bairro` : 'a defesa segura'}.`));
     const fer = P.rodadaF && P.rodadaF.feridos ? M.vultosNaMesa(P).filter(x => P.rodadaF.feridos.has(x.v.uid)) : [];
@@ -1215,7 +1220,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (t === 'prof') {
       const pf = DS.PROF[DR.prof];
       h = `<div class="prof-cap">Profundeza ${DR.prof + 1} de ${DS.PROF.length}${DR.densidade ? ` · ${esc(LG.DENSIDADE[DR.densidade].nome)}` : ''}</div>${DR.prof === 0 && DR.herdada ? `<p class="sub" style="color:#8fffd6">Carta herdada: <b>${esc(C[DR.herdada].nome)}</b> já está no seu baralho.</p>` : ''}<h1>${esc(pf.nome)}</h1><p class="sub lore">${esc(pf.intro)}</p>
-        <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(DS.chefeDe(DR).nome)}<small>${esc(DS.chefeDe(DR).habil)}${DS.chefeDe(DR).pal ? '' : ' Só cai pela Espada: não ouve, não negocia.'}${DR.prof === DS.PROF.length - 1 && DR.chefes && DR.chefes[DR.prof] ? ' E, depois dele, o Rei-Cinza.' : ''}</small></div>${dBarra()}
+        <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(DS.chefeDe(DR).nome)}<small>${esc(DS.chefeDe(DR).habil)}${DS.chefeDe(DR).pal ? '' : ' Só cai pela Espada: não ouve, não negocia.'}${DR.prof === DS.PROF.length - 1 && DR.chefes && DR.chefes[DR.prof] ? ' E, depois dele, o Rei-Cinza.' : ''}</small>${DS.eliteDe(DR) ? `<small><b>Nas salas de elite:</b> ${esc(DS.eliteDe(DR).nome)}. ${esc(DS.eliteDe(DR).habil)}</small>` : ''}</div>${dBarra()}
         <div class="acoesf fixa"><button class="btn" id="d-descer">Descer</button></div>`;
     } else if (t === 'mapa') h = mapaHTML();
     else if (t === 'no') h = noHTML();
@@ -1268,6 +1273,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (tipo === 'luta' || tipo === 'elite' || tipo === 'chefe') {
       const e = DS.encontroDe(DR), pf = DS.PROF[DR.prof];
       if (tipo === 'chefe') h += `${DS.chefeDe(DR).img ? `<img class="chefe-img" src="cartas/jogo/${DS.chefeDe(DR).img}.webp" alt="${esc(DS.chefeDe(DR).nome)}">` : ''}${DS.chefeDe(DR).img ? `<p class="sub" style="text-align:center">Vida ${DS.chefeDe(DR).vida}, Ataque ${DS.chefeDe(DR).atk}. Entra depois de ${e.ondas} ondas de Vultos.</p>` : `<div class="chefe-card"><b>${esc(DS.chefeDe(DR).nome)}</b><p class="lore">${esc(DS.chefeDe(DR).fala)}</p><small>${esc(DS.chefeDe(DR).habil)} Vida ${DS.chefeDe(DR).vida}, Ataque ${DS.chefeDe(DR).atk}. Entra depois de ${e.ondas} ondas de Vultos.</small></div>`}`;
+      else if (e.chefe) h += `<img class="chefe-img" src="cartas/jogo/${e.chefe.img}.webp" alt="${esc(e.chefe.nome)}"><p class="sub lore" style="text-align:center">${esc(e.chefe.fala)}</p><p class="sub" style="text-align:center">Elite: só cai pela Espada. Vida ${e.chefe.vida}, Ataque ${e.chefe.atk}. Entra depois de ${e.ondas} ondas de Vultos. Prêmio: carta melhor, um baú e 6 de Crédito.</p>`;
       else h += `<p class="sub">${tipo === 'elite' ? `Vultos fortificados (+1 Fortificação cada). ${e.ondas} ondas. Prêmio: carta melhor, um baú e 6 de Crédito.` : `${e.ondas} ondas de Vultos sobem pelo corredor rumo a Valderren. Vença todos. Prêmio: carta nova e 3 de Crédito.`}</p>`;
       if (tipo === 'chefe') h += `<p class="sub" style="text-align:center">Você desvendou <b>${n.desvendou}%</b> da profundeza${n.desvendou >= DS.OLEO.desvendar * 100 ? ': vencendo, ganha 3 cartas raras à escolha e +6 de Crédito.' : `. Com ${Math.round(DS.OLEO.desvendar * 100)}% haveria prêmio extra.`}</p>`;
       if (n.escuro) h += `<p class="sub" style="color:#ffb08a">Você chegou no escuro, sem Óleo: a Névoa aperta e vem 1 onda a mais.</p>`;

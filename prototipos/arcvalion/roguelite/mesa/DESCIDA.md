@@ -55,26 +55,53 @@ Antes desses ajustes, as Descidas do robô morriam quase todas nas Criptas. O qu
 
 Comando: `node mesa/simular_descida.js 200`.
 
-## Chefes sorteados por dificuldade (pedido do autor, 04/12/2026; revisado no mesmo dia)
+## Chefes definitivos e Elites (aprovados pelo autor, 04/12/2026)
 - **Sorteio:** a cada partida, o guardião de cada Profundeza é sorteado entre os chefes da dificuldade dela, com a semente da partida (a mesma semente dá os mesmos chefes):
   - Profundeza 1: dificuldade 1;
   - Profundeza 2: dificuldade 2;
   - Profundeza 3: dificuldade 3.
-- **Na mesa física:** embaralhe os chefes de cada dificuldade e tire um por Profundeza.
-- **Só chefes humanoides de lenda, com Palavra:** o autor recusou os chefes-criatura (Twrch Trwyth, Zmei e Nuckelavee). Convencer pela Palavra precisa fazer sentido contra todo chefe. O Vodianói só entra depois de ganhar Palavra.
-- **Rei-Cinza:** fica fora do sorteio e mantém Vida 20, Ataque 4 e Palavra C3 V4 U4.
-  - Quando houver guardião de dificuldade 3, o Rei-Cinza vira a luta final, logo depois dele.
-  - Enquanto não houver, o Rei-Cinza é o chefe da Profundeza 3, como antes.
+- **Na mesa física:** separe os chefes por dificuldade, embaralhe cada monte e tire um por Profundeza. Faça o mesmo com as Elites das Profundezas 2 e 3.
+- **Todo chefe é humanoide de lenda e tem Palavra:** pode cair pela Espada ou ser convencido na Audiência.
+- **Rei-Cinza:** fica fora do sorteio e mantém Vida 20, Ataque 4 e Palavra C3 V4 U4. É a luta final, logo depois do guardião da Profundeza 3.
 
 | Dificuldade | Chefe | Vida/Ataque | Palavra | Regra |
 | --- | --- | --- | --- | --- |
 | 1 | A Carpideira da Névoa | 13/3 | C2 V2 U3 | Lamento: com Vulto na estrada, recupera 2 de Vida por turno |
 | 1 | A Senhora do Meio-Dia | 12/3 | C2 V1 U3 | Pergunta do meio-dia: encerrar o turno com ação sobrando custa 2 de Vida |
 | 2 | O Barqueiro sem Rosto | 17/4 | C3 V3 U3 | Pedágio: 1 Crédito por turno; sem Crédito, 1 de Vida |
-| 3 | (a definir: humanoides novos da sessão das cartas) | | | |
+| 2 | A Baba Yaga | 16/4 | C3 V3 U2 | Tarefa: quando ataca, −2 de Ataque se você jogou carta de Palavra no turno; +2 se não jogou |
+| 3 | O Cavaleiro Verde | 22/4 | C4 V3 U4 | Golpe por golpe: se você tira 6 ou mais de Vida dele num turno, o próximo ataque dele tem +3 |
+| 3 | Koschei, o Imortal | 20/4 | C3 V4 U4 | A morte no ovo: pela Espada, a Vida dele não cai abaixo de 1 até você completar uma trilha de Palavra nele |
+| 3 | Arawn, Rei do Outro Mundo | 21/4 | C4 V4 U3 | A matilha: no começo do turno, sem Cão Branco na estrada, entra um (Vida 3, Ataque 2, só Espada) |
 
-- **Audiência da Senhora do Meio-Dia:** roteiro próprio em `audiencia.js`. Resistência 5. Convertida, dá +2 de Vida máxima pelo resto da Descida.
-- **No motor:** as regras do Vodianói (afoga), do Twrch (fuga e Javalis), do Zmei (três cabeças) e do Nuckelavee (bafo negro) ficaram prontas, mas fora do sorteio. Servem se algum chefe novo usar uma delas.
-- **Medição** (simulador, robô):
-  - sem Legado, 3% de Descidas completas (5 de 150);
-  - com o Legado completo, 75% (45 de 60).
+- **Elites:** as criaturas de lenda não negociam (sem Palavra, só Espada). Guardam as salas de elite:
+  - Profundeza 1: a elite antiga (Vultos com +1 de Fortificação);
+  - Profundeza 2: o Vodianói;
+  - Profundeza 3: um sorteado entre Twrch Trwyth, Zmei e Nuckelavee.
+  - A Elite entra depois de 2 ondas de Vultos. O prêmio não muda: carta melhor, um baú e 6 de Crédito.
+
+| Profundeza | Elite | Vida/Ataque | Regra |
+| --- | --- | --- | --- |
+| 2 | O Vodianói | 13/3 | Afoga: quando ele ataca, sem Defesa ganha no turno, −2 de Vida a mais |
+| 3 | Twrch Trwyth | 16/4 | Fuga: com metade da Vida perdida, sai da mesa por 1 turno e deixa 2 Javalis (4/2) |
+| 3 | O Zmei de Três Cabeças | 15/2 ×3 | Três cabeças: ataca 3 vezes; perde uma cabeça a cada 5 de dano |
+| 3 | O Nuckelavee | 14/3 | Bafo negro: −2 de Vida em todo turno, a Defesa não segura |
+
+- **Audiência:** todo chefe tem roteiro próprio em `audiencia.js` (3 objeções, reações, conversão e recusa). Convertido, cada um dá um poder pelo resto da Descida:
+
+| Chefe | Resistência | Poder como Aliado |
+| --- | --- | --- |
+| Carpideira | 5 | cada Pessoa convencida dá +1 Aliado a mais |
+| Senhora do Meio-Dia | 5 | +2 de Vida máxima |
+| Barqueiro | 6 | 3 passos no mapa sem gastar Óleo |
+| Baba Yaga | 6 | a lanterna da cerca: +3 de Óleo máximo e a lanterna cheia |
+| Cavaleiro Verde | 7 | a cinta verde: +1 de Guarda em todo turno |
+| Koschei | 7 | a agulha: +1 de energia no 1º turno de cada luta |
+| Arawn | 7 | dois cães da matilha: +2 Aliados |
+| Rei-Cinza | 8 | a Descida termina em vitória pela Palavra |
+
+- **Leitura nossa de uma regra:** o chefe ataca a cada 2 turnos. Por isso o +3 do Cavaleiro Verde vale para o **próximo ataque** dele depois de um turno com 6 ou mais de dano, e não só para o turno seguinte (senão a regra sumiria em metade das vezes).
+- **Medição** (simulador, robô, 200 Descidas; o robô responde a Audiência com nota 1 em cada objeção):
+  - sem Legado, 7% de Descidas completas;
+  - com o Legado completo, 83%.
+  - Os chefes que mais derrubam sem Legado são Arawn (70% das lutas contra ele) e Koschei (50%). Com o Legado completo, 7% e 12%.

@@ -181,6 +181,7 @@
     // Legado: Guarda de todo turno e a Primeira Faísca (+energia no 1º turno da luta)
     if (P.leg) { if (P.leg.guardaTurno) P.rodadaF.guarda = P.leg.guardaTurno; if (P.leg.faisca && P.rodada === 1) P.acoes += P.leg.faisca; }
     P.dist.forEach(d => { d.defTemp = 0; });
+    if (P.rei && P.rei.efeito === 'matilha' && P.estrada && !vultosNaMesa(P).some(x => x.v.cao)) { soltarNaEstrada(P, [CAO()]); registrar(P, `A matilha: um Cão Branco do ${P.rei.nome} entra na estrada.`, 'invasao'); P.rodadaF.matilha = true; }
     registrar(P, `Rodada ${P.rodada}. Relógio ${P.relogio}/${REGRAS.relogio}.`, 'rodada');
   }
 
@@ -355,7 +356,10 @@
     let venceu = false;
     if (cam === 'E') {
       const ganho = E + rol.filter(x => x.f === 'E').length; P._ganho = ganho;
-      v.prog.E += ganho; pas.push({ t: 'progresso', cam, ganho, total: v.prog.E, precisa: rei ? P.rei.vida : vidaV(v) });
+      v.prog.E += ganho;
+      if (rei) P.rodadaF.danoRei = (P.rodadaF.danoRei || 0) + ganho;
+      if (rei && P.rei.efeito === 'ovo' && !P.rei.ovo && v.prog.E >= P.rei.vida) { v.prog.E = P.rei.vida - 1; pas.push({ t: 'efeito', txt: `A morte no ovo: ${P.rei.nome} não cai pela Espada enquanto você não completar uma trilha de Palavra nele.` }); }
+      pas.push({ t: 'progresso', cam, ganho, total: v.prog.E, precisa: rei ? P.rei.vida : vidaV(v) });
       venceu = v.prog.E >= (rei ? P.rei.vida : vidaV(v));
     } else {
       const need = rei ? REI_PAL(P) : palV(v);
@@ -368,6 +372,7 @@
       else if (ic.V) pas.push({ t: 'portao', txt: `Portão: o Valor (${ic.V}) não conta, a Urgência não está cheia.` });
       pas.push({ t: 'progresso', cam, antes, prog: { ...v.prog }, precisa: need });
       venceu = PAL.every(k => v.prog[k] >= need[k]);
+      if (rei && P.rei.efeito === 'ovo' && !P.rei.ovo && PAL.some(k => v.prog[k] >= need[k])) { P.rei.ovo = true; pas.push({ t: 'efeito', txt: `Você achou o ovo: agora a Espada pode derrubar ${P.rei.nome}.` }); }
       if (ef.naoDevasta && v.prog.U >= need.U && !rei) { P.rodadaF.naoDevasta.add(v.uid); pas.push({ t: 'efeito', txt: `${v.nome} não devasta nesta rodada (Urgência completa).` }); }
     }
     if (venceu) vencer(P, v, al, cam, ef, inst, pas);
@@ -402,7 +407,8 @@
       let chance;
       if (firme) chance = E + Math.floor(nd / 2) >= resta ? 1 : 0;
       else { const k = Math.max(0, resta - E); chance = 0; for (let j = k; j <= nd; j++) chance += binom(nd, j) * Math.pow(0.35, j) * Math.pow(0.65, nd - j); if (k === 0) chance = 1; }
-      return { cam, fixo: E, combo, forja, dados: nd, min: E, max: E + (firme ? Math.floor(nd / 2) : nd), resta, total, chance: Math.min(1, chance), zera: v.caminho === 'P', fortEmVez: !!(ef.fortEmVez && v.fort) };
+      const ovo = rei && P.rei.efeito === 'ovo' && !P.rei.ovo; if (ovo) chance = 0;
+      return { cam, fixo: E, combo, forja, dados: nd, min: E, max: E + (firme ? Math.floor(nd / 2) : nd), resta, total, chance: Math.min(1, chance), ovo, zera: v.caminho === 'P', fortEmVez: !!(ef.fortEmVez && v.fort) };
     }
     const need = rei ? REI_PAL(P) : palV(v); if (!need) return null;
     const base = { C: 0, V: 0, U: 0 }; const prog0 = mesmo ? { C: v.prog.C, V: v.prog.V, U: v.prog.U } : (ef.troca && v.caminho === 'E' && !rei ? (() => { let n = v.prog.E; const o = { C: 0, V: 0, U: 0 }; for (const k of ['U', 'C', 'V']) { const q = Math.min(n, need[k]); o[k] = q; n -= q; } return o; })() : { C: 0, V: 0, U: 0 });
@@ -695,16 +701,20 @@
 
   // ---------- Invasão (fase 3) ----------
   // ---------- chefes sorteados da Descida (kit/cartas.py, CHEFES; DESCIDA.md) ----------
-  const JAVALI = () => ({ uid: UID++, carta: null, token: true, nome: 'Javali', fam: 'criatura', nv: '1f', vidaBase: 4, atkBase: 2, palBase: null, fort: 0, caido: false, caminho: null, prog: { E: 0, C: 0, V: 0, U: 0 }, avancos: 0, habil: 'Cria do Javali-Rei. Só Espada.', esp: '+1 Crédito', social: '', caidoNome: null });
+  const CAO = () => ({ uid: UID++, carta: null, token: true, cao: true, arte: 'arawn', pos: '22% 40%', tam: '250%', nome: 'Cão Branco', fam: 'criatura', nv: '1f', vidaBase: 3, atkBase: 2, palBase: null, fort: 0, caido: false, caminho: null, prog: { E: 0, C: 0, V: 0, U: 0 }, avancos: 0, habil: 'Da matilha de orelhas vermelhas. Só Espada. Enquanto ele está na estrada, o chefe tem Guarda.', esp: '+1 Crédito', social: '', caidoNome: null });
+  function soltarNaEstrada(P, vs) {
+    vs.forEach(v => { if (P.leg && P.leg.atkExtra) v.atkBase += P.leg.atkExtra; });
+    const lane = ['portao', 'muralha', 'campo'].find(k => P.estrada[k]);
+    if (lane) P.estrada[lane].vultos.push(...vs);
+    else { const ci = P.invasao.shift() || { id: 'escadas_na_muralha', nome: 'Pelas terras', distrito: P.dist[P.merc].nome }; const di = P.dist.findIndex(d => d.nome === ci.distrito); P.estrada.portao = { carta: ci, vultos: vs, dist: di >= 0 ? di : P.merc }; }
+  }
+  const JAVALI = () => ({ uid: UID++, carta: null, token: true, arte: 'twrch_trwyth', pos: '50% 22%', nome: 'Javali', fam: 'criatura', nv: '1f', vidaBase: 4, atkBase: 2, palBase: null, fort: 0, caido: false, caminho: null, prog: { E: 0, C: 0, V: 0, U: 0 }, avancos: 0, habil: 'Cria do Javali-Rei. Só Espada.', esp: '+1 Crédito', social: '', caidoNome: null });
   function chefeReage(P, pas) {
     const R0 = P.rei;
-    if (R0.efeito === 'tres_cabecas') { const cab = Math.max(1, 3 - Math.floor(R0.prog.E / 7)); if (cab < R0.cabecas) { R0.cabecas = cab; pas.push({ t: 'efeito', txt: `Uma cabeça do ${R0.nome} cai: agora ataca ${cab} ${cab === 1 ? 'vez' : 'vezes'} por turno.` }); } }
+    if (R0.efeito === 'tres_cabecas') { const cab = Math.max(1, 3 - Math.floor(R0.prog.E / 5)); if (cab < R0.cabecas) { R0.cabecas = cab; pas.push({ t: 'efeito', txt: `Uma cabeça do ${R0.nome} cai: agora ataca ${cab} ${cab === 1 ? 'vez' : 'vezes'} por turno.` }); } }
     if (R0.efeito === 'fuga' && !R0.fugiu && R0.prog.E >= R0.vida / 2) {
       R0.fugiu = true; R0.fora = P.rodada + 1;
-      const vs = [JAVALI(), JAVALI()]; vs.forEach(v => { if (P.leg && P.leg.atkExtra) v.atkBase += P.leg.atkExtra; });
-      const lane = ['portao', 'muralha', 'campo'].find(k => P.estrada[k]);
-      if (lane) P.estrada[lane].vultos.push(...vs);
-      else { const ci = P.invasao.shift() || { id: 'escadas_na_muralha', nome: 'Fuga pelas terras', distrito: P.dist[P.merc].nome }; const di = P.dist.findIndex(d => d.nome === ci.distrito); P.estrada.portao = { carta: ci, vultos: vs, dist: di >= 0 ? di : P.merc }; }
+      soltarNaEstrada(P, [JAVALI(), JAVALI()]);
       pas.push({ t: 'rei', txt: `${R0.nome} foge pelas terras: sai da mesa por 1 turno e deixa 2 Javalis na estrada.` });
     }
   }
@@ -789,16 +799,27 @@
       const vivos = P.dist.map((d, i) => i).filter(i => !P.dist[i].caido);
       // com a guarda aberta, o chefe bate no mercador; com a guarda fechada, devasta o bairro mais forte
       const golpes = P.rei.cabecas || 1;  // o Zmei ataca uma vez por cabeça
+      const mod = atkReiMod(P); if (mod.txt) pas.push({ t: 'efeito', txt: mod.txt });
+      const atk = Math.max(0, P.rei.atk + mod.n); if (P.rei.efeito === 'golpe_por_golpe') P.rei.ira = false;
       for (let g = 0; g < golpes; g++) {
-        if (P.ritmo && REGRAS.ritmo.revide && guardaAberta(P)) golpearMercador(P, P.rei.atk, P.rei.nome, pas, 'chefe');
-        else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, P.rei.atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
+        if (P.ritmo && REGRAS.ritmo.revide && guardaAberta(P)) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
+        else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
       }
       // Afoga (Vodianói): se você não ganhou Defesa neste turno, −2 de Vida a mais
       if (P.rei.efeito === 'afoga' && !P.rodadaF.ganhouDefesa) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Afoga: você não ganhou Defesa neste turno: −2 de Vida a mais.` }); }
     }
+    // Golpe por golpe (Cavaleiro Verde): 6 ou mais de dano nele neste turno = o próximo ataque dele tem +3
+    if (P.rei && P.rei.efeito === 'golpe_por_golpe' && (P.rodadaF.danoRei || 0) >= 6) { P.rei.ira = true; pas.push({ t: 'efeito', txt: `Golpe por golpe: você tirou ${P.rodadaF.danoRei} de Vida do ${P.rei.nome}; o próximo ataque dele tem +3.` }); }
     pas.forEach(p => registrar(P, p.txt, 'invasao'));
     checar(P);
     return pas;
+  }
+  // ajuste do Ataque do chefe neste turno (Tarefa da Baba Yaga, Golpe por golpe do Cavaleiro Verde)
+  function atkReiMod(P) {
+    const r = P.rei; if (!r) return { n: 0 };
+    if (r.efeito === 'tarefa') return P.rodadaF.jogou.palavra > 0 ? { n: -2, txt: `Tarefa cumprida: você jogou Palavra neste turno; ${r.nome} ataca com −2.` } : { n: 2, txt: `Tarefa esquecida: nenhuma Palavra neste turno; ${r.nome} ataca com +2.` };
+    if (r.efeito === 'golpe_por_golpe' && r.ira) return { n: 3, txt: `Golpe por golpe: ${r.nome} devolve o golpe com +3.` };
+    return { n: 0 };
   }
   function devastar(P, di, ataque, pas, extra, titulo) {
     const d = P.dist[di];
@@ -970,7 +991,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { revideDe, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { revideDe, atkReiMod, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

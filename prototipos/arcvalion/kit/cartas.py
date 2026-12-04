@@ -238,7 +238,9 @@ REI=dict(nome='O Rei-Cinza',vida='12 por jogador, +2 por Cinza, +2 por degrau de
 # Chefes da Descida (roguelite/mesa/DESCIDA.md). Sorteio por dificuldade (pedido do autor, 04/12/2026):
 # cada Profundeza sorteia o guardião entre os chefes da dificuldade dela (1, 2 ou 3). O Rei-Cinza (REI) não entra no
 # sorteio: é sempre o chefe final, depois do guardião da Profundeza 3.
-# Os 5 novos vêm do bestiário (roguelite/BESTIARIO.md, fontes lá). pal=None: criatura, só cai pela Espada.
+# Chefe tem de ser humanoide de lenda, para convencer pela Palavra fazer sentido (pedido do autor, 04/12/2026).
+# Fontes: Baba Yaga en.wikipedia.org/wiki/Baba_Yaga; Cavaleiro Verde en.wikipedia.org/wiki/Green_Knight;
+# Koschei en.wikipedia.org/wiki/Koshchei; Arawn en.wikipedia.org/wiki/Arawn (consultadas em 04/12/2026).
 # Números na escala da Descida (Carpideira 13/3, Barqueiro 17/4, Rei-Cinza 20/4).
 CHEFES=[
  dict(id='carpideira',nome='A Carpideira da Névoa',dificuldade=1,vida=13,atk=3,pal=dict(C=2,V=2,U=3),sala='sala_chefe_criptas',
@@ -248,20 +250,37 @@ CHEFES=[
   fala='Responda antes que o sol se mova. Quem hesita, eu ceifo.',vitoria='A sombra volta ao chão. O sol de pedra se apaga e a escada aparece.'),
  dict(id='barqueiro',nome='O Barqueiro sem Rosto',dificuldade=2,vida=17,atk=4,pal=dict(C=3,V=3,U=3),sala='sala_chefe_rio',
   regras=['<b>Pedágio:</b> a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida.'],fala='Toda travessia tem preço. O seu já foi pago por outros.'),
- dict(id='vodianoi',nome='O Vodianói',dificuldade=2,vida=18,atk=4,pal=None,sala='sala_chefe_vodianoi',origem='Eslava (Vodyanoy)',
+ dict(id='baba_yaga',nome='A Baba Yaga',dificuldade=2,vida=16,atk=4,pal=dict(C=3,V=3,U=2),sala='sala_chefe_baba_yaga',origem='Eslava (Baba Yaga)',
+  regras=['<b>Tarefa impossível:</b> no turno em que você joga pelo menos 1 carta de Palavra, ela ataca 2 a menos; no turno em que não joga, ataca 2 a mais.'],
+  fala='Veio por vontade própria ou foi mandado? Responda direito, que a cerca ainda tem estaca vazia.',vitoria='A cabana dobra as pernas e se deita. A velha aponta a escada e some no mato.'),
+ dict(id='cavaleiro_verde',nome='O Cavaleiro Verde',dificuldade=3,vida=22,atk=4,pal=dict(C=4,V=3,U=4),sala='sala_chefe_cavaleiro',origem='Inglesa (Sir Gawain e o Cavaleiro Verde, séc. XIV)',
+  regras=['<b>Golpe por golpe:</b> no turno seguinte a cada turno em que você tirou 6 ou mais de Vida dele, ele ataca com 3 a mais.'],
+  fala='Um golpe seu agora. Um golpe meu depois. Esse é o trato.',vitoria='O gigante verde recolhe o machado e faz uma reverência. O trato está cumprido.'),
+ dict(id='koschei',nome='Koschei, o Imortal',dificuldade=3,vida=20,atk=4,pal=dict(C=3,V=4,U=4),sala='sala_chefe_koschei',origem='Eslava (A morte de Koschei, o Imortal)',
+  regras=['<b>A morte no ovo:</b> pela Espada, a Vida dele não cai abaixo de 1 até você completar uma trilha de Palavra (qualquer cor). Depois disso, ele cai como qualquer um.'],
+  fala='Pode me cortar quanto quiser. Minha morte não está aqui.',vitoria='O ovo racha, a agulha quebra. O velho rei vira pó dentro da coroa.'),
+ dict(id='arawn',nome='Arawn, Rei do Outro Mundo',dificuldade=3,vida=21,atk=4,pal=dict(C=4,V=4,U=3),sala='sala_chefe_arawn',origem='Galesa (Pwyll, Primeiro Ramo do Mabinogi)',
+  regras=['<b>A matilha:</b> no início de cada turno, se não houver Cão Branco na estrada, solta 1 (Vulto de nível 1: 3 de Vida, 2 de ataque, só cai pela Espada).'],
+  fala='Você caçou na minha terra. Ou paga com sangue, ou fazemos um acordo.',vitoria='O rei sopra a trompa e a matilha recua para a névoa. O acordo está feito.'),
+]
+# O Rei-Cinza continua em REI: chefe final fixo, depois do guardião sorteado da Profundeza 3.
+
+# Elites da Descida: criaturas grandes do bestiário, lutas só de Espada no meio da Profundeza (pal=None: não ouvem, não negociam).
+# Eram chefes; viraram Elites porque não faz sentido convencer um bicho (autor, 04/12/2026).
+ELITES=[
+ dict(id='vodianoi',nome='O Vodianói',dificuldade=2,vida=13,atk=3,pal=None,sala='sala_chefe_vodianoi',origem='Eslava (Vodyanoy)',
   regras=['<b>Afoga:</b> quando ele ataca, se você não ganhou Defesa neste turno, perde 2 de Vida a mais.'],
   fala='A água guarda tudo o que cai nela. Você também vai ficar.',vitoria='O açude baixa. No fundo, entre as lanternas afogadas, uma passagem seca.'),
- dict(id='twrch_trwyth',nome='Twrch Trwyth, o Javali-Rei',dificuldade=3,vida=22,atk=5,pal=None,sala='sala_chefe_twrch',origem='Galesa (Culhwch e Olwen)',
+ dict(id='twrch_trwyth',nome='Twrch Trwyth, o Javali-Rei',dificuldade=3,vida=16,atk=4,pal=None,sala='sala_chefe_twrch',origem='Galesa (Culhwch e Olwen)',
   regras=['<b>Fuga pelas terras:</b> na primeira vez que cair à metade da Vida, sai da mesa por 1 turno e deixa 2 Javalis (Vultos de nível 1) na estrada.'],
   fala='(Um bramido que faz a pedra tremer. Entre as orelhas, o pente e a tesoura brilham.)',vitoria='O Javali-Rei tomba. O pente e a tesoura rolam até os seus pés.'),
- dict(id='zmei',nome='O Zmei de Três Cabeças',dificuldade=3,vida=21,atk=2,pal=None,sala='sala_chefe_zmei',origem='Eslava (Zmei)',
-  regras=['<b>Três cabeças:</b> ataca 3 vezes por turno. A cada 7 de dano que sofre, perde uma cabeça (um ataque).'],
+ dict(id='zmei',nome='O Zmei de Três Cabeças',dificuldade=3,vida=15,atk=2,pal=None,sala='sala_chefe_zmei',origem='Eslava (Zmei)',
+  regras=['<b>Três cabeças:</b> ataca 3 vezes por turno. A cada 5 de dano que sofre, perde uma cabeça (um ataque).'],
   fala='Uma cabeça pergunta, outra ri, a terceira já tem fome.',vitoria='A última cabeça se cala. O ouro do covil é seu.'),
- dict(id='nuckelavee',nome='O Nuckelavee',dificuldade=3,vida=20,atk=4,pal=None,sala='sala_chefe_nuckelavee',origem='Órcadas, Escócia',
+ dict(id='nuckelavee',nome='O Nuckelavee',dificuldade=3,vida=14,atk=3,pal=None,sala='sala_chefe_nuckelavee',origem='Órcadas, Escócia',
   regras=['<b>Bafo negro:</b> no fim de cada turno, você perde 2 de Vida, e a Defesa não segura.'],
   fala='(O bafo negro murcha tudo o que toca. O único olho se fixa em você.)',vitoria='A fumaça se desfaz no mar escuro. O ar volta a ser respirável.'),
 ]
-# O Rei-Cinza continua em REI: chefe final fixo, depois do guardião sorteado da Profundeza 3.
 
 # ---------- Teste 2: Economia das Casas (modelo do Terraforming Mars) ----------
 # Papel de cada matéria-prima, copiado da estrutura do TM (não das regras nem dos nomes):
