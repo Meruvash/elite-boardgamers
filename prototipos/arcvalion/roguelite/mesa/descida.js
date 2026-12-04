@@ -121,7 +121,7 @@
     ['golpe_de_guarda_2', 'ouvir_nas_tavernas'].slice(0, fx.enxuto || 0).forEach(id => { const i = R.baralho.findIndex(c => c.id === id); if (i >= 0) R.baralho.splice(i, 1); });
     // a Lembrança equipada: o poder do chefe convencido desde o começo (Nv2: +1 Aliado; Nv3: +2 de Vida máxima)
     if (fx.lembranca) { const lm = fx.lembranca; if (lm.id === 'rei_cinza') { R.credito += 6; R.aliados += 1; } else aplicarPoder(R, lm.id, true); if (lm.nv >= 2) R.aliados += 1; if (lm.nv >= 3) { R.vidaMax += 2; R.vida += 2; } R.lembranca = lm; }
-    novoMapa(R); return R;
+    novoMapa(R); abrirDilema(R, { inicioProf: true }); return R;
   }
   // Moedas do Acampamento ganhas durante a Descida (LEGADO.md), do mais comum ao mais raro. Ficam com você mesmo se cair.
   //   Pedras da Névoa: +1 por luta vencida, +2 por baú, +3 por Elite, +3 por Fenda, +2 pelo prêmio de Névoa desvendada
@@ -179,7 +179,7 @@
     for (const m of pool) { if (out.length >= n) break; if (!m.rara && !out.some(o => o.id === m.id)) out.push({ id: m.id, nv: Math.min(3, (R.mels[m.id] || 0) + 1) }); }
     return out;
   }
-  function pegarMel(R, o) {
+  function pegarMel(R, o) { if (arguments[1] && arguments[1].esp) return false;
     const m = MEL[o.id]; if (!m) return false; const antes = R.mels[o.id] || 0; if (o.nv <= antes) return false;
     R.mels[o.id] = o.nv;
     if (o.id === 'coracao') { const d = m.v[o.nv - 1] - (antes ? m.v[antes - 1] : 0); R.vidaMax += d; R.vida = Math.min(R.vidaMax, R.vida + m.v[o.nv - 1]); }
@@ -265,26 +265,230 @@
     // o novelo da Baba Yaga rola na frente: as salas alcançáveis dos 2 andares de baixo ficam sem névoa
     if (R.novelo === R.prof) R.mapa.forEach(l => l.forEach(s => { if (s.tipo !== 'rocha' && s.tipo !== 'chefe' && s.a > R.pos.a && s.a - R.pos.a <= 2 && Math.abs(s.c - R.pos.i) <= s.a - R.pos.a) s.revelada = true; }));
   }
+  // ---------- A FORRAÇÃO E OS DILEMAS (lore da Descida, 04/12/2026; LORE.md) ----------
+  // Cada Profundeza conta a história do guardião sorteado para ela, em dois dilemas. O primeiro abre a Profundeza;
+  // o segundo está na primeira sala de Mistério (ou na porta do guardião, se você não passar por nenhuma).
+  // Regras de escrita (pesquisa em LORE.md): nenhuma opção é limpa; não escolher também é escolher e também custa;
+  // quem conta a história tem interesse nela; a consequência volta depois, salas adiante, e pesa na luta com o guardião.
+  // Cada opção: ef (efeito na hora, mostrado no botão), res (o que acontece), depois { em: salas, txt, ef } (volta mais tarde),
+  // chefe { vida, atk, resist } (muda a luta com o guardião) e eco (a frase que chega à porta dele).
+  const LORE_ABERTURA = 'Valderren foi erguida com a pedra tirada de debaixo dela mesma. Cada rua tem, lá embaixo, uma galeria com o mesmo nome: a Forração, o avesso da cidade. Quando o chão começou a ceder, a Guilda chamou a Névoa para segurar os pilares. A Névoa segura. E cobra em nomes. Você é Arauto da Guilda, e mandaram você descer para "desvendar a Névoa". Não disseram que o contrato vence neste inverno.';
+  const DILEMAS = {
+    carpideira: [
+      { id: 'livro_dos_soterrados', titulo: 'O Livro dos Soterrados', local: 'Sob o Celeiro',
+        texto: 'Um coveiro velho esconde nas criptas um livro: os nomes dos pedreiros que ficaram debaixo da primeira galeria que cedeu. A Guilda mandou aterrar tudo, com eles dentro, e proibiu o luto. "Ela chora porque ninguém diz esses nomes", diz o velho. A Guilda paga bem por esse livro. E é a Guilda que paga você.',
+        opcoes: [
+          { txt: 'Levar o livro à Guilda', ef: { credito: 6 }, res: 'O cobrador conta as moedas sem olhar para você. O livro some dentro de um saco.',
+            depois: { em: 3, txt: 'Acharam o coveiro pendurado na corda do próprio sino. Ninguém pergunta quem contou onde o livro estava.', ef: { vidaMax: -2 } }, chefe: { resist: 1, vida: 2 }, eco: 'Ela sabe quem vendeu os nomes.' },
+          { txt: 'Ler os nomes em voz alta, um por um', ef: { vida: -3 }, res: 'Sua voz desce pelas galerias. Coisas se mexem no escuro para ouvir. Quando você termina, está rouco e sangrando do nariz.',
+            chefe: { vida: -4, resist: -1 }, eco: 'Alguém disse os nomes. Ela ouviu.' },
+          { txt: 'Deixar o livro com o velho e seguir', ef: {}, res: 'Não é assunto seu. Você repete isso até a escada.',
+            depois: { em: 2, txt: 'A Guilda achou o livro sem a sua ajuda e queimou na praça. O velho não foi mais visto.', ef: { vida: -2 } }, chefe: { vida: 3 }, eco: 'Mais dois nomes sem ninguém para dizer.' },
+        ] },
+      { id: 'menina_do_sino', titulo: 'A Menina do Sino', local: 'A capela afundada',
+        texto: 'Uma menina toca o sino dos mortos sem parar. É filha de um soterrado: acha que, se parar, esquece o rosto do pai. Só que o sino chama os Vultos, e eles sobem por aqui para o bairro de cima. Ela tem os dedos em carne viva e não larga a corda.',
+        opcoes: [
+          { txt: 'Tirar a corda da mão dela à força', ef: { oleo: 3 }, res: 'O sino para. O silêncio deixa você andar depressa. Ela não chora: só olha.',
+            depois: { em: 2, txt: 'A menina seguiu você pelas galerias, sem sino e sem pai. A Carpideira ouviu o choro dela e veio buscar.', ef: {} }, chefe: { atk: 1 }, eco: 'Ela chora agora por uma criança viva.' },
+          { txt: 'Tocar o sino no lugar dela até ela dormir', ef: { vida: -3, esp: 1 }, res: 'Você toca a noite inteira e os Vultos vêm ver quem toca. De manhã ela dorme no seu casaco. No pescoço dela, a medalha do pai: ela põe na sua mão.',
+            chefe: { resist: -1 }, eco: 'Um Arauto tocou o sino dos soterrados.' },
+          { txt: 'Passar sem olhar', ef: {}, res: 'O sino continua atrás de você por muito tempo.',
+            depois: { em: 1, txt: 'Os Vultos que o sino chamou acharam você primeiro.', ef: { vida: -3 } }, chefe: { vida: 2 }, eco: 'O sino ainda toca.' },
+        ] },
+    ],
+    senhora_meio_dia: [
+      { id: 'foice_parada', titulo: 'A Foice Parada', local: 'Sob os campos',
+        texto: 'O trigo de Valderren paga as escoras da Forração. Por isso a Guilda manda ceifar até ao meio-dia, a hora em que ninguém devia estar no campo. Um ceifeiro caiu de sol no sulco. O capataz quer a ceifa pronta: "Se o trigo atrasa, a galeria do Mercado fica sem escora. Escolhe quem cai."',
+        opcoes: [
+          { txt: 'Pegar a foice e terminar a ceifa', ef: { credito: 5 }, res: 'O capataz paga na hora. O ceifeiro fica onde caiu, com o seu chapéu no rosto.',
+            depois: { em: 3, txt: 'O ceifeiro morreu no sulco antes da sombra chegar. Ao meio-dia, uma mulher de branco perguntou por você.', ef: {} }, chefe: { vida: 3, resist: 1 }, eco: 'Ela tem mais uma pergunta, e é para você.' },
+          { txt: 'Carregar o ceifeiro até a sombra', ef: { oleo: -2, vida: -1 }, res: 'Ele pesa. O capataz grita atrás de você que o Mercado vai rachar por sua causa.',
+            depois: { em: 3, txt: 'Sem o trigo, a escora atrasou. Uma galeria sob o Mercado cedeu um palmo, e você estava debaixo.', ef: { vida: -2 } }, chefe: { resist: -1, vida: -2 }, eco: 'Um homem foi tirado do sol.' },
+          { txt: 'Não se meter', ef: {}, res: 'Você segue. Atrás, o capataz ergue o chicote e alguém ergue uma foice.',
+            depois: { em: 2, txt: 'Capataz e ceifeiros se mataram no trigo. Você acha a bolsa dele no caminho.', ef: { credito: 3 } }, chefe: { atk: 1 }, eco: 'Há sangue no trigo, e ninguém impediu.' },
+        ] },
+      { id: 'a_pergunta', titulo: 'A Pergunta', local: 'A beira do campo',
+        texto: 'Uma mulher de branco espera na beira do campo, e não faz sombra. "Quem mandou ceifar ao meio-dia?" Você sabe a resposta. Foi a Guilda. A sua.',
+        opcoes: [
+          { txt: 'Dizer a verdade: "A Guilda. Eu também."', ef: { vida: -3 }, res: 'O sol cai em você como uma mão. Ela espera você se levantar e inclina a cabeça.',
+            chefe: { resist: -1, atk: -1 }, eco: 'Você respondeu direito, uma vez.' },
+          { txt: 'Mentir: "Foi o capataz."', ef: {}, res: 'Ela acredita, ou finge. Vira o rosto para o campo.',
+            depois: { em: 2, txt: 'O capataz foi achado no trigo, seco de sol, de olhos abertos. Tinha quatro filhos.', ef: { vidaMax: -2 } }, chefe: { resist: 1 }, eco: 'Ela sabe que você mentiu.' },
+          { txt: 'Ficar calado', ef: { vida: -2 }, res: 'Quem não responde paga. O calor aperta até você andar.',
+            chefe: { vida: 2 }, eco: 'Você não respondeu.' },
+        ] },
+    ],
+    barqueiro: [
+      { id: 'moeda_na_boca', titulo: 'A Moeda na Boca', local: 'A margem do Rio de Cinza',
+        texto: 'Na margem, um morto com a moeda do pedágio ainda na boca. Ao lado, uma viúva sem moeda nenhuma: quer atravessar para ver o filho que a Névoa cobrou. "Ele já não precisa", ela diz, olhando a boca do morto. Sem a moeda, o morto fica na margem para sempre.',
+        opcoes: [
+          { txt: 'Ficar com a moeda do morto', ef: { credito: 4 }, res: 'É prata velha, das boas. A viúva cospe no chão e o morto não diz nada.',
+            depois: { em: 3, txt: 'O morto sem moeda aprendeu o seu nome. Chama da margem, toda vez que você passa por água.', ef: { vida: -2 } }, chefe: { vida: 3, resist: 1 }, eco: 'Há um passageiro sem moeda, e a moeda está com você.' },
+          { txt: 'Pagar a travessia da viúva do seu bolso', ef: { credito: -3 }, res: 'Ela beija a sua mão e entra no barco sem olhar para trás.',
+            chefe: { resist: -1 }, eco: 'Alguém pagou por outro. Ele reparou.' },
+          { txt: 'Dar a moeda do morto à viúva', ef: {}, res: 'Você mesmo abre a boca dele. A viúva atravessa. O morto fica.',
+            depois: { em: 2, txt: 'O morto anda atrás de você pela margem, de boca aberta.', ef: { vida: -3 } }, chefe: { vida: -2 }, eco: 'Uma mãe atravessou. Um morto ficou.' },
+        ] },
+      { id: 'lista_do_barco', titulo: 'A Lista do Barco', local: 'O cais de cinza',
+        texto: 'Pregada no cais, a lista dos nomes que a Névoa cobra neste ano. A tinta ainda está fresca: dá para riscar um, e só um. O seu nome está nela. O de uma criança do Celeiro, também. O barco não parte com lugar vazio.',
+        opcoes: [
+          { txt: 'Riscar o seu nome', ef: { vidaMax: 3 }, res: 'A tinta sai fácil. Você respira como não respirava desde que desceu.',
+            depois: { em: 3, txt: 'O barco não parte com lugar vazio. No seu lugar, sentaram a criança.', ef: { vida: -3 } }, chefe: { atk: 1, resist: 1 }, eco: 'Ele sabe quem viaja no seu lugar.' },
+          { txt: 'Riscar o nome da criança', ef: { vidaMax: -3 }, res: 'O seu nome parece ficar mais escuro na madeira. Pesa andar.',
+            chefe: { resist: -2 }, eco: 'Você deixou o seu nome na lista.' },
+          { txt: 'Não riscar nenhum', ef: {}, res: 'A lista fica como a Guilda escreveu.',
+            chefe: { vida: 4 }, eco: 'A lista está inteira.' },
+        ] },
+    ],
+    baba_yaga: [
+      { id: 'tres_tarefas', titulo: 'As Tarefas da Guilda', local: 'A cabana na raiz',
+        texto: 'A Guilda prometeu três tarefas à velha em troca do fogo que acende a Forja, e nunca cumpriu. No lugar da Guilda, um rapaz da Forja separa grão de cinza há sete anos, sem dormir. A velha olha você de cima a baixo: "Arauto da Guilda. Veio pagar, afinal?"',
+        opcoes: [
+          { txt: 'Fazer a tarefa no lugar do rapaz', ef: { vida: -3, oleo: -2, aliados: 1 }, res: 'Você separa grão de cinza até os dedos abrirem. O rapaz sai da cabana sem saber andar direito e fica do seu lado.',
+            chefe: { atk: -1 }, eco: 'Uma das três tarefas foi paga.' },
+          { txt: 'Roubar o fogo da caveira e fugir com o rapaz', ef: { oleo: 4, aliados: 1 }, res: 'A caveira arde na sua mão e ilumina tudo. Atrás de vocês, a cabana se levanta.',
+            depois: { em: 2, txt: 'A cabana anda mais depressa que um homem. Alcançou você numa galeria sem saída.', ef: { vida: -4 } }, chefe: { atk: 1, resist: 1 }, eco: 'Você roubou o fogo dela, como a Guilda.' },
+          { txt: 'Deixar o rapaz e levar o recado dele para a mãe', ef: { credito: 3 }, res: 'Ele junta as moedas de sete anos e põe na sua mão: "Diz que estou bem."',
+            depois: { em: 3, txt: 'Você passa sob a Forja. A mãe dele reconhece as moedas antes de reconhecer você.', ef: { vidaMax: -2 } }, chefe: { vida: 3 }, eco: 'O rapaz ainda separa grão.' },
+        ] },
+      { id: 'o_pilao', titulo: 'O Pilão Rachado', local: 'O terreiro da cabana',
+        texto: 'O pilão da velha está rachado. Um ferreiro da Forja de baixo conserta, se ela esquecer a dívida do filho dele. Só que pilão consertado volta a moer, e o que ela mói é gente. O ferreiro sabe disso e pede que você leve o pilão assim mesmo.',
+        opcoes: [
+          { txt: 'Levar o pilão ao ferreiro', ef: { melhoria: 1 }, res: 'O ferreiro trabalha chorando. Paga você com o melhor que tem na bancada.',
+            chefe: { vida: 4 }, eco: 'O pilão dela está inteiro de novo.' },
+          { txt: 'Quebrar o pilão de vez', ef: { vida: -2 }, res: 'A pedra racha com um grito que não é de pedra. Lascas ficam no seu braço.',
+            depois: { em: 2, txt: 'Sem acordo, a dívida do filho do ferreiro foi cobrada. O ferreiro fechou a oficina.', ef: {} }, chefe: { vida: -4, resist: 1 }, eco: 'Você quebrou o que era dela. Ela não conversa com quem quebra.' },
+          { txt: 'Deixar onde está', ef: {}, res: 'Não é o seu pilão nem a sua dívida.',
+            depois: { em: 3, txt: 'Outro levou o pilão ao ferreiro. O filho voltou. Naquela noite a cabana moeu até de manhã.', ef: { vida: -2 } }, chefe: { vida: 3 }, eco: 'O pilão foi consertado por outra mão.' },
+        ] },
+    ],
+    cavaleiro_verde: [
+      { id: 'ultimo_carvalho', titulo: 'O Último Carvalho', local: 'Sob a Muralha',
+        texto: 'As escoras da galeria sob a Muralha apodreceram. Os lenhadores da Guilda vão derrubar o último carvalho velho de cima: é a única madeira que aguenta. Foi por essas árvores que o Cavaleiro Verde fez o trato de um golpe por outro, e a cidade já deve muitos.',
+        opcoes: [
+          { txt: 'Deixar derrubar e receber da Guilda', ef: { credito: 6 }, res: 'O carvalho cai devagar. A Muralha fica firme. Lá embaixo, alguma coisa conta mais um golpe.',
+            chefe: { atk: 1, vida: 3 }, eco: 'Mais um golpe que a cidade deve. Ele cobra de quem estiver à frente.' },
+          { txt: 'Impedir os lenhadores', ef: { credito: -4 }, res: 'A Guilda desconta a multa do seu soldo. O carvalho fica de pé.',
+            depois: { em: 3, txt: 'Sem a madeira, a galeria sob a Muralha cedeu um trecho. Você estava passando.', ef: { vida: -4 } }, chefe: { resist: -2 }, eco: 'Um Arauto ficou entre o machado e a árvore.' },
+          { txt: 'Não se meter', ef: {}, res: 'Você ouve o carvalho cair quando já está longe.',
+            chefe: { vida: 3 }, eco: 'O carvalho caiu e ninguém disse nada.' },
+        ] },
+      { id: 'golpe_por_outro', titulo: 'Um Golpe por Outro', local: 'A clareira de raízes',
+        texto: 'Um lenhador decepou sem querer a mão de um aprendiz. Pelo trato da floresta, deve um golpe igual. O aprendiz não quer mão de ninguém. O lenhador insiste, tremendo: "Se eu não pago, ele cobra da aldeia inteira." Os dois olham para você, que tem uma lâmina.',
+        opcoes: [
+          { txt: 'Dar o golpe no lenhador', ef: { vidaMax: -2 }, res: 'É rápido. Ele agradece, branco como cal. A sua mão é que não para de tremer.',
+            chefe: { atk: -1, vida: -2 }, eco: 'Um golpe foi pago.' },
+          { txt: 'Oferecer o seu braço ao golpe', ef: { vida: -5 }, res: 'O aprendiz bate de raspão, chorando. Vale. O trato só pede sangue, não diz de quem.',
+            chefe: { resist: -2, vida: -3 }, eco: 'Você pagou um golpe que não era seu.' },
+          { txt: 'Calar os dois com moedas', ef: { credito: -3 }, res: 'Eles aceitam. Ninguém viu nada.',
+            depois: { em: 2, txt: 'A floresta viu. O aprendiz foi achado sem a outra mão.', ef: { vida: -2 } }, chefe: { vida: 4, atk: 1 }, eco: 'Tentaram esconder dele um golpe devido.' },
+        ] },
+    ],
+    koschei: [
+      { id: 'livro_razao', titulo: 'O Livro-Razão', local: 'A tesouraria afundada',
+        texto: 'Atrás de uma parede falsa, o livro-razão da Guilda: o contrato com a Névoa, e os nomes vendidos ano a ano. Publicar isso derruba a Guilda. E é a Guilda que paga o pão, as escoras e os Arautos. Koschei guarda a própria morte como a Guilda guarda este livro.',
+        opcoes: [
+          { txt: 'Levar o livro para publicar', ef: { rara: 1 }, res: 'Você lê andando. Aprende mais em uma hora do que em dez anos de Guilda.',
+            depois: { em: 3, txt: 'Um cobrador da Guilda seguia você desde a tesouraria. Não veio conversar.', ef: { vida: -4 } }, chefe: { resist: -2 }, eco: 'Alguém não quis esconder.' },
+          { txt: 'Queimar o livro e receber pelo silêncio', ef: { credito: 8 }, res: 'O cobrador que seguia você sai da sombra e paga adiantado. O papel velho queima depressa.',
+            chefe: { vida: 4, resist: 1 }, eco: 'Você também sabe esconder. Ele gosta e despreza.' },
+          { txt: 'Fechar a parede e deixar onde está', ef: {}, res: 'Você põe a pedra no lugar com cuidado.',
+            depois: { em: 2, txt: 'O cobrador achou o esconderijo aberto por você e vendeu o livro a quem pagou mais. Ninguém sabe a quem.', ef: { credito: -3 } }, chefe: { atk: 1 }, eco: 'O livro mudou de dono.' },
+        ] },
+      { id: 'a_agulha', titulo: 'A Agulha do Soldado', local: 'O salão dos baús',
+        texto: 'Um soldado velho, velho demais, pede ajuda. Koschei guardou a morte dele numa agulha, por uma dívida de jogo, e ele não consegue morrer: há cem anos sente cada ferida. A agulha está num baú aqui. Quebrar a agulha mata o velho. E solta o que estava preso junto.',
+        opcoes: [
+          { txt: 'Quebrar a agulha', ef: { vida: -3 }, res: 'O velho sorri e vira pó. O que estava preso com ele passa por você como vento com dentes.',
+            chefe: { vida: -4 }, eco: 'Uma das mortes que ele guardava foi devolvida.' },
+          { txt: 'Guardar a agulha: o velho passa a servir você', ef: { aliados: 1 }, res: 'Quem tem a agulha manda no soldado. Ele se põe atrás de você sem dizer palavra.',
+            depois: { em: 3, txt: 'De noite, o soldado sussurra o que deseja a quem guarda a agulha. Você não dorme mais direito.', ef: { vidaMax: -3 } }, chefe: { resist: 1 }, eco: 'Você guarda a morte de um homem, igual a ele.' },
+          { txt: 'Deixar o baú fechado', ef: {}, res: 'O velho não insiste. Já pediu a muitos.',
+            chefe: { vida: 3 }, eco: 'O velho continua pedindo.' },
+        ] },
+    ],
+    arawn: [
+      { id: 'lugar_trocado', titulo: 'O Lugar Trocado', local: 'O salão de caça',
+        texto: 'Um senhor de Valderren devia um ano de serviço a Arawn. Mandou um criado no lugar, com o rosto dele. Faz dez anos. O criado quer subir. Só que lá em cima o senhor é quem paga as escoras sob o Mercado, e sem ele o bairro cede. Arawn nunca foi enganado antes e ainda não percebeu.',
+        opcoes: [
+          { txt: 'Levar o criado de volta e ficar devendo o ano', ef: { vidaMax: -3, aliados: 1 }, res: 'Você põe o seu nome na dívida. O criado sobe as escadas de joelhos, de tanto que esqueceu como é.',
+            chefe: { resist: -2 }, eco: 'Alguém assumiu a dívida de outro, como fez um amigo dele há muito tempo.' },
+          { txt: 'Deixar como está e cobrar o silêncio do senhor', ef: { credito: 7 }, res: 'O senhor paga sem discutir. Paga depressa demais.',
+            depois: { em: 3, txt: 'O criado soube que você desceu, subiu e não o levou. Entregou-se à matilha.', ef: { vida: -2 } }, chefe: { atk: 1, vida: 2 }, eco: 'A matilha provou sangue de Valderren.' },
+          { txt: 'Contar a troca a Arawn', ef: {}, res: 'Você deixa o recado com um cão branco. Ele entende.',
+            depois: { em: 2, txt: 'Arawn foi buscar o senhor em pessoa. Sem quem pague as escoras, o Mercado afundou um palmo com você embaixo.', ef: { vida: -4 } }, chefe: { resist: -1, vida: 3 }, eco: 'Você disse a verdade a ele. Custou a outros.' },
+        ] },
+      { id: 'presa_da_matilha', titulo: 'A Presa da Matilha', local: 'A trilha dos cães',
+        texto: 'Os cães brancos de orelhas vermelhas encurralaram um homem do Celeiro. Ele caçou na terra de Arawn para dar de comer aos filhos, porque a Guilda cortou a ração de quem não paga escora. Pela lei daqui, é presa legítima. Os cães esperam: reconhecem em você um Arauto.',
+        opcoes: [
+          { txt: 'Ficar entre os cães e o homem', ef: { vida: -4, aliados: 1 }, res: 'Eles mordem até entender que você não sai. O homem carrega você nas costas depois.',
+            chefe: { atk: 1, resist: -1 }, eco: 'Você tomou uma presa dele, de frente.' },
+          { txt: 'Entregar o homem', ef: { oleo: 3, vida: 2 }, res: 'Os cães abrem passagem e um deles lambe a sua mão. Você não olha para trás.',
+            depois: { em: 2, txt: 'Três crianças do Celeiro descem a escada procurando o pai. Uma leva o seu rosto na memória.', ef: { vidaMax: -2 } }, chefe: { resist: 1 }, eco: 'Você respeitou a caça dele. Ele despreza quem entrega.' },
+          { txt: 'Dar a sua comida aos cães e sair', ef: { credito: -3, vida: -1 }, res: 'Os cães comem. O homem corre. Ninguém ganhou nada, e talvez seja o melhor que havia.',
+            chefe: { vida: 2 }, eco: 'A matilha foi distraída, não vencida.' },
+        ] },
+    ],
+    rei_cinza: [
+      { id: 'o_contrato', titulo: 'O Contrato', local: 'A antecâmara do trono',
+        texto: 'O contrato inteiro está gravado na parede. O primeiro Mestre da Forração assinou: a Névoa segura os pilares, e a cidade paga em nomes, para sempre. Ele ficou aqui embaixo segurando. É ele no trono. Sem a Névoa, três bairros cedem numa noite. Com ela, a lista nunca acaba. A última assinatura em branco tem o seu nome escrito a lápis.',
+        opcoes: [
+          { txt: 'Jurar quebrar o contrato', ef: { vida: -2 }, res: 'Você risca a parede com a lâmina. Lá em cima, muito longe, um chão estala.',
+            depois: { em: 2, txt: 'O estalo foi de verdade: uma galeria sob o Mercado cedeu quando a Névoa soube do seu juramento. Havia gente em cima.', ef: { vida: -2 } }, chefe: { vida: -4, atk: 1 }, eco: 'Você veio derrubar o que segura a cidade.' },
+          { txt: 'Jurar assinar no lugar dele', ef: { vidaMax: 4 }, res: 'A Névoa encosta em você, quase com carinho. Você entende por que ele ficou.',
+            chefe: { resist: 2, vida: 2 }, eco: 'Você veio pelo trono. Ele não cede o lugar a quem o deseja.' },
+          { txt: 'Não jurar nada', ef: {}, res: 'Você lê até o fim e não decide. O lápis com o seu nome continua lá.',
+            chefe: { vida: 4 }, eco: 'Você chegou sem saber o que quer. Ele sabe.' },
+        ] },
+      { id: 'ultimo_nome', titulo: 'O Último Nome', local: 'A porta do trono',
+        texto: 'Uma mulher de Valderren espera na porta. Tem três filhos e nenhuma escora paga. "O último nome deste ano é o seu. Ponha o meu no lugar. A Guilda fica devendo a você, e meus filhos comem." Ela já trouxe o lápis.',
+        opcoes: [
+          { txt: 'Aceitar: o nome dela no lugar do seu', ef: { vida: 5, credito: 5 }, res: 'Ela escreve o próprio nome com letra de quem aprendeu tarde. Agradece a você.',
+            depois: { em: 1, txt: 'Três crianças descem a escada chamando pela mãe. A menor pergunta se você é o homem do lápis.', ef: { vidaMax: -2 } }, chefe: { atk: 1, resist: 1 }, eco: 'Mais um nome que você deixou outro pagar.' },
+          { txt: 'Recusar e manter o seu nome', ef: { vidaMax: -2 }, res: 'Você quebra o lápis. Ela xinga você de orgulhoso, e tem razão: os filhos dela continuam com fome.',
+            chefe: { resist: -2 }, eco: 'Você veio com o próprio nome.' },
+          { txt: 'Riscar os dois nomes', ef: {}, res: 'A parede fica com um buraco na lista. Alguém vai ser escrito ali, e você não vai saber quem.',
+            chefe: { vida: 4 }, eco: 'Há um nome em branco, e a Névoa escolhe sozinha.' },
+        ] },
+    ],
+  };
+  const efTxt = ef => { const t = [], s = n => (n > 0 ? '+' : '−') + Math.abs(n);
+    if (ef.vida) t.push(`${s(ef.vida)} Vida`); if (ef.vidaMax) t.push(`${s(ef.vidaMax)} Vida máxima`); if (ef.credito) t.push(`${s(ef.credito)} Crédito`); if (ef.oleo) t.push(`${s(ef.oleo)} Óleo`);
+    if (ef.aliados) t.push(`${s(ef.aliados)} Aliado`); if (ef.melhoria) t.push('+1 melhoria'); if (ef.esp || ef.bau) t.push('+1 Espólio'); if (ef.rara) t.push('+1 carta rara'); if (ef.carta) t.push('+1 carta'); if (ef.remover) t.push('tira 1 carta');
+    return t.join(', '); };
+  const chefeTxt = m => { const t = [], s = n => (n > 0 ? '+' : '−') + Math.abs(n); if (m.vida) t.push(`Vida ${s(m.vida)}`); if (m.atk) t.push(`Ataque ${s(m.atk)}`); if (m.resist) t.push(`Resistência na Audiência ${s(m.resist)}`); return t.join(', '); };
+  const dilEstado = R => (R.dil = R.dil || { n: {}, passos: 0, pend: [], chefe: {}, ecos: {}, feitos: [] });
+  // o próximo dilema do guardião desta Profundeza (cada Profundeza conta 2)
+  function proximoDilema(R) { const d = dilEstado(R), id = chefeDe(R).id, lista = DILEMAS[id] || []; return lista[d.n[R.prof] || 0] || null; }
+  function abrirDilema(R, extra = {}) { const dl = proximoDilema(R); if (!dl) return null; R.no = { tipo: 'evento', feito: false, evento: { ...dl, dilema: true, chefeId: chefeDe(R).id }, ...extra }; return R.no; }
+  // as consequências que já venceram viram avisos (a tela mostra um por vez); na porta do guardião, todas vencem
+  function cobrarDilemas(R, todas) {
+    const d = dilEstado(R), agora = d.pend.filter(p => todas || p.em <= d.passos); d.pend = d.pend.filter(p => !agora.includes(p));
+    agora.forEach(p => { aplicarEf(R, p.ef || {}, {}); (R.avisos = R.avisos || []).push({ titulo: p.titulo, txt: p.txt, ef: efTxt(p.ef || {}) }); });
+  }
+  function modsDoChefe(R, id = chefeDe(R).id) { const d = dilEstado(R); return d.chefe[id] || { vida: 0, atk: 0, resist: 0 }; }
   function desvendado(R) { const m = R.mapa.slice(1, ANDARES - 1).flat(); return m.filter(s => s.revelada || s.visto).length / m.length; }
+  function noChefe(R, escuro) { R.no = { tipo: 'chefe', feito: false, escuro }; R.no.desvendou = Math.round(desvendado(R) * 100); R.desvendouPts += Math.round(R.no.desvendou / 10); return R.no; }
   // entrar numa sala
   function entrar(R, a, i) {
     if (!opcoesDoMapa(R).some(o => o.a === a && o.i === i)) return null;
     const escuro = R.oleo <= 0 && !(R.passosGratis > 0);
     if (R.passosGratis > 0) R.passosGratis--; else R.oleo = Math.max(0, R.oleo - OLEO.passo);
     R.pos = { a, i }; const s = R.mapa[a][i]; const jaFeita = s.visitada;
+    dilEstado(R).passos++; cobrarDilemas(R, s.tipo === 'chefe');  // as consequências voltam salas adiante; na porta do guardião, todas
     s.revelada = s.visitada = true;
     if (s.tipo === 'chefe') R.mapa[a].forEach(x => { x.revelada = true; });
     // sala já resolvida ou sem nada: volta direto ao mapa
     iluminar(R);
     if (s.tipo === 'corredor' && !jaFeita) { const ganho = Math.min(OLEO.corredor, R.oleoMax - R.oleo); R.oleo += ganho; iluminar(R); R.no = null; return { tipo: s.tipo, vazia: true, oleo: ganho }; }
     if (jaFeita || s.tipo === 'corredor' || s.tipo === 'entrada') { R.no = null; return { tipo: s.tipo, vazia: true }; }
+    // o guardião: se falta um dilema da história dele, ele acontece na porta, antes da luta
+    if (s.tipo === 'chefe') { if (proximoDilema(R)) return abrirDilema(R, { portaChefe: true, escuro }); return noChefe(R, escuro); }
     R.no = { tipo: s.tipo, feito: false, escuro };
-    if (s.tipo === 'chefe') { R.no.desvendou = Math.round(desvendado(R) * 100); R.desvendouPts += Math.round(R.no.desvendou / 10); }
     if (s.tipo === 'fenda') { R.fendas++; R.no.moedas = ganhar(R, MOEDAS.fenda); }
-    if (s.tipo === 'fenda') { R.no.premio = { mel: oferecerMel(R, 3, 2) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
-    if (s.tipo === 'evento') R.no.evento = EVENTOS[Math.floor(R.r() * EVENTOS.length)];
-    if (s.tipo === 'mascate') R.no.loja = { cartas: [...sortear(R, CARTAS_POR_RAR.rara, 1), ...sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 6)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: [], mels: oferecerMel(R, 3, 0), removeu: false };  // o Mascate sempre traz 1 carta rara e 3 melhorias
-    if (s.tipo === 'bau') { R.no.premio = { mel: oferecerMel(R, 3, 0) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); }
+    if (s.tipo === 'fenda') { R.no.premio = { mel: oferecerBau(R, 3, 2), esp: oferecerEsp(R, 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
+    if (s.tipo === 'evento') { const dl = proximoDilema(R); R.no.evento = dl ? { ...dl, dilema: true, chefeId: chefeDe(R).id } : EVENTOS[Math.floor(R.r() * EVENTOS.length)]; }
+    if (s.tipo === 'mascate') R.no.loja = { cartas: [...sortear(R, CARTAS_POR_RAR.rara, 1), ...sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 6)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: sortearEsp(R, 2), mels: oferecerMel(R, 3, 0), removeu: false };  // o Mascate sempre traz 1 carta rara e 3 melhorias
+    if (s.tipo === 'bau') { R.no.premio = { mel: oferecerBau(R, 3, 0), esp: oferecerEsp(R, 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); }
     if (s.tipo === 'santuario') R.no.forja = oferecerMel(R, 3, 1);
     return R.no;
   }
@@ -309,7 +513,7 @@
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
-    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ira: 3, ondas: 1 + esc, chefe: (c => ({ ...c, vida: c.vida + VIDA_PROF * R.prof + ((R.densidade || 0) >= 2 ? 5 : 0) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
+    if (s.tipo === 'chefe') { const ch = chefeDe(R), md = modsDoChefe(R, ch.id); return { ira: 3, ondas: 1 + esc, chefe: (c => ({ ...c, vida: Math.max(6, c.vida + md.vida + VIDA_PROF * R.prof + ((R.densidade || 0) >= 2 ? 5 : 0)), atk: Math.max(1, c.atk + md.atk) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
     if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 1 + esc, chefe: forte(el, VIDA_ELITE), eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
@@ -368,35 +572,62 @@
   function encaixar(R, melId, k) { const m = M.MEL[melId], c = R.baralho[k]; if (!c || c.mel[m.enc]) return false; c.mel[m.enc] = melId; return true; }
   function comprarCarta(R, id) { const L = R.no.loja; if (!L || !L.cartas.includes(id)) return false; const p = precoCarta(id, R); if (R.credito < p) return false; R.credito -= p; L.cartas = L.cartas.filter(x => x !== id); pegarCarta(R, id); return true; }
   function precoCarta(id, R) { return Math.max(1, { comum: 3, incomum: 5, rara: 8 }[raridade(id)] - ((R && R.fx && R.fx.descontoMascate) || 0)); }
-  function comprarMel(R, melId, k) { const L = R.no.loja; if (!L || !L.mel.includes(melId)) return false; const m = M.MEL[melId]; if (R.credito < m.custo || !encaixar(R, melId, k)) return false; R.credito -= m.custo; L.mel = L.mel.filter(x => x !== melId); return true; }
+  function comprarMel(R, melId, k) { const L = R.no.loja; if (!L || !L.mel.includes(melId)) return false; const m = M.MEL[melId]; if (R.credito < precoEsp(melId) || !encaixar(R, melId, k)) return false; R.credito -= precoEsp(melId); L.mel = L.mel.filter(x => x !== melId); return true; }
+  // ESPÓLIOS E PRECEITOS (encaixam numa carta; 04/12/2026, ESPOLIOS.md): o Baú do mapa, a Fenda e a Elite
+  // dão 1 Espólio à escolha além do prêmio de antes; o Mascate vende 2.
+  const espRaro = id => /Raro/.test(M.MEL[id].texto) || M.MEL[id].custo >= 4;
+  const precoEsp = id => M.MEL[id].custo * 2;
+  function sortearEsp(R, n) {
+    const livres = enc => R.baralho.some(c => !c.mel[enc]);
+    let pool = D.melhorias.filter(m => livres(m.enc)).map(m => m.id); const out = [];
+    while (out.length < n && pool.length) { const pesos = pool.map(id => espRaro(id) ? 0.5 : 1), tot = pesos.reduce((a, b) => a + b, 0); let x = R.r() * tot, k = 0; while (k < pool.length - 1 && (x -= pesos[k]) > 0) k++; out.push(pool[k]); pool = pool.filter(id => id !== out[out.length - 1]); }
+    return out;
+  }
+  // o baú de luta continua com 3 melhorias (dificuldade igual); o Espólio vem à parte: Baú do mapa, Fenda, Elite e Mascate
+  function oferecerBau(R, n, q) { return oferecerMel(R, n, q); }
+  const oferecerEsp = (R, n = 3) => sortearEsp(R, n).map(id => ({ esp: id }));
   function removerNaLoja(R, k) { const L = R.no.loja; if (!L || L.removeu || R.credito < 4 || !tirarCarta(R, k)) return false; R.credito -= 4; L.removeu = true; return true; }
   function descansar(R) { R.vida = Math.min(R.vidaMax, R.vida + 4 + ((R.fx && R.fx.santuarioExtra) || 0)); R.no.feito = true; }
   function reabastecer(R) { R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.santuario); R.no.feito = true; }
   function comprarOleo(R) { const L = R.no.loja; if (!L || L.oleo || R.credito < OLEO.mascatePreco) return false; R.credito -= OLEO.mascatePreco; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.mascateQtd); L.oleo = true; return true; }
-  function aplicarEvento(R, oi) {
-    const ef = R.no.evento.opcoes[oi].ef; const pend = {};
-    if (ef.oleo) R.oleo = Math.min(R.oleoMax, R.oleo + ef.oleo);
+  function aplicarEf(R, ef, pend) {
+    if (ef.oleo) R.oleo = Math.max(0, Math.min(R.oleoMax, R.oleo + ef.oleo));
+    if (ef.vidaMax) { R.vidaMax = Math.max(5, R.vidaMax + ef.vidaMax); if (ef.vidaMax > 0) R.vida += ef.vidaMax; R.vida = Math.min(R.vida, R.vidaMax); }
     if (ef.vida) R.vida = Math.max(1, Math.min(R.vidaMax, R.vida + ef.vida));
     if (ef.credito) R.credito = Math.max(0, R.credito + ef.credito);
+    if (ef.aliados) R.aliados = Math.max(0, (R.aliados || 0) + ef.aliados);
     if (ef.melhoria) pend.mel = oferecerMel(R, 3, 1);
-    if (ef.bau) pend.mel = sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3);
+    if (ef.bau || ef.esp) pend.mel = oferecerEsp(R, 3);
     if (ef.carta) pend.cartas = ofertaCartas(R, 'luta');
     if (ef.rara) { const id = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, id); pend.ganhou = id; }
     if (ef.remover) pend.remover = true;
+  }
+  function aplicarEvento(R, oi) {
+    const ev = R.no.evento, o = ev.opcoes[oi], pend = {}; aplicarEf(R, o.ef || {}, pend);
+    if (ev.dilema) {
+      const d = dilEstado(R); d.n[R.prof] = (d.n[R.prof] || 0) + 1; d.feitos.push({ id: ev.id, op: oi, chefe: ev.chefeId });
+      if (o.depois) d.pend.push({ em: d.passos + o.depois.em, txt: o.depois.txt, ef: o.depois.ef || {}, titulo: ev.titulo });
+      if (o.chefe) { const m = d.chefe[ev.chefeId] = d.chefe[ev.chefeId] || { vida: 0, atk: 0, resist: 0 }; for (const k of ['vida', 'atk', 'resist']) m[k] += o.chefe[k] || 0; }
+      if (o.eco) (d.ecos[ev.chefeId] = d.ecos[ev.chefeId] || []).push(o.eco);
+      R.no.res = o.res || ''; R.no.volta = !!o.depois;
+    }
     R.no.feito = true; R.no.pend = pend; return pend;
   }
   // segue: depois do chefe, desce para a próxima Profundeza
   function seguir(R) {
     const s = R.mapa[R.pos.a][R.pos.i];
+    // dilema na porta do guardião: depois dele, a sala do guardião (ou o outro dilema, se ainda falta)
+    if (R.no && R.no.portaChefe) { const e = R.no.escuro; if (proximoDilema(R)) return abrirDilema(R, { portaChefe: true, escuro: e }), R; noChefe(R, e); return R; }
+    if (R.no && R.no.inicioProf) { R.no = null; return R; }
     if (s.tipo === 'chefe') {
       // depois do guardião da Profundeza 3, o Rei-Cinza (sempre o chefe final)
       if (R.prof === PROF.length - 1 && !R.reiFinal && R.chefes && R.chefes[R.prof]) { R.reiFinal = true; R.no = { tipo: 'chefe', feito: false, final: true }; return R; }
       if (R.prof === PROF.length - 1) { R.fim = 'vitoria'; return R; }
-      R.prof++; novoMapa(R); R.novaProf = true; return R;
+      R.prof++; novoMapa(R); R.novaProf = true; abrirDilema(R, { inicioProf: true }); return R;
     }
     R.no = null; return R;
   }
 
-  G.DESCIDA = { MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

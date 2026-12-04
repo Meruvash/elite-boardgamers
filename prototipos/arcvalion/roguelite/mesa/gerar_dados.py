@@ -15,6 +15,14 @@ def frente(f, origem):
     d['ar'] = list(f['ar']) if f.get('ar') else None
     return d
 
+try:
+    import espolios_expansao as KE  # Espólios novos e texto digital dos antigos (kit/espolios_expansao.py)
+    _jm = {slug(m['nome']) for m in K.MELHORIAS}
+    ESP_NOVOS = [dict(m, id=slug(m['nome']), novo=True) for m in KE.ESPOLIOS_NOVOS if slug(m['nome']) not in _jm]
+    for m in K.MELHORIAS:
+        if slug(m['nome']) in KE.TEXTO_DIGITAL: m['texto_fisico'] = m['texto']; m['texto'] = KE.TEXTO_DIGITAL[slug(m['nome'])]
+except ImportError:
+    ESP_NOVOS = []
 cartas = []
 try:
     import cartas_expansao as KX  # expansão "Degraus e Muralhas" (kit/cartas_expansao.py)
@@ -35,7 +43,7 @@ dados = dict(
     invasao=[dict(id=slug(n), nome=n, distrito=d, efeito=e) for n, d, e in K.INVASAO],
     distritos=[dict(id=slug(n), nome=n, bonus=b, defesa=df, teste=t) for n, b, df, t in K.DISTRITOS],
     esperanca=[dict(id=slug(n), nome=n, efeito=e) for n, e in K.ESPERANCA],
-    melhorias=[dict(m, id=slug(m['nome'])) for m in K.MELHORIAS],
+    melhorias=[dict(m, id=slug(m['nome'])) for m in K.MELHORIAS] + ESP_NOVOS,
     rei=K.REI,
     vulto_ganha={k: v[0] for k, v in K.VULTO_GANHA.items()},
     regra_encaixe=K.REGRA_ENCAIXE,

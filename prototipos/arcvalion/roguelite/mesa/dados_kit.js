@@ -2836,8 +2836,9 @@
     ]
    ],
    "cor": "S",
-   "texto": "Ao falhar na Espada, +2 Defesa contra o golpe do Vulto.",
+   "texto": "Ao jogar esta carta, ganhe 2 de Guarda.",
    "vu": "V",
+   "texto_fisico": "Ao falhar na Espada, +2 Defesa contra o golpe do Vulto.",
    "id": "escudo_de_carvalho"
   },
   {
@@ -2856,8 +2857,9 @@
     ]
    ],
    "cor": "S",
-   "texto": "+1 Espada e, ao falhar, +1 Defesa. Raro.",
+   "texto": "+1 Espada e, ao jogar, 1 de Guarda. Raro.",
    "vu": "A",
+   "texto_fisico": "+1 Espada e, ao falhar, +1 Defesa. Raro.",
    "id": "escudo_de_ferro_batido"
   },
   {
@@ -2892,8 +2894,9 @@
     ]
    ],
    "cor": "D",
-   "texto": "+1 Espada. Ao jogar, olhe a próxima carta de Invasão. Raro.",
+   "texto": "+1 Espada. Na primeira vez em cada turno que jogar esta carta, compre 1 carta. Raro.",
    "vu": "A",
+   "texto_fisico": "+1 Espada. Ao jogar, olhe a próxima carta de Invasão. Raro.",
    "id": "elmo_de_vigia"
   },
   {
@@ -2908,8 +2911,9 @@
     ]
    ],
    "cor": "S",
-   "texto": "Ao falhar na Espada, +3 Defesa contra o golpe do Vulto.",
+   "texto": "Ao jogar esta carta, ganhe 3 de Guarda.",
    "vu": "V",
+   "texto_fisico": "Ao falhar na Espada, +3 Defesa contra o golpe do Vulto.",
    "id": "couraca_amassada"
   },
   {
@@ -2924,8 +2928,9 @@
     ]
    ],
    "cor": "R",
-   "texto": "O Alcance sobe um passo: Aqui, Vizinho, Qualquer.",
+   "texto": "Esta carta sempre sobe 1 degrau da Escada, seja qual for o custo.",
    "vu": "A",
+   "texto_fisico": "O Alcance sobe um passo: Aqui, Vizinho, Qualquer.",
    "id": "botas_de_estrada"
   },
   {
@@ -2940,9 +2945,10 @@
     ]
    ],
    "cor": "F",
-   "texto": "Quando esta carta for Reforço, soma 1 a mais.",
+   "texto": "Quando esta carta vencer um Vulto, ganhe 1 de energia.",
    "vu": "V",
    "rot": "reforço",
+   "texto_fisico": "Quando esta carta for Reforço, soma 1 a mais.",
    "id": "cinto_de_couro_cru"
   },
   {
@@ -3104,6 +3110,74 @@
    "texto": "+2 Confiança. (Guia, Lei 23)",
    "vu": "C",
    "id": "a_acusacao_honesta"
+  },
+  {
+   "nome": "Bainha Oleada",
+   "tipo": "Espólio",
+   "enc": "sup",
+   "custo": 4,
+   "fr": [
+    [
+     "−1",
+     "A"
+    ]
+   ],
+   "cor": "R",
+   "texto": "Esta carta custa 1 a menos (mínimo 0). Raro.",
+   "vu": "A",
+   "id": "bainha_oleada",
+   "novo": true
+  },
+  {
+   "nome": "Amuleto de Ervas",
+   "tipo": "Espólio",
+   "enc": "sup",
+   "custo": 3,
+   "fr": [
+    [
+     "+2",
+     "H"
+    ]
+   ],
+   "cor": "S",
+   "texto": "Quando esta carta vencer um Vulto, recupere 2 de Vida.",
+   "vu": "V",
+   "id": "amuleto_de_ervas",
+   "novo": true
+  },
+  {
+   "nome": "Anel de Guilda",
+   "tipo": "Espólio",
+   "enc": "sup",
+   "custo": 3,
+   "fr": [
+    [
+     "",
+     "L"
+    ]
+   ],
+   "cor": "G",
+   "texto": "Esta carta faz Elo com qualquer carta jogada antes dela.",
+   "vu": "V",
+   "id": "anel_de_guilda",
+   "novo": true
+  },
+  {
+   "nome": "Gancho de Ferro",
+   "tipo": "Espólio",
+   "enc": "sup",
+   "custo": 4,
+   "fr": [
+    [
+     "",
+     "V"
+    ]
+   ],
+   "cor": "D",
+   "texto": "Na primeira vez que você jogar esta carta em cada luta, ela volta para a sua mão. Raro.",
+   "vu": "A",
+   "id": "gancho_de_ferro",
+   "novo": true
   }
  ],
  "rei": {
