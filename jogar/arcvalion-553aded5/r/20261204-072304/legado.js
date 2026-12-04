@@ -5,44 +5,44 @@
 //   Pedras da Névoa (Fendas, Elites) -> as Obras do Acampamento
 //   Cinza Fria (vencer o Rei-Cinza)  -> os Aspectos do baralho inicial
 //   Lembranças: o poder de cada chefe convencido, 1 equipada por Descida; Profecias: objetivos que pagam as moedas raras.
-// Meta do autor: maximizar tudo leva cerca de 200 Descidas; com tudo no máximo, vencer o Rei-Cinza fica perto de 40% (o teto).
+// Meta do autor: maximizar tudo leva cerca de 200 Descidas (custos calibrados com a renda medida por Descida, 04/12/2026); com tudo no máximo, vencer o Rei-Cinza fica perto de 40% (o teto).
 // Guardado no navegador (localStorage), por aparelho.
 (function (G) {
   'use strict';
 
   // ---------- a Fogueira dos Nomes (Memórias) ----------
   // fila: 1 já aberta; 2 e 3 se abrem com Chaves. alt: a versão alternativa (abre com Chaves; usa os mesmos níveis).
-  const FILAS = { 1: 0, 2: 10, 3: 30 };
+  const FILAS = { 1: 0, 2: 40, 3: 120 };
   const MELHORIAS = [
-    { id: 'vida', fila: 1, nome: 'Coração Endurecido', texto: '+1 de Vida máxima por nível', custos: [10, 20, 35, 55, 80, 120, 170, 230, 300, 380],
+    { id: 'vida', fila: 1, nome: 'Coração Endurecido', texto: '+1 de Vida máxima por nível', custos: [15, 30, 50, 75, 110, 170, 240, 320, 420, 530],
       alt: { nome: 'Fôlego', texto: '+1 de Vida ao vencer cada luta, por nível' } },
-    { id: 'bolsa', fila: 1, nome: 'Bolsa Herdada', texto: '+4 de Crédito no começo da Descida, por nível', custos: [8, 20, 45, 90, 160],
+    { id: 'bolsa', fila: 1, nome: 'Bolsa Herdada', texto: '+4 de Crédito no começo da Descida, por nível', custos: [10, 30, 65, 125, 225],
       alt: { nome: 'Faro do Mascate', texto: 'No Mascate, cartas custam 1 a menos por nível' } },
-    { id: 'oleo', fila: 1, nome: 'Lanterna Maior', texto: '+2 de Óleo no começo e no máximo, por nível', custos: [8, 20, 45, 90, 160],
+    { id: 'oleo', fila: 1, nome: 'Lanterna Maior', texto: '+2 de Óleo no começo e no máximo, por nível', custos: [10, 30, 65, 125, 225],
       alt: { nome: 'Pés Leves', texto: '+1 passo sem gastar Óleo em cada Profundeza, por nível' } },
-    { id: 'aliados', fila: 2, nome: 'Nomes Lembrados', texto: '+1 Aliado no começo da Descida, por nível', custos: [15, 40, 90, 170, 280],
+    { id: 'aliados', fila: 2, nome: 'Nomes Lembrados', texto: '+1 Aliado no começo da Descida, por nível', custos: [20, 55, 125, 240, 390],
       alt: { nome: 'Voz Firme', texto: 'Na Audiência, o chefe resiste 1 a menos por nível' } },
-    { id: 'guarda', fila: 2, nome: 'Escudo Velho', texto: '+1 de Guarda no começo de cada turno, por nível', custos: [40, 150, 400],
+    { id: 'guarda', fila: 2, nome: 'Escudo Velho', texto: '+1 de Guarda no começo de cada turno, por nível', custos: [55, 210, 560],
       alt: { nome: 'Pele Grossa', texto: 'O revide dos Vultos bate 1 a menos por nível' } },
-    { id: 'faisca', fila: 2, nome: 'Primeira Faísca', texto: '+1 de energia no primeiro turno de cada luta, por nível', custos: [50, 180, 450],
+    { id: 'faisca', fila: 2, nome: 'Primeira Faísca', texto: '+1 de energia no primeiro turno de cada luta, por nível', custos: [70, 250, 630],
       alt: { nome: 'Mão Cheia', texto: '+1 carta na primeira mão de cada luta, por nível' } },
-    { id: 'brasa', fila: 3, nome: 'Brasa Viva', texto: '+2% de Vultos de Brasa por nível', custos: [15, 40, 90, 170, 280],
+    { id: 'brasa', fila: 3, nome: 'Brasa Viva', texto: '+2% de Vultos de Brasa por nível', custos: [20, 55, 125, 240, 390],
       alt: { nome: 'Elo Longo', texto: '+1 Elo por turno, por nível' } },
-    { id: 'heranca', fila: 3, nome: 'Carta Herdada', texto: 'Começa com 1 carta rara sorteada por nível', custos: [40, 250],
+    { id: 'heranca', fila: 3, nome: 'Carta Herdada', texto: 'Começa com 1 carta rara sorteada por nível', custos: [55, 350],
       alt: { nome: 'Baralho Enxuto', texto: 'Começa sem 1 carta inicial fraca por nível' } },
-    { id: 'lanterna', fila: 3, nome: 'A Última Lanterna', texto: '1 vez por Descida, ao cair, você levanta com metade da Vida', custos: [100] },
+    { id: 'lanterna', fila: 3, nome: 'A Última Lanterna', texto: '1 vez por Descida, ao cair, você levanta com metade da Vida', custos: [140] },
   ];
-  const CUSTO_ALT = 12;  // Chaves para abrir cada versão alternativa
+  const CUSTO_ALT = 50;  // Chaves para abrir cada versão alternativa
   const CUSTO_REFAZER = 1;  // Chave para refazer a Fogueira (devolve as Memórias)
 
   // ---------- as Obras do Acampamento (Pedras da Névoa + Memórias) ----------
   const OBRAS = [
-    { id: 'escolha', nome: 'Mesa de Mapas', texto: 'Nos prêmios de luta, +1 carta para escolher', pedras: [60], memorias: [400] },
-    { id: 'santuario', nome: 'Poço de Água Limpa', texto: 'O Santuário cura +2 de Vida por nível', pedras: [20, 45, 80], memorias: [100, 200, 350] },
-    { id: 'mascate', nome: 'Barraca do Mascate', texto: 'O Mascate traz +1 carta à venda por nível', pedras: [30, 70], memorias: [150, 300] },
-    { id: 'oleo', nome: 'Prensa de Óleo', texto: '+1 de Óleo depois de cada luta, por nível', pedras: [25, 60], memorias: [120, 260] },
-    { id: 'tocha', nome: 'Tocheiro', texto: 'Cada Profundeza começa com 1 Clarear de graça', pedras: [50], memorias: [300] },
-    { id: 'fenda', nome: 'Mapa dos Esconderijos', texto: '+1 Fenda escondida em cada Profundeza', pedras: [90], memorias: [500] },
+    { id: 'escolha', nome: 'Mesa de Mapas', texto: 'Nos prêmios de luta, +1 carta para escolher', pedras: [390], memorias: [560] },
+    { id: 'santuario', nome: 'Poço de Água Limpa', texto: 'O Santuário cura +2 de Vida por nível', pedras: [130, 290, 520], memorias: [140, 280, 490] },
+    { id: 'mascate', nome: 'Barraca do Mascate', texto: 'O Mascate traz +1 carta à venda por nível', pedras: [195, 455], memorias: [210, 420] },
+    { id: 'oleo', nome: 'Prensa de Óleo', texto: '+1 de Óleo depois de cada luta, por nível', pedras: [160, 390], memorias: [170, 365] },
+    { id: 'tocha', nome: 'Tocheiro', texto: 'Cada Profundeza começa com 1 Clarear de graça', pedras: [325], memorias: [420] },
+    { id: 'fenda', nome: 'Mapa dos Esconderijos', texto: '+1 Fenda escondida em cada Profundeza', pedras: [585], memorias: [700] },
   ];
 
   // ---------- os Aspectos do baralho inicial (Cinza Fria + Memórias); 1 equipado por Descida ----------
@@ -51,11 +51,11 @@
     { id: 'negociante', nome: 'Aspecto do Negociante', texto: 'A 1ª carta de Palavra de cada turno ganha +1 ícone que falta (+2 no nível 3, +3 no nível 5)' },
     { id: 'mascate', nome: 'Aspecto do Mascate', texto: '+2 de Crédito por luta vencida, por nível' },
   ];
-  const ASP_CINZA = [3, 6, 9, 12, 15], ASP_MEM = [100, 200, 350, 550, 800];
+  const ASP_CINZA = [13, 26, 40, 53, 66], ASP_MEM = [140, 280, 490, 770, 1120];
 
   // ---------- as Lembranças (o poder de cada chefe convencido); 1 equipada por Descida ----------
   // Nv1 ao convencer; Nv2 e Nv3 com Chaves e Memórias. Nv2: +1 Aliado. Nv3: +2 de Vida máxima.
-  const LEMB_CHAVES = [8, 20], LEMB_MEM = [150, 400];
+  const LEMB_CHAVES = [35, 90], LEMB_MEM = [210, 560];
   const LEMBRANCA_REI = { id: 'coroa_de_cinza', texto: 'A coroa do Rei-Cinza: começa a Descida com +6 de Crédito e +1 Aliado.' };
 
   // ---------- Densidade da Névoa (o desafio por escolha) ----------
@@ -153,6 +153,7 @@
   }
   // as outras moedas de uma Descida
   function moedasDa(R) {
+    if (R.ganhos) return { chaves: R.ganhos.chaves || 0, pedras: R.ganhos.pedras || 0, cinza: R.ganhos.cinza || 0 };  // ganhas durante a Descida (descida.js)
     const h = R.historico || [], vit = h.filter(x => x.resultado === 'vitoria');
     const conv = R.convertidosIds || [];
     return {

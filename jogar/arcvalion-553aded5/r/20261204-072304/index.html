@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-070331";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var v="20261204-072304";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -212,7 +212,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .lg-m > div { flex: 1; min-width: 0; } .lg-m b { display: block; font: 800 15px var(--f-ui); color: #ffe6a6; } .lg-m small { display: block; font: 500 13px/1.3 var(--f-ui); color: var(--creme2); }
 .lg-m .btn { flex: none; min-width: 64px; padding: 8px 10px; font: 800 15px var(--f-ui); text-transform: none; }
 .lg-pips { display: flex; gap: 3px; margin-top: 4px; } .lg-pips i { width: 14px; height: 6px; border-radius: 3px; background: #2a2030; box-shadow: inset 0 0 0 1px #6b5530; } .lg-pips i.on { background: var(--ouro); }
-.lg-max { font: 800 12px var(--f-ui); color: #8fffd6; } .titulo .versao { font: 600 11px var(--f-ui); color: #8d7f70; }
+.lg-max { font: 800 12px var(--f-ui); color: #8fffd6; }
+.jbar2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -2px 0 6px; font: 600 12px var(--f-ui); color: var(--creme2); } .jbar2 span { display: inline-flex; align-items: center; gap: 3px; color: var(--creme); font-weight: 800; } .jbar2 .mo { width: 13px; height: 13px; }
+.moedas-ganho { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; color: var(--creme2); } .moedas-ganho .mg { display: inline-flex; align-items: center; gap: 4px; } .moedas-ganho b { color: #8fffd6; } .moedas-ganho .mo { width: 15px; height: 15px; } .titulo .versao { font: 600 11px var(--f-ui); color: #8d7f70; }
 .lg-moedas { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin: 6px 0 8px; } .lg-moeda { display: grid; justify-items: center; padding: 6px 2px; border-radius: 10px; background: rgba(20,14,24,.85); box-shadow: inset 0 0 0 1px #4a3a2a; } .lg-moeda b { font: 900 18px var(--f-num); color: var(--ouro); } .lg-moeda small { font: 600 11px var(--f-ui); color: var(--creme2); } .lg-moeda .ic { width: 1.3em; height: 1.3em; }
 .mo { display: inline-block; width: 18px; height: 18px; border-radius: 50%; } .mo.chave { background: radial-gradient(circle at 35% 35%, #d9d9d9, #6b6b6b); box-shadow: inset 0 0 0 2px #3a3a3a; } .mo.pedra { background: radial-gradient(circle at 35% 35%, #c9b8ff, #5a3a9a); border-radius: 4px; transform: rotate(45deg) scale(.8); } .mo.cinza { background: radial-gradient(circle at 35% 35%, #e8f4ff, #7a8a9a); box-shadow: 0 0 6px #bcdcff; }
 .lg-abas { display: flex; gap: 4px; overflow-x: auto; margin: 0 0 8px; padding-bottom: 2px; } .lg-abas button { flex: none; padding: 7px 10px; border-radius: 999px; border: 0; background: rgba(20,14,24,.85); box-shadow: inset 0 0 0 1px #4a3a2a; color: var(--creme2); font: 700 13px var(--f-ui); cursor: pointer; } .lg-abas button.on { background: #6b4a1a; color: #ffe6a6; box-shadow: inset 0 0 0 1px var(--ouro); }
@@ -1357,7 +1359,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const ICO_NO = { luta: 'ataque', elite: 'fortificacao', mascate: 'credito', santuario: 'esperanca', bau: 'facanha', evento: 'olhar', chefe: 'reves' };
   const RAR_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara' };
   const dInst = (c, k) => ({ id: c.id, mel: c.mel, uid: 5000 + k });
-  function dBarra() { return `<div class="jbar"><span>${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span>${IC('credito')}${DR.credito}</span><span class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span title="Aliados">${IC('reforco')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button></div>`; }
+  function dBarra() { return `<div class="jbar"><span>${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span>${IC('credito')}${DR.credito}</span><span class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span title="Aliados">${IC('reforco')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button></div>${moedasBarra()}`; }
+  // o que esta Descida já rendeu para o Acampamento (fica com você mesmo se cair)
+  function moedasBarra() { const g = DR.ganhos || {}; return `<div class="jbar2" title="Vai para o Acampamento, mesmo se você cair">Para o Acampamento: <span><i class="mo pedra"></i>${g.pedras || 0} Pedras</span><span><i class="mo chave"></i>${g.chaves || 0} Chaves</span><span><i class="mo cinza"></i>${g.cinza || 0} Cinza</span></div>`; }
+  const NOME_MOEDA = { pedras: ['Pedra da Névoa', 'Pedras da Névoa'], chaves: ['Chave de Ferro', 'Chaves de Ferro'], cinza: ['Cinza Fria', 'Cinza Fria'] };
+  function moedasTxt(m) { if (!m) return ''; const p = ['pedras', 'chaves', 'cinza'].filter(k => m[k]).map(k => `<span class="mg"><i class="mo ${k === 'pedras' ? 'pedra' : k === 'chaves' ? 'chave' : 'cinza'}"></i><b>+${m[k]}</b> ${NOME_MOEDA[k][m[k] === 1 ? 0 : 1]}</span>`); return p.length ? `<p class="sub moedas-ganho">Para o Acampamento: ${p.join(' ')}</p>` : ''; }
   function escolherCartaDoBaralho(attr, filtro = () => true) { return `<div class="colecao">${DR.baralho.map((c, k) => filtro(c) ? cartaHTML(dInst(c, k), '', `${attr}="${k}"`) : '').join('')}</div>`; }
   function descidaTela() {
     const t = DU.tela; let h = '';
@@ -1427,6 +1433,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <p><b>Desvendar:</b> cada sala que a lanterna já iluminou conta. Chegando ao chefe com ${Math.round(DS.OLEO.desvendar * 100)}% ou mais desvendado, você ganha 3 cartas raras à escolha e +6 de Crédito.</p>
       <div class="aj-leg">${LEG_SALAS.map(([k, t]) => `<div>${icSala(k)}<span><b>${DS.NO[k].nome}</b>${t}</span></div>`).join('')}
         <div><img src="img/nevoa/chefe_brilho.webp" alt=""><span><b>Chefe</b>No fundo. Vença pela Espada ou convença pela Palavra.</span></div></div>
+      <p><b>Para o Acampamento:</b> lutas, baús, Elites e Fendas dão <b>Pedras da Névoa</b>; Elites e chefes dão <b>Chaves de Ferro</b>; chefes convencidos, chefes fundos e o Rei-Cinza dão <b>Cinza Fria</b>. Tudo isso fica com você mesmo se cair.</p>
       <p><b>A sua Vida passa de uma luta para a outra.</b> Cure no Santuário. Se cair, as Memórias da Descida ficam com você no Acampamento.</p>
       <div class="acoesf fixa"><button class="btn" id="d-ajuda-ok">Entendi</button></div></div></div>`;
   }
@@ -1461,10 +1468,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       else h += pendHTML(n.pend) + (pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>');
     } else if (tipo === 'fenda') {
       if (!n.pend) n.pend = { mel: n.premio.mel, ganhou: n.fendaCarta };
-      h += `<p class="sub lore">Atrás da rachadura, um esconderijo que alguém usou há muito tempo. Moedas, uma carta guardada e um Espólio antigo.</p><p class="sub">+3 de Crédito.</p>${pendHTML(n.pend)}${pendAberto(n.pend) ? '<div class="acoesf fixa"><button class="btn sec" id="d-seguir">Deixar o Espólio</button></div>' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
+      h += `<p class="sub lore">Atrás da rachadura, um esconderijo que alguém usou há muito tempo. Moedas, uma carta guardada e um Espólio antigo.</p><p class="sub">+3 de Crédito.</p>${moedasTxt(n.moedas)}${pendHTML(n.pend)}${pendAberto(n.pend) ? '<div class="acoesf fixa"><button class="btn sec" id="d-seguir">Deixar o Espólio</button></div>' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
     } else if (tipo === 'bau') {
       if (!n.pend) n.pend = { mel: n.premio.mel };
-      h += `<p class="sub lore">Um baú de ferro, frio como a Névoa. A fechadura cede.</p>${n.oleo ? `<p class="sub">Dentro, um frasco: +${n.oleo} de Óleo.</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '<div class="acoesf fixa"><button class="btn sec" id="d-seguir">Deixar o baú</button></div>' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
+      h += `<p class="sub lore">Um baú de ferro, frio como a Névoa. A fechadura cede.</p>${n.oleo ? `<p class="sub">Dentro, um frasco: +${n.oleo} de Óleo.</p>` : ''}${moedasTxt(n.moedas)}${pendHTML(n.pend)}${pendAberto(n.pend) ? '<div class="acoesf fixa"><button class="btn sec" id="d-seguir">Deixar o baú</button></div>' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
     }
     return h;
   }
@@ -1492,7 +1499,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (n.pend.cartaFeita && n.pend.baus && !n.pend.mel) { n.pend.mel = DS_bau(p.raro); n.pend.baus--; }
     let h = `<h1>${n.tipo === 'chefe' ? (p.convertido ? 'O guardião passou para o seu lado' : 'O guardião caiu') : 'Vitória'}</h1>${dBarra()}`;
     if (n.tipo === 'chefe') h += p.convertido ? `<p class="sub lore">${esc((window.AUDIENCIA.ROTEIRO[p.convertido] || {}).conversao || '')}</p><p class="sub" style="color:#8fffd6"><b>Novo Aliado.</b> ${esc(p.poder || '')}</p><p class="sub">Vida restaurada por completo.</p>` : `<p class="sub lore">${esc(DS.chefeDe(DR).vitoria)}</p><p class="sub">Vida restaurada por completo.</p>`;
-    h += `<p class="sub">+${p.credito} de Crédito${p.oleo ? ` · +${p.oleo} de Óleo` : ''}.</p>${p.desvendou ? `<p class="sub" style="color:#8fffd6">Você desvendou ${p.desvendou}% da profundeza: as cartas são todas raras e +6 de Crédito.</p>` : ''}${pendHTML(n.pend)}`;
+    h += `<p class="sub">+${p.credito} de Crédito${p.oleo ? ` · +${p.oleo} de Óleo` : ''}.</p>${moedasTxt(p.moedas)}${p.desvendou ? `<p class="sub" style="color:#8fffd6">Você desvendou ${p.desvendou}% da profundeza: as cartas são todas raras e +6 de Crédito.</p>` : ''}${pendHTML(n.pend)}`;
     if (!pendAberto(n.pend) && !(n.pend.baus > 0)) h += `<div class="acoesf fixa"><button class="btn" id="d-seguir">${n.tipo === 'chefe' ? (DR.prof === DS.PROF.length - 1 ? 'Ver o fim' : 'Descer mais') : 'Voltar ao mapa'}</button></div>`;
     return h;
   }
