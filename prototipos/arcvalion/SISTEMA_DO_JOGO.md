@@ -349,7 +349,37 @@ Nem todo Vulto aceita os dois caminhos. Há três famílias: criaturas (só Espa
 4. Role os d20 da sua Vigília: Sentinela rola 2, Guardião 3, Vigia-Mor 4. Leia cada resultado na tabela do dado; cada face que serve ao caminho soma 1.
 5. Marque o progresso na carta; ele fica de uma rodada para a outra. Completou: a bruma se abre e a carta vai para a sua mão, com a recompensa do caminho.
 6. Não completou: sofra a penalidade do caminho.
-7. Trocar de caminho no meio zera o progresso. Quem começa negociando e parte para a briga perde o que construiu.
+7. Trocar de caminho no meio não zera mais o progresso: a carta do outro caminho Confunde ou Ameaça. Ver "Misturar Espada e Palavra", logo abaixo.
+
+### Misturar Espada e Palavra (decisão do autor, 04/12/2026)
+
+Pedido do autor: "usar a palavra precisa servir pra algo quando o inimigo já tiver recebido dano: confundir o inimigo, aumentando potencialmente o dano da próxima carta de dano. E usar dano em alguém que já está sendo persuadido pela palavra deve servir para ameaçar, aumentando a urgência do inimigo mas diminuindo a confiança." Na segunda versão, do mesmo dia: "o uso de cartas consecutivas dá benefícios", e a mistura vale contra os chefes, com regra própria para o Imortal. Vale na mesa e no digital (números em `MISTURA`, no `motor_mesa.js`).
+
+**Confundir.** Carta de Palavra num Vulto que já tem dano: o dano fica e a Palavra não avança. O Vulto fica Confuso: ponha sobre ele o marcador "Confuso +N", com +1 para cada 2 ícones de Palavra obtidos (fixos e dados, arredondando para cima, mínimo +1).
+
+- **Em sequência, sem teto.** Cada Confundir no mesmo alvo, no mesmo turno, soma +1 a mais que o anterior: o 2º dá +1 extra, o 3º dá +2 extra.
+- A próxima carta de Espada nesse alvo gasta todo o Confuso como bônus de Espada. Se gastou 3 ou mais, o alvo fica **Desnorteado**: não revida (o Vulto, neste turno; o chefe, esse golpe). Se gastou 5 ou mais, ele fica **Atordoado**: você ganha +1 de energia.
+
+**Ameaçar.** Carta de Espada num Vulto que já tem progresso de Palavra: não fere e não zera. Cada 2 de dano que a carta daria viram +1 Urgência (arredondando para cima, mínimo +1). Se isso completar a Palavra, ele é convencido.
+
+- Só a 1ª Ameaça do turno em cada alvo tira 1 de Confiança.
+- Da 2ª Ameaça em diante, a Urgência que sobra vira Valor (o portão de fase já está aberto).
+- Na 3ª Ameaça, o Vulto fica **Apavorado**: não ataca, não anda e não revida neste turno. Contra chefe, você ganha 2 de Guarda.
+
+**O que não muda.** Nenhuma das duas pune por "não vencer". O Vulto atingido e de pé revida no fim do turno, como sempre (salvo Desnorteado ou Apavorado). Vulto sem progresso nenhum: a carta só define o caminho. Trégua Armada e Duas Línguas continuam convertendo o progresso.
+
+**Chefes.** Nos chefes que conversam, Espada e Palavra andam juntas: nenhuma zera a outra. A mistura entra como bônus:
+
+- Palavra num chefe ferido avança a conversa e também o confunde: 1 de Confuso a cada 2 ícones que entraram, arredondando para baixo.
+- Espada num chefe que já ouvia fere e também ameaça: 1 de Urgência a cada 2 de dano, arredondando para baixo.
+
+**Koschei, o Imortal.** Os dois caminhos também andam juntos nele, mas ele não se confunde nem se ameaça: quem guardou a morte longe do corpo não tem medo. A regra do ovo fica igual: complete uma trilha de Palavra para a Espada poder derrubá-lo.
+
+**Cruzar os encaixes.** Um Preceito numa carta de Espada passa a servir: quando a carta Ameaça, os ícones do Preceito entram na conversa. Um Espólio de Espada numa carta de Palavra também: quando a carta Confunde, o +Espada dele soma no Confuso. Antes, o encaixe "errado" não fazia nada.
+
+**Componentes.** Marcador "Confuso +N" (ícone `ic_confuso`). O ícone `ic_ameaca` marca a Ameaça.
+
+**Medição** (robô do digital, 400 Descidas com tudo no máximo; o robô é pouco confiável): sem a mistura, 28% de vitória; com a mistura, 38%. A diferença é de 10 pontos, o teto que o autor pediu ("até 10% mais fácil").
 
 **O dado é o d20 comum.** Cada jogador usa o seu d20 de RPG, e o resultado vira uma face pela tabela impressa no playmat do jogador. O que vale é a face, não o número: o d20 nunca é somado à Vida.
 
