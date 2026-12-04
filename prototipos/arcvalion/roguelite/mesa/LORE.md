@@ -275,6 +275,17 @@ Resumo das 168 escolhas e do que elas fazem ao guardião (tabela gerada do códi
 
 Padrão dos números: pegar o dinheiro ou se poupar deixa o guardião mais forte ou menos disposto a ouvir; o gesto que custa caro agora o enfraquece ou baixa a Resistência dele na Audiência; não se meter quase sempre dá Vida a ele.
 
+## A história de cada andar (04/12/2026)
+
+Pedido do autor: "quero variação de abertura de descida, quero variação de eventos comuns, tudo combinando com o evento que for escolhido para o chefe dessa área. E quero que ajude a contar realmente a história do que está acontecendo em cada andar."
+
+- **Abertura da Descida:** 4 textos, 1 sorteado por partida (`ABERTURAS` em `descida.js`). Todos dizem as mesmas coisas da lore (Forração, Rei-Cinza, Névoa, braseiros, Arauto) por caminhos diferentes.
+- **Abertura do andar:** 3 textos por guardião, 1 sorteado (`ANDAR[guardião].aberturas`). Cada um conta o que está acontecendo ali por causa da maldade que apagou o braseiro daquele bairro.
+- **Eventos comuns do andar:** 5 por guardião, 40 no total (`ANDAR[guardião].comuns`), sorteados sem repetir nas salas de Mistério depois dos dois dilemas. Cada um mostra um pedaço da história do andar: quem era o guardião antes da Névoa, o que a Guilda fez, o que sobrou de quem passou por ali. Se acabarem, voltam os 6 eventos antigos.
+- **Ligação com o dilema:** o evento comum mostra "Corre pelas galerias, sobre «título do dilema»" com a frase da escolha que o jogador fez naquele andar.
+- **Fecho do andar:** ao vencer o guardião, uma frase diz o que muda na cidade de cima (o braseiro do bairro volta a arder).
+- **Dificuldade:** os efeitos dos 40 eventos repetem os dos 6 eventos antigos (mesmos números), só com história própria.
+
 ## Dificuldade
 
 Medição rápida com o robô escolhendo ao acaso entre as 3 opções (Acampamento no máximo, 300 Descidas): 19%, contra 20% sem os dilemas. Na média, os dilemas não mudam a dificuldade; quem escolhe sempre o ganho imediato chega ao guardião em desvantagem.
