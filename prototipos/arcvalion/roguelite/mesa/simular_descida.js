@@ -29,6 +29,8 @@ function pegaMel0(R, ops) { const o = ops[0]; if (o.esp) { const ks = R.baralho.
 function run(seed) {
   const R = DS.nova(seed, 'dados', globalThis.LEG_SIM || null, globalThis.DENS_SIM || 0);
   for (let passo = 0; passo < 200 && !R.fim; passo++) {
+    // Oficina do Arauto (Etapa 2): o robô gasta o que tem, na ordem; SEM_OFICINA=1 mede o jogo sem ela
+    if (!globalThis.SEM_OFICINA && R.mp) for (let g = 0; g < 12; g++) { const o = DS.OFICINA.find(o => DS.ofiPode(R, o) && !(o.id === 'banquete' && R.vida > R.vidaMax - 4) && !(o.id === 'provisao' && R.oleo > 4) && o.id !== 'leve' && o.id !== 'breve'); if (!o) break; const cs = DS.ofiCartas(R, o); if (!DS.oficina(R, o.id, cs ? cs[0].k : undefined)) break; R.ofiFeitas = (R.ofiFeitas || 0) + 1; }
     // mapa da Névoa: prefere descer; vai ao santuário quando a Vida está baixa; evita lajes já visitadas
     // a luta final (o Rei-Cinza) acontece na mesma câmara, sem andar
     if (R.no && R.no.final) { const P = jogarLuta(DS.iniciarLuta(R)); DS.concluirLuta(R, P); if (R.fim) break; DS.seguir(R); continue; }

@@ -257,3 +257,49 @@ Falta da Etapa 1: forjar um Espólio ou Preceito em duas versões no Santuário,
 | Sevrin | Cera | Os braseiros de todos os bairros | **Guardiã Maelle Sevrin**, a Cereira | Objeção de Autoridade: "O fogo é da cidade. Eu só não deixo apagar." |
 
 "Lorde Aldric" e "Mestra Brida" são os dois nomes que o documento original já citava; a Casa de cada um foi escolha minha. A Casa Sevrin (selo: Chama) fica ligada aos braseiros da lore da Descida, que são o que segura a Névoa. A Guilda dos Mercadores, que emprega o Arauto, compra de todas elas e não manda em nenhuma.
+
+## 10. Etapa 2 (publicada em 04/12/2026): matérias-primas das Casas e a Oficina do Arauto
+
+O autor aprovou os líderes e mandou seguir com a forja e a Etapa 2.
+
+### De onde vem cada matéria-prima (`MP`, `MP_GANHO`, `MP_GUARDIAO` em `descida.js`)
+
+| Matéria-prima | Casa | Como se ganha |
+|---|---|---|
+| Ferro | Therion | +1 na luta em que você vence 2 ou mais Vultos pela Espada; +1 por Elite |
+| Pergaminho | Lenmark | +1 por Pessoa convencida na luta (até 2) |
+| Madeira | Druvar | +1 na luta vencida sem perder nenhum bairro |
+| Grão | Vhalden | +2 em cada Santuário |
+| Sal | Corwen | +1 em cada Baú, +2 em cada Fenda |
+| Cera | Sevrin | +1 por dilema resolvido |
+
+O guardião vencido dá mais 2 da Casa do bairro dele: Carpideira e Senhora do Meio-Dia, Grão; Barqueiro, Sal; Baba Yaga, Ferro; Cavaleiro Verde, Madeira; Koschei, Cera; Arawn, Pergaminho. No Mascate, 3 de Crédito compram 1 de qualquer uma (o "caro de propósito" do documento original).
+
+### O que cada uma compra (`OFICINA`)
+
+A Oficina abre tocando na barra das matérias-primas, em qualquer tela da Descida. Tudo vale até o fim da Descida.
+
+| Obra | Custo | Efeito |
+|---|---|---|
+| Forjar: Afiada | 3 Ferro | Uma carta de Espada ganha +1 de Espada |
+| Forjar: Leve | 3 Ferro | Uma carta de Espada custa 1 a menos na primeira vez em cada luta |
+| Redigir: Clara | 3 Pergaminho | Uma carta de Palavra ganha +1 ícone à escolha |
+| Redigir: Breve | 3 Pergaminho | Uma carta de Palavra custa 1 a menos na primeira vez em cada luta |
+| Escorar | 4 e depois 6 de Madeira (máximo 2) | +1 de Guarda no começo de todo turno |
+| Banquete | 5 Grão | Recupera 6 de Vida e dá +2 de Vida máxima |
+| Provisão | 2 Sal | +3 de Óleo |
+| Rastro de sal | 3 Sal | Na próxima luta, +1 dado em toda tentativa |
+| Vigília | 4 e depois 6 de Cera (máximo 2) | +1 carta na mão inicial de cada luta |
+
+**A forja em duas versões** (o que faltava da Etapa 1) ficou aqui: cada carta pode ser forjada uma vez, e o jogador escolhe entre a versão de número (Afiada, Clara) e a de ritmo (Leve, Breve). A carta forjada mostra a etiqueta no pé.
+
+### O que ficou de fora, com o motivo
+
+- **Selo de cera (3º encaixe numa carta).** A carta tem dois entalhes desenhados; um terceiro pede moldura nova. A Cera ficou com a Vigília por enquanto.
+- **Ferro e Pergaminho valendo desconto ao pagar Espólios e Preceitos** (regra do documento). Gastaria a matéria-prima sem o jogador pedir; fica para quando o Mascate tiver um botão de "pagar com".
+- **O Sal que sobra virar Grão** (regra do documento). Não entrou.
+- Os Selos das Casas e os Aliados trabalhando nelas são a Etapa 4.
+
+### Medição (robô, 400 Descidas, tudo no máximo)
+
+Com a Oficina, 37% a 38% de vitória; sem ela, a mesma faixa. O robô faz em média 15 obras por Descida e mesmo assim quase não muda de resultado: ele cai nos guardiões das Profundezas 4 e 5, onde +1 de Espada em algumas cartas pesa pouco na mão dele. Para uma pessoa a Oficina deve valer mais. O registro de uso no aparelho é o que vai dizer.
