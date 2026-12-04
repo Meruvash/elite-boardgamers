@@ -303,3 +303,30 @@ A Oficina abre tocando na barra das matérias-primas, em qualquer tela da Descid
 ### Medição (robô, 400 Descidas, tudo no máximo)
 
 Com a Oficina, 37% a 38% de vitória; sem ela, a mesma faixa. O robô faz em média 15 obras por Descida e mesmo assim quase não muda de resultado: ele cai nos guardiões das Profundezas 4 e 5, onde +1 de Espada em algumas cartas pesa pouco na mão dele. Para uma pessoa a Oficina deve valer mais. O registro de uso no aparelho é o que vai dizer.
+
+## 11. Etapa 3 (cartas prontas no motor, esperando a arte): "Sangue Frio e Língua Afiada"
+
+Fonte: `kit/cartas_etapa3.py`. Teste: `teste_etapa3.js`. As 12 cartas já funcionam no motor, mas ficam fora do jogo até a arte chegar (regra do autor).
+
+O que o conjunto resolve (seções 3.3 e 3.5): sobe a curva de custo, para a Escada ter degraus; dá cartas que pagam por Confundir, Ameaçar, Elo, Escada e Guarda; e deixa o jogador agir sobre os dados. Os Vultos do verso são gente das Casas nos bairros.
+
+| Carta | Custo | Tipo | Raridade | Efeito | Vulto do verso |
+|---|---|---|---|---|---|
+| Isca | 1 | Palavra | comum | +1 Confiança. Se Confundir, +1 de Confuso a mais | Peixeira dos Corwen |
+| Punho na Mesa | 1 | Espada | comum | Espada +2. Se Ameaçar, +1 Urgência a mais | Capataz dos Vhalden |
+| Mão Firme | 1 | Espada | comum | Espada +1. Role 2 dados a mais | Vespa de Cinza |
+| Avanço em Linha | 2 | Espada | comum | Espada +3. +1 de Guarda por carta já jogada no turno (até 3) | Javali do Aterro |
+| Palavra Pesada | 2 | Palavra | comum | +2 Urgência. Role 1 dado a mais | Cereira dos Sevrin |
+| Meias Verdades | 2 | Palavra | incomum | +2 ícones à escolha. Se Confundir, +2 de Confuso a mais | Escrivão dos Lenmark |
+| Golpe Certeiro | 2 | Espada | incomum | Espada +3. Se o alvo está Confuso, o Confuso vale em dobro | Coruja de Fuligem |
+| Ultimato | 2 | Espada | incomum | Espada +4. Se Ameaçar, não tira Confiança e a Urgência que sobra vira Valor | Lanceira dos Druvar |
+| Elo Final | 2 | Espada | incomum | Espada +3. Com 2 Elos já feitos no turno, +3 | Cão de Guarda Perdido |
+| Trato Fechado | 2 | Palavra | incomum | +2 Valor. Ao convencer com ela, +3 Crédito e compre 1 carta | Feitor do Cais |
+| Cerco Paciente | 3 | Espada | rara | Espada +5. Nela, cada degrau da Escada vale +2 | Golem de Escora |
+| Discurso na Praça | 3 | Palavra | rara | +2 Urgência, +2 Confiança e +2 Valor | Ferreira dos Therion |
+
+Curva de custo das 78 cartas com este conjunto: custo 0, 8; custo 1, 44; custo 2, 22; custo 3, 4 (antes: 8, 41, 15, 2).
+
+**Palavras-chave.** Confundir, Ameaçar, Guarda, Escada e Elo aparecem em negrito e com o mesmo nome em todas as cartas novas. Refazer as 66 cartas antigas com ícones de palavra-chave ficou de fora: é um re-render do kit inteiro e merece decisão própria do autor.
+
+**Medição (robô, 400 Descidas, tudo no máximo):** 37% sem as cartas e 31% com elas. O robô não monta combo: para ele as cartas que dependem de sequência são cartas mais fracas no baralho. É o resultado esperado de um conjunto feito para premiar quem joga a sequência certa, e a medida real vem do registro de uso.

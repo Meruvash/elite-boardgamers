@@ -30,6 +30,12 @@ try:
     EXP = [(dict(f, expansao=True), v) for f, v in KX.EXPANSAO if slug(f['nome']) not in _ja]
 except ImportError:
     EXP = []
+try:
+    import cartas_etapa3 as K3  # Etapa 3 de PROFUNDIDADE.md (kit/cartas_etapa3.py); só entra no jogo quando a arte chegar (campo 'arte')
+    _ja3 = _ja | {slug(f['nome']) for f, v in EXP}
+    EXP = EXP + [(dict(f, expansao=True, etapa3=True), v) for f, v in K3.ETAPA3 if slug(f['nome']) not in _ja3]
+except ImportError:
+    pass
 for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor'), (getattr(K, 'OFERTA', []), 'oferta'), (EXP, 'oferta')):
     for f, v in lista:
         c = frente(f, origem); c['vulto'] = v

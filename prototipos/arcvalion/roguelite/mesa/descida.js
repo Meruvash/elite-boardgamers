@@ -102,9 +102,9 @@
   // REGRA DO AUTOR (04/12/2026): carta ou Espólio sem arte não entra no jogo. Quando a arte chega e o gerar_dados.py roda, entra sozinho.
   // raridade das cartas oferecidas: as 30 de OFERTA (kit/cartas.py, campo rar) mais os Ofícios do Guardião (incomuns) e do Vigia-Mor (raros)
   const CARTAS_POR_RAR = {
-    comum: D.cartas.filter(c => c.arte && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && c.origem === 'oferta' && c.rar === 'comum').map(c => c.id),
-    incomum: D.cartas.filter(c => c.arte && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'incomum') || c.origem === 'guardiao').map(c => c.id),
-    rara: D.cartas.filter(c => c.arte && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'rara') || c.origem === 'vigiamor').map(c => c.id),
+    comum: D.cartas.filter(c => (c.arte || (globalThis.COM_ETAPA3 && c.etapa3)) && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && c.origem === 'oferta' && c.rar === 'comum').map(c => c.id),
+    incomum: D.cartas.filter(c => (c.arte || (globalThis.COM_ETAPA3 && c.etapa3)) && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'incomum') || c.origem === 'guardiao').map(c => c.id),
+    rara: D.cartas.filter(c => (c.arte || (globalThis.COM_ETAPA3 && c.etapa3)) && !(globalThis.SEM_EXP && c.expansao) && !(globalThis.SEM_IDS && globalThis.SEM_IDS.includes(c.id)) && (c.origem === 'oferta' && c.rar === 'rara') || c.origem === 'vigiamor').map(c => c.id),
   };
 
   // legado: os níveis comprados no Acampamento (legado.js); densidade: 0 a 3 (Densidade da Névoa)

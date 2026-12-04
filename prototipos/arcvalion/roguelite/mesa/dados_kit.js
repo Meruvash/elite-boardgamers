@@ -2714,6 +2714,564 @@
    },
    "arte": true,
    "leitura": true
+  },
+  {
+   "nome": "Isca",
+   "custo": 1,
+   "vel": "R",
+   "elem": "C",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "linha": "mistura",
+   "ef": "<b>Palavra: +1 Confiança</b> em 1 Vulto. Se <b>Confundir</b>, +1 de Confuso a mais.",
+   "ap": [
+    1,
+    "+1 Confiança"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1
+    },
+    "confusoMais": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "isca",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Peixeira dos Corwen",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Peixe fresco e conversa fiada: os dois têm prazo.",
+    "tipo": "Prazo",
+    "social": "+1 Crédito e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Peixeira de Cinza",
+    "caido_atk": 2,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Meias Verdades",
+   "custo": 2,
+   "vel": "R",
+   "elem": "CU",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "linha": "mistura",
+   "ef": "<b>Palavra: +2 ícones à escolha</b> em 1 Vulto. Se <b>Confundir</b>, +2 de Confuso a mais.",
+   "ap": [
+    1,
+    "+1 ícone à escolha"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "T": 2
+    },
+    "confusoMais": 2
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "meias_verdades",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Escrivão dos Lenmark",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 3,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "Sem carimbo não existe. Com carimbo, depende.",
+    "tipo": "Autoridade",
+    "social": "+2 Crédito e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Escrivão de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Golpe Certeiro",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "mistura",
+   "ef": "<b>Espada +3</b> contra 1 Vulto. Se ele está <b>Confuso</b>, o Confuso vale <b>em dobro</b> nesta carta.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "confusoDobro": true
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "golpe_certeiro",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Coruja de Fuligem",
+    "nv": "2f",
+    "vida": 9,
+    "atk": 3,
+    "pal": null,
+    "habil": "",
+    "esp": "+2 Crédito e 1 Espólio"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Punho na Mesa",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EU",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "mistura",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. Se <b>Ameaçar</b>, +1 Urgência a mais.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "ameacaMais": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "punho_na_mesa",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Capataz dos Vhalden",
+    "nv": "1F",
+    "vida": 9,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "A ceifa atrasou. Alguém vai pagar o atraso.",
+    "tipo": "Prazo",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Capataz de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Ultimato",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EU",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "mistura",
+   "ef": "<b>Espada +4</b> contra 1 Vulto. Se <b>Ameaçar</b>, não tira Confiança e a Urgência que sobra vira Valor.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "O Vulto ganha +1 Ataque"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 4,
+    "ameacaLimpa": true,
+    "sobraValor": true
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "ultimato",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Lanceira dos Druvar",
+    "nv": "2F",
+    "vida": 11,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "Ordem é ordem. A sua não é.",
+    "tipo": "Autoridade",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+2 Crédito, +1 Esperança",
+    "caido": "Lanceira de Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Cerco Paciente",
+   "custo": 3,
+   "vel": "L",
+   "elem": "EEE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "linha": "escada",
+   "ef": "<b>Espada +5</b> contra 1 Vulto. Nesta carta, cada degrau da Escada vale <b>+2</b>.",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 5,
+    "E_por_degrau": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "cerco_paciente",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Golem de Escora",
+    "nv": "3f",
+    "vida": 11,
+    "atk": 4,
+    "pal": null,
+    "habil": "",
+    "esp": "+3 Crédito e 1 Espólio raro"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Elo Final",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EC",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "elo",
+   "ef": "<b>Espada +3</b> contra 1 Vulto. Se você já fez <b>2 Elos</b> neste turno, <b>+3</b>.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "se_elos": 2,
+    "E_elos": 3
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "elo_final",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Cão de Guarda Perdido",
+    "nv": "2f",
+    "vida": 9,
+    "atk": 3,
+    "pal": null,
+    "habil": "",
+    "esp": "+2 Crédito e 1 Espólio"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Avanço em Linha",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "defesa",
+   "ef": "<b>Espada +3</b> contra 1 Vulto. Ganhe <b>1 de Guarda</b> para cada carta já jogada neste turno (até 3).",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "guarda_por_jogada": 1,
+    "max": 3
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "avanco_em_linha",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Javali do Aterro",
+    "nv": "1F",
+    "vida": 8,
+    "atk": 3,
+    "pal": null,
+    "habil": "",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Mão Firme",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "dados",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. Role <b>2 dados a mais</b>.",
+   "ap": [
+    1,
+    "+1 dado"
+   ],
+   "ar": [
+    1,
+    "−1 dado"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "dadoExtra": 2
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "mao_firme",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Vespa de Cinza",
+    "nv": "1f",
+    "vida": 7,
+    "atk": 2,
+    "pal": null,
+    "habil": "",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Palavra Pesada",
+   "custo": 2,
+   "vel": "L",
+   "elem": "UU",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "linha": "dados",
+   "ef": "<b>Palavra: +2 Urgência</b> em 1 Vulto. Role <b>1 dado a mais</b>.",
+   "ap": [
+    1,
+    "+1 Urgência"
+   ],
+   "ar": [
+    1,
+    "−1 Urgência"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 2
+    },
+    "dadoExtra": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "palavra_pesada",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Cereira dos Sevrin",
+    "nv": "1F",
+    "vida": 9,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "Vela custa. Escuro custa mais.",
+    "tipo": "Preço",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Cereira de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Trato Fechado",
+   "custo": 2,
+   "vel": "L",
+   "elem": "V",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "linha": "palavra",
+   "ef": "<b>Palavra: +2 Valor</b> em 1 Vulto. Ao convencer com esta carta, ganhe <b>3 Crédito</b> e compre 1 carta.",
+   "ap": [
+    1,
+    "+1 Valor"
+   ],
+   "ar": [
+    1,
+    "Desvio: leva o Crédito"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "V": 2
+    },
+    "vit_credito": 3,
+    "vit_compra": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "trato_fechado",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Feitor do Cais",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "Carga parada é dinheiro afogado.",
+    "tipo": "Prazo",
+    "social": "+2 Crédito e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Feitor de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Discurso na Praça",
+   "custo": 3,
+   "vel": "L",
+   "elem": "CVU",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "linha": "palavra",
+   "ef": "<b>Palavra: +2 Urgência, +2 Confiança e +2 Valor</b> em 1 Vulto.",
+   "ap": [
+    2,
+    "+2 ícones à escolha"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 2,
+     "C": 2,
+     "V": 2
+    }
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "discurso_na_praca",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Ferreira dos Therion",
+    "nv": "3f",
+    "vida": 12,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 3,
+     "U": 3
+    },
+    "obj": "Ferro eu tenho. Motivo para dar, não.",
+    "tipo": "Preço",
+    "social": "+3 Crédito e 1 Aliado",
+    "esp": "+3 Crédito",
+    "caido": "Ferreira de Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
   }
  ],
  "reserva": [],
