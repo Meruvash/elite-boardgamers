@@ -75,13 +75,13 @@ def rei():
                 rod='Ataque ' + R['atk'], sem_entalhe=True)
 
 
-def chefe(C):
+def chefe(C, elite=False):
     a = os.path.join(ILU, 'chefes', C['id'] + '.png')
-    return dict(kind='vulto', id=C['id'], mold='vulto', arte=a if os.path.exists(a) else arte(C['id']), desloc=.4, nivel='★', nome=C['nome'], fita='GUARDIÃO',
-                fitaSub=f"dificuldade {C['dificuldade']}", tipo='Vulto · Chefe da Descida', caminho='Espada ou Palavra' if C['pal'] else 'só Espada',
+    return dict(kind='vulto', id=C['id'], mold='vulto', arte=a if os.path.exists(a) else arte(C['id']), desloc=.4, nivel='★', nome=C['nome'], fita='ELITE' if elite else 'GUARDIÃO',
+                fitaSub=f"profundeza {C['dificuldade']}" if elite else f"dificuldade {C['dificuldade']}", tipo='Vulto · ' + ('Elite' if elite else 'Chefe') + ' da Descida', caminho='Espada ou Palavra' if C['pal'] else 'só Espada',
                 texto=''.join(f'<p>{r}</p>' for r in C['regras']) + f'<p class="obj">“{C["fala"]}”</p>',
-                esp='Cai quando a Vida zera.', pal=C['pal'], social='Rendição: o guardião deixa você passar.',
-                palTxt='Não ouve. Não negocia. Só cai pela Espada.', rod='Chefe da Descida', vida=C['vida'], ataque=C['atk'], familia='Chefe', sem_entalhe=True)
+                esp='Cai quando a Vida zera.', pal=C['pal'], social='Rendição: ' + ('ela' if elite else 'o guardião') + ' deixa você passar.',
+                palTxt='Não ouve. Não negocia. Só cai pela Espada.', rod=('Elite' if elite else 'Chefe') + ' da Descida', vida=C['vida'], ataque=C['atk'], familia='Elite' if elite else 'Chefe', sem_entalhe=True)
 
 
 def dados():
@@ -90,7 +90,7 @@ def dados():
         for n, (f, v) in enumerate(lst, 1):
             a = frente(f, grupo, n, len(lst)); L.append(a); L.append(verso(v, a['id'], grupo))
     L.append(rei())
-    L += [chefe(C) for C in K.CHEFES]
+    L += [chefe(C) for C in K.CHEFES] + [chefe(C, True) for C in K.ELITES]
     return L
 
 
