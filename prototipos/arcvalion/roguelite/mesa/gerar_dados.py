@@ -35,6 +35,8 @@ for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGI
         c = frente(f, origem); c['vulto'] = v
         # arte já renderizada e copiada para a mesa? (sem ela, o jogo mostra a carta em texto)
         c['arte'] = all(os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cartas', t, n + '.webp')) for t in ('mao', 'jogo') for n in (c['id'], c['id'] + '_vulto'))
+        # versão de leitura para celular (mesma moldura e fontes, caixa de texto maior), quando o render das cartas já a entregou
+        c['leitura'] = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cartas', 'leitura', c['id'] + '.webp'))
         cartas.append(c)
 dados = dict(
     fonte='prototipos/arcvalion/kit/cartas.py',

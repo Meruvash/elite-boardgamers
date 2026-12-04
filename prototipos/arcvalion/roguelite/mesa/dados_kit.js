@@ -29,7 +29,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Investida",
@@ -67,7 +68,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Carroças em Barricada",
@@ -105,7 +107,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Trégua Armada",
@@ -135,7 +138,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Palavra Mansa",
@@ -164,7 +168,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "O Espelho do Amanhã",
@@ -202,7 +207,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Proposta Selada",
@@ -240,7 +246,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Ouvir nas Tavernas",
@@ -278,7 +285,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Bolsa de Viagem",
@@ -316,7 +324,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Golpe de Guarda",
@@ -345,7 +354,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Lâmina de Aluguel",
@@ -374,7 +384,8 @@
     "habil": "Quem falhar contra ela descarta 1 carta da mão (ela sussurra).",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Grito de Guerra",
@@ -403,7 +414,8 @@
     "habil": "<b>Devastar:</b> cada mercador perde 1 Crédito (come a colheita).",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Escudo da Muralha",
@@ -432,7 +444,8 @@
     "habil": "Uma Sentinela que o vencer ganha +2 Prestígio (o menor derruba o maior).",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Conversa ao Pé do Fogo",
@@ -470,7 +483,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "A Promessa Cumprida",
@@ -508,7 +522,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Mapa das Brumas",
@@ -546,7 +561,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Golpe do Caçador",
@@ -575,7 +591,8 @@
     "habil": "<b>Devastar:</b> o Relógio avança 1.",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Carga ao Portão",
@@ -604,7 +621,8 @@
     "habil": "Voa: ataca qualquer Distrito, e as torres não a alcançam na estrada.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "A Palavra do Caçador",
@@ -642,7 +660,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Aperto de Mão no Portão",
@@ -680,7 +699,8 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Estocada Rápida",
@@ -716,7 +736,8 @@
     "habil": "Matilha: entra na estrada junto com o próximo Vulto.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Corte Duplo",
@@ -753,7 +774,8 @@
     "habil": "Rápido: anda 2 casas na estrada.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Pergunta Certa",
@@ -804,7 +826,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Ameaça Velada",
@@ -850,7 +873,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Fôlego",
@@ -887,7 +911,8 @@
     "habil": "Engana: quem falhar contra ele tem 1 ação a menos no próximo turno.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Troco Miúdo",
@@ -925,7 +950,8 @@
     "habil": "Ao chegar, o mercador no Distrito perde 1 Crédito.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Escudo Erguido",
@@ -974,7 +1000,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Promessa de Pão",
@@ -1025,7 +1052,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Lenha na Fogueira",
@@ -1072,7 +1100,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Fúria Crescente",
@@ -1109,7 +1138,8 @@
     "habil": "Cada falha contra ele lhe dá +1 Ataque até ele cair.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Boa Prosa",
@@ -1154,7 +1184,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Golpe e Recuo",
@@ -1191,7 +1222,8 @@
     "habil": "<b>Devastar:</b> o Distrito não recupera Integridade até o fim da onda.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Bolsa Cheia",
@@ -1239,7 +1271,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Duas Línguas",
@@ -1285,7 +1318,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Fogo Cruzado",
@@ -1321,7 +1355,8 @@
     "habil": "Ao chegar, 1 carta da sua mão, ao acaso, vai para o descarte.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Lâmina Faminta",
@@ -1357,7 +1392,8 @@
     "habil": "<b>Devastar:</b> o Distrito vizinho também perde 1 de Integridade.",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Voz do Arauto",
@@ -1408,7 +1444,8 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Hora da Coragem",
@@ -1445,7 +1482,8 @@
     "habil": "Mil olhos: enquanto ele estiver na estrada, ninguém olha nem reordena as Brumas. <b>Devastar:</b> o Relógio avança 1.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Martelo de Cerco",
@@ -1482,7 +1520,8 @@
     "habil": "Roedor: ao chegar, 1 carta do seu descarte sai do baralho até o fim da Etapa.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Sangue Quente",
@@ -1518,7 +1557,8 @@
     "habil": "Azar: a primeira tentativa contra ele em cada turno rola 1 dado a menos.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Palavra Guardada",
@@ -1565,7 +1605,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Olhar Firme",
@@ -1612,7 +1653,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Pedras do Caminho",
@@ -1650,7 +1692,8 @@
     "habil": "Veneno: quem falhar contra ele perde 1 de Vida a mais.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Moeda no Chão",
@@ -1696,7 +1739,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Carga de Cavalaria",
@@ -1732,7 +1776,8 @@
     "habil": "Afoga: quem falhar contra ele descarta 1 carta da mão.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Desarmar",
@@ -1780,7 +1825,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Coro da Taverna",
@@ -1829,7 +1875,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Sangria",
@@ -1868,7 +1915,8 @@
     "habil": "Canto: ao chegar, a carta mais cara da sua mão custa 1 a mais neste turno.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Fúria do Sangue",
@@ -1905,7 +1953,8 @@
     "habil": "Morto que volta: na primeira vez que a Vida dele zerar, ele volta com 3 de Vida.",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Acordo de Ouro",
@@ -1950,7 +1999,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Finta",
@@ -1988,7 +2038,8 @@
     "habil": "Foge: se ficar de pé no fim do turno, volta 1 casa na estrada.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Meia Palavra",
@@ -2037,7 +2088,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Ataduras",
@@ -2087,7 +2139,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Parede de Escudos",
@@ -2127,7 +2180,8 @@
     "habil": "Casca: o primeiro golpe de Espada nele em cada turno perde 1.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Escuta Paciente",
@@ -2177,7 +2231,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Contragolpe",
@@ -2216,7 +2271,8 @@
     "habil": "Investe: se chegar ao Portão, ataca com +1.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Espinhos da Muralha",
@@ -2256,7 +2312,8 @@
     "habil": "Espinhos: quem falhar na Espada contra ele perde 1 de Vida a mais.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Degrau por Degrau",
@@ -2294,7 +2351,8 @@
     "habil": "Salta: ignora a primeira Fortificação tirada dela.",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Mudança de Passo",
@@ -2341,7 +2399,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Golpe de Misericórdia",
@@ -2379,7 +2438,8 @@
     "habil": "Pesado: não anda no turno em que foi ferido.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Argumento em Três Tempos",
@@ -2430,7 +2490,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Muralha Viva",
@@ -2470,7 +2531,8 @@
     "habil": "Maciço: Espada de 3 ou menos não o fere.",
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Tempestade de Aço",
@@ -2508,7 +2570,8 @@
     "habil": "Muitos: cada golpe de Espada nele tira no máximo 4.",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Mestre de Armas",
@@ -2556,7 +2619,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Machado do Carrasco",
@@ -2595,7 +2659,8 @@
     "habil": "Raiva: ganha +1 de Ataque cada vez que é ferido e fica de pé.",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   },
   {
    "nome": "Juramento Público",
@@ -2647,7 +2712,8 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": true
+   "arte": true,
+   "leitura": false
   }
  ],
  "reserva": [],

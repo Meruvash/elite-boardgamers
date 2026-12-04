@@ -354,8 +354,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mao .cm.recua { filter: brightness(.5); }
 .base .encerrar { z-index: 20; }  /* o botão de encerrar fica por cima da carta ampliada: sempre à vista */
 .mao .cm .nao-da { position: absolute; left: 50%; top: -11%; transform: translateX(-50%); z-index: 4; width: 96%; padding: calc(3px / var(--zoom, 1.5)) calc(6px / var(--zoom, 1.5)); border-radius: 5%; background: rgba(20,8,8,.95); box-shadow: inset 0 0 0 1px #c8452a; color: #ffb39a; font: 700 calc(14px / var(--zoom, 1.5))/1.2 var(--f-ui); text-align: center; white-space: normal; }
-.mao .cm .leitura { position: absolute; left: 6%; right: 6%; bottom: 4.5%; z-index: 3; min-height: 40%; max-height: 70%; overflow: hidden; display: block; padding: calc(8px / var(--zoom, 1.5)) calc(10px / var(--zoom, 1.5)); border-radius: 3.5%; background: #f7eedb; box-shadow: 0 0 0 calc(2px / var(--zoom, 1.5)) #8a6a3a, 0 calc(-6px / var(--zoom, 1.5)) calc(10px / var(--zoom, 1.5)) rgba(0,0,0,.35); color: #2a1c12; font: 500 calc(var(--lf, 16px) / var(--zoom, 1.5))/1.3 var(--f-txt); text-align: left; animation: fade .12s; }
-.mao .cm .leitura b { color: #8a1c12; font-weight: 800; } .mao .cm .leitura i { display: block; margin-top: calc(5px / var(--zoom, 1.5)); padding-top: calc(4px / var(--zoom, 1.5)); border-top: calc(1px / var(--zoom, 1.5)) solid #c9b48a; font-style: normal; color: #1f5a4a; font-weight: 700; }
+.mao .cm .leitura-img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; border-radius: inherit; animation: fade .12s; }
 .mao .cm .solta { position: absolute; right: -3%; top: -2.5%; z-index: 5; display: grid; place-items: center; width: calc(30px / var(--zoom, 1.5)); height: calc(30px / var(--zoom, 1.5)); border-radius: 50%; background: #1a1016; box-shadow: 0 0 0 calc(1.5px / var(--zoom, 1.5)) var(--ouro), 0 2px 5px #000; color: var(--ouro); font: 800 calc(18px / var(--zoom, 1.5))/1 var(--f-ui); }
 .mira-dica { cursor: default; flex-wrap: nowrap; } .mira-dica span { flex: 1; min-width: 0; color: #ffe6a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mira-dica.nao span { color: #ff9c7a; }
 .mira-dica button { flex: none; min-height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: #3a2c22; color: var(--ouro); font: 800 13px var(--f-ui); cursor: pointer; } .mira-dica #sel-jogar { background: linear-gradient(#c8452a, #8a2414); color: #fff; } .mira-dica #mira-x { padding: 0 9px; font-size: 16px; }
@@ -689,14 +688,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // Sem bloco de texto nem botões (pedido do autor, 04/12/2026: "as palavras fixas atrapalham"): a carta escolhida cresce e se lê nela mesma,
   // a prévia aparece no próprio alvo, e a mão não muda de lugar. Só quando a carta NÃO pode ser jogada sai um aviso curto preso a ela.
   const curtoDe = (pode, como, efeitoSimples, n) => (!pode || (!efeitoSimples && n === 0) ? como : efeitoSimples ? 'Toque de novo para usar' : '');
-  // LEITURA (pesquisa em LEGIBILIDADE.md): o texto impresso na carta fica com 5 a 8 px na tela do celular. Ao escolher a carta,
-  // o texto dela aparece em letra de verdade (16 px; 15 ou 14 só quando é muito longo), por cima da caixa de texto da arte.
-  function leituraHTML(inst) {
-    const txt = (M.TEXTO_NOVO[inst.id] ? esc(M.TEXTO_NOVO[inst.id]) : String(C[inst.id].ef || '').replace(/<(?!\/?b>)[^>]*>/g, ''));
-    const mels = ['sup', 'inf'].filter(k => inst.mel[k]).map(k => `<i>${esc(M.MEL[inst.mel[k]].nome)}: ${esc(M.MEL[inst.mel[k]].texto)}</i>`).join('');
-    const n = semTag(txt).length + mels.length * 0.6, baixa = innerHeight < 700;
-    return `<span class="leitura" style="--lf:${n > 190 ? (baixa ? 14 : 15) : n > 120 ? (baixa ? 15 : 16) : baixa ? 16 : 17}px">${txt}${mels}</span>`;
-  }
+  // LEITURA (LEGIBILIDADE.md): nada de texto nosso por cima da carta (pedido do autor, 04/12/2026: "não pode descaracterizar as cartas").
+  // A carta ampliada mostra a VERSÃO DE LEITURA da própria carta, feita pelo mesmo render das cartas, com a mesma moldura e as mesmas fontes
+  // e a caixa de texto maior. Enquanto essa imagem não existe para a carta, a ampliada é a carta normal.
+  function leituraHTML(inst) { const c = C[inst.id]; return c && c.leitura ? `<img class="leitura-img" src="cartas/leitura/${inst.id}.webp" alt="" draggable="false">` : ''; }
   function naoDaHTML() { const t = selecaoHTML(); return t ? `<span class="nao-da">${esc(t)}</span>` : ''; }
   // 3D: a carta inclina com o dedo e ganha um brilho que segue o toque; segurar abre a carta inteira
   function ligarTilt(el) {
