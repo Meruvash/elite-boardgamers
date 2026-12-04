@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-055637";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var v="20261204-060633";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -581,8 +581,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const ICE = { E: 'espada', C: 'confianca', M: 'valor', U: 'urgencia' };
   function correnteHTML() {
     if (!P.ritmo) return '';
-    const rf = P.rodadaF || {}, el = rf.elos || new Set(), ult = rf.ultimaElem || '';
-    return `<button class="corrente ${rf.corrente ? 'fechou' : ''}" id="ver-elo" title="Elo: como combar">${['E', 'C', 'M', 'U'].map(k => `<i class="el-${k} ${el.has(k) ? 'usado' : ''} ${ult.includes(k) && !el.has(k) ? 'pede' : ''}">${IC(ICE[k])}</i>`).join('')}<small>${rf.corrente ? 'Corrente!' : `Elo ${el.size}/4`}</small></button>`;
+    const rf = P.rodadaF || {}, n = rf.nElos || 0, ult = rf.ultimaElem || '', max = M.ELO_MAX;
+    return `<button class="corrente ${rf.corrente ? 'fechou' : ''}" id="ver-elo" title="Elo: como combar">${ult && n < max ? ['E', 'C', 'M', 'U'].filter(k => ult.includes(k)).map(k => `<i class="pede">${IC(ICE[k])}</i>`).join('') : ''}<small>${rf.corrente ? 'Corrente!' : `Elo ${n}/${max}`}</small></button>`;
   }
   function selecaoHTML() {
     const inst = P.mao.find(c => c.uid === U.mira.uid); if (!inst) return '';
@@ -637,7 +637,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     pas.forEach(p => {
       if (p.t === 'devastar') { const d = P.dist[p.di]; out.push(linhaIv('verm', distImg(d.nome), `Os Vultos atacaram ${oA(d.nome)}`, p.dano > 0 ? `Ataque ${p.ataque} contra Defesa ${p.def}: ${oAm(d.nome)} perdeu ${p.dano} de vida do bairro (sobra ${Math.max(0, d.integ)} de ${d.integMax}).` : `Ataque ${p.ataque} contra Defesa ${p.def}: a defesa segurou, ninguém perdeu nada.`)); }
       else if (p.t === 'cai') { const d = P.dist[p.di]; out.push(linhaIv('verm forte', distImg(d.nome), `${OA(d.nome)} CAIU`, 'O bairro perdeu o bônus e as torres.')); }
-      else if (p.t === 'revide' || p.t === 'chefe') out.push(linhaIv('verm forte', `<img class="iv-d ic" src="img/ic_ataque.png" alt="">`, `${esc(p.nome)} ${p.t === 'revide' ? 'revidou' : 'atacou você'}: −${p.dano} de Vida`, p.guarda ? `A Guarda segurou ${p.guarda}.` : p.t === 'revide' ? 'Você atacou e ele ficou de pé.' : 'Com a guarda aberta, o chefe bate em você.'));
+      else if (p.t === 'revide' || p.t === 'chefe') out.push(linhaIv('verm forte', `<img class="iv-d ic" src="img/ic_ataque.png" alt="">`, `${esc(p.nome)} ${p.t === 'revide' ? 'revidou' : 'atacou você'}: −${p.dano} de Vida`, p.guarda ? `A Guarda segurou ${p.guarda}.` : p.t === 'revide' ? 'Você atacou e ele ficou de pé.' : 'O chefe bate em você todo turno.'));
       else if (p.t === 'dano') out.push(linhaIv('verm', `<img class="iv-d ic" src="img/ic_vida.png" alt="">`, 'Você se feriu', esc(p.txt)));
       else if (p.t === 'explorar') out.push(linhaIv('roxo', distImg(p.rumo), p.nomes && p.nomes.length ? `Chegaram Vultos novos: ${esc(p.nomes.join(' e '))}` : 'Chegou uma onda sem Vultos', `${p.nomes && p.nomes.length ? 'Entraram' : 'Entrou'} no CAMPO, a caminho ${doDa(p.rumo)}.${p.efeito ? ' ' + esc(p.efeito) : ''}`));
       else if (p.t === 'acampa') out.push(linhaIv('laranja', distImg(p.distNome), `${esc(p.nomes.join(', '))} ${p.nomes.length > 1 ? 'acamparam' : 'acampou'} ${noNa(p.distNome)}`, p.nomes.length > 1 ? 'Ficam lá e somam força em todo ataque a esse bairro.' : 'Fica lá e soma força em todo ataque a esse bairro.'));
@@ -664,7 +664,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (P.rei.efeito === 'golpe_por_golpe') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Golpe por golpe: o próximo ataque dele tem +3' : 'Golpe por golpe', md.n > 0 ? 'Você tirou 6 ou mais de Vida dele no turno passado.' : `Se você tirar 6 ou mais de Vida dele num turno, o próximo ataque dele tem +3. Neste turno: ${P.rodadaF.danoRei || 0}.`));
       if (P.rei.efeito === 'ovo' && !P.rei.ovo) out.push(linhaIv('amar', rimg, 'A morte no ovo', 'A Espada não derruba Koschei: a Vida dele para em 1. Complete uma trilha de Palavra nele (Confiança, Valor ou Urgência) para achar o ovo.'));
       if (P.encontro && P.encontro.chefe && ((P.rei.turnos || 0) + 1) % (P.encontro.ira || 2) === 0) out.push(linhaIv('amar', rimg, `Ira: ${esc(P.rei.nome)} vai ficar mais forte`, `No começo do próximo turno, +1 de Ataque (${(P.encontro.ira || 2) === 1 ? 'todo turno, nas Profundezas 4 e 5' : 'a cada 2 turnos na mesa'}). Vença rápido.`));
-      if (P.rodadaF.reiFerido) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai revidar: −${M.revideRei(P)} de Vida`, 'Você acertou o chefe e ele ficou de pé. Cartas de Defesa dão Guarda.'));
+      if (P.rodadaF.reiFerido) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai revidar: −${M.revideRei(P)} de Vida`, 'Você atacou o chefe (Espada ou Palavra) e ele ficou de pé. Cartas de Defesa dão Guarda.'));
       if (md.pula) out.push(linhaIv('verde', rimg, `${esc(P.rei.nome)} descansa`, 'Depois do sol a pino, ela não ataca neste turno.'));
       else if (P.rei.efeito === 'meio_dia') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Sol a pino: o ataque dela vem em dobro' : 'Sol a pino', md.n > 0 ? 'A cada 3 turnos, ela ataca em dobro. No turno seguinte, descansa.' : `A cada 3 turnos, ela ataca em dobro (o próximo é no turno ${Math.ceil((P.rodada + 1) / 3) * 3}).`));
       if (P.rei.efeito === 'lamento' && !P.rei.fase2) out.push(linhaIv('amar', rimg, 'Pranto', 'Na metade da Vida, ela recupera 4 e chama 2 Vultos.'));
@@ -675,9 +675,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (P.rei.efeito === 'ovo') out.push(linhaIv('amar', rimg, 'Imortal', `Ele não perde mais de 8 de Vida por turno. Neste turno: ${P.rodadaF.danoRei || 0}.`));
       if (P.rei.efeito === 'matilha') out.push(linhaIv('amar', rimg, 'A matilha', 'No começo de cada turno, se não houver Cão Branco na estrada, entra um, e os Cães na estrada ganham +1 de Ataque. Com um Cão na estrada, Arawn tem Guarda.'));
       if (P.rei.fora >= P.rodada) out.push(linhaIv('amar', rimg, `${esc(P.rei.nome)} está fugindo`, 'Fora da mesa neste turno: não pode ser atacado. Volta no próximo.'));
-      else if (ataca && M.guardaAberta(P)) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `Com a guarda aberta, o chefe bate em você.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
+      else if (ataca && (M.guardaAberta(P) || (P.encontro && P.encontro.chefe))) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `O chefe bate em você todo turno.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
     }
-    if (it.rei && P.rei && !M.guardaAberta(P) && !(P.rei.fora >= P.rodada)) out.push(linhaIv('amar forte', distImg(it.rei.distNome), `O chefe vai atacar ${oA(it.rei.distNome)}`, `Ataque ${it.rei.ataque} contra Defesa ${it.rei.defesa}: ${it.rei.dano > 0 ? `${oAm(it.rei.distNome)} perde ${it.rei.dano} de vida do bairro` : 'a defesa segura'}.`));
+    if (it.rei && P.rei && !M.guardaAberta(P) && !(P.encontro && P.encontro.chefe) && !(P.rei.fora >= P.rodada)) out.push(linhaIv('amar forte', distImg(it.rei.distNome), `O chefe vai atacar ${oA(it.rei.distNome)}`, `Ataque ${it.rei.ataque} contra Defesa ${it.rei.defesa}: ${it.rei.dano > 0 ? `${oAm(it.rei.distNome)} perde ${it.rei.dano} de vida do bairro` : 'a defesa segura'}.`));
     const fer = P.rodadaF && P.rodadaF.feridos ? M.vultosNaMesa(P).filter(x => P.rodadaF.feridos.has(x.v.uid)) : [];
     fer.forEach(x => out.push(linhaIv('verm', `<img class="iv-d ic" src="img/ic_ataque.png" alt="">`, `${esc(x.v.nome)} vai revidar: −${M.revideDe(P, x.v)} de Vida`, 'Vença esse Vulto ou jogue uma carta de Defesa (dá Guarda) antes de encerrar o turno.')));
     if (!out.length) out.push(linhaIv('verde', '', 'A estrada está vazia', 'Nenhum ataque à vista no próximo turno.'));
@@ -735,7 +735,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const ov = document.createElement('div'); ov.className = 'rolagem'; ov.setAttribute('role', 'status');
     ov.innerHTML = `<div class="rtit">${d.cam === 'E' ? 'Espada: 1 a 7 acerta' : 'Palavra: 8 a 20 dá um ícone'}</div><div class="rdados">${d.rol.map((x, i) => `<div class="d20g" style="--i:${i};--cor:${FACE_COR[x.f]}"><img class="dimg" src="img/dados/d20_giro_1.webp" alt=""><b>?</b><small></small></div>`).join('')}</div><div class="rres"></div>`;
     $.appendChild(ov); Som.toca('dados');
-    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 1100;
+    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
     let q = 0; const giro = setInterval(() => { q = q % 4 + 1; els.forEach(e => { if (!e.classList.contains('parou')) { e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); e.querySelector('.dimg').src = `img/dados/d20_giro_${q}.webp`; } }); }, 70);
     els.forEach((e, i) => setTimeout(() => {
       const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) e.classList.add('conta'); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
@@ -743,8 +743,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (i === els.length - 1) { clearInterval(giro); const n = d.rol.filter(conta).length;
         const cont = k => d.rol.filter(x => x.f === k).length, partes = ['C', 'V', 'U', 'X'].filter(k => cont(k)).map(k => `${cont(k)} ${k === 'X' ? 'Estrela (vale qualquer um)' : M.NOME_IC[k]}`);
         ov.querySelector('.rres').textContent = d.cam === 'E' ? `${n} Espada${n === 1 ? '' : 's'}: +${n} de dano` : n ? `Você ganhou: ${partes.join(', ')}` : 'Nenhum ícone desta vez'; ov.classList.add('acabou'); }
-    }, dur + i * (SEM_MOV ? 0 : 380)));
-    const total = dur + (els.length - 1) * (SEM_MOV ? 0 : 380) + 2400;
+    }, dur + i * (SEM_MOV ? 0 : 220)));
+    const total = dur + (els.length - 1) * (SEM_MOV ? 0 : 220) + 900;
     let feito = false; const sai = () => { if (feito) return; feito = true; clearInterval(giro); ov.remove(); fim(); };
     ov.addEventListener('click', () => { if (ov.classList.contains('acabou')) sai(); });
     setTimeout(sai, total);
@@ -984,9 +984,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     else if (f === 'elo') h = `<h2>O Elo: como combar</h2>
       <p>Cada carta tem ícones no canto esquerdo: ${IC('espada')} Espada, ${IC('confianca')} Confiança, ${IC('valor')} Valor, ${IC('urgencia')} Urgência.</p>
       <p><b>Elo:</b> se a carta tem um ícone igual a um ícone da carta que você jogou logo antes, ela <b>custa 1 a menos</b>. A carta com elo brilha em verde na mão.</p>
-      <p><b>Cada ícone só faz elo 1 vez por turno.</b> Para seguir a corrente, troque de ícone. As cartas com 2 ou 3 ícones são as pontes.</p>
-      <p><b>Corrente:</b> faça os 4 elos no mesmo turno e ganhe <b>+1 de energia e 1 carta</b>.</p>
-      <p>Exemplo: Golpe (${IC('espada')}) → carta com ${IC('espada')}${IC('urgencia')} custa 1 a menos (elo de Espada) → carta com ${IC('urgencia')}${IC('confianca')} custa 1 a menos (elo de Urgência).</p>
+      <p><b>Dá para encadear:</b> cada carta com elo passa os ícones dela para a próxima. Até <b>${M.ELO_MAX} elos por turno</b>. As cartas com 2 ou 3 ícones são as pontes entre Espada e Palavra.</p>
+      <p><b>Corrente:</b> fechando os ${M.ELO_MAX} elos no mesmo turno, você ganha <b>1 carta</b>.</p>
+      <p>A barra mostra os ícones que a próxima carta precisa ter.</p>
+      <p>Exemplo: Golpe (${IC('espada')}) → carta com ${IC('espada')}${IC('urgencia')} custa 1 a menos → carta com ${IC('urgencia')} custa 1 a menos → mais uma com ${IC('urgencia')}, mais 1 a menos.</p>
       <div class="acoesf fixa"><button class="btn" id="fechar">Entendi</button></div>`;
     else if (f === 'log') h = `<h2>Registro da partida</h2><div class="acoesf"><button class="btn sec" id="copiar">Copiar relatório</button><button class="btn sec" id="fechar">Voltar</button></div><div class="log">${P.log.slice().reverse().map(l => `<div><b>R${l.r} · ${FASE_NOME[l.fase] || l.fase}</b> ${esc(l.txt)}</div>`).join('')}</div>`;
     else if (f === 'fim') h = fimHTML();
