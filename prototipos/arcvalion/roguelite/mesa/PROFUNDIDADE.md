@@ -1,0 +1,214 @@
+# Profundidade: o que cada mecânica faz hoje, o que falta e o plano em etapas (04/12/2026)
+
+Pedido do autor: "As cartas de espólio e as cartas de preceito ainda não estão fazendo brilhar o jogo. Tá faltando profundidade. As próprias cartas do jogo também. Quero uma pesquisa para resolver todos esses pontos em relação a cada uma das mecânicas, mantendo a dificuldade próxima a 35%. E quero que os recursos da lore original, representados por cada uma das casas, possam ser obtidos durante a partida e usados para melhorar o personagem pelas mecânicas de roguelike. Vamos separar em etapas e para cada etapa a gente faz uma atualização."
+
+## 1. O diagnóstico em poucas linhas
+
+1. **Os Preceitos só somam número.** Os 8 dão +ícone de Palavra ou +dado. Nenhum muda como a carta joga. Dos 14 Espólios, 4 também são só número.
+2. **As cartas quase não conversam entre si.** O motor tem 73 efeitos diferentes para 66 cartas, e a maioria serve a uma carta só. Não existe palavra-chave compartilhada, então uma carta raramente "pede" outra.
+3. **41 das 66 cartas custam 1.** A Escada (custo crescente) é a nossa mecânica de sequência, mas só há 15 cartas de custo 2 e 2 de custo 3 para subir os degraus.
+4. **O Crédito é a moeda de tudo e só se gasta no Mascate.** Aliados só servem na Audiência. Esperança e Prestígio não saem da luta. Sobra pouca decisão de economia.
+5. **As seis Casas e as seis matérias-primas do documento original não existem no jogo digital.** Aparecem só no nome de 4 Vultos. Vhalden, Corwen, Therion e Sevrin não aparecem em lugar nenhum.
+6. **A Palavra não dá nada que a Espada não dê**, fora o Aliado. Confundir e Ameaçar (feitos hoje) foram o primeiro passo para os dois caminhos se cruzarem.
+
+## 2. Como a pesquisa foi feita
+
+- **O jogo:** inventário tirado do código (`motor_mesa.js`, `descida.js`, `legado.js`, `kit/cartas.py`) e dos documentos, com contagens rodadas no motor.
+- **A lore original:** `prototipos/arcvalion/SISTEMA_DO_JOGO.md` (linhas 735-779 e 1255-1271) e `kit/cartas.py` (linhas 300-313). O "Guia do Jogador" que o documento cita não está no repositório.
+- **Outros jogos:** 41 páginas abertas em 04/12/2026, listadas na seção 7. São princípios de gênero, sem copiar jogo nenhum.
+- **Ressalva:** as frases entre aspas das fontes vieram de extração automática de texto. Antes de publicar alguma como citação literal, é preciso conferir na página.
+
+## 3. Mecânica por mecânica
+
+Em cada linha: como está, o problema, o que as fontes dizem e a proposta. Os códigos F1 a F41 são as fontes da seção 7.
+
+### 3.1 Espada e Palavra (os dois caminhos)
+
+- **Hoje:** 40 cartas de Espada e 26 de Palavra. Espada zera a Vida. Palavra enche Urgência, Confiança e Valor, e o Valor só conta com a Urgência cheia. Convencer dá um Aliado. Desde hoje, Palavra em Vulto ferido confunde e Espada em Vulto que ouvia ameaça (só em Vultos, não em chefes).
+- **Problema:** fora o Aliado, convencer e derrubar pagam quase igual. Um baralho só de Espada funciona, porque criatura e Elite só caem pela Espada.
+- **Fontes:** em Griftlands, o baralho que você usa se fortalece e o designer aponta o risco de o outro ficar para trás; matar ou poupar gera bônus e penalidades diferentes (F15, F17). Vaccarino: se dá para vencer ignorando uma parte do jogo, conserte a estrutura antes de mexer em carta (F27, F28).
+- **Proposta:** a Palavra passa a ser o caminho que traz **matéria-prima das Casas** (seção 4), e os líderes das Casas só se ganham conversando, como manda o documento original. Cartas novas que usam Confuso e Ameaça como gatilho.
+
+### 3.2 Dados
+
+- **Hoje:** d20 com faces Espada (1 a 7), Confiança (8 a 10), Valor (11 a 13), Urgência (14 a 16) e Estrela (17 a 20). São 2 dados, que sobem a 3 e 4 com a Vigília.
+- **Problema:** o jogador não tem como agir sobre o dado. Só uma melhoria rara dá +1 dado.
+- **Proposta:** poucos efeitos de manipular dado (rolar de novo 1 dado, guardar uma face), em Espólios e em uma matéria-prima. Entra na Etapa 3, junto com as palavras-chave.
+
+### 3.3 Elo, Escada, Combo, Embalo, Corrente
+
+- **Hoje:** Elo (mesmo ícone, −1 de custo), Escada (custo maior que o da carta anterior, +1 por degrau, até 3), Combo (+1 por carta já jogada, até +2), Embalo (+1 de energia a cada 2 Vultos vencidos), Corrente (3 Elos: +1 carta).
+- **Problema:** com 41 cartas de custo 1, a Escada quase nunca passa do degrau 1. O Combo premia jogar muitas cartas baratas, o oposto da Escada, e ganha sempre.
+- **Fontes:** Rosewater: uma mecânica "linear" (que pede cartas do mesmo tema) só funciona se a oferta tiver densidade do tema (F24, F25).
+- **Proposta:** equilibrar a curva de custo das cartas oferecidas (mais custo 2 e 3 que valham o degrau) e dar a cada mecânica uma carta de recompensa clara ("se esta for o 3º degrau…", "se fechou a Corrente…").
+
+### 3.4 Guarda, Defesa e revide
+
+- **Hoje:** Guarda segura o revide e parte do golpe do chefe no turno. 7 cartas dão Defesa.
+- **Problema:** defesa é só "levar menos". O arquétipo "defesa que vira ataque" existe em 4 cartas da expansão e em nenhum Espólio ou melhoria.
+- **Proposta:** Preceitos e Espólios que gastam Guarda ("gaste 2 de Guarda: +2 de Espada") e uma matéria-prima (Madeira dos Druvar) ligada a defesa.
+
+### 3.5 As 66 cartas
+
+- **Hoje:** 21 comuns, 17 incomuns, 8 raras e 20 iniciais ou Ofícios. Arquétipos que existem de fato: Escada, defesa que vira ataque, ataque em área, Elo, muitas cartas no turno, Crédito, Palavra e Audiência, Sangue, anti-Fortificação.
+- **Problema:** 73 chaves de efeito, quase todas de uso único. O jogador precisa ler cada carta do zero, e as cartas não se reconhecem.
+- **Fontes:** Rosewater, "New World Order": a carta comum precisa de um uso óbvio, e a profundidade fica na combinação (F26). "Lenticular design": a carta simples que o jogador experiente lê de outro jeito (F23). LocalThunk limitou cada coringa de Balatro a quatro linhas e 20 palavras (F11).
+- **Proposta:** reunir os efeitos em 6 a 8 **palavras-chave** com ícone (por exemplo: Confunde, Ameaça, Guarda, Esgota, Volta, Sem pena), e escrever cartas "pagadoras" para cada arquétipo. Mexe em texto impresso, então depende da sessão de arte e da regra "carta e jogo iguais".
+
+### 3.6 Espólios (14) e Preceitos (8)
+
+- **Hoje:** cada carta tem um encaixe de cima (Espólio) e um de baixo (Preceito). Espólios: 4 só de número, 10 de comportamento (Guarda ao jogar, comprar carta, subir degrau, energia ao vencer, custo −1, cura, Elo livre, voltar à mão). Preceitos: os 8 dão +ícone ou +dado de Palavra. O sorteio da Descida não separa os dois tipos e a tela chama ambos de "Espólio". O verso (o que o Vulto ganha) não pesa na escolha.
+- **Problema:** o Preceito é sempre a mesma decisão: ponha na melhor carta de Palavra. O documento fala em 28 Leis no Guia do Jogador; só 8 foram escritas.
+- **Fontes:** Monster Train: 2 upgrades por carta (F13). Wildfrost: até 3 amuletos, permanentes, e os amaldiçoados ocupam vaga (F18). Griftlands: a carta evolui pelo uso e o jogador escolhe entre dois caminhos (F15, F16).
+- **Proposta (Etapa 1):**
+  1. **Preceitos de comportamento.** Cada Preceito mantém o ícone que dá e ganha uma regra curta ligada à negociação. Exemplos a calibrar: "se a Urgência já está cheia, +1 Valor"; "Ameaçar com esta carta não tira Confiança"; "Confundir com esta carta dá +1"; "ao convencer, compre 1 carta"; "o primeiro ícone desta carta vale em dobro num Vulto novo".
+  2. **Oferta separada e nome certo.** Baú oferece 1 Espólio, 1 Preceito e 1 à escolha; a tela diz "Preceito" quando é Preceito.
+  3. **Bifurcação.** No Santuário, um Espólio ou Preceito já encaixado pode ser **forjado** em uma de duas versões (uma numérica, uma de comportamento).
+  4. **O verso passa a contar na Descida.** Hoje a carta melhorada deixa o Vulto dela mais forte só na mesa física. Decisão do autor: vale também no digital?
+
+### 3.7 Melhorias passivas da Descida (18)
+
+- **Hoje:** 12 com Bronze, Prata e Ouro (todas numéricas) e 6 raras que mudam regra (Degrau de Ouro, Eco da Névoa, Coroa de Brasa…). Raras saem em cerca de 2% das ofertas.
+- **Problema:** com as raras raríssimas (pedido do autor), o jogador vive só das numéricas, que não criam plano de jogo.
+- **Fontes:** em Slay the Spire, a relíquia de chefe é escolhida entre três e as comuns são sorteadas; cada origem (elite, baú, loja, evento) tem a sua faixa de raridade (F6, F3). Giovannetti: o combo forte é bem-vindo, o infinito é o que se corta (F1, F3).
+- **Proposta (Etapa 5):** uma camada intermediária de melhorias "de plano" (fracas em número, mas que apontam um arquétipo), a escolha de 1 entre 3 garantida depois de cada guardião, e cada tipo de sala com a sua faixa.
+
+### 3.8 A Descida, o Mascate e o Crédito
+
+- **Hoje:** salas de luta, Elite, Baú, Mascate, Santuário, Mistério, Fenda e guardião. O Crédito compra cartas (3, 5, 8), melhorias (6 a 16), Espólios (4 a 8), cura e remoção, tudo no Mascate.
+- **Problema:** uma moeda só, um lugar só. Não há motivo de rota além de "tem Mascate no caminho?".
+- **Fontes:** em Hades cada moeda tem o seu sumidouro, e a recompensa de chefe é fixa por região (F29, F30, F31). Em Darkest Dungeon são três relíquias ligadas a lugar e construção, uma coringa, e câmbio com perda (F37).
+- **Proposta:** as matérias-primas das Casas (seção 4), cada uma com fonte e sumidouro próprios, e o Crédito como coringa.
+
+### 3.9 Aliados, Esperança, Prestígio
+
+- **Hoje:** Aliados só votam na Audiência (até 3). Esperança e Prestígio zeram a cada luta e não compram nada na Descida.
+- **Proposta:** o documento original já dá a resposta: "cada Aliado posto numa Casa sua soma +1" de produção, no máximo 2 por Casa (`SISTEMA_DO_JOGO.md`, linha 775). Aliado passa a trabalhar numa Casa.
+
+### 3.10 Dificuldade
+
+- **Metas do autor:** cerca de 35% com tudo no máximo, 40% com sequência perfeita.
+- **O que o robô mede hoje:** 7% a 13% com tudo no máximo. O robô joga mal e oscila, e a base antiga de 33% não se repete mais; a causa não foi achada.
+- **Referência de fora:** o Mega Crit publicou 9% de vitória no nível base do primeiro Slay the Spire e 16% no nível base do segundo, em partidas reais (F8). Os 71% de Balatro e 47% de Hades são fração de contas que venceram ao menos uma vez, outra medida (F12, F35).
+- **Proposta (Etapa 6):** o jogo passa a guardar no aparelho a taxa de vitória real e, para cada carta, Espólio e melhoria, quantas vezes foi escolhida e em quantas vitórias estava. É o método que o Mega Crit descreve (F1). Com isso a calibragem para 35% deixa de depender do robô.
+
+## 4. As Casas e as matérias-primas
+
+### 4.1 O que o documento original define
+
+`SISTEMA_DO_JOGO.md`, linhas 735-779:
+
+| Casa | Selo | Matéria-prima | Papel no documento |
+|---|---|---|---|
+| Vhalden | Trigo | Grão | Acumular. Banquete (5 Grão): Esperança e 3 de Vida |
+| Corwen | Água | Sal | Gastar. Olhar e reordenar as Brumas; o Sal que sobra vira Grão |
+| Therion | Forja | Ferro | Desconto. Vale 2 Crédito ao pagar Espólios |
+| Lenmark | Pena | Pergaminho | Desconto forte. Vale 3 Crédito ao pagar Preceitos e Ofícios |
+| Druvar | Lanças | Madeira | Desconto. Torres e Defesas; 2 Madeira recuperam 1 de Integridade |
+| Sevrin | Chama | Cera | Acumular. Vigília (5 Cera): Esperança ou tirar Suspeita |
+
+Regras do documento que servem direto ao roguelite:
+
+- "O líder de cada Casa é um Cliente de Selo. A Espada não fecha selo: ninguém ganha a confiança de uma Casa à força."
+- O selo rende 1 matéria-prima por rodada, e 2 no dia do acordo.
+- Sem a Casa, a matéria-prima custa 3 Crédito no mercado, "caro de propósito".
+- Cada Aliado posto numa Casa soma +1 de produção, até 2 por Casa.
+
+### 4.2 O que o documento não define (decisões do autor)
+
+- Os líderes de cada Casa. Só há dois nomes soltos: "Lorde Aldric, Mestra Brida…".
+- A história, o brasão e o lema de cada Casa.
+- Qual bairro é de qual Casa. Há coincidências (Forja e Therion, Celeiro e Vhalden, Muralha e Druvar), mas nenhuma linha afirma.
+- Se a "Guilda" da lore da Descida é uma das Casas, a união delas ou outra coisa.
+- Custos em matéria-prima: nenhuma carta ou melhoria tem.
+- Divergência: o selo dos Lenmark é "Pena" em três lugares e "Ouro" em um (linha 1269).
+
+### 4.3 Proposta para o jogo digital
+
+Seis matérias-primas ganhas dentro da Descida, cada uma com fonte previsível e um uso que deixa o personagem mais forte até o fim da partida. O Crédito continua, como coringa.
+
+| Matéria-prima | De onde vem | No que se gasta (até o fim da Descida) |
+|---|---|---|
+| **Ferro** (Therion) | Vultos vencidos pela Espada sob a Forja; Elites | **Afiar** uma carta de Espada (+1 permanente, até 2 vezes); paga Espólios |
+| **Pergaminho** (Lenmark) | Pessoas convencidas; cobradores e coletores dos Lenmark | **Redigir** uma carta de Palavra (+1 ícone permanente); paga Preceitos |
+| **Madeira** (Druvar) | Lutas vencidas sem perder bairro; salas sob a Muralha | **Escorar**: +1 de Guarda no começo de toda luta; recuperar um bairro |
+| **Grão** (Vhalden) | Salas sob o Celeiro e os campos; Santuário | **Banquete** (5 Grão): cura e +Vida máxima; sustenta Aliados |
+| **Cera** (Sevrin) | Dilemas resolvidos; Mistérios | **Selo de cera**: abre um 3º encaixe numa carta; Vigília (5 Cera): +1 carta na mão inicial |
+| **Sal** (Corwen) | Rio de Cinza; Baús | **Provisão**: ver os próximos Vultos antes da luta e rolar de novo 1 dado por luta; o Sal que sobra no fim do andar vira Grão |
+
+Como isso segue as fontes:
+
+- **Uma moeda, um sumidouro** (F29, F31): cada matéria-prima compra um tipo de coisa.
+- **Ligada a lugar e com câmbio ruim** (F37, e o próprio documento): cada andar rende mais de uma matéria-prima; no Mascate, 3 Crédito compram 1.
+- **Recurso que aumenta o que o jogador consegue fazer** (F41): nenhuma delas é só pontuação.
+- **Limiares** (F38, F39): Banquete e Vigília pedem 5, como no documento.
+- **A Palavra ganha um prêmio próprio** (F15): Pergaminho e os Selos só vêm conversando.
+
+**Os Selos das Casas (Etapa 4).** Em cada Descida aparecem 3 das 6 Casas. O líder é um encontro de Palavra numa sala própria. Fechar o acordo dá o Selo: 2 da matéria-prima na hora e +1 depois de cada luta. Cada Aliado pode ser posto numa Casa com Selo (+1, até 2 por Casa). Pela Espada não se fecha Selo.
+
+**Onde gastar.** Uma tela nova, a **Oficina do Arauto**, aberta no Santuário e no Mascate, com as seis matérias-primas e o que cada uma compra.
+
+## 5. As etapas
+
+Cada etapa é uma atualização publicada, com teste de regras, fotos em 844, 660 e 600 e medição de dificuldade antes e depois.
+
+| Etapa | O que entra | Arte necessária | Risco para a dificuldade |
+|---|---|---|---|
+| **0 (feita hoje)** | Confundir e Ameaçar; lição nova no Treino; letra grande no tutorial; história por andar | marcador "Confuso" pedido | pequeno |
+| **1. Espólios e Preceitos** | Preceitos de comportamento; oferta separada e nome certo na tela; forjar em bifurcação no Santuário | re-render dos 8 Preceitos e dos Espólios que mudarem de texto | médio: Preceitos ficam mais fortes; compenso no preço e na oferta |
+| **2. Matérias-primas** | As 6 matérias-primas, as fontes, a Oficina do Arauto, câmbio no Mascate | 6 ícones e a tela da Oficina | alto: é poder novo; entra com custo e eu subo a Vida dos guardiões se preciso |
+| **3. Cartas e palavras-chave** | 6 a 8 palavras-chave com ícone; cartas pagadoras por arquétipo; mais cartas de custo 2 e 3; cartas que usam Confuso e Ameaça; manipular dado | cartas novas e re-render das que mudarem | médio |
+| **4. Selos das Casas** | 3 Casas por Descida, líderes como encontros de Palavra, Aliados trabalhando nas Casas | 6 líderes, 6 brasões | médio |
+| **5. Melhorias de plano** | Camada intermediária de melhorias; 1 entre 3 garantida por guardião; faixa por tipo de sala | ilustrações das melhorias novas | médio |
+| **6. Medir e calibrar** | Registro local de vitória e de escolha por carta, Espólio e melhoria; ajuste fino para 35% | nenhuma | é a etapa que corrige as outras |
+
+Recomendo a ordem acima, com uma exceção: a parte de **registro** da Etapa 6 (guardar as estatísticas no aparelho) deve entrar já na Etapa 1, para termos número real desde o começo.
+
+## 6. Decisões que só o autor pode tomar
+
+1. **Carta física igual ao jogo.** As Etapas 1 e 3 mudam texto impresso de Preceitos, Espólios e cartas. Vale mudar a carta física junto?
+2. **Líderes das Casas.** Quem são (nome, Casa, objeção)? O documento só cita "Lorde Aldric" e "Mestra Brida".
+3. **A Guilda.** É uma das seis Casas, o conselho delas, ou outra instituição?
+4. **Bairro de cada Casa.** Posso assumir Forja e Therion, Celeiro e Vhalden, Muralha e Druvar, Mercado e Lenmark?
+5. **Selo dos Lenmark:** Pena ou Ouro?
+6. **O verso das melhorias** (o Vulto da carta fica mais forte) vale no digital?
+7. **Chefes:** Confundir e Ameaçar valem contra eles?
+8. **Meta de dificuldade:** 35% é medido em partidas reais de quem já maximizou o Acampamento?
+
+## 7. Fontes (todas consultadas em 04/12/2026)
+
+| ID | Fonte | Data |
+|---|---|---|
+| F1 | [Game Developer, entrevista com Giovannetti e Yano sobre dados e balanceamento](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder) | 27/02/2018 |
+| F3 | [Game Developer, Road to the IGF: Slay the Spire](https://www.gamedeveloper.com/disciplines/road-to-the-igf-mega-crit-games-i-slay-the-spire-i-) | 22/01/2020 |
+| F6 | [Slay the Spire Wiki, Relics](https://slaythespire.wiki.gg/wiki/Relics) | sem data |
+| F8 | [Mega Crit, The Neowsletter, maio de 2026](https://megacrit.com/news/2026-5-22-neowsletter-issue-22/) | 22/05/2026 |
+| F11 | [Game Informer, entrevista com LocalThunk](https://www.gameinformer.com/interview/2024/03/21/balatro-was-almost-called-joker-poker-and-other-details-from-its-creator) | 21/03/2024 |
+| F12 | [Steam, conquistas globais de Balatro](https://steamcommunity.com/stats/2379780/achievements) | dia da consulta |
+| F13 | [Steam, página de Monster Train](https://store.steampowered.com/app/1102190) | 21/05/2020 |
+| F15 | [PlayStation Blog, Kevin Forbes (Klei) sobre Griftlands](https://blog.playstation.com/?p=349595) | 28/05/2021 |
+| F16 | [Gamepressure, guia de Griftlands](https://www.gamepressure.com/griftlands/folding-a-deck-of-cards/z4c7c7) | sem data |
+| F17 | [Klei, página de Griftlands](https://www.klei.com/games/griftlands) | sem data |
+| F18 | [Wildfrost Wiki, Cursed Charms](https://wildfrostwiki.com/Cursed_Charms) | sem data |
+| F23 | [Mark Rosewater, Lenticular Design](https://magic.wizards.com/en/news/making-magic/lenticular-design-2014-12-15) | 15/12/2014 |
+| F24 | [Mark Rosewater, Come Together](https://magic.wizards.com/en/news/making-magic/come-together-2003-10-06-0) | 06/10/2003 |
+| F25 | [Mark Rosewater, Nuts & Bolts #12](https://magic.wizards.com/en/news/making-magic/nuts-bolts-12-part-1-limited-mechanics-2020-03-09) | 09/03/2020 |
+| F26 | [Mark Rosewater, New World Order](https://magic.wizards.com/en/news/making-magic/new-world-order-2011-12-05) | 05/12/2011 |
+| F27 | [Donald X. Vaccarino, The Secret History of Dominion](https://dominionstrategy.com/2013/06/24/the-secret-history-of-dominion/) | 24/06/2013 |
+| F28 | [Dominion Strategy, entrevista com Vaccarino, parte II](https://dominionstrategy.com/2012/12/21/interview-with-donald-x-vaccarino-part-ii-dominion/) | 21/12/2012 |
+| F29 | [Supergiant, notas da atualização Welcome to Hell](https://www.supergiantgames.com/blog/hades-welcome-to-hell-update-patch-notes/) | 03/12/2019 |
+| F30 | [Kotaku, o fim de jogo de Hades](https://kotaku.com/everything-you-need-to-know-about-hades-endgame-1845239105) | 01/10/2020 |
+| F31 | [Fextralife, Hades: Artifacts](https://hades.wiki.fextralife.com/Artifacts) | sem data |
+| F35 | [Steam, conquistas globais de Hades](https://steamcommunity.com/stats/1145360/achievements) | dia da consulta |
+| F37 | [Darkest Dungeon Wiki, Heirlooms](https://darkestdungeon.wiki.gg/wiki/Heirlooms) | sem data |
+| F38 | [Dire Wolf, diário de design de Dune: Imperium – Uprising](https://news.direwolfdigital.com/dune-imperium-uprising-design-diary-1/) | 17/08/2023 |
+| F39 | [Rulespal, transcrição do manual de Dune: Imperium](https://rulespal.com/dune-imperium/rulebook) (o PDF oficial deu erro) | sem data |
+| F41 | [Leder Games, diário de design de Root](https://ledergames.com/blogs/news/root-designer-diary-2-rats-let-s-get-rowdy) | 05/02/2021 |
+
+A lista completa das 41 páginas abertas, com o que cada uma diz e o que não foi possível verificar, está em `PESQUISA_PROFUNDIDADE_FONTES.md`. O inventário completo do jogo e a transcrição das Casas estão em `INVENTARIO_MECANICAS.md`.
+
+## 8. Coisas a corrigir que o inventário achou
+
+- O texto do Rei-Cinza diz "não perde mais de 8 por turno"; o código usa 5.
+- `kit/cartas.py` ainda guarda listas antigas de Preceitos e Espólios com textos e custos diferentes dos que o jogo usa.
+- Um comentário em `descida.js` diz que a Elite dá Espólio; o prêmio de luta só entrega melhorias passivas.
