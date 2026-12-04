@@ -264,10 +264,10 @@ CHEFES=[
   fala='Você caçou na minha terra. Ou paga com sangue, ou fazemos um acordo.',vitoria='O rei sopra a trompa e a matilha recua para a névoa. O acordo está feito.'),
 ]
 # Chefes mais fortes e 5 Profundezas (autor, 04/12/2026; roguelite/mesa/DESCIDA.md): todo chefe e toda Elite ataca todo turno,
-# revida (REVIDE) e entra depois de 3 ondas (o Rei-Cinza, depois de 4; meta de 35% de Descidas completas com o Legado inteiro, mesa/LEGADO.md). P1 dificuldade 1; P2 e P3 os dois de dificuldade 2, sem repetir; P4 um de
-# dificuldade 3; P5 o Rei-Cinza da Descida (REI_DESCIDA). Elites: P2 Vodianói; P3 a P5 criaturas de dificuldade 3, sem repetir.
+# revida (REVIDE) e entra depois de 3 ondas (o Rei-Cinza, depois de 2; na Profundeza 5 a Elite é a comum, sem criatura; meta de 35% de Descidas completas com o Legado inteiro, mesa/LEGADO.md). P1 dificuldade 1; P2 e P3 os dois de dificuldade 2, sem repetir; P4 um de
+# dificuldade 3; P5 o Rei-Cinza da Descida (REI_DESCIDA). Elites: P2 Vodianói; P3 e P4 criaturas de dificuldade 3, sem repetir. Audiência: votam no máximo 3 Aliados; o Rei-Cinza resiste 9.
 REVIDE='<b>Revide:</b> se aguenta um golpe de Espada, bate de volta no fim do turno com o Ataque inteiro.'
-# Ira (regra geral, fora da carta, 04/12/2026; era "Fúria", trocado para não confundir com Fúria Crescente e Fúria do Sangue): todo chefe e toda Elite ganha +1 de Ataque a cada 2 turnos na mesa (Profundezas 1 a 3) ou todo turno (Profundezas 4 e 5).
+# Ira (regra geral, fora da carta, 04/12/2026; era "Fúria", trocado para não confundir com Fúria Crescente e Fúria do Sangue): todo chefe e toda Elite ganha +1 de Ataque a cada 2 turnos na mesa em todas as Profundezas. O Rei-Cinza não tem Ira: as 3 fases são a fúria dele (Acampamento 2.0, mesa/LEGADO.md, 04/12/2026).
 REI_DESCIDA=dict(id='rei_cinza_descida',nome='O Rei-Cinza',dificuldade='final',vida=20,atk=4,pal=dict(C=3,V=4,U=4),sala='sala_chefe_coracao',
   arte='04_rei_coroado',
   regras=['<b>Três fases:</b> ao cair, renasce com 16 de Vida e +1 de Ataque. Na metade dessa Vida, arde: cada carta jogada custa 1 de Vida, e ele não perde mais de 8 por turno.'],
