@@ -66,6 +66,6 @@ Usamos só as ideias de gênero. O Elo usa os ícones que já estão impressos n
 | Sem o Elo | 3,3 | 38% |
 | Com o Elo | 4,0 | 56% |
 
-**Para compensar,** os chefes ficaram mais duros. Eles revidam com o Ataque inteiro e ganham Fúria: +1 de Ataque a cada 2 turnos na mesa.
+**Para compensar,** os chefes ficaram mais duros. Eles revidam com o Ataque inteiro e ganham Ira (o nome evita confusão com as cartas Fúria Crescente e Fúria do Sangue): +1 de Ataque a cada 2 turnos na mesa.
 
 Descidas completas: sem Legado, 1%; metade, 7%; Legado completo, cerca de 51%.

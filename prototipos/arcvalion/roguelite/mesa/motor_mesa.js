@@ -751,8 +751,8 @@
   function revideRei(P) { return P.rei.atk + ((P.leg && P.leg.revideExtra) || 0); }  // o chefe revida com o Ataque inteiro
   function inicioDoTurnoChefe(P) {
     const r = P.rei; if (!r || P.fim) return;
-    // Fúria (todo chefe e Elite da Descida): a cada 2 turnos na mesa, +1 de Ataque. Quem demora apanha mais.
-    if (P.encontro && P.encontro.chefe) { r.turnos = (r.turnos || 0) + 1; if (r.turnos % 2 === 0) { r.atk++; registrar(P, `Fúria: ${r.nome} está há ${r.turnos} turnos na mesa e ganha +1 de Ataque (agora ${r.atk}).`, 'invasao'); P.rodadaF.furia = r.atk; } }
+    // Ira (todo chefe e Elite da Descida): a cada 2 turnos na mesa, +1 de Ataque. Quem demora apanha mais.
+    if (P.encontro && P.encontro.chefe) { r.turnos = (r.turnos || 0) + 1; if (r.turnos % 2 === 0) { r.atk++; registrar(P, `Ira: ${r.nome} está há ${r.turnos} turnos na mesa e ganha +1 de Ataque (agora ${r.atk}).`, 'invasao'); P.rodadaF.furia = r.atk; } }
     // Moeda na boca (Barqueiro): leva 1 carta da sua mão para o barco; devolve tudo quando cai
     if (r.efeito === 'pedagio' && P.mao.length > 2) { const k = Math.floor(P.r() * P.mao.length), c = P.mao.splice(k, 1)[0]; (r.barco = r.barco || []).push(c); registrar(P, `Moeda na boca: ${r.nome} leva ${CARTA[c.id].nome} para o barco.`, 'invasao'); P.rodadaF.barcoLevou = CARTA[c.id].nome; }
     // A caçada (Arawn): os Cães Brancos na estrada ficam mais fortes a cada turno
