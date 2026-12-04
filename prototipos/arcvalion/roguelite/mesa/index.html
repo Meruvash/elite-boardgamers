@@ -354,6 +354,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mao .cm.recua { filter: brightness(.5); }
 .base .encerrar { z-index: 20; }  /* o botão de encerrar fica por cima da carta ampliada: sempre à vista */
 .mao .cm .nao-da { position: absolute; left: 50%; top: -11%; transform: translateX(-50%); z-index: 4; width: 96%; padding: calc(3px / var(--zoom, 1.5)) calc(6px / var(--zoom, 1.5)); border-radius: 5%; background: rgba(20,8,8,.95); box-shadow: inset 0 0 0 1px #c8452a; color: #ffb39a; font: 700 calc(14px / var(--zoom, 1.5))/1.2 var(--f-ui); text-align: center; white-space: normal; }
+.mao .cm.mirando .custo-novo { width: 18%; left: 2.5%; top: 1.6%; }
+.mao .cm .leitura-esp { position: absolute; left: 6%; right: 6%; bottom: 5.5%; z-index: 3; display: flex; flex-wrap: wrap; gap: calc(4px / var(--zoom, 1)); justify-content: center; pointer-events: none; } .mao .cm .leitura-esp i { display: inline-flex; align-items: center; gap: .3em; font: 800 calc(13px / var(--zoom, 1)) var(--f-ui); font-style: normal; color: #2a1a08; background: linear-gradient(#f6e3b0, #d9b866); border-radius: 99px; padding: .15em .7em; box-shadow: 0 0 0 calc(1px / var(--zoom, 1)) #6b5330; } .mao .cm .leitura-esp i img, .mao .cm .leitura-esp i svg { width: 1em; height: 1em; }
 .mao .cm .leitura-img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; border-radius: inherit; animation: fade .12s; }
 .mao .cm .solta { position: absolute; right: -3%; top: -2.5%; z-index: 5; display: grid; place-items: center; width: calc(30px / var(--zoom, 1.5)); height: calc(30px / var(--zoom, 1.5)); border-radius: 50%; background: #1a1016; box-shadow: 0 0 0 calc(1.5px / var(--zoom, 1.5)) var(--ouro), 0 2px 5px #000; color: var(--ouro); font: 800 calc(18px / var(--zoom, 1.5))/1 var(--f-ui); }
 .mira-dica { cursor: default; flex-wrap: nowrap; } .mira-dica span { flex: 1; min-width: 0; color: #ffe6a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mira-dica.nao span { color: #ff9c7a; }
@@ -435,6 +437,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .dil-aviso { margin: 8px 0 0; font: 600 13px var(--f-ui); color: #b9a58a; } .dil-custo { margin: 6px 0 0; font: 800 16px var(--f-ui); color: #ff9c7a; }
 .dil-ecos { display: grid; gap: 4px; margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: rgba(40,16,30,.78); box-shadow: inset 0 0 0 1px #8a5a7a; } .dil-ecos b { font: 800 13px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: #e0a8c8; } .dil-ecos span { font: italic 500 15.5px/1.35 var(--f-txt); color: #f0dfe8; } .dil-ecos small { font: 700 13px var(--f-ui); color: #ffd98a; }
 .dil-veu { z-index: 60; }
+.dil-img { display: block; width: 100%; height: auto; max-height: 26vh; object-fit: cover; object-position: 50% 35%; border-radius: 12px; box-shadow: 0 0 0 1px #6b5330, 0 6px 18px rgba(0,0,0,.5); margin: 2px 0 4px; }
 .chefe-teaser, .chefe-card { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: linear-gradient(#3a1010, #1a0808); box-shadow: inset 0 0 0 1px #a5432c; font: 600 15px/1.35 var(--f-ui); color: #ffd0b8; }
 .chefe-teaser small, .chefe-card small { display: block; margin-top: 4px; color: #e8b8a0; font-weight: 500; }
 .chefe-img { display: block; width: min(62%, 300px); margin: 4px auto 0; border-radius: 4.5%; box-shadow: 0 0 0 2px #a5432c, 0 0 28px rgba(200,60,40,.55), 0 10px 24px rgba(0,0,0,.7); }
@@ -691,7 +694,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // LEITURA (LEGIBILIDADE.md): nada de texto nosso por cima da carta (pedido do autor, 04/12/2026: "não pode descaracterizar as cartas").
   // A carta ampliada mostra a VERSÃO DE LEITURA da própria carta, feita pelo mesmo render das cartas, com a mesma moldura e as mesmas fontes
   // e a caixa de texto maior. Enquanto essa imagem não existe para a carta, a ampliada é a carta normal.
-  function leituraHTML(inst) { const c = C[inst.id]; return c && c.leitura ? `<img class="leitura-img" src="cartas/leitura/${inst.id}.webp" alt="" draggable="false">` : ''; }
+  const DIL_ARTE = new Set((window.KIT_DADOS || {}).dilemas_arte || []);
+  function dilArte(id) { return DIL_ARTE.has(id) ? `<img class="dil-img" src="img/dilemas/${id}.webp" alt="" width="780" height="520" draggable="false">` : ''; }
+  function leituraHTML(inst) { const c = C[inst.id]; if (!c || !c.leitura) return ''; const ms = ['sup', 'inf'].filter(k => inst.mel[k]).map(k => M.MEL[inst.mel[k]]);
+    // a versão de leitura não tem os entalhes: os Espólios encaixados aparecem como fitas no pé da carta
+    return `<img class="leitura-img" src="cartas/leitura/${inst.id}.webp" alt="" draggable="false">${ms.length ? `<span class="leitura-esp">${ms.map(m => `<i>${IC('facanha')}${esc(m.nome)}</i>`).join('')}</span>` : ''}`; }
   function naoDaHTML() { const t = selecaoHTML(); return t ? `<span class="nao-da">${esc(t)}</span>` : ''; }
   // 3D: a carta inclina com o dedo e ganha um brilho que segue o toque; segurar abre a carta inteira
   // A CARTA ARRASTADA NUNCA FICA PRESA (bug relatado pelo autor, 04/12/2026): a carta que segue o dedo mora fora da tela do jogo.
@@ -1834,10 +1841,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       h += `<p class="sub" style="font-size:14px">Sua Vida passa de uma luta para a outra. Cada Distrito que cai custa ${M.REGRAS.ritmo.danoQueda} de Vida.</p><div class="acoesf fixa"><button class="btn" id="d-lutar">${tipo === 'chefe' ? 'Enfrentar' : 'Lutar'}</button></div>`;
     } else if (tipo === 'evento') {
       const ev = n.evento;
-      if (!n.feito && ev.dilema) h += `<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>
+      if (!n.feito && ev.dilema) h += `${dilArte(ev.id)}<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>
         <div class="opc dil-op">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b><small>${esc(DS.efTxt(o.ef || {}) || 'Nada muda agora')}</small></button>`).join('')}</div><p class="dil-aviso">Nenhuma escolha é limpa. O que você fizer aqui volta mais adiante e pesa na luta com o guardião.</p>`;
       else if (!n.feito) h += `<h2 style="margin-top:6px">${esc(ev.titulo)}</h2><p class="sub lore">${esc(ev.texto)}</p><div class="opc">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b></button>`).join('')}</div>`;
-      else h += `<h2 style="margin-top:6px">${esc(ev.titulo)}</h2>${ev.dilema && n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p><p class="dil-aviso">${n.volta ? 'Isto ainda não acabou.' : 'Está feito.'}</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
+      else h += `${ev.dilema ? dilArte(ev.id) : ''}<h2 style="margin-top:6px">${esc(ev.titulo)}</h2>${ev.dilema && n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p><p class="dil-aviso">${n.volta ? 'Isto ainda não acabou.' : 'Está feito.'}</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
     } else if (tipo === 'mascate') {
       const L = n.loja, sel = DU.lsel;
       h += `<p class="sub lore">Um mascate de capuz arma a banca num nicho da parede. “Moedas valem mais aqui embaixo, viajante.”</p>
@@ -1866,7 +1873,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function pendAberto(p) { return p && ((p.mel && !p.melFeito) || (p.cartas && !p.cartaFeita) || (p.troca && !p.trocaFeita) || (p.remover && !p.removeu)); }
   // painel de uma melhoria nova: nome, nível (cor), o que faz em uma frase e, se for subir, de onde para onde
   function melHTML(o, attr, cls = '', extra = '') {
-    if (o.esp) { const e = M.MEL[o.esp]; return `<button class="melp esp ${cls}" ${attr}><span class="melp-n">${e.tipo === 'Preceito' ? 'Preceito' : 'Espólio'}</span>${e.novo ? `<span class="melp-ic">${IC('facanha')}</span>` : `<img class="melp-esp" src="cartas/mao/${o.esp}_frente.webp" alt="">`}<b>${esc(e.nome)}</b><small>${esc(e.texto)}</small><em>Encaixa em 1 carta</em>${extra}</button>`; }
+    if (o.esp) { const e = M.MEL[o.esp]; return `<button class="melp esp ${cls}" ${attr}><span class="melp-n">${e.tipo === 'Preceito' ? 'Preceito' : 'Espólio'}</span>${!e.arte ? `<span class="melp-ic">${IC('facanha')}</span>` : `<img class="melp-esp" src="cartas/mao/${o.esp}_frente.webp" alt="">`}<b>${esc(e.nome)}</b><small>${esc(e.texto)}</small><em>Encaixa em 1 carta</em>${extra}</button>`; }
     const m = DS.MEL[o.id], tem = (DR.mels && DR.mels[o.id]) || 0, tier = m.rara ? 'rara' : ['', 'bronze', 'prata', 'ouro'][o.nv];
     return `<button class="melp ${tier} ${cls}" ${attr}><span class="melp-n">${DS.melRotulo(o.id, o.nv)}</span><span class="melp-arte"><img src="img/melhorias/${o.id}.webp" alt=""><img src="img/melhorias/moldura_${tier}.webp" alt=""></span><b>${esc(m.nome)}</b><small>${esc(DS.melTexto(o.id, o.nv))}</small>${tem && !m.rara ? `<em>Sobe de ${DS.NIVEL_NOME[tem]} para ${DS.NIVEL_NOME[o.nv]}</em>` : ''}${extra}</button>`;
   }

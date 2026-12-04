@@ -30,7 +30,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Investida",
@@ -69,7 +69,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Carroças em Barricada",
@@ -108,7 +108,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Trégua Armada",
@@ -139,7 +139,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Palavra Mansa",
@@ -169,7 +169,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "O Espelho do Amanhã",
@@ -208,7 +208,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Proposta Selada",
@@ -247,7 +247,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Ouvir nas Tavernas",
@@ -286,7 +286,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Bolsa de Viagem",
@@ -325,7 +325,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Golpe de Guarda",
@@ -355,7 +355,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Lâmina de Aluguel",
@@ -385,7 +385,7 @@
     "esp": "+2 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Grito de Guerra",
@@ -415,7 +415,7 @@
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Escudo da Muralha",
@@ -445,7 +445,7 @@
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Conversa ao Pé do Fogo",
@@ -484,7 +484,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "A Promessa Cumprida",
@@ -523,7 +523,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Mapa das Brumas",
@@ -562,7 +562,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Golpe do Caçador",
@@ -592,7 +592,7 @@
     "esp": "+3 Crédito e 1 Espólio raro"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Carga ao Portão",
@@ -622,7 +622,7 @@
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "A Palavra do Caçador",
@@ -661,7 +661,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Aperto de Mão no Portão",
@@ -700,7 +700,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Estocada Rápida",
@@ -737,7 +737,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Corte Duplo",
@@ -775,7 +775,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Pergunta Certa",
@@ -827,7 +827,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Ameaça Velada",
@@ -874,7 +874,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Fôlego",
@@ -912,7 +912,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Troco Miúdo",
@@ -951,7 +951,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Escudo Erguido",
@@ -1001,7 +1001,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Promessa de Pão",
@@ -1053,7 +1053,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Lenha na Fogueira",
@@ -1101,7 +1101,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Fúria Crescente",
@@ -1139,7 +1139,7 @@
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Boa Prosa",
@@ -1185,7 +1185,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Golpe e Recuo",
@@ -1223,7 +1223,7 @@
     "esp": "+2 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Bolsa Cheia",
@@ -1272,7 +1272,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Duas Línguas",
@@ -1319,7 +1319,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Fogo Cruzado",
@@ -1356,7 +1356,7 @@
     "esp": "+2 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Lâmina Faminta",
@@ -1393,7 +1393,7 @@
     "esp": "+3 Crédito e 1 Espólio raro"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Voz do Arauto",
@@ -1445,7 +1445,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Hora da Coragem",
@@ -1483,7 +1483,7 @@
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Martelo de Cerco",
@@ -1521,7 +1521,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Sangue Quente",
@@ -1558,7 +1558,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Palavra Guardada",
@@ -1606,7 +1606,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Olhar Firme",
@@ -1654,7 +1654,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Pedras do Caminho",
@@ -1693,7 +1693,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Moeda no Chão",
@@ -1740,7 +1740,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Carga de Cavalaria",
@@ -1777,7 +1777,7 @@
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Desarmar",
@@ -1826,7 +1826,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Coro da Taverna",
@@ -1876,7 +1876,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Sangria",
@@ -1916,7 +1916,7 @@
     "esp": "+2 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Fúria do Sangue",
@@ -1954,7 +1954,7 @@
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Acordo de Ouro",
@@ -2000,7 +2000,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Finta",
@@ -2039,7 +2039,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Meia Palavra",
@@ -2089,7 +2089,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Ataduras",
@@ -2140,7 +2140,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Parede de Escudos",
@@ -2181,7 +2181,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Escuta Paciente",
@@ -2232,7 +2232,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Contragolpe",
@@ -2272,7 +2272,7 @@
     "esp": "+2 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Espinhos da Muralha",
@@ -2313,7 +2313,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Degrau por Degrau",
@@ -2352,7 +2352,7 @@
     "esp": "+1 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Mudança de Passo",
@@ -2400,7 +2400,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Golpe de Misericórdia",
@@ -2439,7 +2439,7 @@
     "esp": "+2 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Argumento em Três Tempos",
@@ -2491,7 +2491,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Muralha Viva",
@@ -2532,7 +2532,7 @@
     "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Tempestade de Aço",
@@ -2571,7 +2571,7 @@
     "esp": "+2 Crédito e 1 Espólio"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Mestre de Armas",
@@ -2620,7 +2620,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Machado do Carrasco",
@@ -2660,7 +2660,7 @@
     "esp": "+3 Crédito e 1 Espólio raro"
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   },
   {
    "nome": "Juramento Público",
@@ -2713,7 +2713,7 @@
     "habil": ""
    },
    "arte": true,
-   "leitura": false
+   "leitura": true
   }
  ],
  "reserva": [],
@@ -3211,7 +3211,7 @@
    "vu": "A",
    "id": "bainha_oleada",
    "novo": true,
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Amuleto de Ervas",
@@ -3229,7 +3229,7 @@
    "vu": "V",
    "id": "amuleto_de_ervas",
    "novo": true,
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Anel de Guilda",
@@ -3247,7 +3247,7 @@
    "vu": "V",
    "id": "anel_de_guilda",
    "novo": true,
-   "arte": false
+   "arte": true
   },
   {
    "nome": "Gancho de Ferro",
@@ -3265,7 +3265,7 @@
    "vu": "A",
    "id": "gancho_de_ferro",
    "novo": true,
-   "arte": false
+   "arte": true
   }
  ],
  "rei": {
@@ -3487,6 +3487,24 @@
    "fala": "(O bafo negro murcha tudo o que toca. O único olho se fixa em você.)",
    "vitoria": "A fumaça se desfaz no mar escuro. O ar volta a ser respirável."
   }
+ ],
+ "dilemas_arte": [
+  "a_agulha",
+  "a_pergunta",
+  "foice_parada",
+  "golpe_por_outro",
+  "lista_do_barco",
+  "livro_dos_soterrados",
+  "livro_razao",
+  "lugar_trocado",
+  "menina_do_sino",
+  "moeda_na_boca",
+  "o_pilao",
+  "porta_vendida",
+  "presa_da_matilha",
+  "tres_tarefas",
+  "ultima_brasa",
+  "ultimo_carvalho"
  ]
 };
   if (typeof module !== 'undefined') module.exports = G.KIT_DADOS; })(typeof globalThis !== 'undefined' ? globalThis : this);
