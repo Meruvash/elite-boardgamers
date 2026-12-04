@@ -78,7 +78,7 @@
 
   function nova(seed = 1, estilo = 'dados') {
     const r = M.rng(seed);
-    const R = { seed, r, estilo, prof: 0, vida: VIDA_MAX, vidaMax: VIDA_MAX, credito: 0, oleo: OLEO.inicial, oleoMax: OLEO.max, baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
+    const R = { seed, r, estilo, prof: 0, vida: VIDA_MAX, vidaMax: VIDA_MAX, credito: 0, aliados: 0, poderes: [], passosGratis: 0, oleo: OLEO.inicial, oleoMax: OLEO.max, baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
     novoMapa(R); return R;
   }
   function sortear(R, arr, n) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
@@ -142,8 +142,8 @@
   // entrar numa sala
   function entrar(R, a, i) {
     if (!opcoesDoMapa(R).some(o => o.a === a && o.i === i)) return null;
-    const escuro = R.oleo <= 0;
-    R.oleo = Math.max(0, R.oleo - OLEO.passo);
+    const escuro = R.oleo <= 0 && !(R.passosGratis > 0);
+    if (R.passosGratis > 0) R.passosGratis--; else R.oleo = Math.max(0, R.oleo - OLEO.passo);
     R.pos = { a, i }; const s = R.mapa[a][i]; const jaFeita = s.visitada;
     s.revelada = s.visitada = true;
     if (s.tipo === 'chefe') R.mapa[a].forEach(x => { x.revelada = true; });
@@ -162,20 +162,20 @@
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
-    if (s.tipo === 'chefe') return { ondas: 3 + esc, chefe: P0.chefe, nivel: P0.nivel };
+    if (s.tipo === 'chefe') return { ondas: 3 + esc, chefe: P0.chefe, nivel: P0.nivel, audiencia: true };
     if (s.tipo === 'elite') return { ondas: 4 + esc, elite: true, nivel: P0.nivel };
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
   function iniciarLuta(R, extra = {}) {
     const e = encontroDe(R);
-    const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, ...extra });
+    const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, aliados: R.aliados, poderes: R.poderes, ...extra });
     M.comecarTurnoDireto(P); return P;
   }
   // depois da luta: guarda o baralho, a Vida e o Crédito; prepara o prêmio
   function concluirLuta(R, P) {
     const s = R.mapa[R.pos.a][R.pos.i];
     R.historico.push({ prof: R.prof, andar: R.pos.a, tipo: s.tipo, resultado: P.fim, motivo: P.motivo, turnos: P.rodada });
-    R.vida = Math.max(0, P.vida); R.credito = P.credito; R.baralho = M.baralhoDe(P).map(c => ({ id: c.id, mel: c.mel }));
+    R.vida = Math.max(0, P.vida); R.credito = P.credito; R.aliados = P.aliados; R.baralho = M.baralhoDe(P).map(c => ({ id: c.id, mel: c.mel }));
     if (P.fim !== 'vitoria') { R.fim = 'derrota'; return R; }
     R.lutas++;
     const cred = s.tipo === 'chefe' ? 10 : s.tipo === 'elite' ? 6 : 3;
@@ -186,6 +186,9 @@
     const pr = { credito: cred + (desv ? 6 : 0), oleo, cartas: desv ? sortear(R, CARTAS_POR_RAR.rara, 3) : ofertaCartas(R, s.tipo), baus: P.baus.length + (s.tipo === 'elite' ? 1 : 0), raro: s.tipo === 'elite' || s.tipo === 'chefe', escolheu: false, desvendou: desv };
     if (desv) R.credito += 6;
     if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
+    // chefe convencido na Audiência: vira Aliado e dá o seu poder para o resto da Descida
+    if (P.convertido) { const A = G.AUDIENCIA || (typeof require !== 'undefined' ? require('./audiencia.js') : null); const pd = A && A.ROTEIRO[P.convertido] && A.ROTEIRO[P.convertido].poder;
+      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; } }
     R.no = { tipo: s.tipo, premio: pr, feito: false };
     return R;
   }
