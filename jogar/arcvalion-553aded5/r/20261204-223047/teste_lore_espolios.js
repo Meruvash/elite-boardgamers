@@ -24,6 +24,22 @@ P = mesa([['golpe_de_guarda', 'amuleto_de_ervas']]); P.estrada.portao.vultos[0].
 P = mesa([['golpe_de_guarda', null], ['proposta_selada', 'anel_de_guilda']]); joga(P, 0); ok(M.custoDe(P, P.mao.find(c => c.id === 'proposta_selada')) === 1, 'Anel de Guilda: faz Elo sem ícone em comum');
 P = mesa([['golpe_de_guarda', 'gancho_de_ferro']]); P.estrada.portao.vultos[0].vidaBase = 40; joga(P, 0, 1); ok(P.mao.some(c => c.uid === 9100), 'Gancho de Ferro: volta à mão na 1ª vez'); joga(P, 0, 1); ok(!P.mao.some(c => c.uid === 9100), 'Gancho de Ferro: só uma vez por luta');
 
+// ---------- Misturar os caminhos: Confundir e Ameaçar (pedido do autor, 04/12/2026) ----------
+{ const mesa0 = mesa; const mesa2 = mao => { const Q = mesa0(mao); M.treinoFase(Q, 2); Q.dadosFixos = []; Q.acoes = 9; Q.mao = mao.map(([id, esp], i) => ({ uid: 9100 + i, id, mel: { sup: esp || null, inf: null } })); return Q; };
+  // Palavra em Vulto ferido: não zera o dano, deixa Confuso; a próxima Espada gasta o bônus
+  P = mesa2([['golpe_de_guarda', null], ['palavra_mansa', null], ['golpe_de_guarda', null]]); const ix = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), v = M.vultosNaMesa(P)[ix].v; v.vidaBase = 40; P.dadosFixos = Array(60).fill(1);
+  joga(P, 0, ix); const d0 = v.prog.E; ok(d0 > 0 && v.caminho === 'E', 'Espada fere a Pessoa');
+  const pv = M.previa(P, 9101, v.uid); ok(pv && pv.mist === 'confunde', 'a prévia avisa que a Palavra vai confundir');
+  x = joga(P, 1, ix); ok(v.prog.E === d0 && v.caminho === 'E' && v.confuso >= 1 && v.confuso <= M.MISTURA.confusoMax, 'Confundir: o dano fica e o Vulto fica Confuso (' + v.confuso + ')'); ok(x.r.modo === 'confunde' && !x.r.venceu, 'Confundir não vence nem pune');
+  const cf = v.confuso, semBonus = M.previa(P, 9102, v.uid).min - cf; x = joga(P, 2, ix); ok(v.confuso === 0 && x.r.passos.some(q => /está confuso: \+/.test(q.txt || '')) && v.prog.E >= d0 + semBonus + cf, 'a próxima Espada ganha +' + cf + ' e a confusão acaba (dano ' + d0 + '→' + v.prog.E + ')');
+  // Espada em Vulto sendo convencido: não zera a Palavra, +Urgência e −1 Confiança, sem dano
+  P = mesa2([['palavra_mansa', null], ['proposta_selada', null], ['golpe_de_guarda', null]]); const i2 = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), w = M.vultosNaMesa(P)[i2].v; w.palBase = { C: 4, V: 4, U: 6 }; P.dadosFixos = Array(60).fill(9);
+  joga(P, 0, i2); joga(P, 1, i2); const a = { ...w.prog }; ok(w.caminho === 'P' && a.C > 0, 'a Palavra avança (Confiança ' + a.C + ')');
+  const pv2 = M.previa(P, 9102, w.uid); ok(pv2 && pv2.mist === 'ameaca' && pv2.uMin >= 1, 'a prévia avisa que a Espada vai ameaçar');
+  x = joga(P, 2, i2); ok(x.r.modo === 'ameaca' && w.caminho === 'P' && w.prog.E === 0, 'Ameaçar: fica na Palavra e não fere'); ok(w.prog.U > a.U && w.prog.C === a.C - 1 && w.prog.V === a.V, `Ameaçar: Urgência ${a.U}→${w.prog.U}, Confiança ${a.C}→${w.prog.C}`);
+  // Vulto sem progresso nenhum: a carta só troca o caminho, como sempre
+  P = mesa([['golpe_de_guarda', null]]); ok(!M.misturaDe(M.vultosNaMesa(P)[0].v, 'E', false), 'sem progresso, não há mistura'); }
+
 // ---------- Dilemas ----------
 const D = DS.DILEMAS, chefes = ['carpideira', 'senhora_meio_dia', 'barqueiro', 'baba_yaga', 'cavaleiro_verde', 'koschei', 'arawn', 'rei_cinza'];
 for (const id of chefes) {
@@ -36,6 +52,14 @@ for (const id of chefes) {
 { const visto = {}; let repetiu = 0;
   for (let sd = 1; sd <= 300; sd++) { const R = DS.nova(sd * 7919, 'dados', null, 0); for (let pf = 0; pf < DS.PROF.length; pf++) { R.prof = pf; const idc = DS.chefeDe(R).id; const a = DS.proximoDilema(R); R.dil.n[pf] = 1; const b = DS.proximoDilema(R); R.dil.n[pf] = 2; const c = DS.proximoDilema(R); if (!a || !b || a.id === b.id) repetiu++; if (c) repetiu++; (visto[idc] = visto[idc] || new Set()).add(a.id).add(b.id); } }
   ok(!repetiu, 'cada Profundeza sorteia 2 dilemas diferentes e só 2'); for (const id of chefes) ok(visto[id] && visto[id].size === D[id].length, `todos os dilemas de ${id} aparecem no sorteio (${visto[id] ? visto[id].size : 0} de ${D[id].length})`); }
+// a história de cada andar: 4 aberturas da Descida, 3 por guardião, 5 eventos comuns por guardião, sorteados sem repetir
+{ ok(DS.ABERTURAS.length >= 4, '4 aberturas da Descida'); const ab = new Set(), an = {}, evs = {};
+  for (const id of chefes) { const a = DS.ANDAR[id]; ok(a && a.aberturas.length >= 3 && a.comuns.length >= 5, 'andar de ' + id + ': 3 aberturas e 5 eventos comuns');
+    for (const e of (a || {}).comuns || []) ok(e.titulo && e.local && e.texto.length > 120 && e.opcoes.length >= 2 && e.opcoes.every(o => o.txt && o.res && o.ef), e.id + ': evento comum completo'); }
+  for (let sd = 1; sd <= 300; sd++) { const R = DS.nova(sd * 7919, 'dados', null, 0); ab.add(DS.aberturaDescida(R)); ok(DS.aberturaDescida(R) === DS.aberturaDescida(R), 'a abertura não muda dentro da partida');
+    for (let pf = 0; pf < DS.PROF.length; pf++) { R.prof = pf; const id = DS.chefeDe(R).id; (an[id] = an[id] || new Set()).add(DS.aberturaAndar(R)); const a = DS.eventoComum(R), b = DS.eventoComum(R); ok(a.andar && b.andar && a.id !== b.id && a.chefeId === id, 'eventos comuns do guardião, sem repetir'); (evs[id] = evs[id] || new Set()).add(a.id).add(b.id); } }
+  ok(ab.size === DS.ABERTURAS.length, 'todas as aberturas da Descida aparecem'); for (const id of chefes) ok(an[id].size === 3 && evs[id].size === 5, 'todas as aberturas e eventos de ' + id + ' aparecem');
+  const R = DS.nova(99, 'dados', null, 0); ok(DS.rumorDe(R) === null, 'sem dilema feito, sem rumor'); DS.aplicarEvento(R, 0); const rm = DS.rumorDe(R); ok(rm && rm.eco && rm.titulo, 'depois do dilema, o evento comum cita a escolha'); }
 // o motor: a Descida abre com o 1º dilema; a consequência volta salas adiante; o guardião muda
 const R = DS.nova(4242, 'dados', null, 0); const ch = DS.chefeDe(R);
 ok(R.no && R.no.evento && R.no.evento.dilema && R.no.inicioProf, 'a Profundeza abre com o 1º dilema do guardião');
