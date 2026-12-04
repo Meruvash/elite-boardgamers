@@ -1128,7 +1128,7 @@
          estrada: { muralha: [['tregua_armada', 3]] } },
     4: { mao: ['bolsa_de_viagem', 'golpe_de_guarda', 'investida', 'carrocas_em_barricada', 'golpe_de_guarda_2'], dados: [] },
   };
-  const CHEFE_TREINO = { id: 'treino', img: null, nome: 'Sombra de Treino', vida: 30, atk: 3, pal: null, efeito: null, habil: 'Um eco da Névoa, só para treinar. Revida na hora e bate todo turno, como todo chefe.' };
+  const CHEFE_TREINO = { id: 'treino', img: 'sombra_de_treino', nome: 'Sombra de Treino', vida: 30, atk: 3, pal: null, efeito: null, habil: 'Um eco da Névoa, só para treinar. Revida na hora e bate todo turno, como todo chefe.' };
   function treinoFase(P, n) {
     const T = TREINO[n]; if (!T) return;
     P.treino = { fase: n }; P.vigilia = 0; if (n === 4) P.vida = P.vidaMax;  // a prova final começa de Vida cheia

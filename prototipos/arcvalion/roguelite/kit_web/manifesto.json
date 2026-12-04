@@ -3869,6 +3869,32 @@
      0.8789
     ]
    }
+  },
+  "sombra_de_treino": {
+   "nome": "Sombra de Treino",
+   "lado": "vulto",
+   "vida_base": 30,
+   "ataque_base": 3,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {}
   }
  },
  "melhorias": {
