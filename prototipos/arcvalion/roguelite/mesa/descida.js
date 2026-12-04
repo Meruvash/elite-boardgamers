@@ -35,11 +35,13 @@
   const EFEITO = { carpideira: 'lamento', barqueiro: 'pedagio', senhora_meio_dia: 'meio_dia', vodianoi: 'afoga', twrch_trwyth: 'fuga', zmei: 'tres_cabecas', nuckelavee: 'bafo_negro' };
   const VITORIA_ANTIGA = { carpideira: 'Os choros cessam. Atrás do véu de lágrimas, uma escada desce para o Rio de Cinza.', barqueiro: 'O barco encalha. Na outra margem, a Névoa pulsa como um coração.' };
   const semTag = t => String(t || '').replace(/<[^>]+>/g, '');
-  const CHEFES = (D.chefes || []).map(c => ({ id: c.id, img: c.id, nome: c.nome, dificuldade: c.dificuldade, vida: c.vida, atk: c.atk, pal: c.pal || null, efeito: EFEITO[c.id] || null,
+  // só entram no sorteio chefes com Palavra (humanoides de lenda): o autor recusou os chefes-criatura (04/12/2026)
+  const CHEFES = (D.chefes || []).filter(c => c.pal).map(c => ({ id: c.id, img: c.id, nome: c.nome, dificuldade: c.dificuldade, vida: c.vida, atk: c.atk, pal: c.pal || null, efeito: EFEITO[c.id] || null,
     habil: semTag((c.regras || []).join(' ')), fala: `“${c.fala}”`.replace(/^“\(/, '(').replace(/\)”$/, ')'), vitoria: c.vitoria || VITORIA_ANTIGA[c.id] || 'O guardião cai. A escada para baixo se abre.', sala: c.sala || 'sala_chefe_criptas' }));
-  function sortearChefes(R) { return [1, 2, 3].map(dif => { const pool = CHEFES.filter(c => c.dificuldade === dif); return pool.length ? pool[Math.floor(R.r() * pool.length)] : PROF[dif - 1].chefe; }); }
+  function sortearChefes(R) { return [1, 2, 3].map(dif => { const pool = CHEFES.filter(c => c.dificuldade === dif); return pool.length ? pool[Math.floor(R.r() * pool.length)] : null; }); }
   // o chefe que espera no fundo da Profundeza atual (ou o Rei-Cinza, na luta final)
-  function chefeDe(R, prof = R.prof) { return R.reiFinal && prof === PROF.length - 1 ? { ...PROF[PROF.length - 1].chefe, sala: 'sala_chefe_coracao' } : (R.chefes && R.chefes[prof]) || PROF[prof].chefe; }
+  // sem guardião sorteado para a Profundeza 3 (ainda não há chefe de dificuldade 3 com Palavra), o Rei-Cinza é o chefe dela
+  function chefeDe(R, prof = R.prof) { return (R.reiFinal && prof === PROF.length - 1) || !(R.chefes && R.chefes[prof]) ? { ...PROF[prof].chefe, sala: PROF[prof].chefe.sala || ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_coracao'][prof] } : R.chefes[prof]; }
   const NO = {
     luta: { nome: 'Luta', texto: 'Vultos no caminho.', icone: 'ataque' },
     elite: { nome: 'Elite', texto: 'Vultos fortificados. Melhor prêmio.', icone: 'fortificacao' },
@@ -252,7 +254,7 @@
     const s = R.mapa[R.pos.a][R.pos.i];
     if (s.tipo === 'chefe') {
       // depois do guardião da Profundeza 3, o Rei-Cinza (sempre o chefe final)
-      if (R.prof === PROF.length - 1 && !R.reiFinal) { R.reiFinal = true; R.no = { tipo: 'chefe', feito: false, final: true }; return R; }
+      if (R.prof === PROF.length - 1 && !R.reiFinal && R.chefes && R.chefes[R.prof]) { R.reiFinal = true; R.no = { tipo: 'chefe', feito: false, final: true }; return R; }
       if (R.prof === PROF.length - 1) { R.fim = 'vitoria'; return R; }
       R.prof++; novoMapa(R); R.novaProf = true; return R;
     }

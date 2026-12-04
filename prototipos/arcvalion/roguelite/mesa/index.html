@@ -1215,7 +1215,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (t === 'prof') {
       const pf = DS.PROF[DR.prof];
       h = `<div class="prof-cap">Profundeza ${DR.prof + 1} de ${DS.PROF.length}${DR.densidade ? ` · ${esc(LG.DENSIDADE[DR.densidade].nome)}` : ''}</div>${DR.prof === 0 && DR.herdada ? `<p class="sub" style="color:#8fffd6">Carta herdada: <b>${esc(C[DR.herdada].nome)}</b> já está no seu baralho.</p>` : ''}<h1>${esc(pf.nome)}</h1><p class="sub lore">${esc(pf.intro)}</p>
-        <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(DS.chefeDe(DR).nome)}<small>${esc(DS.chefeDe(DR).habil)}${DS.chefeDe(DR).pal ? '' : ' Só cai pela Espada: não ouve, não negocia.'}${DR.prof === DS.PROF.length - 1 ? ' E, depois dele, o Rei-Cinza.' : ''}</small></div>${dBarra()}
+        <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(DS.chefeDe(DR).nome)}<small>${esc(DS.chefeDe(DR).habil)}${DS.chefeDe(DR).pal ? '' : ' Só cai pela Espada: não ouve, não negocia.'}${DR.prof === DS.PROF.length - 1 && DR.chefes && DR.chefes[DR.prof] ? ' E, depois dele, o Rei-Cinza.' : ''}</small></div>${dBarra()}
         <div class="acoesf fixa"><button class="btn" id="d-descer">Descer</button></div>`;
     } else if (t === 'mapa') h = mapaHTML();
     else if (t === 'no') h = noHTML();
