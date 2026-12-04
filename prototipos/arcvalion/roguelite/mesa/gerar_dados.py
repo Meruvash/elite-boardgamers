@@ -16,7 +16,13 @@ def frente(f, origem):
     return d
 
 cartas = []
-for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor'), (getattr(K, 'OFERTA', []), 'oferta')):
+try:
+    import cartas_expansao as KX  # expansão "Degraus e Muralhas" (kit/cartas_expansao.py)
+    _ja = {slug(f['nome']) for f, v in getattr(K, 'OFERTA', [])}
+    EXP = [(dict(f, expansao=True), v) for f, v in KX.EXPANSAO if slug(f['nome']) not in _ja]
+except ImportError:
+    EXP = []
+for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor'), (getattr(K, 'OFERTA', []), 'oferta'), (EXP, 'oferta')):
     for f, v in lista:
         c = frente(f, origem); c['vulto'] = v
         # arte já renderizada e copiada para a mesa? (sem ela, o jogo mostra a carta em texto)
