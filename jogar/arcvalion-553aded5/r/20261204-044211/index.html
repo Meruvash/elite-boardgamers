@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-043609";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var v="20261204-044211";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -1392,7 +1392,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     q('#d-clarear')?.addEventListener('click', () => { const n = DS.clarear(DR); if (!n) return; Som.toca('lanterna'); setTimeout(() => Som.toca('nevoa'), 250); DU = { tela: 'mapa', msg: n.some(x => x.tipo === 'fenda') ? 'A luz encontrou uma Fenda escondida!' : n.length ? `A luz revelou ${n.length} ${n.length === 1 ? 'sala' : 'salas'}.` : 'Nada novo à vista.' }; render(); });
     q('#d-reabastecer')?.addEventListener('click', () => { DS.reabastecer(DR); n.pend = {}; Som.toca('lanterna'); render(); });
     q('#d-loleo')?.addEventListener('click', () => { if (DS.comprarOleo(DR)) Som.toca('credito'); render(); });
-    q('#d-lutar')?.addEventListener('click', () => { P = DS.iniciarLuta(DR, { distrito: OPT.distrito }); U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] }; Som.toca('encerrar'); render(); });
+    q('#d-lutar')?.addEventListener('click', () => { P = DS.iniciarLuta(DR, { distrito: OPT.distrito }); U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] }; Som.toca('encerrar'); const av = [P.avisoCao, P.ovoAte ? 'O ovo de Koschei: até o fim do 2º turno, a sua Vida não cai abaixo de 1.' : ''].filter(Boolean); if (av.length) mostrarToast({ titulo: 'Seus Aliados', passos: av }); render(); });
     q('#d-seguir')?.addEventListener('click', () => { const antes = DR.prof; DS.seguir(DR); DU = { tela: DR.fim ? 'final' : DR.no && DR.no.final ? 'no' : DR.prof !== antes ? 'prof' : 'mapa' }; render(); });
     qa('[data-ev]').forEach(b => b.onclick = () => { DS.aplicarEvento(DR, +b.dataset.ev); render(); });
     q('#d-descansar')?.addEventListener('click', () => { DS.descansar(DR); n.pend = {}; Som.toca('efeito'); render(); });

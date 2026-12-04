@@ -164,7 +164,11 @@
     return n;
   }
   // desvendado: salas reveladas ou que a lanterna já iluminou (o rastro)
-  function iluminar(R) { if (R.oleo > 0) vizinhas(R).forEach(o => { R.mapa[o.a][o.i].visto = true; }); }
+  function iluminar(R) {
+    if (R.oleo > 0) vizinhas(R).forEach(o => { R.mapa[o.a][o.i].visto = true; });
+    // o novelo da Baba Yaga rola na frente: as salas alcançáveis dos 2 andares de baixo ficam sem névoa
+    if (R.novelo === R.prof) R.mapa.forEach(l => l.forEach(s => { if (s.tipo !== 'rocha' && s.tipo !== 'chefe' && s.a > R.pos.a && s.a - R.pos.a <= 2 && Math.abs(s.c - R.pos.i) <= s.a - R.pos.a) s.revelada = true; }));
+  }
   function desvendado(R) { const m = R.mapa.slice(1, ANDARES - 1).flat(); return m.filter(s => s.revelada || s.visto).length / m.length; }
   // entrar numa sala
   function entrar(R, a, i) {
@@ -200,6 +204,8 @@
     const e = encontroDe(R);
     const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, aliados: R.aliados, poderes: R.poderes,
       guardaTurno: (R.leg && R.leg.guarda) || 0, faisca: (R.leg && R.leg.faisca) || 0, brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
+    if (R.ovoGuardado) { P.ovoAte = 2; R.ovoGuardado = false; }
+    if (R.poderes.includes('cao_branco')) M.caoDeArawn(P);
     M.comecarTurnoDireto(P); return P;
   }
   // depois da luta: guarda o baralho, a Vida e o Crédito; prepara o prêmio
@@ -220,7 +226,7 @@
     if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
     // chefe convencido na Audiência: vira Aliado e dá o seu poder para o resto da Descida
     if (P.convertido) { const A = G.AUDIENCIA || (typeof require !== 'undefined' ? require('./audiencia.js') : null); const pd = A && A.ROTEIRO[P.convertido] && A.ROTEIRO[P.convertido].poder;
-      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; if (pd.id === 'sombra_do_meio_dia') { R.vidaMax += 2; R.vida += 2; } if (pd.id === 'lanterna_da_cerca') { R.oleoMax += 3; R.oleo = R.oleoMax; } if (pd.id === 'cinta_verde') R.leg.guarda = (R.leg.guarda || 0) + 1; if (pd.id === 'agulha') R.leg.faisca = (R.leg.faisca || 0) + 1; if (pd.id === 'caes_de_annwn') R.aliados += 2; } }
+      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; if (pd.id === 'sombra_do_meio_dia') { R.vidaMax += 2; R.vida += 2; } if (pd.id === 'novelo_da_velha') R.novelo = R.prof + 1; if (pd.id === 'ovo_guardado') R.ovoGuardado = true; } }
     R.no = { tipo: s.tipo, premio: pr, feito: false };
     return R;
   }

@@ -720,6 +720,15 @@
   }
   // quanto cada Vulto ferido vai revidar (para a tela mostrar antes)
   function revideDe(P, v) { return Math.max(1, atkV(v) - (REGRAS.ritmo.revideMenos || 0)) + ((P.leg && P.leg.revideExtra) || 0); }
+  // o Cão Branco de Arawn (poder de Aliado): no início da luta, 2 de dano no Vulto mais à frente
+  function caoDeArawn(P) {
+    const x = ['portao', 'muralha', 'campo'].map(e => P.estrada[e]).find(o => o && o.vultos.length); if (!x) return;
+    const v = x.vultos[0]; if (v.caminho === 'P') return;
+    const resta = vidaV(v) - v.prog.E, g = Math.min(2, resta); v.caminho = 'E'; v.prog.E += g;
+    if (v.prog.E >= vidaV(v)) { x.vultos.shift(); if (v.carta) P.mao.push(v.carta); P.vultosVencidos = (P.vultosVencidos || 0) + 1; registrar(P, `O Cão Branco de Arawn derruba ${v.nome}.`, 'invasao'); }
+    else registrar(P, `O Cão Branco de Arawn morde ${v.nome}: ${g} de dano.`, 'invasao');
+    P.avisoCao = `O Cão Branco de Arawn ${v.prog.E >= vidaV(v) ? `derrubou ${v.nome}` : `mordeu ${v.nome}: ${g} de dano`}.`;
+  }
   function golpearMercador(P, dano, nome, pas, tipo = 'revide') {
     const g = Math.min(P.rodadaF.guarda || 0, dano); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
     P.vida -= resto; pas.push({ t: tipo, nome, dano: resto, guarda: g, txt: `${nome} ${tipo === 'revide' ? 'revida' : 'ataca você'}: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
@@ -971,6 +980,9 @@
   function checar(P) {
     if (P.fim) return true;
     let m = null;
+    // poderes de chefes convencidos: o ovo de Koschei (até o fim do 2º turno) e o cinto verde (1 vez por luta)
+    if (P.vida <= 0 && P.ovoAte && P.rodada <= P.ovoAte) { P.vida = 1; registrar(P, 'O ovo de Koschei: a sua Vida não cai abaixo de 1.', 'fim'); }
+    if (P.vida <= 0 && P.poderes.includes('cinto_verde') && !P.cintoUsado) { P.cintoUsado = true; P.vida = 1; registrar(P, 'O cinto verde segura o golpe: você fica com 1 de Vida.', 'fim'); }
     // Legado: a Última Lanterna levanta o mercador uma vez por Descida
     if (P.vida <= 0 && P.leg && P.leg.lanterna && !P.lanternaUsada) { P.lanternaUsada = true; P.vida = Math.ceil(P.vidaMax / 2); registrar(P, `A Última Lanterna acende: você levanta com ${P.vida} de Vida.`, 'fim'); }
     if (P.vida <= 0) m = 'O mercador caiu (Vida 0).';
@@ -991,7 +1003,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { revideDe, atkReiMod, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { revideDe, atkReiMod, caoDeArawn, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
