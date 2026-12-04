@@ -1,0 +1,41 @@
+{
+ "moldura": {
+  "playmat_moldura": {
+   "tamanho": [
+    1170,
+    2000
+   ],
+   "miolo": [
+    0.1137,
+    0.091,
+    0.8863,
+    0.909
+   ]
+  }
+ },
+ "superficie": {
+  "playmat_superficie": {
+   "tamanho": [
+    1170,
+    2000
+   ]
+  }
+ },
+ "brinquedos": {
+  "sino": {
+   "parado": "ficha/brinquedo_sino_parado.webp (512) e mao/brinquedo_sino_parado.webp (256)",
+   "balancando": "ficha/brinquedo_sino_balancando.webp (512) e mao/brinquedo_sino_balancando.webp (256)",
+   "rachado": "ficha/brinquedo_sino_rachado.webp (512) e mao/brinquedo_sino_rachado.webp (256)"
+  },
+  "braseiro": {
+   "aceso": "ficha/brinquedo_braseiro_aceso.webp (512) e mao/brinquedo_braseiro_aceso.webp (256)",
+   "faiscando": "ficha/brinquedo_braseiro_faiscando.webp (512) e mao/brinquedo_braseiro_faiscando.webp (256)",
+   "apagado": "ficha/brinquedo_braseiro_apagado.webp (512) e mao/brinquedo_braseiro_apagado.webp (256)"
+  },
+  "corvo": {
+   "pousado": "ficha/brinquedo_corvo_pousado.webp (512) e mao/brinquedo_corvo_pousado.webp (256)",
+   "voando": "ficha/brinquedo_corvo_voando.webp (512) e mao/brinquedo_corvo_voando.webp (256)"
+  }
+ },
+ "nota": "A moldura vai POR CIMA da superfície e das peças; o miolo (fração [x0,y0,x1,y1]) é transparente. Brinquedos: quadrados com fundo transparente, todos os estados do mesmo objeto no mesmo enquadramento, para trocar de estado sem pular de lugar."
+}
