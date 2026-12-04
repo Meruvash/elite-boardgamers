@@ -1199,6 +1199,9 @@
     const livres = enc => R.baralho.some(c => !c.mel[enc]);
     let pool = D.melhorias.filter(m => m.arte && livres(m.enc)).map(m => m.id); const out = [];
     while (out.length < n && pool.length) { const pesos = pool.map(id => espRaro(id) ? 0.5 : 1), tot = pesos.reduce((a, b) => a + b, 0); let x = R.r() * tot, k = 0; while (k < pool.length - 1 && (x -= pesos[k]) > 0) k++; out.push(pool[k]); pool = pool.filter(id => id !== out[out.length - 1]); }
+    // Etapa 1: com 2 ou mais na oferta, sempre vem pelo menos 1 Espólio e 1 Preceito (quando há carta com o encaixe livre)
+    const tipo = id => (D.melhorias.find(m => m.id === id) || {}).tipo === 'Preceito' ? 'P' : 'E';
+    if (out.length >= 2) for (const falta of ['E', 'P']) { if (out.some(id => tipo(id) === falta)) continue; const cand = D.melhorias.filter(m => m.arte && livres(m.enc) && tipo(m.id) === falta && !out.includes(m.id)).map(m => m.id); if (cand.length) out[out.length - 1] = cand[Math.floor(R.r() * cand.length)]; }
     return out;
   }
   // o baú de luta continua com 3 melhorias (dificuldade igual); o Espólio vem à parte: Baú do mapa, Fenda, Elite e Mascate
