@@ -53,6 +53,7 @@ dados = dict(
     chefes=getattr(K, 'CHEFES', []),
     elites=getattr(K, 'ELITES', []),
     # ilustrações dos dilemas que já chegaram (mesa/img/dilemas/<id>.webp); a tela só mostra imagem para estes
+    eventos_arte=sorted(f[:-5] for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'eventos')) if f.endswith('.webp')),
     dilemas_arte=sorted(f[:-5] for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'dilemas')) if f.endswith('.webp')),
 )
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dados_kit.js')

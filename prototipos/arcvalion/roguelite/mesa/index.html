@@ -330,6 +330,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .int.leve { opacity: .8; }
 .vc.frente { box-shadow: 0 0 0 2px #ff7a4a, 0 0 16px rgba(255,90,40,.7); }
 .prev.mist { flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; width: max-content; max-width: 96%; padding: 4px 8px; border-radius: 12px; } .prev.mist b { font-size: 17px; } .prev.mist small { margin-top: 1px; }
+.vc .confuso .ic { width: 1.25em; height: 1.25em; vertical-align: -0.28em; margin-right: 3px; } .prev.mist .ic { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }
 .vc .confuso { position: absolute; top: 51%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 14px var(--f-ui); color: #1a1030; white-space: nowrap; background: #c9b6ff; box-shadow: 0 0 0 1px #fff, 0 0 12px rgba(160,130,255,.8); }
 .vc .revide { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 14px var(--f-ui); color: #fff; white-space: nowrap; background: #c8372a; box-shadow: 0 0 0 1px #ffb08a, 0 0 12px rgba(200,55,42,.8); }
 .guarda-sel { position: absolute; left: 70px; top: 22px; z-index: 4; padding: 2px 8px; border-radius: 999px; font: 800 15px var(--f-ui); color: #cfe8ff; background: rgba(20,40,60,.92); box-shadow: inset 0 0 0 1px #5aa0e0; } .guarda-sel .ic { width: 1.1em; height: 1.1em; vertical-align: -3px; margin-right: 2px; }
@@ -593,14 +594,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   function vultoCarta(v, frente) {
     const alvo = U.mira && U.mira.alvos.has(v.uid), vida = M.vidaV(v), resta = v.caminho === 'E' ? vida - v.prog.E : vida;
-    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.confuso ? `<span class="confuso" title="Confuso: a próxima Espada nele ganha +${v.confuso}">CONFUSO +${v.confuso}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${reqHTML(v, v.uid, M.palV(v))}${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
+    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.confuso ? `<span class="confuso" title="Confuso: a próxima Espada nele ganha +${v.confuso}">${IC('confuso')}CONFUSO +${v.confuso}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${reqHTML(v, v.uid, M.palV(v))}${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
   }
   // o resultado previsto da carta selecionada neste alvo (como o número de dano do Slay the Spire)
   function previaBadge(uid, alvo) {
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
     const pct = Math.round(pv.chance * 100);
-    if (pv.mist === 'confunde') return `<span class="prev p mist"><b>Confunde</b><small>próxima Espada +${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</small></span>`;
-    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>Ameaça</b><small>+${pv.uMin}${pv.uMax > pv.uMin ? `~${pv.uMax}` : ''} Urgência${pv.perdeC ? ` · −${pv.perdeC} Confiança` : ''}</small></span>`;
+    if (pv.mist === 'confunde') return `<span class="prev p mist"><b>${IC('confuso')} Confunde</b><small>próxima Espada +${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</small></span>`;
+    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>${IC('ameaca')} Ameaça</b><small>+${pv.uMin}${pv.uMax > pv.uMin ? `~${pv.uMax}` : ''} Urgência${pv.perdeC ? ` · −${pv.perdeC} Confiança` : ''}</small></span>`;
     if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b><small>${pv.ovo ? 'ache o ovo' : pct >= 100 ? 'vence!' : `${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
     // Palavra: os ícones que entram já aparecem nas barrinhas embaixo do Vulto; aqui só a chance
     return `<span class="prev p"><b>${pct >= 100 ? 'convence!' : pct ? `${pct}%` : `+${pv.dados} dados`}</b>${pv.zera ? '<small>zera a Espada</small>' : ''}</span>`;
@@ -703,6 +704,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // A carta ampliada mostra a VERSÃO DE LEITURA da própria carta, feita pelo mesmo render das cartas, com a mesma moldura e as mesmas fontes
   // e a caixa de texto maior. Enquanto essa imagem não existe para a carta, a ampliada é a carta normal.
   const DIL_ARTE = new Set((window.KIT_DADOS || {}).dilemas_arte || []);
+  const EV_ARTE = new Set((window.KIT_DADOS || {}).eventos_arte || []);
+  function evArte(id) { return EV_ARTE.has(id) ? `<img class="dil-img" src="img/eventos/${id}.webp" alt="" width="780" height="520" draggable="false">` : ''; }
   function dilArte(id) { return DIL_ARTE.has(id) ? `<img class="dil-img" src="img/dilemas/${id}.webp" alt="" width="780" height="520" draggable="false">` : ''; }
   function leituraHTML(inst) { const c = C[inst.id]; if (!c || !c.leitura) return ''; const ms = ['sup', 'inf'].filter(k => inst.mel[k]).map(k => M.MEL[inst.mel[k]]);
     // a versão de leitura não tem os entalhes: os Espólios encaixados aparecem como fitas no pé da carta
@@ -1869,10 +1872,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (!n.feito && ev.dilema) h += `${dilArte(ev.id)}<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>
         <div class="opc dil-op">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b><small>${esc(DS.efTxt(o.ef || {}) || 'Nada muda agora')}</small></button>`).join('')}</div><p class="dil-aviso">Nenhuma escolha é limpa. O que você fizer aqui volta mais adiante e pesa na luta com o guardião.</p>`;
       else if (!n.feito && ev.andar) { const rm = DS.rumorDe(DR);
-        h += `<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>${rm ? `<p class="dil-rumor"><b>Corre pelas galerias, sobre “${esc(rm.titulo)}”:</b> ${esc(rm.eco)}</p>` : ''}
+        h += `${evArte(ev.id)}<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>${rm ? `<p class="dil-rumor"><b>Corre pelas galerias, sobre “${esc(rm.titulo)}”:</b> ${esc(rm.eco)}</p>` : ''}
         <div class="opc dil-op">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b><small>${esc(DS.efTxt(o.ef || {}) || 'Nada muda')}</small></button>`).join('')}</div>`; }
       else if (!n.feito) h += `<h2 style="margin-top:6px">${esc(ev.titulo)}</h2><p class="sub lore">${esc(ev.texto)}</p><div class="opc">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b></button>`).join('')}</div>`;
-      else h += `${ev.dilema ? dilArte(ev.id) : ''}<h2 style="margin-top:6px">${esc(ev.titulo)}</h2>${ev.dilema && n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p><p class="dil-aviso">${n.volta ? 'Isto ainda não acabou.' : 'Está feito.'}</p>` : n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
+      else h += `${ev.dilema ? dilArte(ev.id) : ev.andar ? evArte(ev.id) : ''}<h2 style="margin-top:6px">${esc(ev.titulo)}</h2>${ev.dilema && n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p><p class="dil-aviso">${n.volta ? 'Isto ainda não acabou.' : 'Está feito.'}</p>` : n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
     } else if (tipo === 'mascate') {
       const L = n.loja, sel = DU.lsel;
       h += `<p class="sub lore">Um mascate de capuz arma a banca num nicho da parede. “Moedas valem mais aqui embaixo, viajante.”</p>
