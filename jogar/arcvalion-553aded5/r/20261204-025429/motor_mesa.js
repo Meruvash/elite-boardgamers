@@ -140,7 +140,7 @@
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
       r, seed: opt.seed ?? 1, estilo: opt.estilo || 'dados', rodada: 0, fase: 'inicio', acoes: 0,
-      nivel: opt.nivel || null, vida: opt.vida ?? REGRAS.vida, vidaMax: opt.vidaMax || REGRAS.vida, encontro: opt.encontro || null, ondasRest: opt.encontro ? opt.encontro.ondas : 0, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: 0,
+      nivel: opt.nivel || null, vida: opt.vida ?? REGRAS.vida, vidaMax: opt.vidaMax || REGRAS.vida, encontro: opt.encontro || null, ondasRest: opt.encontro ? opt.encontro.ondas : 0, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: opt.aliados || 0, poderes: opt.poderes || [],
       ritmo: !!opt.ritmo, combo: 0, baus: [], bauAberto: null, etapa: { vencidos: 0, n: 1 }, loja: null,
       mao: ini.slice(0, opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), brumas: ini.slice(opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), descarte: [], jogadas: [],
       dist, merc: opt.distrito ?? 1,
@@ -505,6 +505,11 @@
 
   function vencer(P, v, al, cam, ef, inst, pas) {
     if (al.esp === 'rei') {
+      // A Audiência (PESQUISA_AUDIENCIA.md): pela Palavra, o chefe da Descida não se rende na hora; ele aceita ouvir
+      if (cam === 'P' && P.encontro && P.encontro.audiencia && !P.audiencia) {
+        P.audiencia = { chefe: P.rei.id, aberta: true };
+        const t = `${P.rei.nome} aceita ouvir: começa a Audiência.`; pas.push({ t: 'vitoria', txt: t }); registrar(P, t, 'palavra'); return;
+      }
       P.fim = 'vitoria'; P.motivo = cam === 'E' ? `${P.rei.nome} caiu pela Espada.` : `${P.rei.nome} se rendeu pela Palavra.`;
       if (cam === 'P') P.prestigio += 5;
       pas.push({ t: 'vitoria', txt: P.motivo }); registrar(P, P.motivo, 'fim'); return;
@@ -530,6 +535,7 @@
       if (/Sentinela que o vencer ganha \+2 Prestígio/.test(v.habil) && P.vigilia === 0) { P.prestigio += 2; txt.push('O menor derruba o maior: +2 Prestígio.'); }
     } else {
       aplicarSocial(P, v, txt, pas); P.aliados++; txt.push('+1 Aliado.');
+      if (P.poderes.includes('luto_lembrado')) { P.aliados++; txt.push('A Carpideira lembra o nome: +1 Aliado.'); }
       if (/\+1 Esperança/.test(recE)) ganharEsperanca(P, 1, pas);
       if (/\+1 Prestígio/.test(recE)) P.prestigio++;
     }
@@ -708,11 +714,11 @@
       }
       // o Sino ao Longe (Esperança revelada durante o Devastar) pode devolver a onda para a Muralha: aí ela não acampa
       if (P.estrada.portao === op) d.acamp.push(...op.vultos);
-      if (op.vultos.length && P.estrada.portao === op) pas.push({ t: 'acampa', txt: `${op.vultos.map(v => v.nome).join(', ')} acampa(m) no ${d.nome}.` });
+      if (op.vultos.length && P.estrada.portao === op) pas.push({ t: 'acampa', distNome: d.nome, nomes: op.vultos.map(v => v.nome), txt: `${op.vultos.map(v => v.nome).join(', ')} acampa(m) no ${d.nome}.` });
     }
     // Acampados em Distritos sem onda também atacam? INTERPRETAÇÃO: só no Devastar daquele Distrito (texto: "atacam em todo Devastar daquele Distrito").
     // 3. Construir (onda na Muralha ganha Fortificação)
-    if (P.estrada.muralha) P.estrada.muralha.vultos.forEach(v => { v.fort++; pas.push({ t: 'fort', txt: `${v.nome} ganha 1 Fortificação.` }); });
+    if (P.estrada.muralha) P.estrada.muralha.vultos.forEach(v => { v.fort++; pas.push({ t: 'fort', nome: v.nome, ganha: true, txt: `${v.nome} ganha 1 Fortificação.` }); });
     // 4. Explorar (para quando o Rei-Cinza entra)
     let nova = null;
     if (!P.rei && !(P.encontro && P.ondasRest <= 0)) {
@@ -728,7 +734,7 @@
         const vs = [];
         for (let k = 0; k < n; k++) { const c = tirarDasBrumas(P, pas); if (!c) break; const v = vultoDaCarta(c); if (ci.id === 'boatos_no_mercado') v.fort = 1; if (P.encontro && P.encontro.elite) v.fort++; vs.push(v); }
         nova = { carta: ci, dist: di, vultos: vs };
-        pas.push({ t: 'explorar', txt: `Explorar: ${ci.nome} (rumo ao ${ci.distrito})${vs.length ? ' com ' + vs.map(v => v.nome).join(' e ') : ', sem Vultos'}.${ci.efeito ? ' ' + ci.efeito : ''}` });
+        pas.push({ t: 'explorar', rumo: ci.distrito, nomes: vs.map(v => v.nome), efeito: ci.efeito || '', txt: `Explorar: ${ci.nome} (rumo ao ${ci.distrito})${vs.length ? ' com ' + vs.map(v => v.nome).join(' e ') : ', sem Vultos'}.${ci.efeito ? ' ' + ci.efeito : ''}` });
       }
     }
     // 5. a estrada anda
@@ -750,11 +756,11 @@
     const def = d.defesa + d.defTemp + d.defPerm + torreMur;
     const dano = Math.max(0, ataque - def) + (ataque > def ? extra : 0);
     d.integ -= dano;
-    pas.push({ t: 'devastar', di, txt: `${titulo}: Ataque ${ataque} contra Defesa ${def}: −${dano} Integridade.` });
+    pas.push({ t: 'devastar', di, ataque, def, dano, txt: `${titulo}: Ataque ${ataque} contra Defesa ${def}: −${dano} Integridade.` });
     if (dano > 0 && P.merc === di) { P.vida -= 1; pas.push({ t: 'dano', txt: 'O mercador estava lá: −1 Vida.' }); }
     if (dano === 0 && ataque > 0) { ganharEsperanca(P, 1, pas); pas.push({ t: 'efeito', txt: `${d.nome} aguentou sem perder Integridade: +1 Esperança.` }); }
     if (dano === 0 && P.rodadaF.semDevastar.has(di)) { ganharEsperanca(P, 1, pas); }
-    if (d.integ <= 0 && !d.caido) { d.integ = 0; d.caido = true; d.torres = []; P.cinza++; pas.push({ t: 'cai', txt: `${d.nome} caiu: perde o bônus e as torres. +1 Cinza no Rei-Cinza (${P.cinza}).` });
+    if (d.integ <= 0 && !d.caido) { d.integ = 0; d.caido = true; d.torres = []; P.cinza++; pas.push({ t: 'cai', di, txt: `${d.nome} caiu: perde o bônus e as torres. +1 Cinza no Rei-Cinza (${P.cinza}).` });
       if (P.encontro) { P.vida -= REGRAS.ritmo.danoQueda; pas.push({ t: 'dano', txt: `A queda do ${d.nome} fere você: −${REGRAS.ritmo.danoQueda} de Vida.` }); } }
   }
 
@@ -873,6 +879,23 @@
     return true;
   }
 
+  // ---------- a Audiência: votos = Aliados + notas das 3 respostas, contra a Resistência do chefe ----------
+  function resolverAudiencia(P, notas, resistencia) {
+    if (!P.audiencia || P.fim) return null;
+    const total = P.aliados + notas.reduce((s, n) => s + n, 0), ok = total >= resistencia;
+    const res = { total, aliados: P.aliados, notas, resistencia, convenceu: ok };
+    if (ok) {
+      P.fim = 'vitoria'; P.convertido = P.rei.id; P.aliados++; P.prestigio += 5;
+      P.motivo = `${P.rei.nome} passou para o seu lado pela Palavra.`; registrar(P, P.motivo, 'fim');
+    } else {
+      // recusa: o chefe ataca o mercador e a trilha de Palavra volta à metade
+      P.vida -= P.rei.atk; ['C', 'V', 'U'].forEach(k => { P.rei.prog[k] = Math.floor(P.rei.prog[k] / 2); });
+      registrar(P, `${P.rei.nome} recusou (${total} de ${resistencia} votos): −${P.rei.atk} Vida.`, 'palavra');
+      P.audiencia = null; checar(P);
+    }
+    return res;
+  }
+
   // ---------- fim de jogo ----------
   function checar(P) {
     if (P.fim) return true;
@@ -895,7 +918,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
