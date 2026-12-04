@@ -391,6 +391,7 @@
       const icBase = ef.se_jogou && ef.ic_se && jog[ef.se_jogou] > 0 ? ef.ic_se : (ef.ic || {});
       if (ef.se_credito && ef.ic_mais && P.credito >= ef.se_credito) for (const k in ef.ic_mais) ic[k] += ef.ic_mais[k];
       if (ef.qualquer) qualquer += ef.qualquer;
+      if (ef.primeira_qualquer && primeira) { qualquer += ef.primeira_qualquer; pas.push({ t: 'efeito', txt: `${c.nome}: primeira carta do turno, +${ef.primeira_qualquer} ícone à escolha.` }); }
       if (ef.qualquer_por_degrau) qualquer += ef.qualquer_por_degrau * deg;
       if (ef.qualquer_por_jogada) qualquer += Math.min(ef.max || 99, jog.total * ef.qualquer_por_jogada);
       if (ef.qualquer_por_descarte) qualquer += Math.min(ef.max || 99, P.descarte.filter(x => MOLDE(x.id) === ef.qualquer_por_descarte).length);
@@ -513,7 +514,7 @@
     const need = rei ? REI_PAL(P) : palV(v); if (!need) return null;
     const base = { C: 0, V: 0, U: 0 }; const prog0 = mesmo || junto ? { C: v.prog.C, V: v.prog.V, U: v.prog.U } : (ef.troca && v.caminho === 'E' && !rei ? (() => { let n = v.prog.E; const o = { C: 0, V: 0, U: 0 }; for (const k of ['U', 'C', 'V']) { const q = Math.min(n, need[k]); o[k] = q; n -= q; } return o; })() : { C: 0, V: 0, U: 0 });
     const jog = P.rodadaF.jogou, icB = ef.se_jogou && ef.ic_se && jog[ef.se_jogou] > 0 ? ef.ic_se : (ef.ic || {});
-    let qT = (ef.qualquer || 0) + (ef.qualquer_por_degrau ? ef.qualquer_por_degrau * degrauDe(P, inst) : 0) + (ef.qualquer_por_jogada ? Math.min(ef.max || 99, jog.total) : 0) + (ef.qualquer_por_descarte ? Math.min(ef.max || 99, P.descarte.filter(x => MOLDE(x.id) === ef.qualquer_por_descarte).length) : 0) + (ef.qualquer_por_credito ? Math.min(ef.max || 99, Math.floor(P.credito / ef.qualquer_por_credito)) : 0);
+    let qT = (ef.qualquer || 0) + (ef.primeira_qualquer && jog.total === 0 ? ef.primeira_qualquer : 0) + (ef.qualquer_por_degrau ? ef.qualquer_por_degrau * degrauDe(P, inst) : 0) + (ef.qualquer_por_jogada ? Math.min(ef.max || 99, jog.total) : 0) + (ef.qualquer_por_descarte ? Math.min(ef.max || 99, P.descarte.filter(x => MOLDE(x.id) === ef.qualquer_por_descarte).length) : 0) + (ef.qualquer_por_credito ? Math.min(ef.max || 99, Math.floor(P.credito / ef.qualquer_por_credito)) : 0);
     for (const k in icB) { if (k === 'CU') base[need.C - prog0.C >= need.U - prog0.U ? 'C' : 'U'] += icB[k]; else if (k === 'T') qT += icB[k]; else base[k] += icB[k]; }
     if (ef.se_credito && ef.ic_mais && P.credito >= ef.se_credito) for (const k in ef.ic_mais) base[k] += ef.ic_mais[k];
     for (const k of PAL) base[k] += melSoma(inst, k);
@@ -589,7 +590,7 @@
     if (venceu && espDe(inst, 'vitCura')) { const a0 = P.vida; P.vida = Math.min(P.vidaMax || REGRAS.vida, P.vida + espDe(inst, 'vitCura')); if (P.vida > a0) pas.push({ t: 'efeito', txt: `Amuleto de Ervas: +${P.vida - a0} de Vida.` }); }
     if (ef.acao) { P.acoes += ef.acao; pas.push({ t: 'efeito', txt: `+${ef.acao} ação.` }); }
     if (ef.proxima) P.rodadaF.proxima = { ...ef.proxima };
-    if (ef.elo_livre) { P.rodadaF.eloLivre = true; pas.push({ t: 'efeito', txt: 'Finta: a próxima carta faz Elo com qualquer ícone.' }); }
+    if (ef.elo_livre) { P.rodadaF.eloLivre = true; pas.push({ t: 'efeito', txt: `${CARTA[inst.id].nome}: a próxima carta faz Elo com qualquer ícone.` }); }
     if (ef.segura_escada) { P.rodadaF.escadaSegura = true; pas.push({ t: 'efeito', txt: 'Mudança de Passo: a próxima carta não recomeça a Escada.' }); }
     if (venceu && cam === 'P' && al.esp !== 'rei' && ef.vit_aliado) { P.aliados += ef.vit_aliado; pas.push({ t: 'efeito', txt: `${CARTA[inst.id].nome}: +${ef.vit_aliado} Aliado.` }); }
     if (venceu && cam === 'P' && ef.vit_credito) { P.credito += ef.vit_credito; pas.push({ t: 'cred', txt: `${CARTA[inst.id].nome}: +${ef.vit_credito} Crédito.` }); }

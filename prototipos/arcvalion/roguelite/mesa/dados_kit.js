@@ -3272,6 +3272,239 @@
    },
    "arte": false,
    "leitura": false
+  },
+  {
+   "nome": "Cumprimento",
+   "custo": 0,
+   "vel": "R",
+   "elem": "C",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "linha": "escada",
+   "ef": "<b>Palavra: +1 Confiança</b> em 1 Vulto. Se esta for a primeira carta do turno, <b>+1 ícone à escolha</b>.",
+   "ap": [
+    0,
+    "+1 Confiança"
+   ],
+   "ar": [
+    0,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1
+    },
+    "primeira_qualquer": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "cumprimento",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Menino de Recados",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Recado eu levo. Resposta custa.",
+    "tipo": "Preço",
+    "social": "+1 Crédito e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Recadeiro de Cinza",
+    "caido_atk": 2,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Deixa no Ar",
+   "custo": 0,
+   "vel": "R",
+   "elem": "U",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "linha": "elo",
+   "ef": "<b>Palavra: +1 Urgência</b> em 1 Vulto. A próxima carta que você jogar neste turno faz <b>Elo</b> com qualquer ícone (custa 1 a menos).",
+   "ap": [
+    0,
+    "+1 Urgência"
+   ],
+   "ar": [
+    0,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 1
+    },
+    "elo_livre": true
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "deixa_no_ar",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Aguadeira dos Corwen",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Água eu carrego. Fofoca vem de brinde.",
+    "tipo": "Confiança",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Aguadeira de Cinza",
+    "caido_atk": 2,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Carta na Manga",
+   "custo": 0,
+   "vel": "R",
+   "elem": "CU",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "linha": "palavra",
+   "ef": "<b>Palavra: +2 ícones à escolha</b> em 1 Vulto. <b>Esgota.</b>",
+   "ap": [
+    0,
+    "+1 ícone à escolha"
+   ],
+   "ar": [
+    0,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "T": 2
+    },
+    "esgota": true
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "carta_na_manga",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Jogador de Dados",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "Aposto que você não tem o que eu quero.",
+    "tipo": "Preço",
+    "social": "+2 Crédito e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Trapaceiro de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Empurrão",
+   "custo": 0,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "defesa",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. Ganhe <b>1 de Guarda</b>.",
+   "ap": [
+    0,
+    "+1 Espada"
+   ],
+   "ar": [
+    0,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "def_": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "empurrao",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Bode de Cinza",
+    "nv": "1f",
+    "vida": 7,
+    "atk": 2,
+    "pal": null,
+    "habil": "",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Provocação",
+   "custo": 0,
+   "vel": "R",
+   "elem": "EU",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "mistura",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. Se <b>Ameaçar</b>, +2 Urgência a mais.",
+   "ap": [
+    0,
+    "+1 Espada"
+   ],
+   "ar": [
+    0,
+    "O Vulto ganha +1 Ataque"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "ameacaMais": 2
+   },
+   "expansao": true,
+   "etapa3": true,
+   "id": "provocacao",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Gralha de Fuligem",
+    "nv": "1f",
+    "vida": 7,
+    "atk": 2,
+    "pal": null,
+    "habil": "",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false,
+   "leitura": false
   }
  ],
  "reserva": [],

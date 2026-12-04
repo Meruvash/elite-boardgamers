@@ -330,3 +330,21 @@ Curva de custo das 78 cartas com este conjunto: custo 0, 8; custo 1, 44; custo 2
 **Palavras-chave.** Confundir, Ameaçar, Guarda, Escada e Elo aparecem em negrito e com o mesmo nome em todas as cartas novas. Refazer as 66 cartas antigas com ícones de palavra-chave ficou de fora: é um re-render do kit inteiro e merece decisão própria do autor.
 
 **Medição (robô, 400 Descidas, tudo no máximo):** 37% sem as cartas e 31% com elas. O robô não monta combo: para ele as cartas que dependem de sequência são cartas mais fracas no baralho. É o resultado esperado de um conjunto feito para premiar quem joga a sequência certa, e a medida real vem do registro de uso.
+
+### Etapa 3, complemento: cinco cartas de custo 0 (04/12/2026)
+
+Pedido do autor: "Faltaram cartas de custo 0, e uma hora o jogo vai precisar de cartas de custo 4, 5, 6 e 7. Para o momento preciso de cartas de custo 0. Tu reparou que não existe nenhuma carta de Palavra de custo 0?"
+
+Conferido no kit: havia 8 cartas de custo 0 e só 2 eram de Palavra (Troco Miúdo e Meia Palavra), as duas de oferta; nenhuma no baralho inicial. Entram 5, das quais 3 de Palavra. Total do conjunto: 17 cartas.
+
+| Carta | Custo | Tipo | Raridade | Efeito | Vulto do verso |
+|---|---|---|---|---|---|
+| Cumprimento | 0 | Palavra | comum | +1 Confiança. Se for a primeira carta do turno, +1 ícone à escolha | Menino de Recados |
+| Deixa no Ar | 0 | Palavra | comum | +1 Urgência. A próxima carta do turno faz Elo com qualquer ícone | Aguadeira dos Corwen |
+| Carta na Manga | 0 | Palavra | incomum | +2 ícones à escolha. Esgota | Jogador de Dados |
+| Empurrão | 0 | Espada | comum | Espada +1. Ganhe 1 de Guarda | Bode de Cinza |
+| Provocação | 0 | Espada | incomum | Espada +1. Se Ameaçar, +2 Urgência a mais | Gralha de Fuligem |
+
+Curva das 83 cartas com o conjunto inteiro: custo 0, 13 (5 de Palavra); custo 1, 44; custo 2, 22; custo 3, 4.
+
+**Custos 4 a 7 (para depois).** Hoje o turno tem 3 de energia, e o que passa disso vem do Embalo, da Brasa e de melhorias. Uma carta de custo 4 ou mais só é jogável com energia acumulada ou com descontos (Elo, Leve, Bainha Oleada). Antes de criar essas cartas é preciso decidir de onde vem a energia para elas: energia que cresce ao longo da luta, energia guardada de um turno para o outro, ou cartas que ficam mais baratas a cada turno na mão.
