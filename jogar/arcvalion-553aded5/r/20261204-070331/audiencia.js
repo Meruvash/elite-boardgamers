@@ -68,7 +68,7 @@
       poder: { id: 'sombra_do_meio_dia', texto: 'A Senhora do Meio-Dia te dá sombra: +2 de Vida máxima pelo resto da Descida.' },
     },
     rei_cinza: {
-      resistencia: 8,
+      resistencia: 9,
       abertura: 'O Rei-Cinza ri, e a cinza cai do teto como neve. “Um mercador quer negociar com o dono da Névoa. Muito bem. Convença o trono.”',
       objecoes: [
         { eixo: 'C', texto: '“Valderren me entregou as próprias portas, uma de cada vez. Os seus vizinhos me venderam por menos que você. Por que eu confiaria em alguém de lá?”',
@@ -163,8 +163,10 @@
   }
 
   // conta os votos da Audiência
-  function votos(aliados, notas) { const soma = notas.reduce((s, n) => s + n, 0); return { aliados, notas: soma, total: aliados + soma }; }
+  // na Audiência votam no máximo 3 Aliados (04/12/2026): convencer o chefe depende também das respostas
+  const ALIADOS_MAX = 3;
+  function votos(aliados, notas) { const soma = notas.reduce((s, n) => s + n, 0), a = Math.min(aliados, ALIADOS_MAX); return { aliados: a, notas: soma, total: a + soma }; }
 
-  G.AUDIENCIA = { ROTEIRO, EIXO, nota, votos, norm };
+  G.AUDIENCIA = { ALIADOS_MAX, ROTEIRO, EIXO, nota, votos, norm };
   if (typeof module !== 'undefined') module.exports = G.AUDIENCIA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

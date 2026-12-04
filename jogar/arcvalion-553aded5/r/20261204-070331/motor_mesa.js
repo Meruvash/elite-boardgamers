@@ -81,10 +81,11 @@
   const ICONES = id => [...new Set((CARTA[id].elem || '').split(''))];
   function eloDe(P, inst) {
     const rf = P.rodadaF; if (!P.ritmo || REGRAS.ritmo.elo === false || !rf || !rf.ultimaElem || custoBase(P, inst) <= 0) return null;
-    if ((rf.nElos || 0) >= ELO_MAX) return null;
+    if ((rf.nElos || 0) >= eloMax(P)) return null;
     return ICONES(inst.id).find(k => rf.ultimaElem.includes(k)) || null;
   }
   const ELO_MAX = 3;  // até 3 elos por turno (revisto a pedido do autor: dava para combar só 1 vez)
+  const eloMax = P => ELO_MAX + ((P.leg && P.leg.eloExtra) || 0);
   function custoDe(P, inst) { return Math.max(0, custoBase(P, inst) - (eloDe(P, inst) ? 1 : 0)); }
   // A Escada (04/12/2026; COMBO.md; ideia de gênero do Vampire Crawlers): jogar cartas em ordem crescente do custo IMPRESSO.
   // Custo maior que a carta anterior sobe 1 degrau; custo igual mantém; custo menor recomeça. Cada carta ganha +1 por degrau:
@@ -101,7 +102,7 @@
     const rf = P.rodadaF; rf.elos = rf.elos || new Set();
     if (elo) { rf.elos.add(elo); rf.nElos = (rf.nElos || 0) + 1; pas.push({ t: 'combo', txt: `Elo de ${NOME_ELO[elo]}: ${CARTA[inst.id].nome} custou 1 a menos.` }); }
     rf.ultimaElem = ICONES(inst.id).join('');
-    if ((rf.nElos || 0) >= ELO_MAX && !rf.corrente) { rf.corrente = true; comprar(P, 1, pas); pas.push({ t: 'energia', txt: `Corrente completa (${ELO_MAX} elos): +1 carta.` }); }
+    if ((rf.nElos || 0) >= eloMax(P) && !rf.corrente) { rf.corrente = true; comprar(P, 1, pas); pas.push({ t: 'energia', txt: `Corrente completa (${eloMax(P)} elos): +1 carta.` }); }
   }
   // "Compre 1 carta": 1 carta do descarte, ao acaso (sem descarte, das Brumas)
   function comprar(P, n, pas) { let k = 0; for (let j = 0; j < n; j++) { let c = null; if (P.descarte.length) c = P.descarte.splice(Math.floor(P.r() * P.descarte.length), 1)[0]; else c = tirarDasBrumas(P, pas); if (!c) break; P.mao.push(c); k++; } if (k && pas) pas.push({ t: 'compra', txt: `Comprou ${k} carta${k > 1 ? 's' : ''}.` }); return k; }
@@ -171,9 +172,9 @@
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
       r, seed: opt.seed ?? 1, estilo: opt.estilo || 'dados', rodada: 0, fase: 'inicio', acoes: 0,
-      nivel: opt.nivel || null, vida: opt.vida ?? REGRAS.vida, vidaMax: opt.vidaMax || REGRAS.vida, encontro: opt.encontro || null, ondasRest: opt.encontro ? opt.encontro.ondas : 0, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: opt.aliados || 0, poderes: opt.poderes || [], leg: { guardaTurno: opt.guardaTurno || 0, faisca: opt.faisca || 0, brasaBonus: opt.brasaBonus || 0, atkExtra: opt.atkExtra || 0, revideExtra: opt.revideExtra || 0, fortExtra: opt.fortExtra || 0, lanterna: !!opt.lanterna },
+      nivel: opt.nivel || null, vida: opt.vida ?? REGRAS.vida, vidaMax: opt.vidaMax || REGRAS.vida, encontro: opt.encontro || null, ondasRest: opt.encontro ? opt.encontro.ondas : 0, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: opt.aliados || 0, poderes: opt.poderes || [], cintoUnico: !!opt.cintoUnico, cintoGasto: !!opt.cintoGasto, leg: { guardaTurno: opt.guardaTurno || 0, faisca: opt.faisca || 0, brasaBonus: opt.brasaBonus || 0, atkExtra: opt.atkExtra || 0, revideExtra: opt.revideExtra || 0, fortExtra: opt.fortExtra || 0, lanterna: !!opt.lanterna, peleGrossa: opt.peleGrossa || 0, eloExtra: opt.eloExtra || 0, aspecto: opt.aspecto || null },
       ritmo: !!opt.ritmo, combo: 0, baus: [], bauAberto: null, etapa: { vencidos: 0, n: 1 }, loja: null,
-      mao: ini.slice(0, opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), brumas: ini.slice(opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), descarte: [], jogadas: [],
+      mao: ini.slice(0, (opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial) + (opt.maoExtra || 0)), brumas: ini.slice((opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial) + (opt.maoExtra || 0)), descarte: [], jogadas: [],
       dist, merc: opt.distrito ?? 1,
       estrada: { campo: null, muralha: null, portao: null },
       invasao: embaralhar(D.invasao.slice(), r), invasaoDesc: [],
@@ -262,6 +263,8 @@
     return passos;
   }
   // começa a partida já no turno de jogar cartas
+  // na Descida o chefe (ou a Elite) já está na mesa desde o 1º turno; as ondas de Vultos vêm junto
+  function entrarChefeJa(P) { if (P.encontro && P.encontro.chefe && !P.rei) { const pas = []; entraChefe(P, pas); pas.forEach(p => registrar(P, p.txt, 'tempo')); } }
   function comecarTurnoDireto(P) { if (P.fase === 'crescimento') { P.rodadaF.cresceu = true; P.fase = 'rapidas'; } }
 
   // ---------- alvos e alcance ----------
@@ -354,6 +357,7 @@
       if (P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja) { P.rodadaF.forja = true; E++; pas.push({ t: 'bonus', txt: 'Forja: +1 Espada.' }); }
       if (P.temCompanheiro) E += 1;
       E += somaRef + comboDe(P, pas, 'Espada') + deg;
+      const asE = P.leg && P.leg.aspecto; if (asE && asE.id === 'espadachim' && !P.rodadaF.aspUsado) { P.rodadaF.aspUsado = true; E += asE.bonus || 1; pas.push({ t: 'combo', txt: `Aspecto do Espadachim: +${asE.bonus || 1} de Espada.` }); }
     } else {
       const icBase = ef.se_jogou && ef.ic_se && jog[ef.se_jogou] > 0 ? ef.ic_se : (ef.ic || {});
       if (ef.se_credito && ef.ic_mais && P.credito >= ef.se_credito) for (const k in ef.ic_mais) ic[k] += ef.ic_mais[k];
@@ -368,6 +372,7 @@
       }
       for (const k of ['C', 'V', 'U']) ic[k] += melSoma(inst, k);
       qualquer += melSoma(inst, 'T') + somaRef + comboDe(P, pas, 'ícone que falta') + deg;
+      const asP = P.leg && P.leg.aspecto; if (asP && asP.id === 'negociante' && !P.rodadaF.aspUsado) { P.rodadaF.aspUsado = true; qualquer += asP.bonus || 1; pas.push({ t: 'combo', txt: `Aspecto do Negociante: +${asP.bonus || 1} ${(asP.bonus || 1) === 1 ? 'ícone' : 'ícones'}.` }); }
     }
     // dados
     let nd = REGRAS.dados[P.vigilia] + dadosRef + melDados(inst, cam);
@@ -437,7 +442,7 @@
     if (cam === 'E') {
       let E = ef.E || 0; if (ef.fortEmVez && v.fort) E = 0;
       const forja = P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja ? 1 : 0;
-      E += degrauDe(P, inst) + melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0) + bonusEspada(P, inst, ef, v, MOLDE(inst.id), null, true);
+      E += degrauDe(P, inst) + (P.leg && P.leg.aspecto && P.leg.aspecto.id === 'espadachim' && !P.rodadaF.aspUsado ? (P.leg.aspecto.bonus || 1) : 0) + melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0) + bonusEspada(P, inst, ef, v, MOLDE(inst.id), null, true);
       const total = rei ? P.rei.vida : vidaV(v), feito = mesmo ? v.prog.E : 0, resta = total - feito;
       let chance;
       if (firme) chance = E + Math.floor(nd / 2) >= resta ? 1 : 0;
@@ -452,7 +457,7 @@
     for (const k in icB) { if (k === 'CU') base[need.C - prog0.C >= need.U - prog0.U ? 'C' : 'U'] += icB[k]; else if (k === 'T') qT += icB[k]; else base[k] += icB[k]; }
     if (ef.se_credito && ef.ic_mais && P.credito >= ef.se_credito) for (const k in ef.ic_mais) base[k] += ef.ic_mais[k];
     for (const k of PAL) base[k] += melSoma(inst, k);
-    const qualq0 = melSoma(inst, 'T') + combo + qT + degrauDe(P, inst);
+    const qualq0 = melSoma(inst, 'T') + combo + qT + degrauDe(P, inst) + (P.leg && P.leg.aspecto && P.leg.aspecto.id === 'negociante' && !P.rodadaF.aspUsado ? (P.leg.aspecto.bonus || 1) : 0);
     if (P.mao.some(x => x.id === 'vicio_medo_de_insistir') && need.U > prog0.U) nd = Math.max(0, nd - 1);
     const N = 600; let ok = 0;
     for (let t = 0; t < N; t++) {
@@ -765,14 +770,14 @@
   function inicioDoTurnoChefe(P) {
     const r = P.rei; if (!r || P.fim) return;
     // Ira (todo chefe e Elite da Descida): a cada 2 turnos na mesa, +1 de Ataque. Quem demora apanha mais.
-    if (P.encontro && P.encontro.chefe) { r.turnos = (r.turnos || 0) + 1; if (r.turnos % (P.encontro.ira || 2) === 0) { r.atk++; registrar(P, `Ira: ${r.nome} está há ${r.turnos} turnos na mesa e ganha +1 de Ataque (agora ${r.atk}).`, 'invasao'); P.rodadaF.furia = r.atk; } }
+    if (P.encontro && P.encontro.chefe && r.efeito !== 'rei_fases') { r.turnos = (r.turnos || 0) + 1; if (r.turnos % (P.encontro.ira || 2) === 0) { r.atk++; registrar(P, `Ira: ${r.nome} está há ${r.turnos} turnos na mesa e ganha +1 de Ataque (agora ${r.atk}).`, 'invasao'); P.rodadaF.furia = r.atk; } }
     // Moeda na boca (Barqueiro): leva 1 carta da sua mão para o barco; devolve tudo quando cai
     if (r.efeito === 'pedagio' && P.mao.length > 2) { const k = Math.floor(P.r() * P.mao.length), c = P.mao.splice(k, 1)[0]; (r.barco = r.barco || []).push(c); registrar(P, `Moeda na boca: ${r.nome} leva ${CARTA[c.id].nome} para o barco.`, 'invasao'); P.rodadaF.barcoLevou = CARTA[c.id].nome; }
     // A caçada (Arawn): os Cães Brancos na estrada ficam mais fortes a cada turno
     if (r.efeito === 'matilha') vultosNaMesa(P).forEach(x => { if (x.v.cao) x.v.atkBase++; });
   }
   // quanto cada Vulto ferido vai revidar (para a tela mostrar antes)
-  function revideDe(P, v) { return Math.max(1, atkV(v) - (REGRAS.ritmo.revideMenos || 0)) + ((P.leg && P.leg.revideExtra) || 0); }
+  function revideDe(P, v) { return Math.max(0, Math.max(1, atkV(v) - (REGRAS.ritmo.revideMenos || 0)) + ((P.leg && P.leg.revideExtra) || 0) - ((P.leg && P.leg.peleGrossa) || 0)); }
   // o Cão Branco de Arawn (poder de Aliado): no início da luta, 2 de dano no Vulto mais à frente
   function caoDeArawn(P) {
     const x = ['portao', 'muralha', 'campo'].map(e => P.estrada[e]).find(o => o && o.vultos.length); if (!x) return;
@@ -781,6 +786,12 @@
     if (v.prog.E >= vidaV(v)) { x.vultos.shift(); if (v.carta) P.mao.push(v.carta); P.vultosVencidos = (P.vultosVencidos || 0) + 1; registrar(P, `O Cão Branco de Arawn derruba ${v.nome}.`, 'invasao'); }
     else registrar(P, `O Cão Branco de Arawn morde ${v.nome}: ${g} de dano.`, 'invasao');
     P.avisoCao = `O Cão Branco de Arawn ${v.prog.E >= vidaV(v) ? `derrubou ${v.nome}` : `mordeu ${v.nome}: ${g} de dano`}.`;
+  }
+  // o golpe do chefe no mercador (04/12/2026, pedido do autor: o chefe SEMPRE machuca): a Guarda segura no máximo a metade
+  function golpearChefe(P, dano, nome, pas) {
+    const g = Math.min(P.rodadaF.guarda || 0, Math.floor(dano / 2)); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
+    P.vida -= resto; P.rodadaF.chefeBateu = true;
+    pas.push({ t: 'chefe', nome, dano: resto, guarda: g, txt: `${nome} ataca você: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
   }
   function golpearMercador(P, dano, nome, pas, tipo = 'revide') {
     const g = Math.min(P.rodadaF.guarda || 0, dano); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
@@ -866,12 +877,22 @@
       const golpes = P.rei.cabecas || 1;  // o Zmei ataca uma vez por cabeça
       const mod = atkReiMod(P); if (mod.txt) pas.push({ t: 'efeito', txt: mod.txt });
       const atk = Math.max(0, P.rei.atk + mod.n); if (P.rei.efeito === 'golpe_por_golpe') P.rei.ira = false;
-      for (let g = 0; g < golpes; g++) {
-        if (P.ritmo && REGRAS.ritmo.revide && (guardaAberta(P) || (P.encontro && P.encontro.chefe))) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
+      if (P.encontro && P.encontro.chefe) {
+        // Descida: todo turno o chefe ataca a CIDADE (o bairro mais forte) e ataca VOCÊ (uma vez por cabeça)
+        if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} ataca a cidade (${P.dist[di].nome})`); P.rodadaF.chefeCidade = true; }
+        for (let g = 0; g < golpes; g++) golpearChefe(P, atk, P.rei.nome, pas);
+      } else for (let g = 0; g < golpes; g++) {
+        if (P.ritmo && REGRAS.ritmo.revide && guardaAberta(P)) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
         else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
       }
       // Afoga (Vodianói): se você não ganhou Defesa neste turno, −2 de Vida a mais
       if (P.rei.efeito === 'afoga' && !P.rodadaF.ganhouDefesa) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Afoga: você não ganhou Defesa neste turno: −2 de Vida a mais.` }); }
+    }
+    // TRAVA (prova de falha): na Descida, se o chefe está na mesa e não bateu em você neste turno, ele bate agora.
+    // Só o Twrch fugindo (Elite, fora da mesa) escapa, e a tela avisa.
+    if (P.rei && P.encontro && P.encontro.chefe && !P.fim && !(P.rei.fora === P.rodada + 1) && !P.rodadaF.chefeBateu) {
+      golpearChefe(P, Math.max(1, P.rei.atk), P.rei.nome, pas);
+      if (typeof console !== 'undefined') console.warn('Arcvalion: a trava do chefe precisou agir (o golpe normal não aconteceu).');
     }
     // Golpe por golpe (Cavaleiro Verde): 6 ou mais de dano nele neste turno = o próximo ataque dele tem +3
     if (P.rei && P.rei.efeito === 'golpe_por_golpe' && (P.rodadaF.danoRei || 0) >= 6) { P.rei.ira = true; pas.push({ t: 'efeito', txt: `Golpe por golpe: você tirou ${P.rodadaF.danoRei} de Vida do ${P.rei.nome}; o próximo ataque dele tem +3.` }); }
@@ -885,7 +906,6 @@
     if (r.efeito === 'tarefa') return P.rodadaF.jogou.palavra > 0 ? { n: -2, txt: `Tarefa cumprida: você jogou Palavra neste turno; ${r.nome} ataca com −2.` } : { n: 2, txt: `Tarefa esquecida: nenhuma Palavra neste turno; ${r.nome} ataca com +2.` };
     if (r.efeito === 'golpe_por_golpe' && r.ira) return { n: 3, txt: `Golpe por golpe: ${r.nome} devolve o golpe com +3.` };
     if (r.efeito === 'meio_dia' && P.rodada % 3 === 0) return { n: r.atk, txt: `Sol a pino: ${r.nome} ataca em dobro.` };
-    if (r.efeito === 'meio_dia' && P.rodada % 3 === 1 && P.rodada > 1) return { n: 0, pula: true };
     return { n: 0 };
   }
   function devastar(P, di, ataque, pas, extra, titulo) {
@@ -1020,8 +1040,8 @@
   // ---------- a Audiência: votos = Aliados + notas das 3 respostas, contra a Resistência do chefe ----------
   function resolverAudiencia(P, notas, resistencia) {
     if (!P.audiencia || P.fim) return null;
-    const total = P.aliados + notas.reduce((s, n) => s + n, 0), ok = total >= resistencia;
-    const res = { total, aliados: P.aliados, notas, resistencia, convenceu: ok };
+    const aliV = Math.min(P.aliados, 3), total = aliV + notas.reduce((s, n) => s + n, 0), ok = total >= resistencia;
+    const res = { total, aliados: aliV, notas, resistencia, convenceu: ok };
     if (ok) {
       P.fim = 'vitoria'; P.convertido = P.rei.id; P.aliados++; P.prestigio += 5;
       P.motivo = `${P.rei.nome} passou para o seu lado pela Palavra.`; registrar(P, P.motivo, 'fim');
@@ -1040,7 +1060,7 @@
     let m = null;
     // poderes de chefes convencidos: o ovo de Koschei (até o fim do 2º turno) e o cinto verde (1 vez por luta)
     if (P.vida <= 0 && P.ovoAte && P.rodada <= P.ovoAte) { P.vida = 1; registrar(P, 'O ovo de Koschei: a sua Vida não cai abaixo de 1.', 'fim'); }
-    if (P.vida <= 0 && P.poderes.includes('cinto_verde') && !P.cintoUsado) { P.cintoUsado = true; P.vida = 1; registrar(P, 'O cinto verde segura o golpe: você fica com 1 de Vida.', 'fim'); }
+    if (P.vida <= 0 && P.poderes.includes('cinto_verde') && !P.cintoUsado && !(P.cintoUnico && P.cintoGasto)) { P.cintoUsado = true; P.vida = 1; registrar(P, 'O cinto verde segura o golpe: você fica com 1 de Vida.', 'fim'); }
     // Legado: a Última Lanterna levanta o mercador uma vez por Descida
     if (P.vida <= 0 && P.leg && P.leg.lanterna && !P.lanternaUsada) { P.lanternaUsada = true; P.vida = Math.ceil(P.vidaMax / 2); registrar(P, `A Última Lanterna acende: você levanta com ${P.vida} de Vida.`, 'fim'); }
     if (P.vida <= 0) m = 'O mercador caiu (Vida 0).';
@@ -1061,7 +1081,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
