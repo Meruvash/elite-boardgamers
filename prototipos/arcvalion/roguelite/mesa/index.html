@@ -236,8 +236,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .iv-l.amar { border-color: #ffcf5a; background: rgba(255,207,90,.1); } .iv-l.amar.forte { background: rgba(255,170,60,.24); border-color: #ff9a3a; }
 .iv-l.roxo { border-color: #a98cf0; background: rgba(169,140,240,.12); } .iv-l.laranja { border-color: #ff9a3a; background: rgba(255,154,58,.1); } .iv-l.verde { border-color: #47c29a; background: rgba(71,194,154,.12); }
 .iv-d { flex: none; width: 58px; height: 42px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); } .iv-d.ic { width: 36px; height: 36px; object-fit: contain; box-shadow: none; margin: 0 11px; } .iv-d.vazio { width: 0; }
-.iv-pe { position: sticky; bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); margin: 8px calc(-1 * max(4vw, 12px)) calc(-1 * max(16px, env(safe-area-inset-bottom))); padding: 14px max(4vw, 12px) max(16px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(8,4,10,0), rgba(8,4,10,.97) 30%); }
-.iv-ok { width: 100%; }
+
 
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
@@ -596,13 +595,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function invasaoHTML() {
     const iv = U.invasao; if (!iv) return '';
     const aconteceu = iv.resumo.length ? iv.resumo : [linhaIv('verde', '', 'Nada atacou a cidade', 'Os Vultos não chegaram a nenhum bairro.')];
-    const atraso = k => `style="animation-delay:${k * 380}ms"`;
+    const atraso = k => `style="animation-delay:${Math.min(k, 8) * 70}ms"`;
     let k = 0;
     return `<div class="invasao" id="invasao"><div class="iv-caixa">
       <h2>${P.fim ? 'Fim da luta' : `Fim do turno ${P.rodada - 1}`}</h2>
       <h3>O que aconteceu</h3><ul class="iv-lista">${aconteceu.map(x => x.replace('<li ', `<li ${atraso(k++)} `)).join('')}</ul>
       ${iv.prox.length ? `<h3 class="prox">No próximo turno</h3><ul class="iv-lista">${iv.prox.map(x => x.replace('<li ', `<li ${atraso(k++)} `)).join('')}</ul>` : ''}
-      <div class="iv-pe"><button class="btn iv-ok" id="inv-ok">Entendi</button></div></div></div>`;
+      </div></div>`;
   }
   let timerToast = null, timerFim = null;
   function mostrarToast(t) {
@@ -741,7 +740,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (pas.some(p => p.t === 'rei')) setTimeout(() => Som.toca('reiEntra'), 1100);
     if (pas.some(p => p.t === 'cai') || P.fim) { setTimeout(() => { Som.toca('boom'); tremer(true); }, 500); }
     render();
-    clearTimeout(timerToast);  // não fecha sozinha: a pessoa lê no tempo dela e toca em "Entendi"
+    // fecha sozinha em 2,5 s (pedido do editor, 04/12/2026); tocar na tela fecha antes
+    clearTimeout(timerToast); timerToast = setTimeout(fecharInvasao, 2500);
   }
   function fecharInvasao() {
     clearTimeout(timerToast); if (!U.invasao) return;
@@ -752,7 +752,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#ver-log')?.addEventListener('click', () => { U.folha = 'log'; render(); });
     $.querySelector('#encerrar')?.addEventListener('click', () => { Som.toca('encerrar'); encerrarTurno(); });
     $.querySelector('#toast')?.addEventListener('click', () => { U.toast = null; render(); });
-    $.querySelector('#inv-ok')?.addEventListener('click', fecharInvasao);
+    $.querySelector('#invasao')?.addEventListener('click', fecharInvasao);
     // toque na carta: efeito joga na hora; ataque com 1 alvo vai sozinho; com vários, toque no monstro
     // 1º toque seleciona a carta (ela sobe, mostra o que faz e o resultado previsto em cada alvo); tocar no alvo joga.
     // Tocar de novo na carta joga quando há um só alvo ou quando é carta de efeito. Segurar abre a carta inteira.
