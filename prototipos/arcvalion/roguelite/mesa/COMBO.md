@@ -97,7 +97,7 @@ O autor só conseguia fazer 1 elo por turno. Com "cada ícone só 1 vez", uma se
   - Palavra: +1 ícone que falta (como a Estrela) por degrau.
   - Cartas de efeito sobem a escada, mas não ganham bônus.
 
-**Na tela:** a carta que vai subir a escada mostra **▲+1**, **▲+2** no canto. A barra mostra "Escada ▲N" ao lado do Elo. A explicação abre ao tocar na barra.
+**Na tela:** a carta que vai subir a escada brilha em **branco**, sem selo nem texto (pedido do autor). O Elo brilha em verde. A barra mostra "Escada ▲N" ao lado do Elo. A explicação abre ao tocar na barra.
 
 **Exemplo testado:** Bolsa de Viagem (0) → Palavra Mansa (1, +1 ícone) → Proposta Selada (2, +2 ícones).
 
