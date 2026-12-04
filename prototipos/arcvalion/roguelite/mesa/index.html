@@ -597,7 +597,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // ---------- tela principal ----------
   function render() {
     if (!P) return DR ? (Som.laco('mapa'), descidaTela()) : DU.tela === 'acampamento' ? (Som.laco('mapa'), acampamentoTela()) : J ? jornadaTela() : (Som.laco('titulo'), titulo());
-    Som.laco('luta');
+    Som.laco('luta'); soltarArrasto();
     if (P.treino && P.fim) return treinoFimTela();
     // a Audiência pendente abre sozinha assim que a tela fica livre (não importa por qual caminho a Palavra completou)
     if (P.audiencia && P.audiencia.aberta && !P.fim && !U.folha && !U.toast && !U.invasao && !U.ocupado) { clearTimeout(timerFim); U.aud = { i: -1, notas: [], res: [], txt: '' }; U.folha = 'audiencia'; }
@@ -694,12 +694,23 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function leituraHTML(inst) { const c = C[inst.id]; return c && c.leitura ? `<img class="leitura-img" src="cartas/leitura/${inst.id}.webp" alt="" draggable="false">` : ''; }
   function naoDaHTML() { const t = selecaoHTML(); return t ? `<span class="nao-da">${esc(t)}</span>` : ''; }
   // 3D: a carta inclina com o dedo e ganha um brilho que segue o toque; segurar abre a carta inteira
+  // A CARTA ARRASTADA NUNCA FICA PRESA (bug relatado pelo autor, 04/12/2026): a carta que segue o dedo mora fora da tela do jogo.
+  // Se a tela se redesenhava no meio do arrasto (um aviso sumindo, o fim de uma animação), a carta original era trocada, o "soltar"
+  // nunca chegava e a cópia ficava parada por cima da mesa a partida toda. Agora qualquer fim de toque, redesenho, perda de foco
+  // ou troca de aba apaga a cópia, aconteça o que acontecer.
+  function soltarArrasto() {
+    document.querySelectorAll('.cm-voa').forEach(x => x.remove());
+    document.querySelectorAll('.mao .cm.saiu').forEach(x => x.classList.remove('saiu'));
+    document.querySelectorAll('.mesa .vc.sob').forEach(x => x.classList.remove('sob'));
+  }
+  ['pointerup', 'pointercancel', 'blur', 'pagehide'].forEach(t => addEventListener(t, () => setTimeout(soltarArrasto, 0)));
+  document.addEventListener('visibilitychange', soltarArrasto); document.addEventListener('lostpointercapture', () => setTimeout(soltarArrasto, 0), true);
   function ligarTilt(el) {
     let t0 = 0, timer = null, ini = null, voa = null, alvos = null, uid = 0;
     const mover = e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty('--ry', `${(x - .5) * 22}deg`); el.style.setProperty('--rx', `${(.5 - y) * 22}deg`); el.style.setProperty('--gx', `${x * 100}%`); el.style.setProperty('--gy', `${y * 100}%`); };
     const sob = e => { const t = document.elementFromPoint(e.clientX, e.clientY), v = t && t.closest('.mesa .vc'); return v && alvos.has(v.dataset.v === 'rei' ? 'rei' : +v.dataset.v) ? v : null; };
-    const limpa = () => { if (voa) voa.remove(); voa = null; el.classList.remove('saiu'); $.querySelectorAll('.mesa .vc').forEach(v => v.classList.remove('alvo', 'apaga', 'sob')); };
+    const limpa = () => { if (voa) voa.remove(); voa = null; soltarArrasto(); el.classList.remove('saiu'); $.querySelectorAll('.mesa .vc').forEach(v => v.classList.remove('alvo', 'apaga', 'sob')); };
     el.addEventListener('pointerdown', e => {
       // o × da carta ampliada solta na hora (antes de a carta inclinar e o toque cair fora dele)
       if (e.target.closest && e.target.closest('.solta')) { e.preventDefault(); U.mira = null; const come = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener('click', come, true); }; document.addEventListener('click', come, true); setTimeout(() => document.removeEventListener('click', come, true), 200); return render(); }
@@ -707,6 +718,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       clearTimeout(timer); timer = setTimeout(() => { if (voa) return; U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
     // ARRASTAR (como no Hearthstone e no Slay the Spire): puxar a carta para cima solta ela da mão; largar em cima do alvo joga
     el.addEventListener('pointermove', e => {
+      if (voa && !voa.isConnected) { voa = null; ini = null; return; }  // o arrasto foi cancelado por fora (redesenho, perda de foco)
       if (!ini || U.ocupado || (P.treino && TR)) { if (el.classList.contains('inclina')) mover(e); return; }
       if (!voa) {
         if (ini.y - e.clientY < 22 || Math.abs(e.clientX - ini.x) > ini.y - e.clientY + 30) { if (el.classList.contains('inclina')) mover(e); return; }
@@ -722,6 +734,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const solta = e => {
       clearTimeout(timer); el.classList.remove('inclina'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); ini = null;
       if (!voa) return;
+      if (!voa.isConnected || !el.isConnected) { voa = null; return soltarArrasto(); }
       let s = e && e.type === 'pointerup' ? sob(e) : null; const mesaR = $.querySelector('.mesa').getBoundingClientRect();
       // um alvo só: largar a carta em qualquer ponto da mesa já vale
       if (!s && e && e.type === 'pointerup' && alvos.size === 1 && e.clientY < mesaR.bottom) { const id = [...alvos][0]; s = $.querySelector(`.mesa .vc[data-v="${id}"]`); }
