@@ -81,15 +81,27 @@
   const ICONES = id => [...new Set((CARTA[id].elem || '').split(''))];
   function eloDe(P, inst) {
     const rf = P.rodadaF; if (!P.ritmo || REGRAS.ritmo.elo === false || !rf || !rf.ultimaElem || custoBase(P, inst) <= 0) return null;
-    return ICONES(inst.id).find(k => rf.ultimaElem.includes(k) && !(rf.elos && rf.elos.has(k))) || null;
+    if ((rf.nElos || 0) >= ELO_MAX) return null;
+    return ICONES(inst.id).find(k => rf.ultimaElem.includes(k)) || null;
   }
+  const ELO_MAX = 3;  // até 3 elos por turno (revisto a pedido do autor: dava para combar só 1 vez)
   function custoDe(P, inst) { return Math.max(0, custoBase(P, inst) - (eloDe(P, inst) ? 1 : 0)); }
+  // A Escada (04/12/2026; COMBO.md; ideia de gênero do Vampire Crawlers): jogar cartas em ordem crescente do custo IMPRESSO.
+  // Custo maior que a carta anterior sobe 1 degrau; custo igual mantém; custo menor recomeça. Cada carta ganha +1 por degrau:
+  // na Espada, +1 de dano por degrau; na Palavra, +1 ícone que falta (estrela) por degrau. Até 3 degraus.
+  const ESCADA_MAX = 3;
+  function degrauDe(P, inst) {
+    const rf = P.rodadaF; if (!P.ritmo || !rf || !rf.escada) return 0;
+    const c = CARTA[inst.id].custo, e = rf.escada;
+    return Math.min(ESCADA_MAX, c > e.ult ? e.deg + 1 : c === e.ult ? e.deg : 0);
+  }
+  function registrarEscada(P, inst, deg) { P.rodadaF.escada = { ult: CARTA[inst.id].custo, deg }; }
   const NOME_ELO = { E: 'Espada', C: 'Confiança', M: 'Valor', U: 'Urgência' };
   function registrarElo(P, inst, elo, pas) {
     const rf = P.rodadaF; rf.elos = rf.elos || new Set();
-    if (elo) { rf.elos.add(elo); pas.push({ t: 'combo', txt: `Elo de ${NOME_ELO[elo]}: ${CARTA[inst.id].nome} custou 1 a menos.` }); }
+    if (elo) { rf.elos.add(elo); rf.nElos = (rf.nElos || 0) + 1; pas.push({ t: 'combo', txt: `Elo de ${NOME_ELO[elo]}: ${CARTA[inst.id].nome} custou 1 a menos.` }); }
     rf.ultimaElem = ICONES(inst.id).join('');
-    if (rf.elos.size >= 4 && !rf.corrente) { rf.corrente = true; P.acoes++; comprar(P, 1, pas); pas.push({ t: 'energia', txt: 'Corrente completa (os 4 elos): +1 de energia e 1 carta.' }); }
+    if ((rf.nElos || 0) >= ELO_MAX && !rf.corrente) { rf.corrente = true; comprar(P, 1, pas); pas.push({ t: 'energia', txt: `Corrente completa (${ELO_MAX} elos): +1 carta.` }); }
   }
   // "Compre 1 carta": 1 carta do descarte, ao acaso (sem descarte, das Brumas)
   function comprar(P, n, pas) { let k = 0; for (let j = 0; j < n; j++) { let c = null; if (P.descarte.length) c = P.descarte.splice(Math.floor(P.r() * P.descarte.length), 1)[0]; else c = tirarDasBrumas(P, pas); if (!c) break; P.mao.push(c); k++; } if (k && pas) pas.push({ t: 'compra', txt: `Comprou ${k} carta${k > 1 ? 's' : ''}.` }); return k; }
@@ -309,7 +321,8 @@
     } else if (v.caminho && v.caminho !== cam) { v.prog = { E: 0, C: 0, V: 0, U: 0 }; pas.push({ t: 'zera', txt: 'Trocou de caminho: o progresso zerou.' }); }
     v.caminho = cam;
     const jog = P.rodadaF.jogou, molde = MOLDE(inst.id), primeira = jog.total === 0;
-    const elo = eloDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++; batida(P, pas); registrarElo(P, inst, elo, pas);
+    const elo = eloDe(P, inst), deg = degrauDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++; batida(P, pas); registrarElo(P, inst, elo, pas); registrarEscada(P, inst, deg);
+    if (deg) pas.push({ t: 'combo', txt: `Escada, degrau ${deg}: +${deg} ${cam === 'E' ? 'de Espada' : (deg === 1 ? 'ícone que falta' : 'ícones que faltam')}.` });
     const comboAntes = P.combo;
     if (ef.perde_vida) { P.vida -= ef.perde_vida; pas.push({ t: 'dano', txt: `${c.nome}: −${ef.perde_vida} de Vida.` }); }
     if (P.rodadaF.moedaCred && /M/.test(c.elem || '')) { P.credito++; pas.push({ t: 'cred', txt: '+1 Crédito (Bolsa Cheia).' }); }
@@ -340,7 +353,7 @@
       E += melSoma(inst, 'E') + bonusEspada(P, inst, ef, v, molde, pas);
       if (P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja) { P.rodadaF.forja = true; E++; pas.push({ t: 'bonus', txt: 'Forja: +1 Espada.' }); }
       if (P.temCompanheiro) E += 1;
-      E += somaRef + comboDe(P, pas, 'Espada');
+      E += somaRef + comboDe(P, pas, 'Espada') + deg;
     } else {
       const icBase = ef.se_jogou && ef.ic_se && jog[ef.se_jogou] > 0 ? ef.ic_se : (ef.ic || {});
       if (ef.se_credito && ef.ic_mais && P.credito >= ef.se_credito) for (const k in ef.ic_mais) ic[k] += ef.ic_mais[k];
@@ -354,7 +367,7 @@
         else ic[k] += icBase[k];
       }
       for (const k of ['C', 'V', 'U']) ic[k] += melSoma(inst, k);
-      qualquer += melSoma(inst, 'T') + somaRef + comboDe(P, pas, 'ícone que falta');
+      qualquer += melSoma(inst, 'T') + somaRef + comboDe(P, pas, 'ícone que falta') + deg;
     }
     // dados
     let nd = REGRAS.dados[P.vigilia] + dadosRef + melDados(inst, cam);
@@ -424,7 +437,7 @@
     if (cam === 'E') {
       let E = ef.E || 0; if (ef.fortEmVez && v.fort) E = 0;
       const forja = P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja ? 1 : 0;
-      E += melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0) + bonusEspada(P, inst, ef, v, MOLDE(inst.id), null, true);
+      E += degrauDe(P, inst) + melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0) + bonusEspada(P, inst, ef, v, MOLDE(inst.id), null, true);
       const total = rei ? P.rei.vida : vidaV(v), feito = mesmo ? v.prog.E : 0, resta = total - feito;
       let chance;
       if (firme) chance = E + Math.floor(nd / 2) >= resta ? 1 : 0;
@@ -439,7 +452,7 @@
     for (const k in icB) { if (k === 'CU') base[need.C - prog0.C >= need.U - prog0.U ? 'C' : 'U'] += icB[k]; else if (k === 'T') qT += icB[k]; else base[k] += icB[k]; }
     if (ef.se_credito && ef.ic_mais && P.credito >= ef.se_credito) for (const k in ef.ic_mais) base[k] += ef.ic_mais[k];
     for (const k of PAL) base[k] += melSoma(inst, k);
-    const qualq0 = melSoma(inst, 'T') + combo + qT;
+    const qualq0 = melSoma(inst, 'T') + combo + qT + degrauDe(P, inst);
     if (P.mao.some(x => x.id === 'vicio_medo_de_insistir') && need.U > prog0.U) nd = Math.max(0, nd - 1);
     const N = 600; let ok = 0;
     for (let t = 0; t < N; t++) {
@@ -713,7 +726,7 @@
       const extra = P.rodadaF.moeda > 0 ? ef.moeda : 0; P.credito += ef.cred + extra;
       pas.push({ t: 'efeito', txt: `Bolsa de Viagem: +${ef.cred + extra} Crédito.` });
     } else if (ef.efeito === 'vicio') pas.push({ t: 'efeito', txt: 'Medo de Insistir jogado: vai para o descarte (conta 1 Ampulheta).' });
-    batida(P, pas); const elo = eloDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.descarte.push(inst); registrarElo(P, inst, elo, pas); P.rodadaF.jogou[MOLDE(inst.id)]++; P.rodadaF.jogou.total++;
+    batida(P, pas); const elo = eloDe(P, inst), deg = degrauDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.descarte.push(inst); registrarElo(P, inst, elo, pas); registrarEscada(P, inst, deg); P.rodadaF.jogou[MOLDE(inst.id)]++; P.rodadaF.jogou.total++;
     if (MOEDA(c)) P.rodadaF.moeda++;
     if (inst.mel.sup === 'cinto_de_fivela_de_bronze') P.credito++;
     pas.forEach(p => registrar(P, p.txt));
@@ -1048,7 +1061,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

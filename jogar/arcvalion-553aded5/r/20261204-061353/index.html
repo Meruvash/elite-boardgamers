@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-060408";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var v="20261204-061353";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -335,7 +335,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .req { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 3px 2px 0; } .req.so-e { font: 800 10.5px var(--f-ui); color: #ffb08a; align-items: center; } .req.so-e .ic { width: 1.1em; height: 1.1em; }
 .rq { display: inline-flex; align-items: center; gap: 1px; padding: 1px 4px; border-radius: 6px; background: rgba(10,6,12,.85); box-shadow: inset 0 0 0 1px #5a4a3a; font: 800 11.5px var(--f-num); color: #f3e6c8; } .rq .ic { width: 1.15em; height: 1.15em; }
 .rq.ok { box-shadow: inset 0 0 0 1.5px #5fd39a; color: #8fffd6; } .rq.sobe { box-shadow: inset 0 0 0 2px #ffd35a, 0 0 8px rgba(255,210,90,.7); } .rq b { margin-left: 2px; color: #ffd35a; }
-.mao .cm.elo { filter: drop-shadow(0 0 7px rgba(95,211,154,.95)); } .mao .cm .elo-b { position: absolute; left: 50%; top: 24%; display: inline-flex; align-items: center; gap: 2px; pointer-events: none; transform: translateX(-50%); z-index: 5; white-space: nowrap; padding: 1px 6px; border-radius: 999px; background: #1f6b45; box-shadow: 0 0 0 1.5px #8fffd6, 0 0 10px rgba(95,211,154,.8); font: 800 10.5px var(--f-ui); color: #eafff4; } .elo-b .ic { width: 1.2em; height: 1.2em; }
+.mao .cm.elo { filter: drop-shadow(0 0 7px rgba(95,211,154,.95)); } .mao .cm { position: relative; } .deg-b { position: absolute; left: 3%; top: 14%; z-index: 5; pointer-events: none; padding: 1px 6px; border-radius: 999px; background: linear-gradient(#ffe27a, #d79a1e); box-shadow: 0 0 0 1.5px #5a3a08, 0 0 10px rgba(255,200,70,.9); font: 900 13px var(--f-num); color: #3a2304; } .corrente small { white-space: nowrap; } .corrente .esc { margin-left: 6px; padding-left: 6px; border-left: 1px solid #5a4a3a; color: #ffd35a; } .mao .cm .elo-b { position: absolute; left: 50%; top: 24%; display: inline-flex; align-items: center; gap: 2px; pointer-events: none; transform: translateX(-50%); z-index: 5; white-space: nowrap; padding: 1px 6px; border-radius: 999px; background: #1f6b45; box-shadow: 0 0 0 1.5px #8fffd6, 0 0 10px rgba(95,211,154,.8); font: 800 10.5px var(--f-ui); color: #eafff4; } .elo-b .ic { width: 1.2em; height: 1.2em; }
 .mao .cm { position: relative; }
 .corrente { display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: 999px; border: 0; background: rgba(10,6,12,.7); box-shadow: inset 0 0 0 1px #5a4a3a; color: var(--creme2); cursor: pointer; } .corrente i { display: inline-grid; width: 18px; height: 18px; place-items: center; opacity: .35; filter: grayscale(1); } .corrente i .ic { width: 16px; height: 16px; }
 .corrente i.usado { opacity: 1; filter: none; } .corrente i.pede { opacity: 1; filter: none; border-radius: 50%; box-shadow: 0 0 0 1.5px #8fffd6; animation: pulsaLaje 1s ease-in-out infinite alternate; } .corrente small { margin-left: 3px; font: 800 11px var(--f-ui); } .corrente.fechou { box-shadow: inset 0 0 0 1.5px #ffd35a, 0 0 10px rgba(255,210,90,.6); color: #ffd35a; }
@@ -563,7 +563,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
         ${U.mira ? selecaoHTML()
           : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span>${correnteHTML()}<span>Descarte <b>${P.descarte.length}</b></span></div>`}
-        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '')); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
+        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c); return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : '')).replace(/<\/button>$/, deg ? `<span class="deg-b">▲+${deg}</span></button>` : '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
     const mesaEl = $.querySelector('.mesa');
     if (mesaEl) {
@@ -581,8 +581,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const ICE = { E: 'espada', C: 'confianca', M: 'valor', U: 'urgencia' };
   function correnteHTML() {
     if (!P.ritmo) return '';
-    const rf = P.rodadaF || {}, el = rf.elos || new Set(), ult = rf.ultimaElem || '';
-    return `<button class="corrente ${rf.corrente ? 'fechou' : ''}" id="ver-elo" title="Elo: como combar">${['E', 'C', 'M', 'U'].map(k => `<i class="el-${k} ${el.has(k) ? 'usado' : ''} ${ult.includes(k) && !el.has(k) ? 'pede' : ''}">${IC(ICE[k])}</i>`).join('')}<small>${rf.corrente ? 'Corrente!' : `Elo ${el.size}/4`}</small></button>`;
+    const rf = P.rodadaF || {}, n = rf.nElos || 0, ult = rf.ultimaElem || '', max = M.ELO_MAX;
+    return `<button class="corrente ${rf.corrente ? 'fechou' : ''}" id="ver-elo" title="Elo: como combar">${ult && n < max ? ['E', 'C', 'M', 'U'].filter(k => ult.includes(k)).map(k => `<i class="pede">${IC(ICE[k])}</i>`).join('') : ''}<small>${rf.corrente ? 'Corrente!' : `Elo ${n}/${max}`}</small>${rf.escada ? `<small class="esc">Escada ▲${rf.escada.deg}</small>` : ''}</button>`;
   }
   function selecaoHTML() {
     const inst = P.mao.find(c => c.uid === U.mira.uid); if (!inst) return '';
@@ -663,7 +663,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (P.rei.efeito === 'tarefa') out.push(linhaIv(md.n < 0 ? 'verde' : 'amar forte', rimg, md.n < 0 ? 'Tarefa cumprida: o ataque dela cai 2' : 'Tarefa: jogue uma carta de Palavra', md.n < 0 ? 'Você jogou Palavra neste turno.' : 'Sem nenhuma carta de Palavra neste turno, ela ataca com +2. Com uma, ataca com −2.'));
       if (P.rei.efeito === 'golpe_por_golpe') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Golpe por golpe: o próximo ataque dele tem +3' : 'Golpe por golpe', md.n > 0 ? 'Você tirou 6 ou mais de Vida dele no turno passado.' : `Se você tirar 6 ou mais de Vida dele num turno, o próximo ataque dele tem +3. Neste turno: ${P.rodadaF.danoRei || 0}.`));
       if (P.rei.efeito === 'ovo' && !P.rei.ovo) out.push(linhaIv('amar', rimg, 'A morte no ovo', 'A Espada não derruba Koschei: a Vida dele para em 1. Complete uma trilha de Palavra nele (Confiança, Valor ou Urgência) para achar o ovo.'));
-      if (P.encontro && P.encontro.chefe && ((P.rei.turnos || 0) + 1) % (P.encontro.ira || 2) === 0) out.push(linhaIv('amar', rimg, `Ira: ${esc(P.rei.nome)} vai ficar mais forte`, `No começo do próximo turno, +1 de Ataque (${(P.encontro.ira || 2) === 1 ? 'todo turno, na Profundeza 5' : 'a cada 2 turnos na mesa'}). Vença rápido.`));
+      if (P.encontro && P.encontro.chefe && ((P.rei.turnos || 0) + 1) % (P.encontro.ira || 2) === 0) out.push(linhaIv('amar', rimg, `Ira: ${esc(P.rei.nome)} vai ficar mais forte`, `No começo do próximo turno, +1 de Ataque (${(P.encontro.ira || 2) === 1 ? 'todo turno, nas Profundezas 4 e 5' : 'a cada 2 turnos na mesa'}). Vença rápido.`));
       if (P.rodadaF.reiFerido) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai revidar: −${M.revideRei(P)} de Vida`, 'Você atacou o chefe (Espada ou Palavra) e ele ficou de pé. Cartas de Defesa dão Guarda.'));
       if (md.pula) out.push(linhaIv('verde', rimg, `${esc(P.rei.nome)} descansa`, 'Depois do sol a pino, ela não ataca neste turno.'));
       else if (P.rei.efeito === 'meio_dia') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Sol a pino: o ataque dela vem em dobro' : 'Sol a pino', md.n > 0 ? 'A cada 3 turnos, ela ataca em dobro. No turno seguinte, descansa.' : `A cada 3 turnos, ela ataca em dobro (o próximo é no turno ${Math.ceil((P.rodada + 1) / 3) * 3}).`));
@@ -735,7 +735,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const ov = document.createElement('div'); ov.className = 'rolagem'; ov.setAttribute('role', 'status');
     ov.innerHTML = `<div class="rtit">${d.cam === 'E' ? 'Espada: 1 a 7 acerta' : 'Palavra: 8 a 20 dá um ícone'}</div><div class="rdados">${d.rol.map((x, i) => `<div class="d20g" style="--i:${i};--cor:${FACE_COR[x.f]}"><img class="dimg" src="img/dados/d20_giro_1.webp" alt=""><b>?</b><small></small></div>`).join('')}</div><div class="rres"></div>`;
     $.appendChild(ov); Som.toca('dados');
-    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 1100;
+    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
     let q = 0; const giro = setInterval(() => { q = q % 4 + 1; els.forEach(e => { if (!e.classList.contains('parou')) { e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); e.querySelector('.dimg').src = `img/dados/d20_giro_${q}.webp`; } }); }, 70);
     els.forEach((e, i) => setTimeout(() => {
       const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) e.classList.add('conta'); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
@@ -743,8 +743,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (i === els.length - 1) { clearInterval(giro); const n = d.rol.filter(conta).length;
         const cont = k => d.rol.filter(x => x.f === k).length, partes = ['C', 'V', 'U', 'X'].filter(k => cont(k)).map(k => `${cont(k)} ${k === 'X' ? 'Estrela (vale qualquer um)' : M.NOME_IC[k]}`);
         ov.querySelector('.rres').textContent = d.cam === 'E' ? `${n} Espada${n === 1 ? '' : 's'}: +${n} de dano` : n ? `Você ganhou: ${partes.join(', ')}` : 'Nenhum ícone desta vez'; ov.classList.add('acabou'); }
-    }, dur + i * (SEM_MOV ? 0 : 380)));
-    const total = dur + (els.length - 1) * (SEM_MOV ? 0 : 380) + 2400;
+    }, dur + i * (SEM_MOV ? 0 : 220)));
+    const total = dur + (els.length - 1) * (SEM_MOV ? 0 : 220) + 900;
     let feito = false; const sai = () => { if (feito) return; feito = true; clearInterval(giro); ov.remove(); fim(); };
     ov.addEventListener('click', () => { if (ov.classList.contains('acabou')) sai(); });
     setTimeout(sai, total);
@@ -981,12 +981,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <h2>O Rei-Cinza</h2><p>${M.guardaAberta(P) ? 'Guarda aberta: pode ser atacado.' : 'Guarda ativa: não pode ser atacado enquanto houver Vulto na estrada ou Acampado.'} Rendição: ${['C', 'V', 'U'].map(k => `${NOME1[k]} ${P.rei.pal[k]}`).join(', ')}.</p><div class="acoesf fixa"><button class="btn" id="ok">Voltar</button></div>`;
     else if (f === 'mercado') h = mercadoHTML();
     else if (f === 'reabastecer') h = reabHTML();
-    else if (f === 'elo') h = `<h2>O Elo: como combar</h2>
+    else if (f === 'elo') h = `<h2>Os combos: Elo e Escada</h2>
       <p>Cada carta tem ícones no canto esquerdo: ${IC('espada')} Espada, ${IC('confianca')} Confiança, ${IC('valor')} Valor, ${IC('urgencia')} Urgência.</p>
       <p><b>Elo:</b> se a carta tem um ícone igual a um ícone da carta que você jogou logo antes, ela <b>custa 1 a menos</b>. A carta com elo brilha em verde na mão.</p>
-      <p><b>Cada ícone só faz elo 1 vez por turno.</b> Para seguir a corrente, troque de ícone. As cartas com 2 ou 3 ícones são as pontes.</p>
-      <p><b>Corrente:</b> faça os 4 elos no mesmo turno e ganhe <b>+1 de energia e 1 carta</b>.</p>
-      <p>Exemplo: Golpe (${IC('espada')}) → carta com ${IC('espada')}${IC('urgencia')} custa 1 a menos (elo de Espada) → carta com ${IC('urgencia')}${IC('confianca')} custa 1 a menos (elo de Urgência).</p>
+      <p><b>Dá para encadear:</b> cada carta com elo passa os ícones dela para a próxima. Até <b>${M.ELO_MAX} elos por turno</b>. As cartas com 2 ou 3 ícones são as pontes entre Espada e Palavra.</p>
+      <p><b>Corrente:</b> fechando os ${M.ELO_MAX} elos no mesmo turno, você ganha <b>1 carta</b>.</p>
+      <p>A barra mostra os ícones que a próxima carta precisa ter.</p>
+      <h2 style="margin-top:10px">A Escada: combo pelo número</h2>
+      <p>Jogue as cartas <b>em ordem crescente de custo</b> (o número no canto): 0, depois 1, depois 2. Cada degrau dá <b>+1</b> à carta: na Espada, +1 de dano; na <b>Palavra, +1 ícone que falta</b>. Até ${M.ESCADA_MAX} degraus.</p>
+      <p>Custo igual mantém o degrau. Custo menor recomeça a escada. A carta que sobe a escada mostra <b>▲+1</b>, <b>▲+2</b>... no canto; a do Elo brilha em verde. As duas juntas valem as duas coisas.</p>
+      <p>Exemplo: Golpe (${IC('espada')}) → carta com ${IC('espada')}${IC('urgencia')} custa 1 a menos → carta com ${IC('urgencia')} custa 1 a menos → mais uma com ${IC('urgencia')}, mais 1 a menos.</p>
       <div class="acoesf fixa"><button class="btn" id="fechar">Entendi</button></div>`;
     else if (f === 'log') h = `<h2>Registro da partida</h2><div class="acoesf"><button class="btn sec" id="copiar">Copiar relatório</button><button class="btn sec" id="fechar">Voltar</button></div><div class="log">${P.log.slice().reverse().map(l => `<div><b>R${l.r} · ${FASE_NOME[l.fase] || l.fase}</b> ${esc(l.txt)}</div>`).join('')}</div>`;
     else if (f === 'fim') h = fimHTML();
