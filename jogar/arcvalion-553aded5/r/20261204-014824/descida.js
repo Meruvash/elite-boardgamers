@@ -1,0 +1,239 @@
+// A Descida: o roguelite do Arcvalion. O mercador desce às masmorras sob Valderren para desvendar a Névoa e os Vultos.
+// O mapa é a Descida pela Névoa (DESCIDA_NEVOA.md, 04/12/2026): uma grade de lajes cobertas de Névoa que a lanterna revela.
+// Andar gasta Óleo; a lanterna mostra rastros nas lajes vizinhas; Clarear revela salas mais longe e Fendas secretas.
+// Cada luta é um encontro do motor_mesa.js.
+(function (G) {
+  'use strict';
+  const M = G.MESA || (typeof require !== 'undefined' ? require('./motor_mesa.js') : null);
+  const D = M.D;
+
+  // As três Profundezas. Cada chefe tem a ver com o lugar e com a história.
+  const PROF = [
+    { nome: 'As Criptas sob Valderren', nivel: null,
+      intro: 'Sob o Celeiro, uma escada esquecida desce para as criptas. Dali sobem os Vultos todas as noites. Você acende a lanterna e desce.',
+      chefe: { id: 'carpideira', img: 'carpideira', nome: 'A Carpideira da Névoa', vida: 13, atk: 3, pal: { C: 2, V: 2, U: 3 }, efeito: 'lamento',
+        habil: 'Lamento: enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno.',
+        fala: '“Choro por todos que a Névoa levou. Logo chorarei por você.”',
+        vitoria: 'O lamento cessa. Atrás dela, um rio de cinza corre ainda mais fundo.' } },
+    { nome: 'O Rio de Cinza', nivel: 'aprendiz',
+      intro: 'O rio subterrâneo não corre com água, e sim com cinza morna. Os barcos que passam levam rostos que você conheceu.',
+      chefe: { id: 'barqueiro', img: 'barqueiro', nome: 'O Barqueiro sem Rosto', vida: 17, atk: 4, pal: { C: 3, V: 3, U: 3 }, efeito: 'pedagio',
+        habil: 'Pedágio: a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida.',
+        fala: '“Toda travessia tem preço. O seu já foi pago por outros.”',
+        vitoria: 'O barco encalha. Na outra margem, a Névoa pulsa como um coração.' } },
+    { nome: 'O Coração da Névoa', nivel: 'normal',
+      intro: 'Aqui a Névoa nasce. Cada passo pesa. No fundo, um trono de cinza espera quem o mereça.',
+      chefe: { id: 'rei_cinza', nome: 'O Rei-Cinza', vida: 20, atk: 4, pal: { C: 3, V: 4, U: 4 }, efeito: null, img: 'rei_cinza',
+        habil: 'Devasta o Distrito mais forte a cada 2 turnos.',
+        fala: '“Valderren já é minha. Você só chegou tarde.”',
+        vitoria: 'O Rei-Cinza se desfaz em cinza fria. A Névoa recua, e pela primeira vez em anos amanhece sobre Valderren.' } },
+  ];
+
+  const NO = {
+    luta: { nome: 'Luta', texto: 'Vultos no caminho.', icone: 'ataque' },
+    elite: { nome: 'Elite', texto: 'Vultos fortificados. Melhor prêmio.', icone: 'fortificacao' },
+    mascate: { nome: 'Mascate', texto: 'Compre cartas e melhorias, ou tire uma carta.', icone: 'credito' },
+    santuario: { nome: 'Santuário', texto: 'Descanse (+4 Vida) ou forje uma melhoria.', icone: 'esperanca' },
+    bau: { nome: 'Baú', texto: 'Um Espólio para encaixar numa carta.', icone: 'facanha' },
+    evento: { nome: 'Mistério', texto: 'Algo aconteceu aqui.', icone: 'olhar' },
+    chefe: { nome: 'Chefe', texto: 'O guardião desta Profundeza.', icone: 'reves' },
+    corredor: { nome: 'Corredor', texto: 'Pedra fria e silêncio.', icone: 'alcance' },
+    fenda: { nome: 'Fenda', texto: 'Uma rachadura com brilho dourado: um esconderijo antigo.', icone: 'estrela_da_manha' },
+    entrada: { nome: 'Entrada', texto: 'A escada por onde você desceu.', icone: 'vigilia' },
+  };
+  // o que a lanterna mostra numa laje vizinha ainda não revelada (a Fenda parece um corredor até alguém clarear)
+  const RASTRO = {
+    luta: { nome: 'Garras na pedra', icone: 'ataque' }, elite: { nome: 'Marcas fundas', icone: 'fortificacao' },
+    bau: { nome: 'Brilho de metal', icone: 'facanha' }, mascate: { nome: 'Tilintar de moedas', icone: 'credito' },
+    santuario: { nome: 'Calor de brasa', icone: 'esperanca' }, evento: { nome: 'Um eco', icone: 'olhar' },
+    corredor: { nome: 'Silêncio', icone: null }, fenda: { nome: 'Silêncio', icone: null },
+  };
+  const OLEO = { inicial: 10, max: 15, passo: 1, clarear: 2, luta: 1, elite: 2, bau: 2, santuario: 5, mascatePreco: 2, mascateQtd: 3, desvendar: 0.6 };
+  const COLS = 4;
+
+  // Eventos com história e uma escolha. Cada escolha tem efeito claro.
+  const EVENTOS = [
+    { id: 'lanterna', titulo: 'A Lanterna Esquecida', texto: 'Numa reentrância, uma lanterna ainda acesa. Ninguém a deixou ali há pouco tempo; a cera é de outro século.',
+      opcoes: [{ txt: 'Tirar o óleo dela: +4 Óleo', ef: { oleo: 4 } }, { txt: 'Levar a lanterna: +1 melhoria à escolha', ef: { melhoria: 1 } }, { txt: 'Aquecer as mãos e seguir: +3 Vida', ef: { vida: 3 } }] },
+    { id: 'eco', titulo: 'O Eco de um Vulto', texto: 'Uma voz repete a última frase de alguém que você perdeu. Se ouvir até o fim, ela leva algo de você.',
+      opcoes: [{ txt: 'Ouvir até o fim: tire 1 carta do baralho', ef: { remover: 1 } }, { txt: 'Tapar os ouvidos e correr: −2 Vida, +3 Crédito', ef: { vida: -2, credito: 3 } }] },
+    { id: 'inscricoes', titulo: 'Inscrições na Parede', texto: 'Arranhados na pedra: “A Névoa não nasce. Ela é chamada.” Abaixo, uma lista de nomes. O último é o seu.',
+      opcoes: [{ txt: 'Copiar os nomes: escolha 1 de 3 cartas', ef: { carta: 1 } }, { txt: 'Raspar o seu nome: +4 Crédito', ef: { credito: 4 } }] },
+    { id: 'mercador', titulo: 'O Mercador que Não Envelhece', texto: 'Um homem idêntico a você oferece um negócio. “Sangue por sabedoria. Sempre foi assim.”',
+      opcoes: [{ txt: 'Aceitar: −3 Vida e uma carta rara', ef: { vida: -3, rara: 1 } }, { txt: 'Recusar e seguir', ef: {} }] },
+    { id: 'altar', titulo: 'A Pedra Fria', texto: 'Uma pedra lisa, morna ao toque, cercada de oferendas de cinza. Quem deixou isso ainda volta aqui.',
+      opcoes: [{ txt: 'Deixar 3 Crédito: +5 Vida', ef: { credito: -3, vida: 5 } }, { txt: 'Levar uma oferenda: +1 baú, −1 Vida', ef: { bau: 1, vida: -1 } }] },
+    { id: 'poco', titulo: 'O Poço sem Fundo', texto: 'Você joga uma pedra e não ouve a queda. Lá embaixo, algo pisca de volta.',
+      opcoes: [{ txt: 'Jogar uma carta no poço: tire 1 carta e ganhe 2 Crédito', ef: { remover: 1, credito: 2 } }, { txt: 'Afastar-se', ef: {} }] },
+  ];
+
+  const ANDARES = 7; // 0 = entrada, 1..5 salas, 6 = câmara do chefe
+  const VIDA_MAX = 16;
+  // raridade das cartas oferecidas: as 30 de OFERTA (kit/cartas.py, campo rar) mais os Ofícios do Guardião (incomuns) e do Vigia-Mor (raros)
+  const CARTAS_POR_RAR = {
+    comum: D.cartas.filter(c => c.origem === 'oferta' && c.rar === 'comum').map(c => c.id),
+    incomum: D.cartas.filter(c => (c.origem === 'oferta' && c.rar === 'incomum') || c.origem === 'guardiao').map(c => c.id),
+    rara: D.cartas.filter(c => (c.origem === 'oferta' && c.rar === 'rara') || c.origem === 'vigiamor').map(c => c.id),
+  };
+
+  function nova(seed = 1, estilo = 'dados') {
+    const r = M.rng(seed);
+    const R = { seed, r, estilo, prof: 0, vida: VIDA_MAX, vidaMax: VIDA_MAX, credito: 0, oleo: OLEO.inicial, oleoMax: OLEO.max, baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
+    novoMapa(R); return R;
+  }
+  function sortear(R, arr, n) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
+  function pesoTipo(R, andar) {
+    const x = R.r();
+    if (andar >= 2 && x < 0.10) return 'elite';
+    if (x < 0.22) return 'evento';
+    if (x < 0.29) return 'bau';
+    if (x < 0.36) return 'santuario';
+    if (x < 0.42) return 'mascate';
+    if (x < 0.62) return 'corredor';
+    return 'luta';
+  }
+  // Mapa: grade de ANDARES × COLS lajes. Andar 0: a entrada (uma coluna) e rocha; 1..5: salas; 6: a câmara do chefe (todas as colunas levam a ela).
+  function gerarMapa(R) {
+    const g = [];
+    const ent = Math.floor(R.r() * COLS);
+    for (let a = 0; a < ANDARES; a++) {
+      const linha = [];
+      for (let c = 0; c < COLS; c++) {
+        let tipo = a === 0 ? (c === ent ? 'entrada' : 'rocha') : a === ANDARES - 1 ? 'chefe' : pesoTipo(R, a);
+        if (a === 1 && (tipo === 'elite' || tipo === 'mascate')) tipo = 'luta';
+        linha.push({ a, c, tipo, revelada: false, visitada: false });
+      }
+      g.push(linha);
+    }
+    // garantias: um santuário no andar 4 ou 5, no máximo 2 mascates, 1 ou 2 Fendas escondidas em corredores
+    const meio = g.slice(1, ANDARES - 1).flat();
+    if (!meio.some(x => x.tipo === 'santuario' && x.a >= 4)) { const k = g[4 + Math.floor(R.r() * 2)][Math.floor(R.r() * COLS)]; k.tipo = 'santuario'; }
+    meio.filter(x => x.tipo === 'mascate').slice(2).forEach(x => { x.tipo = 'luta'; });
+    const corr = sortear(R, meio.filter(x => x.tipo === 'corredor' && x.a >= 2), 1 + (R.r() < 0.5 ? 1 : 0));
+    corr.forEach(x => { x.tipo = 'fenda'; });
+    g[0][ent].revelada = g[0][ent].visitada = true;
+    return g;
+  }
+  function novoMapa(R) { R.mapa = gerarMapa(R); const e = R.mapa[0].find(x => x.tipo === 'entrada'); R.pos = { a: 0, i: e.c }; R.no = null; }
+  // vizinhas para onde se pode andar: esquerda, direita e embaixo (não se sobe de volta); a rocha do andar 0 não é caminho
+  function vizinhas(R) {
+    const { a, i } = R.pos, out = [];
+    [[a, i - 1], [a, i + 1], [a + 1, i]].forEach(([y, x]) => { if (y < ANDARES && x >= 0 && x < COLS && R.mapa[y][x].tipo !== 'rocha') out.push({ a: y, i: x }); });
+    return out;
+  }
+  function opcoesDoMapa(R) { return vizinhas(R); }
+  // o que o jogador vê de cada laje: 'revelada' (a sala), 'rastro' (vizinha iluminada), 'nevoa' ou 'chefe' (o brilho no fundo)
+  function vista(R, a, i) {
+    const s = R.mapa[a][i];
+    if (s.tipo === 'rocha') return 'rocha';
+    if (s.revelada) return 'revelada';
+    if (s.tipo === 'chefe') return 'chefe';
+    if (R.oleo > 0 && vizinhas(R).some(v => v.a === a && v.i === i)) return 'rastro';
+    return 'nevoa';
+  }
+  // Clarear: a luz cresce e revela as salas até 2 lajes de distância (é o único jeito de ver uma Fenda)
+  function clarear(R) {
+    if (R.oleo < OLEO.clarear) return false;
+    R.oleo -= OLEO.clarear; const n = [];
+    R.mapa.forEach(l => l.forEach(s => { if (!s.revelada && s.tipo !== 'rocha' && s.tipo !== 'chefe' && Math.abs(s.a - R.pos.a) + Math.abs(s.c - R.pos.i) <= 2 && s.a >= R.pos.a) { s.revelada = true; n.push(s); } }));
+    return n;
+  }
+  function desvendado(R) { const m = R.mapa.slice(1, ANDARES - 1).flat(); return m.filter(s => s.revelada).length / m.length; }
+  // entrar numa sala
+  function entrar(R, a, i) {
+    if (!opcoesDoMapa(R).some(o => o.a === a && o.i === i)) return null;
+    const escuro = R.oleo <= 0;
+    R.oleo = Math.max(0, R.oleo - OLEO.passo);
+    R.pos = { a, i }; const s = R.mapa[a][i]; const jaFeita = s.visitada;
+    s.revelada = s.visitada = true;
+    if (s.tipo === 'chefe') R.mapa[a].forEach(x => { x.revelada = true; });
+    // sala já resolvida ou sem nada: volta direto ao mapa
+    if (jaFeita || s.tipo === 'corredor' || s.tipo === 'entrada') { R.no = null; return { tipo: s.tipo, vazia: true }; }
+    R.no = { tipo: s.tipo, feito: false, escuro };
+    if (s.tipo === 'chefe') R.no.desvendou = Math.round(desvendado(R) * 100);
+    if (s.tipo === 'fenda') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.custo >= 3).map(m => m.id), 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
+    if (s.tipo === 'evento') R.no.evento = EVENTOS[Math.floor(R.r() * EVENTOS.length)];
+    if (s.tipo === 'mascate') R.no.loja = { cartas: sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 3), mel: sortear(R, D.melhorias.map(m => m.id), 3), removeu: false };
+    if (s.tipo === 'bau') { R.no.premio = { mel: sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; }
+    if (s.tipo === 'santuario') R.no.forja = sortear(R, D.melhorias.map(m => m.id), 3);
+    return R.no;
+  }
+  // a luta da sala atual
+  function encontroDe(R) {
+    const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
+    const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
+    if (s.tipo === 'chefe') return { ondas: 3 + esc, chefe: P0.chefe, nivel: P0.nivel };
+    if (s.tipo === 'elite') return { ondas: 4 + esc, elite: true, nivel: P0.nivel };
+    return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
+  }
+  function iniciarLuta(R, extra = {}) {
+    const e = encontroDe(R);
+    const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, ...extra });
+    M.comecarTurnoDireto(P); return P;
+  }
+  // depois da luta: guarda o baralho, a Vida e o Crédito; prepara o prêmio
+  function concluirLuta(R, P) {
+    const s = R.mapa[R.pos.a][R.pos.i];
+    R.historico.push({ prof: R.prof, andar: R.pos.a, tipo: s.tipo, resultado: P.fim, motivo: P.motivo, turnos: P.rodada });
+    R.vida = Math.max(0, P.vida); R.credito = P.credito; R.baralho = M.baralhoDe(P).map(c => ({ id: c.id, mel: c.mel }));
+    if (P.fim !== 'vitoria') { R.fim = 'derrota'; return R; }
+    R.lutas++;
+    const cred = s.tipo === 'chefe' ? 10 : s.tipo === 'elite' ? 6 : 3;
+    R.credito += cred;
+    const oleo = s.tipo === 'elite' ? OLEO.elite : s.tipo === 'chefe' ? 0 : OLEO.luta;
+    R.oleo = Math.min(R.oleoMax, R.oleo + oleo);
+    const desv = s.tipo === 'chefe' && R.no && R.no.desvendou >= OLEO.desvendar * 100 ? R.no.desvendou : 0;
+    const pr = { credito: cred + (desv ? 6 : 0), oleo, cartas: desv ? sortear(R, CARTAS_POR_RAR.rara, 3) : ofertaCartas(R, s.tipo), baus: P.baus.length + (s.tipo === 'elite' ? 1 : 0), raro: s.tipo === 'elite' || s.tipo === 'chefe', escolheu: false, desvendou: desv };
+    if (desv) R.credito += 6;
+    if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
+    R.no = { tipo: s.tipo, premio: pr, feito: false };
+    return R;
+  }
+  // a raridade das cartas oferecidas sobe com a profundidade (o baralho fica melhor à medida que se desce)
+  function ofertaCartas(R, tipo) {
+    const out = [];
+    for (let k = 0; k < 3; k++) {
+      const x = R.r(), fundo = R.prof * 0.2 + (tipo === 'elite' ? 0.25 : 0) + (tipo === 'chefe' ? 0.5 : 0);
+      const rar = x < 0.12 + fundo * 0.6 ? 'rara' : x < 0.55 + fundo * 0.3 ? 'incomum' : 'comum';
+      const pool = CARTAS_POR_RAR[rar].filter(id => !out.includes(id));
+      out.push(pool[Math.floor(R.r() * pool.length)] || CARTAS_POR_RAR.incomum[0]);
+    }
+    return out;
+  }
+  function raridade(id) { return CARTAS_POR_RAR.rara.includes(id) ? 'rara' : CARTAS_POR_RAR.incomum.includes(id) ? 'incomum' : 'comum'; }
+  function pegarCarta(R, id) { R.baralho.push({ id, mel: { sup: null, inf: null } }); }
+  function trocarCarta(R, k, id) { if (!R.baralho[k]) return false; R.baralho[k] = { id, mel: { sup: null, inf: null } }; return true; }
+  function tirarCarta(R, k) { if (R.baralho.length <= 6 || !R.baralho[k]) return false; R.baralho.splice(k, 1); return true; }
+  function encaixar(R, melId, k) { const m = M.MEL[melId], c = R.baralho[k]; if (!c || c.mel[m.enc]) return false; c.mel[m.enc] = melId; return true; }
+  function comprarCarta(R, id) { const L = R.no.loja; if (!L || !L.cartas.includes(id)) return false; const p = precoCarta(id); if (R.credito < p) return false; R.credito -= p; L.cartas = L.cartas.filter(x => x !== id); pegarCarta(R, id); return true; }
+  function precoCarta(id) { return { comum: 3, incomum: 5, rara: 8 }[raridade(id)]; }
+  function comprarMel(R, melId, k) { const L = R.no.loja; if (!L || !L.mel.includes(melId)) return false; const m = M.MEL[melId]; if (R.credito < m.custo || !encaixar(R, melId, k)) return false; R.credito -= m.custo; L.mel = L.mel.filter(x => x !== melId); return true; }
+  function removerNaLoja(R, k) { const L = R.no.loja; if (!L || L.removeu || R.credito < 4 || !tirarCarta(R, k)) return false; R.credito -= 4; L.removeu = true; return true; }
+  function descansar(R) { R.vida = Math.min(R.vidaMax, R.vida + 4); R.no.feito = true; }
+  function reabastecer(R) { R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.santuario); R.no.feito = true; }
+  function comprarOleo(R) { const L = R.no.loja; if (!L || L.oleo || R.credito < OLEO.mascatePreco) return false; R.credito -= OLEO.mascatePreco; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.mascateQtd); L.oleo = true; return true; }
+  function aplicarEvento(R, oi) {
+    const ef = R.no.evento.opcoes[oi].ef; const pend = {};
+    if (ef.oleo) R.oleo = Math.min(R.oleoMax, R.oleo + ef.oleo);
+    if (ef.vida) R.vida = Math.max(1, Math.min(R.vidaMax, R.vida + ef.vida));
+    if (ef.credito) R.credito = Math.max(0, R.credito + ef.credito);
+    if (ef.melhoria) pend.mel = sortear(R, D.melhorias.map(m => m.id), 3);
+    if (ef.bau) pend.mel = sortear(R, D.melhorias.filter(m => m.tipo === 'Espólio').map(m => m.id), 3);
+    if (ef.carta) pend.cartas = ofertaCartas(R, 'luta');
+    if (ef.rara) { const id = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, id); pend.ganhou = id; }
+    if (ef.remover) pend.remover = true;
+    R.no.feito = true; R.no.pend = pend; return pend;
+  }
+  // segue: depois do chefe, desce para a próxima Profundeza
+  function seguir(R) {
+    const s = R.mapa[R.pos.a][R.pos.i];
+    if (s.tipo === 'chefe') {
+      if (R.prof === PROF.length - 1) { R.fim = 'vitoria'; return R; }
+      R.prof++; novoMapa(R); R.novaProf = true; return R;
+    }
+    R.no = null; return R;
+  }
+
+  G.DESCIDA = { PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  if (typeof module !== 'undefined') module.exports = G.DESCIDA;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

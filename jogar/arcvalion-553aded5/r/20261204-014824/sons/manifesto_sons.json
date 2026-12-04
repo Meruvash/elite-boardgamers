@@ -1,0 +1,485 @@
+{
+  "carta_selecionar": {
+    "arquivo": "carta_selecionar.mp3",
+    "duracao_s": 0.31,
+    "licenca": "CC0 1.0",
+    "autor": "Kenney (kenney.nl)",
+    "fonte_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Kenney card-slide-4, cortado em 0,35 s com passa-altas leve. Arquivos de origem: card-slide-4.ogg. Loudness final -16.3 LUFS, pico -1.6 dBTP."
+  },
+  "carta_jogar": {
+    "arquivo": "carta_jogar.mp3",
+    "duracao_s": 0.81,
+    "licenca": "CC0 1.0",
+    "autor": "artisticdude; Kenney (kenney.nl)",
+    "fonte_url": [
+      "https://opengameart.org/content/swishes-sound-pack",
+      "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Camadas: swish-7 (artisticdude, 20% mais grave) + card-shove-1 (Kenney). Arquivos de origem: swish-7.wav, card-shove-1.ogg. Loudness final -16.6 LUFS, pico -2.0 dBTP."
+  },
+  "carta_voltar": {
+    "arquivo": "carta_voltar.mp3",
+    "duracao_s": 0.86,
+    "licenca": "CC0 1.0",
+    "autor": "Kenney (kenney.nl)",
+    "fonte_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Camadas: card-slide-2 + card-place-4 (Kenney) 0,28 s depois, mais baixo. Arquivos de origem: card-slide-2.ogg, card-place-4.ogg. Loudness final -16.8 LUFS, pico -1.1 dBTP."
+  },
+  "espada_leve": {
+    "arquivo": "espada_leve.mp3",
+    "duracao_s": 0.57,
+    "licenca": "CC0 1.0",
+    "autor": "StarNinjas",
+    "fonte_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "sword.4 sem alteração além de corte e volume. Arquivos de origem: sword.4.ogg. Loudness final -16.4 LUFS, pico -4.0 dBTP."
+  },
+  "espada_forte": {
+    "arquivo": "espada_forte.mp3",
+    "duracao_s": 1.28,
+    "licenca": "CC0 1.0",
+    "autor": "StarNinjas; rubberduck",
+    "fonte_url": [
+      "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "sword_clash.6 + metal_hit_01 (rubberduck) 40% mais grave por baixo, reforço de graves. Arquivos de origem: sword_clash.6.ogg, metal_hit_01.ogg. Loudness final -17.6 LUFS, pico -1.8 dBTP."
+  },
+  "espada_vence": {
+    "arquivo": "espada_vence.mp3",
+    "duracao_s": 0.99,
+    "licenca": "CC0 1.0",
+    "autor": "StarNinjas; artisticdude",
+    "fonte_url": [
+      "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "https://opengameart.org/content/rpg-sound-pack"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "sword_clash.7 + metal-ringing (artisticdude) com eco curto. Arquivos de origem: sword_clash.7.ogg, metal-ringing.wav. Loudness final -16.6 LUFS, pico -1.7 dBTP."
+  },
+  "palavra_avanca": {
+    "arquivo": "palavra_avanca.mp3",
+    "duracao_s": 0.65,
+    "licenca": "CC0 1.0",
+    "autor": "Kenney (kenney.nl)",
+    "fonte_url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Kenney bookFlip1 (folha virando, macio), passa-baixas 7 kHz. Arquivos de origem: bookFlip1.ogg. Loudness final -16.3 LUFS, pico -1.8 dBTP."
+  },
+  "palavra_acordo": {
+    "arquivo": "palavra_acordo.mp3",
+    "duracao_s": 1.36,
+    "licenca": "CC0 1.0",
+    "autor": "Kenney (kenney.nl); PWL",
+    "fonte_url": [
+      "https://opengameart.org/content/50-rpg-sound-effects",
+      "https://opengameart.org/content/bell-dingschimes"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Kenney metalLatch (selo) + bell_ding2 (PWL) logo depois; cauda cortada em 1,4 s. Arquivos de origem: metalLatch.ogg, bell_ding2.wav. Loudness final -16.9 LUFS, pico -2.3 dBTP."
+  },
+  "dado_rolando": {
+    "arquivo": "dado_rolando.mp3",
+    "duracao_s": 1.15,
+    "licenca": "CC0 1.0",
+    "autor": "Wuzzy",
+    "fonte_url": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Cópia de dado_rolando_1. Holzwürfel_auf_Holztisch_3 (dado de madeira em mesa de madeira), cortado em 1,2 s. Arquivos de origem: Holzwürfel_auf_Holztisch_3.flac. Loudness final -16.7 LUFS, pico -2.2 dBTP."
+  },
+  "dado_rolando_1": {
+    "arquivo": "dado_rolando_1.mp3",
+    "duracao_s": 1.15,
+    "licenca": "CC0 1.0",
+    "autor": "Wuzzy",
+    "fonte_url": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Holzwürfel_auf_Holztisch_3 (dado de madeira em mesa de madeira), cortado em 1,2 s. Arquivos de origem: Holzwürfel_auf_Holztisch_3.flac. Loudness final -16.7 LUFS, pico -2.2 dBTP."
+  },
+  "dado_rolando_2": {
+    "arquivo": "dado_rolando_2.mp3",
+    "duracao_s": 0.86,
+    "licenca": "CC0 1.0",
+    "autor": "RPG",
+    "fonte_url": "https://opengameart.org/content/2-dice-roll-29-throws",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "dice-14 do pacote '2 dice roll' (dois dados; som de rolagem). Arquivos de origem: dice-14.wav. Loudness final -16.9 LUFS, pico -1.1 dBTP."
+  },
+  "dado_rolando_3": {
+    "arquivo": "dado_rolando_3.mp3",
+    "duracao_s": 0.97,
+    "licenca": "CC0 1.0",
+    "autor": "RPG",
+    "fonte_url": "https://opengameart.org/content/2-dice-roll-29-throws",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "dice-25 do pacote '2 dice roll' (dois dados; som de rolagem). Arquivos de origem: dice-25.wav. Loudness final -16.9 LUFS, pico -1.4 dBTP."
+  },
+  "dado_caindo": {
+    "arquivo": "dado_caindo.mp3",
+    "duracao_s": 0.52,
+    "licenca": "CC0 1.0",
+    "autor": "Wuzzy",
+    "fonte_url": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Cópia de dado_caindo_1. Holzwürfel_auf_Holztisch_1 (pancada final e assentamento, madeira em madeira). Arquivos de origem: Holzwürfel_auf_Holztisch_1.flac. Loudness final -16.8 LUFS, pico -2.2 dBTP."
+  },
+  "dado_caindo_1": {
+    "arquivo": "dado_caindo_1.mp3",
+    "duracao_s": 0.52,
+    "licenca": "CC0 1.0",
+    "autor": "Wuzzy",
+    "fonte_url": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Holzwürfel_auf_Holztisch_1 (pancada final e assentamento, madeira em madeira). Arquivos de origem: Holzwürfel_auf_Holztisch_1.flac. Loudness final -16.8 LUFS, pico -2.2 dBTP."
+  },
+  "dado_caindo_2": {
+    "arquivo": "dado_caindo_2.mp3",
+    "duracao_s": 0.47,
+    "licenca": "CC0 1.0",
+    "autor": "Wuzzy",
+    "fonte_url": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Holzwürfel_auf_Holztisch_4, cortado em 0,6 s. Arquivos de origem: Holzwürfel_auf_Holztisch_4.flac. Loudness final -16.9 LUFS, pico -2.2 dBTP."
+  },
+  "dado_caindo_3": {
+    "arquivo": "dado_caindo_3.mp3",
+    "duracao_s": 0.34,
+    "licenca": "CC0 1.0",
+    "autor": "Wuzzy",
+    "fonte_url": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Holzwürfel_auf_Holztisch_2 (batida curta). Arquivos de origem: Holzwürfel_auf_Holztisch_2.flac. Loudness final -16.9 LUFS, pico -2.0 dBTP."
+  },
+  "estrela_brilho": {
+    "arquivo": "estrela_brilho.mp3",
+    "duracao_s": 0.97,
+    "licenca": "CC0 1.0",
+    "autor": "PWL",
+    "fonte_url": "https://opengameart.org/content/bell-dingschimes",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Brilho montado com três sinos de PWL (bell_ding3/1/4) agudizados 1,5x, 2x e 2,5x em cascata, com eco. Arquivos de origem: bell_ding3.wav, bell_ding1.wav, bell_ding4.wav. Loudness final -16.7 LUFS, pico -1.9 dBTP."
+  },
+  "vulto_chega": {
+    "arquivo": "vulto_chega.mp3",
+    "duracao_s": 1.52,
+    "licenca": "CC0 1.0",
+    "autor": "artisticdude",
+    "fonte_url": "https://opengameart.org/content/rpg-sound-pack",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "shade8 (artisticdude) 15% mais grave, cortado em 1,5 s. Arquivos de origem: shade8.wav. Loudness final -16.5 LUFS, pico -2.4 dBTP."
+  },
+  "vulto_criatura": {
+    "arquivo": "vulto_criatura.mp3",
+    "duracao_s": 1.07,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck",
+    "fonte_url": "https://opengameart.org/content/80-cc0-creature-sfx",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "monster_04 (rubberduck, 80 CC0 creature SFX). Arquivos de origem: monster_04.ogg. Loudness final -17.0 LUFS, pico -2.5 dBTP."
+  },
+  "vulto_pessoa": {
+    "arquivo": "vulto_pessoa.mp3",
+    "duracao_s": 0.65,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck",
+    "fonte_url": "https://opengameart.org/content/80-cc0-creture-sfx-2",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "human_03 (rubberduck, creature SFX #2) 8% mais grave para soar menos caricato. Escolhido sem audição: conferir no jogo. Arquivos de origem: human_03.ogg. Loudness final -16.4 LUFS, pico -4.0 dBTP."
+  },
+  "vulto_derrota": {
+    "arquivo": "vulto_derrota.mp3",
+    "duracao_s": 0.84,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck",
+    "fonte_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "creature_die_01 (rubberduck, 80 CC0 RPG SFX) com eco para dissolver. Arquivos de origem: creature_die_01.ogg. Loudness final -16.9 LUFS, pico -2.4 dBTP."
+  },
+  "invasao_sino": {
+    "arquivo": "invasao_sino.mp3",
+    "duracao_s": 2.87,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck",
+    "fonte_url": "https://opengameart.org/content/100-cc0-sfx",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Sino grave: bell_03 (rubberduck, 100 CC0 SFX) uma oitava abaixo + gong_01 40% mais grave, com eco de torre. Arquivos de origem: bell_03.ogg, gong_01.ogg. Loudness final -16.5 LUFS, pico -4.2 dBTP."
+  },
+  "invasao_devastar": {
+    "arquivo": "invasao_devastar.mp3",
+    "duracao_s": 1.49,
+    "licenca": "CC0 1.0",
+    "autor": "pauliuw; AntumDeluge",
+    "fonte_url": [
+      "https://opengameart.org/content/explosion-somewhere-far",
+      "https://opengameart.org/content/fire-crackling"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "explosion_somewhere_far (pauliuw) + fire-1 (AntumDeluge) crepitando por cima. Arquivos de origem: explosion_somewhere_far.mp3, fire-1.wav. Loudness final -16.4 LUFS, pico -2.8 dBTP."
+  },
+  "distrito_cai": {
+    "arquivo": "distrito_cai.mp3",
+    "duracao_s": 1.85,
+    "licenca": "CC0 1.0",
+    "autor": "qubodup; rubberduck",
+    "fonte_url": [
+      "https://opengameart.org/content/dull-explosion",
+      "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "https://opengameart.org/content/80-cc0-rpg-sfx"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Montagem: explosion_dull (qubodup) + wood_breaking_01 e wood_falling_05 (rubberduck, metal and wood) + stones_03 e stones_02 (rubberduck, RPG SFX). Arquivos de origem: explosion_dull.flac, wood_breaking_01.ogg, stones_03.ogg, wood_falling_05.ogg, stones_02.ogg. Loudness final -16.7 LUFS, pico -1.8 dBTP."
+  },
+  "fortificacao": {
+    "arquivo": "fortificacao.mp3",
+    "duracao_s": 0.5,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck",
+    "fonte_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "metal_slam_01 + metal_hit_04 (rubberduck, metal and wood). Arquivos de origem: metal_slam_01.ogg, metal_hit_04.ogg. Loudness final -16.9 LUFS, pico -2.2 dBTP."
+  },
+  "rei_entrada": {
+    "arquivo": "rei_entrada.mp3",
+    "duracao_s": 1.8,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck; artisticdude; qubodup",
+    "fonte_url": [
+      "https://opengameart.org/content/100-cc0-sfx",
+      "https://opengameart.org/content/rpg-sound-pack",
+      "https://opengameart.org/content/dull-explosion"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Montagem: gong_02 (rubberduck) uma oitava abaixo + giant2 (artisticdude) 30% mais grave + explosion_dull (qubodup) filtrada como baque. Arquivos de origem: gong_02.ogg, giant2.wav, explosion_dull.flac. Loudness final -16.4 LUFS, pico -2.7 dBTP."
+  },
+  "rei_golpe": {
+    "arquivo": "rei_golpe.mp3",
+    "duracao_s": 0.71,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck; qubodup",
+    "fonte_url": [
+      "https://opengameart.org/content/100-cc0-sfx",
+      "https://opengameart.org/content/dull-explosion"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Montagem: explosion + slam_01 (rubberduck, 100 CC0 SFX, slam 30% mais grave) + explosion_dull (qubodup), graves reforçados. Arquivos de origem: explosion.ogg, slam_01.ogg, explosion_dull.flac. Loudness final -16.9 LUFS, pico -2.2 dBTP."
+  },
+  "rei_queda": {
+    "arquivo": "rei_queda.mp3",
+    "duracao_s": 2.98,
+    "licenca": "CC0 1.0",
+    "autor": "artisticdude; pauliuw; rubberduck",
+    "fonte_url": [
+      "https://opengameart.org/content/rpg-sound-pack",
+      "https://opengameart.org/content/explosion-somewhere-far",
+      "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "https://opengameart.org/content/80-cc0-rpg-sfx"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Montagem: giant5 (artisticdude) 25% mais grave + explosion_somewhere_far (pauliuw) filtrada + wood_falling_01 e stones_03 (rubberduck). Arquivos de origem: giant5.wav, explosion_somewhere_far.mp3, wood_falling_01.ogg, stones_03.ogg. Loudness final -16.6 LUFS, pico -2.4 dBTP."
+  },
+  "bau_abrir": {
+    "arquivo": "bau_abrir.mp3",
+    "duracao_s": 1.44,
+    "licenca": "CC0 1.0",
+    "autor": "Oiboo",
+    "fonte_url": "https://opengameart.org/content/open-chest-sfx",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "open chest (Oiboo), cortado em 1,5 s. Arquivos de origem: open_chest_0.wav. Loudness final -16.6 LUFS, pico -2.3 dBTP."
+  },
+  "recompensa_carta": {
+    "arquivo": "recompensa_carta.mp3",
+    "duracao_s": 1.23,
+    "licenca": "CC0 1.0",
+    "autor": "Kenney (kenney.nl); PWL",
+    "fonte_url": [
+      "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "https://opengameart.org/content/bell-dingschimes"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "cards-pack-take-out-1 (Kenney) + bell_ding4 (PWL) 25% mais agudo. Arquivos de origem: cards-pack-take-out-1.ogg, bell_ding4.wav. Loudness final -16.5 LUFS, pico -1.1 dBTP."
+  },
+  "moedas": {
+    "arquivo": "moedas.mp3",
+    "duracao_s": 1.44,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck",
+    "fonte_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "item_coins_04 (rubberduck, 80 CC0 RPG SFX), cortado em 1,4 s. Arquivos de origem: item_coins_04.ogg. Loudness final -16.5 LUFS, pico -1.7 dBTP."
+  },
+  "tela_vitoria": {
+    "arquivo": "tela_vitoria.mp3",
+    "duracao_s": 4.55,
+    "licenca": "CC0 1.0",
+    "autor": "RandomMind",
+    "fonte_url": "https://opengameart.org/content/medieval-victory-theme",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Primeiros 4,5 s da Medieval: Victory Theme (RandomMind), com fade-out de 1,2 s. Arquivos de origem: victory.wav. Loudness final -16.4 LUFS, pico -7.2 dBTP."
+  },
+  "tela_derrota": {
+    "arquivo": "tela_derrota.mp3",
+    "duracao_s": 4.52,
+    "licenca": "CC0 1.0",
+    "autor": "RandomMind",
+    "fonte_url": "https://opengameart.org/content/medieval-defeat-theme",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Primeiros 4,5 s da Medieval: Defeat Theme (RandomMind), com fade-out de 1,2 s. Arquivos de origem: defeat.wav. Loudness final -16.4 LUFS, pico -3.7 dBTP."
+  },
+  "botao_clique": {
+    "arquivo": "botao_clique.mp3",
+    "duracao_s": 0.13,
+    "licenca": "CC0 1.0",
+    "autor": "artisticdude",
+    "fonte_url": "https://opengameart.org/content/rpg-sound-pack",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "interface1 (artisticdude). Arquivos de origem: interface1.wav. Loudness final -16.3 LUFS, pico -2.1 dBTP."
+  },
+  "laco_vento": {
+    "arquivo": "laco_vento.mp3",
+    "duracao_s": 29.54,
+    "licenca": "CC0 1.0",
+    "autor": "Bashar3A",
+    "fonte_url": "https://opengameart.org/content/mild-wind-background-noise",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Trecho 10-42 s de Mild Wind Background Noise (Bashar3A), passa-baixas 3 kHz para abafar o farfalhar, emenda em crossfade de 2,5 s. Para laço sem falha, tocar via Web Audio (decodeAudioData + loop); o MP3 leva o tag LAME de atraso do codificador. Arquivos de origem: wind_background_noise_2.wav. Loudness final -20.6 LUFS, pico -2.4 dBTP."
+  },
+  "laco_taverna": {
+    "arquivo": "laco_taverna.mp3",
+    "duracao_s": 33.02,
+    "licenca": "CC0 1.0",
+    "autor": "Bobjt",
+    "fonte_url": "https://opengameart.org/content/crowded-pub",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Crowded Pub, remix 2025 (Bobjt), abafado (passa-baixas 900 Hz e eco de sala) para soar como taverna atrás da parede; emenda em crossfade de 1 s. Para laço sem falha, tocar via Web Audio (decodeAudioData + loop); o MP3 leva o tag LAME de atraso do codificador. Arquivos de origem: crowded_pub_2025_1.ogg. Loudness final -20.4 LUFS, pico -6.8 dBTP."
+  },
+  "musica_luta": {
+    "arquivo": "musica_luta.mp3",
+    "duracao_s": 61.05,
+    "licenca": "CC0 1.0",
+    "autor": "cynicmusic (cynicmusic.com)",
+    "fonte_url": "https://opengameart.org/content/battle-theme-b-for-rpg",
+    "atribuicao": null,
+    "data_baixado": "2026-12-03",
+    "notas": "Battle Theme B for RPG (cynicmusic), orquestral; usados 0-63 s (antes do acorde final), emenda em crossfade de 2 s. Para laço sem falha, tocar via Web Audio (decodeAudioData + loop); o MP3 leva o tag LAME de atraso do codificador. Arquivos de origem: battleThemeB.mp3. Loudness final -20.4 LUFS, pico -7.7 dBTP."
+  },
+  "nevoa_abrindo": {
+    "arquivo": "nevoa_abrindo.mp3",
+    "duracao_s": 1.04,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck; Almitory",
+    "fonte_url": [
+      "https://opengameart.org/content/100-cc0-sfx-2",
+      "https://opengameart.org/content/air-woosh-move"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Sopro macio: air_02 (rubberduck, 100 CC0 SFX #2) + air_move (Almitory) por baixo, ambos com passa-baixas para tirar o chiado. Escolhido sem audição: conferir no jogo. Arquivos de origem: sfx100v2_air_02.ogg, air_move.wav. Loudness final -16.8 LUFS, pico -2.3 dBTP."
+  },
+  "passo_pedra": {
+    "arquivo": "passo_pedra.mp3",
+    "duracao_s": 0.42,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Cópia de passo_pedra_1. Fantozzi-StoneL1 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneL1.flac. Loudness final -17.0 LUFS, pico -2.3 dBTP."
+  },
+  "passo_pedra_1": {
+    "arquivo": "passo_pedra_1.mp3",
+    "duracao_s": 0.42,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Fantozzi-StoneL1 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneL1.flac. Loudness final -17.0 LUFS, pico -2.3 dBTP."
+  },
+  "passo_pedra_2": {
+    "arquivo": "passo_pedra_2.mp3",
+    "duracao_s": 0.39,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Fantozzi-StoneR2 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneR2.flac. Loudness final -16.4 LUFS, pico -2.4 dBTP."
+  },
+  "passo_pedra_3": {
+    "arquivo": "passo_pedra_3.mp3",
+    "duracao_s": 0.39,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Fantozzi-StoneL3 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneL3.flac. Loudness final -16.8 LUFS, pico -2.4 dBTP."
+  },
+  "lanterna_acendendo": {
+    "arquivo": "lanterna_acendendo.mp3",
+    "duracao_s": 1.18,
+    "licenca": "CC0 1.0",
+    "autor": "qubodup; rubberduck",
+    "fonte_url": [
+      "https://opengameart.org/content/flare-ignition",
+      "https://opengameart.org/content/80-cc0-rpg-sfx"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "ignition (qubodup, fósforo riscado e acendendo) + spell_fire_07 (rubberduck, 80 CC0 RPG SFX) abafado como a chama pegando no pavio. Escolhido sem audição: conferir no jogo. Arquivos de origem: ignition.flac, spell_fire_07.ogg. Loudness final -17.0 LUFS, pico -1.1 dBTP."
+  },
+  "lanterna_falhando": {
+    "arquivo": "lanterna_falhando.mp3",
+    "duracao_s": 1.33,
+    "licenca": "CC0 1.0",
+    "autor": "AntumDeluge; bart",
+    "fonte_url": [
+      "https://opengameart.org/content/fire-crackling",
+      "https://opengameart.org/content/steam-release-sounds"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Chama tremulando e apagando: trecho de fire-1 (AntumDeluge) com dois tremolos irregulares (7 e 11,3 Hz) e fade, + chiado curto de steam hisses Marker #1 (bart) abafado no fim, como o pavio se apagando. Montagem, escolhida sem audição: conferir no jogo. Arquivos de origem: fire-1.wav, steam hisses - Marker #1.wav. Loudness final -16.2 LUFS, pico -2.3 dBTP."
+  }
+}
