@@ -1951,6 +1951,703 @@
     "habil": ""
    },
    "arte": true
+  },
+  {
+   "nome": "Finta",
+   "custo": 0,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "escada",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. A próxima carta que você jogar neste turno faz <b>Elo</b> com qualquer ícone (custa 1 a menos).",
+   "ap": [
+    0,
+    "+1 Espada"
+   ],
+   "ar": [
+    0,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "elo_livre": true
+   },
+   "expansao": true,
+   "id": "finta",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Rato de Cinza",
+    "nv": "1f",
+    "vida": 6,
+    "atk": 2,
+    "pal": null,
+    "habil": "Foge: se ficar de pé no fim do turno, volta 1 casa na estrada.",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Meia Palavra",
+   "custo": 0,
+   "vel": "R",
+   "elem": "C",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "linha": "escada",
+   "ef": "<b>Palavra: +1 Confiança</b> em 1 Vulto. <b>Coringa:</b> esta carta sempre sobe 1 degrau da Escada, e a Escada continua do custo da carta anterior.",
+   "ap": [
+    0,
+    "+1 Confiança"
+   ],
+   "ar": [
+    0,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1
+    },
+    "coringa": true
+   },
+   "expansao": true,
+   "id": "meia_palavra",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Aprendiz de Escriba",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Eu só copio o que me mandam.",
+    "tipo": "Confiança",
+    "social": "Olhe a próxima Invasão e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Escriba de Cinza",
+    "caido_atk": 2,
+    "habil": ""
+   },
+   "arte": false
+  },
+  {
+   "nome": "Ataduras",
+   "custo": 0,
+   "vel": "R",
+   "elem": "EC",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "defesa",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. Recupere <b>1 de Vida</b>, ou <b>3</b> se você tem Guarda. <b>Esgota.</b> <b>Sem pena</b> se não vencer.",
+   "ap": [
+    0,
+    "+1 Defesa"
+   ],
+   "ar": [
+    0,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "cura": 1,
+    "cura_se_guarda": 3,
+    "esgota": true,
+    "sem_pena": true
+   },
+   "expansao": true,
+   "id": "ataduras",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Curandeira da Vila",
+    "nv": "1f",
+    "vida": 8,
+    "atk": 1,
+    "pal": {
+     "C": 2,
+     "V": 1,
+     "U": 2
+    },
+    "obj": "Remédio eu tenho. Falta quem mereça.",
+    "tipo": "Confiança",
+    "social": "Recupere 2 de Vida e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Envenenadora de Cinza",
+    "caido_atk": 2,
+    "habil": ""
+   },
+   "arte": false
+  },
+  {
+   "nome": "Parede de Escudos",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "defesa",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno. Se você já tinha Guarda, <b>+3 Defesa a mais</b>. <b>Sem pena</b> se não vencer.",
+   "ap": [
+    1,
+    "+2 Defesa"
+   ],
+   "ar": [
+    1,
+    "O Vulto ganha +1 Ataque"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "def_": 2,
+    "def_se_guarda": 3,
+    "sem_pena": true
+   },
+   "expansao": true,
+   "id": "parede_de_escudos",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Besouro de Ferrugem",
+    "nv": "1F",
+    "vida": 7,
+    "atk": 3,
+    "pal": null,
+    "habil": "Casca: o primeiro golpe de Espada nele em cada turno perde 1.",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Escuta Paciente",
+   "custo": 1,
+   "vel": "R",
+   "elem": "CU",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "palavra",
+   "linha": "defesa",
+   "ef": "<b>Palavra: +1 Confiança e +1 Urgência</b> em 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno.",
+   "ap": [
+    1,
+    "+1 ícone à escolha"
+   ],
+   "ar": [
+    1,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1,
+     "U": 1
+    },
+    "def_": 2
+   },
+   "expansao": true,
+   "id": "escuta_paciente",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Pastor sem Rebanho",
+    "nv": "1F",
+    "vida": 9,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "Levaram as ovelhas. Depois levaram o cão.",
+    "tipo": "Urgência",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+1 Crédito",
+    "caido": "Pastor de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false
+  },
+  {
+   "nome": "Contragolpe",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "defesa",
+   "ef": "<b>Espada +1</b> contra 1 Vulto, e <b>+1 para cada ponto de Guarda</b> que você tem agora (até +6).",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "E_por_guarda": 1,
+    "max": 6
+   },
+   "expansao": true,
+   "id": "contragolpe",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Javali de Brasa",
+    "nv": "2f",
+    "vida": 8,
+    "atk": 3,
+    "pal": null,
+    "habil": "Investe: se chegar ao Portão, ataca com +1.",
+    "esp": "+2 Crédito e 1 Espólio"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Espinhos da Muralha",
+   "custo": 1,
+   "vel": "R",
+   "elem": "E",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "defesa",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno. No fim deste turno, cada Vulto ou chefe que bater em você <b>perde 2 de Vida</b> (não cai por isso). <b>Sem pena</b> se não vencer.",
+   "ap": [
+    1,
+    "+2 Defesa"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "def_": 2,
+    "espinhos": 2,
+    "sem_pena": true
+   },
+   "expansao": true,
+   "id": "espinhos_da_muralha",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Ouriço de Cinza",
+    "nv": "1F",
+    "vida": 7,
+    "atk": 3,
+    "pal": null,
+    "habil": "Espinhos: quem falhar na Espada contra ele perde 1 de Vida a mais.",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Degrau por Degrau",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "escada",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. Cada degrau da Escada vale <b>+2</b> nesta carta, em vez de +1.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "E_por_degrau": 1
+   },
+   "expansao": true,
+   "id": "degrau_por_degrau",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Cabra do Penhasco",
+    "nv": "1F",
+    "vida": 7,
+    "atk": 3,
+    "pal": null,
+    "habil": "Salta: ignora a primeira Fortificação tirada dela.",
+    "esp": "+1 Crédito e 1 Espólio"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Mudança de Passo",
+   "custo": 1,
+   "vel": "R",
+   "elem": "EU",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "escada",
+   "ef": "<b>Espada +1</b> contra 1 Vulto. A próxima carta que você jogar neste turno <b>não recomeça a Escada</b>, mesmo que custe menos.",
+   "ap": [
+    1,
+    "+1 Espada"
+   ],
+   "ar": [
+    1,
+    "−1 dado"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 1,
+    "segura_escada": true
+   },
+   "expansao": true,
+   "id": "mudanca_de_passo",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Dançarina da Feira",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 2,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "Dancei para reis. Para a Cinza eu não danço.",
+    "tipo": "Autoridade",
+    "social": "Compre 1 carta e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Dançarina de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false
+  },
+  {
+   "nome": "Golpe de Misericórdia",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "comum",
+   "molde": "espada",
+   "linha": "ataque",
+   "ef": "<b>Espada +3</b> contra 1 Vulto. Se ele já foi ferido neste turno, <b>Espada +4 a mais</b>.",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 3,
+    "se_ferido": 4
+   },
+   "expansao": true,
+   "id": "golpe_de_misericordia",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Urso da Fuligem",
+    "nv": "2f",
+    "vida": 8,
+    "atk": 3,
+    "pal": null,
+    "habil": "Pesado: não anda no turno em que foi ferido.",
+    "esp": "+2 Crédito e 1 Espólio"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Argumento em Três Tempos",
+   "custo": 2,
+   "vel": "R",
+   "elem": "CUM",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "palavra",
+   "linha": "escada",
+   "ef": "<b>Palavra: +1 Confiança, +1 Urgência e +1 Valor</b> em 1 Vulto. Cada degrau da Escada vale <b>+2 ícones</b> nesta carta, em vez de +1.",
+   "ap": [
+    2,
+    "+1 ícone à escolha"
+   ],
+   "ar": [
+    2,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 1,
+     "U": 1,
+     "V": 1
+    },
+    "qualquer_por_degrau": 1
+   },
+   "expansao": true,
+   "id": "argumento_em_tres_tempos",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Juiz Deposto",
+    "nv": "2F",
+    "vida": 11,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 2,
+     "U": 3
+    },
+    "obj": "Julguei homens melhores que você.",
+    "tipo": "Autoridade",
+    "social": "+1 Esperança e 1 Crédito e 1 Aliado",
+    "esp": "+2 Crédito, +1 Esperança",
+    "caido": "Juiz de Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   },
+   "arte": false
+  },
+  {
+   "nome": "Muralha Viva",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EC",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "defesa",
+   "ef": "<b>Espada +2</b> contra 1 Vulto. O Distrito ganha <b>+4 Defesa</b> neste turno. Neste turno a sua Guarda segura o golpe do chefe <b>inteiro, menos 1</b> (em vez da metade). <b>Sem pena</b> se não vencer.",
+   "ap": [
+    2,
+    "+3 Defesa"
+   ],
+   "ar": [
+    2,
+    "O Vulto ganha +2 Ataque"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "def_": 4,
+    "guarda_cheia": true,
+    "sem_pena": true
+   },
+   "expansao": true,
+   "id": "muralha_viva",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Golem de Entulho",
+    "nv": "2F",
+    "vida": 9,
+    "atk": 4,
+    "pal": null,
+    "habil": "Maciço: Espada de 3 ou menos não o fere.",
+    "esp": "+2 Crédito e 1 Espólio, +1 Esperança"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Tempestade de Aço",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "incomum",
+   "molde": "espada",
+   "linha": "ataque",
+   "ef": "<b>Espada +2</b> contra 1 Vulto e <b>Espada +2</b> contra cada outro Vulto na estrada.",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "todos": 2
+   },
+   "expansao": true,
+   "id": "tempestade_de_aco",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Enxame de Cinza",
+    "nv": "2f",
+    "vida": 8,
+    "atk": 3,
+    "pal": null,
+    "habil": "Muitos: cada golpe de Espada nele tira no máximo 4.",
+    "esp": "+2 Crédito e 1 Espólio"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Mestre de Armas",
+   "custo": 2,
+   "vel": "R",
+   "elem": "EE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "linha": "escada",
+   "ef": "<b>Espada +2</b> contra 1 Vulto, e <b>+2 para cada custo diferente</b> entre as cartas que você já jogou neste turno (até +6).",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 2,
+    "por_custos": 2,
+    "max": 6
+   },
+   "expansao": true,
+   "id": "mestre_de_armas",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Capitão Aposentado",
+    "nv": "3f",
+    "vida": 12,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 3,
+     "U": 3
+    },
+    "obj": "Ensinei a Guarda inteira. Ninguém me ouviu.",
+    "tipo": "Autoridade",
+    "social": "Compre 2 cartas e 1 Aliado",
+    "esp": "+3 Crédito",
+    "caido": "Capitão de Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   },
+   "arte": false
+  },
+  {
+   "nome": "Machado do Carrasco",
+   "custo": 3,
+   "vel": "R",
+   "elem": "EEE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "linha": "ataque",
+   "ef": "<b>Espada +5</b> contra 1 Vulto. No <b>degrau 3</b> da Escada (o mais alto), <b>Espada +6 a mais</b>.",
+   "ap": [
+    3,
+    "+3 Espada"
+   ],
+   "ar": [
+    3,
+    "−3 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 5,
+    "se_degrau": 3,
+    "E_degrau": 6
+   },
+   "expansao": true,
+   "id": "machado_do_carrasco",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Touro de Cinza",
+    "nv": "3f",
+    "vida": 10,
+    "atk": 4,
+    "pal": null,
+    "habil": "Fúria: ganha +1 de Ataque cada vez que é ferido e fica de pé.",
+    "esp": "+3 Crédito e 1 Espólio raro"
+   },
+   "arte": false
+  },
+  {
+   "nome": "Juramento Público",
+   "custo": 3,
+   "vel": "R",
+   "elem": "CUM",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "linha": "ataque",
+   "ef": "<b>Palavra: +2 Confiança, +2 Urgência e +1 Valor</b> em 1 Vulto. Se convencer, ganhe <b>1 Aliado a mais</b> e recupere <b>2 de Vida</b>.",
+   "ap": [
+    3,
+    "+2 ícones à escolha"
+   ],
+   "ar": [
+    3,
+    "−2 ícones"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "C": 2,
+     "U": 2,
+     "V": 1
+    },
+    "vit_aliado": 1,
+    "vit_cura": 2
+   },
+   "expansao": true,
+   "id": "juramento_publico",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Arauto Banido",
+    "nv": "3F",
+    "vida": 13,
+    "atk": 4,
+    "pal": {
+     "C": 4,
+     "V": 3,
+     "U": 3
+    },
+    "obj": "Eu anunciei a queda de três casas. A sua é a quarta.",
+    "tipo": "Autoridade",
+    "social": "+1 Esperança e 2 Crédito e 1 Aliado",
+    "esp": "+3 Crédito, +1 Prestígio",
+    "caido": "Arauto de Cinza",
+    "caido_atk": 5,
+    "habil": ""
+   },
+   "arte": false
   }
  ],
  "reserva": [],
