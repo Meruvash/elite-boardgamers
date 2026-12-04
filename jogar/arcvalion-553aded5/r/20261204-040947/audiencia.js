@@ -51,6 +51,22 @@
       recusa: '“O preço continua de pé.” O remo desce como um martelo.',
       poder: { id: 'travessia_paga', texto: 'O Barqueiro leva você de graça: cada passo no mapa da próxima profundeza custa 0 de Óleo nos 3 primeiros passos.' },
     },
+    senhora_meio_dia: {
+      resistencia: 5,
+      abertura: 'A Senhora do Meio-Dia ergue a foice e o sol de pedra para no alto. “Eu pergunto. Você responde antes que a sombra se mova. Quem hesita, eu ceifo.”',
+      objecoes: [
+        { eixo: 'C', texto: '“Todo viajante que passa pelo meu campo jura que trabalha honesto. Por que a sua palavra valeria mais que a deles?”',
+          temas: [['trabalh', 'suor', 'colheita', 'campo', 'plantar', 'terra'], ['verdade', 'palavra', 'honest', 'cumpr', 'prometo'], ['mostr', 'prova', 'olhe', 'veja', 'maos'], ['ajudar', 'proteger', 'cidade', 'gente', 'povo']] },
+        { eixo: 'V', texto: '“O sol do meio-dia é meu, e todos fogem dele. O que você me dá para eu baixar a foice?”',
+          temas: [['sombra', 'descanso', 'descansar', 'abrigo', 'agua'], ['colheita', 'pao', 'trigo', 'parte', 'dividir', 'divid'], ['companhia', 'sozinha', 'solid', 'conversa', 'ouvir'], ['respeito', 'nome', 'lembr', 'honra']] },
+        { eixo: 'U', texto: '“A sombra já está se movendo. Diga logo: por que eu deveria deixar você passar agora?”',
+          temas: [['agora', 'ja ', 'logo', 'antes que', 'sem demora'], ['nevoa', 'cinza', 'rei', 'vultos'], ['morrer', 'fome', 'criancas', 'cidade', 'gente', 'valderren'], ['ultim', 'chance', 'tempo']] },
+      ],
+      reacao: ['A foice desce um palmo. “Hesitou. Eu senti.”', 'Ela inclina a cabeça. “Respondeu rápido. Continue.”', 'O sol de pedra escurece por um instante. “Isso eu não esperava ouvir.”'],
+      conversao: '“Então caminhe na minha sombra, viajante.” A Senhora do Meio-Dia pendura a foice no ombro. Ela agora é sua Aliada.',
+      recusa: '“A sombra se moveu.” A foice corta o ar e o sol queima.',
+      poder: { id: 'sombra_do_meio_dia', texto: 'A Senhora do Meio-Dia te dá sombra: +2 de Vida máxima pelo resto da Descida.' },
+    },
     rei_cinza: {
       resistencia: 8,
       abertura: 'O Rei-Cinza ri, e a cinza cai do teto como neve. “Um mercador quer negociar com o dono da Névoa. Muito bem. Convença o trono.”',
