@@ -169,7 +169,8 @@ fs.writeFileSync(process.argv[4],JSON.stringify(P));await b.close();})();""")
             e['vulto'] = c['id'] + '_vulto'
         man['cartas'][c['id']] = e
     if not so or so_mel:   # melhorias: já renderizadas de cartas.py (ferramentas: molde3/render_melhorias.py), mesmo tamanho da carta
-        for m in K.MELHORIAS:
+        from espolios_expansao import ESPOLIOS_NOVOS
+        for m in K.MELHORIAS + ESPOLIOS_NOVOS:
             s = slug(m['nome'])
             for face in ('frente', 'verso'):
                 salvar(Image.open(os.path.join(MELH, f'{s}_{face}.png')).convert('RGBA'), f'{s}_{face}')

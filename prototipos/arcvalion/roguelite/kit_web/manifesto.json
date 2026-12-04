@@ -5086,6 +5086,38 @@
    "custo": 3,
    "texto": "+2 Confiança. (Guia, Lei 23)",
    "vulto_ganha": "+1 Confiança"
+  },
+  "bainha_oleada": {
+   "nome": "Bainha Oleada",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 4,
+   "texto": "Esta carta custa 1 a menos (mínimo 0). Raro.",
+   "vulto_ganha": "+1 Ataque"
+  },
+  "amuleto_de_ervas": {
+   "nome": "Amuleto de Ervas",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 3,
+   "texto": "Quando esta carta vencer um Vulto, recupere 2 de Vida.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "anel_de_guilda": {
+   "nome": "Anel de Guilda",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 3,
+   "texto": "Esta carta faz Elo com qualquer carta jogada antes dela.",
+   "vulto_ganha": "+1 Vida"
+  },
+  "gancho_de_ferro": {
+   "nome": "Gancho de Ferro",
+   "tipo": "Espólio",
+   "encaixe": "sup",
+   "custo": 4,
+   "texto": "Na primeira vez que você jogar esta carta em cada luta, ela volta para a sua mão. Raro.",
+   "vulto_ganha": "+1 Ataque"
   }
  },
  "nota": "Caixas em fração da carta [x0, y0, x1, y1], proporção 1360×2048 (63×95 mm). Os entalhes dos encaixes saem furados (transparentes): a melhoria é uma imagem do mesmo tamanho da carta, posta ATRÁS dela, e a aba aparece pelo entalhe (frente da melhoria atrás da frente da carta, verso atrás do verso). No verso de Vulto, os círculos de Vida e Ataque saem vazios: o jogo escreve os números vivos. \"palavra\" traz a caixa de cada ícone (C Confiança, V Valor, U Urgência), com a quantidade pedida já impressa ao lado; \"marcas\" é a faixa livre para progresso e Fortificação."

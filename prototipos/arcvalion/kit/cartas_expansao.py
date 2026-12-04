@@ -70,7 +70,7 @@ EXPANSAO=[
  (dict(nome='Machado do Carrasco',custo=3,vel='R',elem='EEE',alc='Aqui',rar='rara',molde='espada',linha='ataque',
    ef='<b>Espada +5</b> contra 1 Vulto. No <b>degrau 3</b> da Escada (o mais alto), <b>Espada +6 a mais</b>.',ap=(3,'+3 Espada'),ar=(3,'−3 Espada'),
    efx=dict(cam='E',E=5,se_degrau=3,E_degrau=6)),
-  criatura('Touro de Cinza','3f','Fúria: ganha +1 de Ataque cada vez que é ferido e fica de pé.',forte=True)),
+  criatura('Touro de Cinza','3f','Raiva: ganha +1 de Ataque cada vez que é ferido e fica de pé.',forte=True)),
  (dict(nome='Juramento Público',custo=3,vel='R',elem='CUM',alc='Aqui',rar='rara',molde='palavra',linha='ataque',
    ef='<b>Palavra: +2 Confiança, +2 Urgência e +1 Valor</b> em 1 Vulto. Se convencer, ganhe <b>1 Aliado a mais</b> e recupere <b>2 de Vida</b>.',ap=(3,'+2 ícones à escolha'),ar=(3,'−2 ícones'),
    efx=dict(cam='P',ic=dict(C=2,U=2,V=1),vit_aliado=1,vit_cura=2)),

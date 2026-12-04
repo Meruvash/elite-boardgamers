@@ -12,6 +12,10 @@ MOLDE = os.path.join(AQ, 'molde'); ART = os.path.join(RAIZ, 'arte', 'ilustracoes
 SAIDA = os.path.join(RAIZ, 'arte', 'cartas', 'melhorias')
 sys.path.insert(0, MOLDE); sys.path.insert(0, os.path.join(RAIZ, 'kit'))
 import cartas as K
+from espolios_expansao import ESPOLIOS_NOVOS
+# Espólios novos (04/12/2026): no molde, o ícone de custo −1 é Y e o de "volta para a mão" é K.
+ICONE_MOLDE = {'A': 'Y', 'V': 'K'}
+NOVOS = [dict(m, fr=[[n, ICONE_MOLDE.get(i, i)] for n, i in m['fr']]) for m in ESPOLIOS_NOVOS]
 from encaixes import SLOTS, poligono
 
 slug = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalnum() or c == ' ').replace(' ', '_')
@@ -19,7 +23,9 @@ slug = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c
 
 def itens():
     L = []
-    for m in K.MELHORIAS:
+    so = [a for a in sys.argv[1:] if not a.startswith('--')]
+    for m in K.MELHORIAS + NOVOS:
+        if so and slug(m['nome']) not in so: continue
         s = slug(m['nome']); vtx, vcor = K.VULTO_GANHA[m['vu']]; vn, vl = vtx.split(' ', 1)
         raro = 'Raro.' in m['texto']
         nota = 'Vale quando a carta volta às Brumas.' + (' ' + K.REGRA_ENCAIXE if m['tipo'] == 'Preceito' else '')
