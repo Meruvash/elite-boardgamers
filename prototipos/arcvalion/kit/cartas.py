@@ -243,51 +243,53 @@ REI=dict(nome='O Rei-Cinza',vida='12 por jogador, +2 por Cinza, +2 por degrau de
 # Koschei en.wikipedia.org/wiki/Koshchei; Arawn en.wikipedia.org/wiki/Arawn (consultadas em 04/12/2026).
 # Números na escala da Descida (Carpideira 13/3, Barqueiro 17/4, Rei-Cinza 20/4).
 CHEFES=[
- dict(id='carpideira',nome='A Carpideira da Névoa',dificuldade=1,vida=13,atk=3,pal=dict(C=2,V=2,U=3),sala='sala_chefe_criptas',
-  regras=['<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno.','<b>Pranto:</b> na metade da Vida, recupera 4 e chama 2 Vultos.'],fala='Choro por todos que a Névoa levou. Logo chorarei por você.'),
- dict(id='senhora_meio_dia',nome='A Senhora do Meio-Dia',dificuldade=1,vida=12,atk=3,pal=dict(C=2,V=1,U=3),sala='sala_chefe_meio_dia',origem='Eslava (Południca)',
+ dict(id='carpideira',nome='A Carpideira da Névoa',dificuldade=1,vida=20,atk=3,pal=dict(C=3,V=3,U=5),sala='sala_chefe_criptas',
+  regras=['<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno.','<b>Pranto:</b> na metade da Vida, recupera 6 e chama 2 Vultos.'],fala='Choro por todos que a Névoa levou. Logo chorarei por você.'),
+ dict(id='senhora_meio_dia',nome='A Senhora do Meio-Dia',dificuldade=1,vida=18,atk=3,pal=dict(C=3,V=2,U=5),sala='sala_chefe_meio_dia',origem='Eslava (Południca)',
   regras=['<b>Pergunta do meio-dia:</b> encerrou o turno com ação sobrando, perde 2 de Vida.','<b>Sol a pino:</b> a cada 3 turnos, ataca em dobro.'],
   fala='Responda antes que o sol se mova. Quem hesita, eu ceifo.',vitoria='A sombra volta ao chão. O sol de pedra se apaga e a escada aparece.'),
- dict(id='barqueiro',nome='O Barqueiro sem Rosto',dificuldade=2,vida=17,atk=4,pal=dict(C=3,V=3,U=3),sala='sala_chefe_rio',
+ dict(id='barqueiro',nome='O Barqueiro sem Rosto',dificuldade=2,vida=26,atk=4,pal=dict(C=5,V=5,U=5),sala='sala_chefe_rio',
   regras=['<b>Pedágio:</b> a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida.','<b>Moeda na boca:</b> todo turno leva 1 carta da sua mão; todas voltam quando ele cai.'],fala='Toda travessia tem preço. O seu já foi pago por outros.'),
- dict(id='baba_yaga',nome='A Baba Yaga',dificuldade=2,vida=16,atk=4,pal=dict(C=3,V=3,U=2),sala='sala_chefe_baba_yaga',origem='Eslava (Baba Yaga)',
-  regras=['<b>Tarefa impossível:</b> turno com carta de Palavra, ela ataca −2; sem, ataca +2.','<b>O caldeirão:</b> na metade da Vida, recupera 6; depois, +2 a cada turno sem Palavra.'],
+ dict(id='baba_yaga',nome='A Baba Yaga',dificuldade=2,vida=24,atk=4,pal=dict(C=5,V=5,U=3),sala='sala_chefe_baba_yaga',origem='Eslava (Baba Yaga)',
+  regras=['<b>Tarefa impossível:</b> turno com carta de Palavra, ela ataca −2; sem, ataca +2.','<b>O caldeirão:</b> na metade da Vida, recupera 8; depois, +2 a cada turno sem Palavra.'],
   fala='Veio por vontade própria ou foi mandado? Responda direito.',vitoria='A cabana dobra as pernas e se deita. A velha aponta a escada e some no mato.'),
- dict(id='cavaleiro_verde',nome='O Cavaleiro Verde',dificuldade=3,vida=22,atk=4,pal=dict(C=4,V=3,U=4),sala='sala_chefe_cavaleiro',origem='Inglesa (Sir Gawain e o Cavaleiro Verde, séc. XIV)',
-  regras=['<b>Golpe por golpe:</b> depois de um turno em que você tirou 6+ de Vida dele, o próximo ataque vem com +3.','<b>A cabeça volta:</b> na primeira vez que cai, se levanta com metade da Vida.'],
+ dict(id='cavaleiro_verde',nome='O Cavaleiro Verde',dificuldade=3,vida=33,atk=4,pal=dict(C=6,V=5,U=6),sala='sala_chefe_cavaleiro',origem='Inglesa (Sir Gawain e o Cavaleiro Verde, séc. XIV)',
+  regras=['<b>Golpe por golpe:</b> depois de um turno em que você tirou 9+ de Vida dele, o próximo ataque vem com +3.','<b>A cabeça volta:</b> na primeira vez que cai, se levanta com metade da Vida.'],
   fala='Um golpe seu agora. Um golpe meu depois. Esse é o trato.',vitoria='O gigante verde recolhe o machado e faz uma reverência. O trato está cumprido.'),
- dict(id='koschei',nome='Koschei, o Imortal',dificuldade=3,vida=20,atk=4,pal=dict(C=3,V=4,U=4),sala='sala_chefe_koschei',origem='Eslava (A morte de Koschei, o Imortal)',
-  regras=['<b>A morte no ovo:</b> pela Espada, não cai abaixo de 1 de Vida até você completar uma trilha de Palavra.','<b>Imortal:</b> não perde mais de 8 de Vida por turno.'],
+ dict(id='koschei',nome='Koschei, o Imortal',dificuldade=3,vida=30,atk=4,pal=dict(C=5,V=6,U=6),sala='sala_chefe_koschei',origem='Eslava (A morte de Koschei, o Imortal)',
+  regras=['<b>A morte no ovo:</b> pela Espada, não cai abaixo de 1 de Vida até você completar uma trilha de Palavra.','<b>Imortal:</b> não perde mais de 9 de Vida por turno.'],
   fala='Pode me cortar quanto quiser. Minha morte não está aqui.',vitoria='O ovo racha, a agulha quebra. O velho rei vira pó dentro da coroa.'),
- dict(id='arawn',nome='Arawn, Rei do Outro Mundo',dificuldade=3,vida=21,atk=4,pal=dict(C=4,V=4,U=3),sala='sala_chefe_arawn',origem='Galesa (Pwyll, Primeiro Ramo do Mabinogi)',
+ dict(id='arawn',nome='Arawn, Rei do Outro Mundo',dificuldade=3,vida=32,atk=4,pal=dict(C=6,V=6,U=5),sala='sala_chefe_arawn',origem='Galesa (Pwyll, Primeiro Ramo do Mabinogi)',
   regras=['<b>A matilha:</b> no início do turno, se não houver Cão Branco (3/2, só Espada) na estrada, solta 1.','<b>A caçada:</b> os Cães Brancos na estrada ganham +1 de Ataque a cada turno.'],
   fala='Você caçou na minha terra. Ou paga com sangue, ou fazemos um acordo.',vitoria='O rei sopra a trompa e a matilha recua para a névoa. O acordo está feito.'),
 ]
+# Vida dos chefes ×1,5, Elites ×1,25, Palavra dos chefes ×1,5 (arredonda para cima); regras de Vida em proporção; Ira a cada 3 turnos;
+# revide na hora ("O chefe bate NA TELA", DESCIDA.md, 04/12/2026). Mesmos números no digital e na mesa.
 # Chefes mais fortes e 5 Profundezas (autor, 04/12/2026; roguelite/mesa/DESCIDA.md): todo chefe e toda Elite ataca todo turno,
 # revida (REVIDE), está na mesa desde o 1º turno da luta e, no fim de todo turno, ataca a cidade (o bairro mais forte, contra a Defesa dele)
 # e o mercador; a Guarda segura no máximo metade do golpe do chefe ("O chefe SEMPRE bate", DESCIDA.md). Antes: entrava depois de 3 ondas (o Rei-Cinza, depois de 2; na Profundeza 5 a Elite é a comum, sem criatura; meta de 35% de Descidas completas com o Legado inteiro, mesa/LEGADO.md). P1 dificuldade 1; P2 e P3 os dois de dificuldade 2, sem repetir; P4 um de
 # dificuldade 3; P5 o Rei-Cinza da Descida (REI_DESCIDA). Elites: P2 Vodianói; P3 e P4 criaturas de dificuldade 3, sem repetir. Audiência: votam no máximo 3 Aliados; o Rei-Cinza resiste 9.
-REVIDE='<b>Revide:</b> se aguenta um golpe de Espada, bate de volta no fim do turno com o Ataque inteiro.'
-# Ira (regra geral, fora da carta, 04/12/2026; era "Fúria", trocado para não confundir com Fúria Crescente e Fúria do Sangue): todo chefe e toda Elite ganha +1 de Ataque a cada 2 turnos na mesa em todas as Profundezas. O Rei-Cinza não tem Ira: as 3 fases são a fúria dele (Acampamento 2.0, mesa/LEGADO.md, 04/12/2026).
+REVIDE='<b>Revida na hora:</b> cada carta que o acerta e não o derruba leva 1 de dano de volta.'
+# Ira (regra geral, fora da carta, 04/12/2026; era "Fúria", trocado para não confundir com Fúria Crescente e Fúria do Sangue): todo chefe e toda Elite ganha +1 de Ataque a cada 3 turnos na mesa, em todas as Profundezas. O Rei-Cinza não tem Ira: as 3 fases são a fúria dele (Acampamento 2.0, mesa/LEGADO.md, 04/12/2026).
 REI_DESCIDA=dict(id='rei_cinza_descida',nome='O Rei-Cinza',dificuldade='final',vida=20,atk=4,pal=dict(C=3,V=4,U=4),sala='sala_chefe_coracao',
   arte='04_rei_coroado',
-  regras=['<b>Três fases:</b> ao cair, renasce com 16 de Vida e +1 de Ataque. Na metade dessa Vida, arde: cada carta jogada custa 1 de Vida, e ele não perde mais de 8 por turno.'],
+  regras=['<b>Três fases:</b> ao cair, renasce com 16 de Vida e +1 de Ataque. Na metade dessa Vida, arde: cada carta jogada custa 1 de Vida, e ele não perde mais de 5 por turno.'],
   fala='A Névoa sou eu. Você só chegou ao fundo dela.')
 # O Rei-Cinza de REI é o da mesa de Valderren (outro modo); o da Descida é REI_DESCIDA, sempre na Profundeza 5.
 
 # Elites da Descida: criaturas grandes do bestiário, lutas só de Espada no meio da Profundeza (pal=None: não ouvem, não negociam).
 # Eram chefes; viraram Elites porque não faz sentido convencer um bicho (autor, 04/12/2026).
 ELITES=[
- dict(id='vodianoi',nome='O Vodianói',dificuldade=2,vida=13,atk=3,pal=None,sala='sala_chefe_vodianoi',origem='Eslava (Vodyanoy)',
+ dict(id='vodianoi',nome='O Vodianói',dificuldade=2,vida=16,atk=3,pal=None,sala='sala_chefe_vodianoi',origem='Eslava (Vodyanoy)',
   regras=['<b>Afoga:</b> quando ele ataca, se você não ganhou Defesa neste turno, perde 2 de Vida a mais.'],
   fala='A água guarda tudo o que cai nela. Você também vai ficar.',vitoria='O açude baixa. No fundo, entre as lanternas afogadas, uma passagem seca.'),
- dict(id='twrch_trwyth',nome='Twrch Trwyth, o Javali-Rei',dificuldade=3,vida=16,atk=4,pal=None,sala='sala_chefe_twrch',origem='Galesa (Culhwch e Olwen)',
+ dict(id='twrch_trwyth',nome='Twrch Trwyth, o Javali-Rei',dificuldade=3,vida=20,atk=4,pal=None,sala='sala_chefe_twrch',origem='Galesa (Culhwch e Olwen)',
   regras=['<b>Fuga pelas terras:</b> na primeira vez que cair à metade da Vida, sai da mesa por 1 turno e deixa 2 Javalis (Vultos de nível 1) na estrada.'],
   fala='(Um bramido que faz a pedra tremer. Entre as orelhas, o pente e a tesoura brilham.)',vitoria='O Javali-Rei tomba. O pente e a tesoura rolam até os seus pés.'),
- dict(id='zmei',nome='O Zmei de Três Cabeças',dificuldade=3,vida=15,atk=2,pal=None,sala='sala_chefe_zmei',origem='Eslava (Zmei)',
-  regras=['<b>Três cabeças:</b> ataca 3 vezes por turno. A cada 5 de dano que sofre, perde uma cabeça (um ataque).'],
+ dict(id='zmei',nome='O Zmei de Três Cabeças',dificuldade=3,vida=19,atk=2,pal=None,sala='sala_chefe_zmei',origem='Eslava (Zmei)',
+  regras=['<b>Três cabeças:</b> ataca 3 vezes por turno. A cada 7 de dano que sofre, perde uma cabeça (um ataque).'],
   fala='Uma cabeça pergunta, outra ri, a terceira já tem fome.',vitoria='A última cabeça se cala. O ouro do covil é seu.'),
- dict(id='nuckelavee',nome='O Nuckelavee',dificuldade=3,vida=14,atk=3,pal=None,sala='sala_chefe_nuckelavee',origem='Órcadas, Escócia',
+ dict(id='nuckelavee',nome='O Nuckelavee',dificuldade=3,vida=18,atk=3,pal=None,sala='sala_chefe_nuckelavee',origem='Órcadas, Escócia',
   regras=['<b>Bafo negro:</b> no fim de cada turno, você perde 2 de Vida, e a Defesa não segura.'],
   fala='(O bafo negro murcha tudo o que toca. O único olho se fixa em você.)',vitoria='A fumaça se desfaz no mar escuro. O ar volta a ser respirável.'),
 ]
