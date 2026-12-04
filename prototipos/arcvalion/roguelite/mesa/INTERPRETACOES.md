@@ -89,3 +89,16 @@ A proposta, os números e uma correção no Sino ao Longe estão em `mesa/JORNAD
 ## Ritmo roguelite (variante do digital, ligada por padrão)
 
 Monstros desde a 1ª rodada, mão de 5, energia, Combo, alcance livre e carta nova a cada vitória. Proposta e números em `mesa/RITMO.md`. Para jogar o kit sem mudança, escolha "Regras do kit" na tela inicial.
+
+## Misturar Espada e Palavra no mesmo Vulto (04/12/2026)
+
+Pedido do autor: "usar a palavra precisa servir pra algo quando o inimigo já tiver recebido dano: confundir o inimigo, aumentando potencialmente o dano da próxima carta de dano. E usar dano em alguém que já está sendo persuadido pela palavra deve servir para ameaçar, aumentando a urgência do inimigo mas diminuindo a confiança."
+
+Antes, trocar de caminho zerava o progresso. Agora, em Vultos (`MISTURA` em `motor_mesa.js`):
+
+- **Confundir.** Carta de Palavra num Vulto que já tem dano: o dano fica e a Palavra não avança. O Vulto fica Confuso: a próxima carta de Espada nele ganha +1 para cada 2 ícones de Palavra obtidos (fixos e dados, arredondando para cima, mínimo +1). Acumula até +3 e some quando uma Espada o usa.
+- **Ameaçar.** Carta de Espada num Vulto que já tem progresso de Palavra: não fere e não zera. Cada 2 de dano que a carta daria viram +1 Urgência (arredondando para cima, mínimo +1), e o Vulto perde 1 Confiança. Se isso completar a Palavra, ele é convencido.
+- Nenhuma das duas pune por "não vencer". O Vulto atingido e de pé revida no fim do turno, como sempre.
+- Vulto sem progresso nenhum: a carta só define o caminho, como antes. Trégua Armada e Duas Línguas continuam convertendo o progresso.
+- **Chefes ficaram na regra antiga** (trocar de caminho zera), porque Koschei, a Baba Yaga e a Audiência dependem dela. Decisão do autor pendente.
+- Mesa física: a regra é a mesma, com um marcador "Confuso +N" sobre o Vulto.

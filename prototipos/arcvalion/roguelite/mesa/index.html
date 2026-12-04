@@ -326,6 +326,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .int.ataca { color: #fff; background: linear-gradient(#7a1a10, #3a0805); box-shadow: inset 0 0 0 1px #ff7a4a, 0 0 10px rgba(255,80,40,.45); } .int.ataca small { color: #ffd0b8; }
 .int.leve { opacity: .8; }
 .vc.frente { box-shadow: 0 0 0 2px #ff7a4a, 0 0 16px rgba(255,90,40,.7); }
+.prev.mist { flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; width: max-content; max-width: 96%; padding: 4px 8px; border-radius: 12px; } .prev.mist b { font-size: 15px; } .prev.mist small { margin-top: 1px; }
+.vc .confuso { position: absolute; top: 51%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 12px var(--f-ui); color: #1a1030; white-space: nowrap; background: #c9b6ff; box-shadow: 0 0 0 1px #fff, 0 0 12px rgba(160,130,255,.8); }
 .vc .revide { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 12px var(--f-ui); color: #fff; white-space: nowrap; background: #c8372a; box-shadow: 0 0 0 1px #ffb08a, 0 0 12px rgba(200,55,42,.8); }
 .guarda-sel { position: absolute; left: 70px; top: 22px; z-index: 4; padding: 2px 8px; border-radius: 999px; font: 800 13px var(--f-ui); color: #cfe8ff; background: rgba(20,40,60,.92); box-shadow: inset 0 0 0 1px #5aa0e0; } .guarda-sel .ic { width: 1.1em; height: 1.1em; vertical-align: -3px; margin-right: 2px; }
 .vc .brasa { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 12px var(--f-ui); letter-spacing: .06em; color: #2a1000; white-space: nowrap; background: radial-gradient(120% 140% at 50% 120%, #fff1a0, #ffb030 50%, #e0601a); box-shadow: 0 0 10px #ff9a30, 0 0 22px rgba(255,120,30,.7); animation: chama 1.2s ease-in-out infinite alternate; }
@@ -587,12 +589,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   function vultoCarta(v, frente) {
     const alvo = U.mira && U.mira.alvos.has(v.uid), vida = M.vidaV(v), resta = v.caminho === 'E' ? vida - v.prog.E : vida;
-    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${reqHTML(v, v.uid, M.palV(v))}${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
+    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.confuso ? `<span class="confuso" title="Confuso: a próxima Espada nele ganha +${v.confuso}">CONFUSO +${v.confuso}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${reqHTML(v, v.uid, M.palV(v))}${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
   }
   // o resultado previsto da carta selecionada neste alvo (como o número de dano do Slay the Spire)
   function previaBadge(uid, alvo) {
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
     const pct = Math.round(pv.chance * 100);
+    if (pv.mist === 'confunde') return `<span class="prev p mist"><b>Confunde</b><small>próxima Espada +${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</small></span>`;
+    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>Ameaça</b><small>+${pv.uMin}${pv.uMax > pv.uMin ? `~${pv.uMax}` : ''} Urgência${pv.perdeC ? ` · −${pv.perdeC} Confiança` : ''}</small></span>`;
     if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b><small>${pv.ovo ? 'ache o ovo' : pct >= 100 ? 'vence!' : `${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
     // Palavra: os ícones que entram já aparecem nas barrinhas embaixo do Vulto; aqui só a chance
     return `<span class="prev p"><b>${pct >= 100 ? 'convence!' : pct ? `${pct}%` : `+${pv.dados} dados`}</b>${pv.zera ? '<small>zera a Espada</small>' : ''}</span>`;
@@ -760,8 +764,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (t.tentativa) {
       const r = t.tentativa, d = r.passos.find(p => p.t === 'dados'), pr = r.passos.find(p => p.t === 'progresso');
       const dados = d ? d.rol.map((x, i) => `<span class="d20 ${(d.cam === 'E' && x.f === 'E') || (d.cam === 'P' && x.f !== 'E') ? 'ok' : ''} ${x.f === 'X' ? 'X' : ''}" style="animation-delay:${i * 90}ms">${x.n ?? '✓'}<small>${M.NOME_IC[x.f].split(' ')[0]}</small></span>`).join('') : '';
-      const extra = r.passos.filter(p => ['energia', 'dano', 'combo', 'vence', 'falha', 'vicio', 'portao'].includes(p.t) || /Vida|Suspeita|vencido|Combo/.test(p.txt || '')).map(p => p.txt).filter(Boolean);
-      return `<div class="toast ${r.venceu ? 'v' : 'f'}" id="toast"><div class="tt"><b>${r.venceu ? 'Venceu!' : r.caminho === 'E' ? 'Golpe' : 'Conversa'}</b> <span>${r.caminho === 'E' ? 'Espada' : 'Palavra'} contra ${esc(r.rei ? 'o Rei-Cinza' : r.alvo.nome)}</span></div>
+      const extra = r.passos.filter(p => ['energia', 'dano', 'combo', 'vence', 'falha', 'vicio', 'portao'].includes(p.t) || /Vida|Suspeita|vencido|Combo|^Confundir|^Ameaçar|está confuso/.test(p.txt || '')).map(p => p.txt).filter(Boolean);
+      return `<div class="toast ${r.venceu ? 'v' : 'f'}" id="toast"><div class="tt"><b>${r.venceu ? 'Venceu!' : r.modo === 'confunde' ? 'Confundiu' : r.modo === 'ameaca' ? 'Ameaçou' : r.caminho === 'E' ? 'Golpe' : 'Conversa'}</b> <span>${r.caminho === 'E' ? 'Espada' : 'Palavra'} contra ${esc(r.rei ? 'o Rei-Cinza' : r.alvo.nome)}</span></div>
         <div class="dados">${dados}</div>${pr ? `<div class="tp">${pr.cam === 'E' ? `Espada +${pr.ganho}: ${pr.total}/${pr.precisa}` : ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${pr.prog[k]}/${pr.precisa[k]}`).join(' ')}</div>` : ''}
         ${extra.length ? `<ul>${[...new Set(extra)].slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
     }
@@ -972,7 +976,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Urgência cheia: <b>o cadeado abriu</b>. E um dado ainda deu 1 de Confiança de brinde. Falta 1 de Confiança e 1 de Valor.' },
     { t: 'fala', foco: () => trCm('proposta_selada'), txt: 'A Proposta Selada custa 2, mais que o Espelho (1). Brilho <b class="tr-branco">BRANCO</b>: é a Escada de novo. Na Palavra, cada degrau vale <b>+1 ícone que falta</b>. Combo não é só para quem bate.' },
     { t: 'joga', carta: 'proposta_selada', alvo: 'Arauto do Rei-Cinza', txt: '<b>PROPOSTA SELADA</b> no Arauto: +2 de Valor, +1 da Escada, +1 do Combo. Feche o negócio.' },
-    { t: 'fala', foco: () => '.placar', txt: 'Convencido! Ele virou seu <b>ALIADO</b>, deixou a carta dele na sua mão e ainda pagou Crédito. Aliados votam em você quando um chefe aceitar conversar. Aviso: bater numa Pessoa <b>zera</b> a conversa. Escolha um caminho e vá até o fim.' },
+    { t: 'fala', foco: () => '.placar', txt: 'Convencido! Ele virou seu <b>ALIADO</b>, deixou a carta dele na sua mão e ainda pagou Crédito. Aliados votam em você quando um chefe aceitar conversar. Dica: os caminhos se misturam. Bater numa Pessoa que já está ouvindo é <b>AMEAÇAR</b>: sobe a Urgência e ela perde 1 de Confiança. Falar com quem já está ferido é <b>CONFUNDIR</b>: a próxima Espada nele bate mais forte.' },
     { t: 'fala', txt: 'Hum. Sentiu o chão tremer? Não fui eu.', bt: 'Ai, ai' },
     { t: 'faz', fase: 3 },
     { t: 'fala', foco: () => '.reimini, #rei', txt: 'Um <b>CHEFE</b>. Três regras, decore: <b>1)</b> ele tem Guarda: com Vulto na estrada, ninguém toca nele. <b>2)</b> Ele <b>revida na hora</b> cada carta que o acerta. <b>3)</b> No fim de <b>todo</b> turno ele bate em você e na cidade.' },

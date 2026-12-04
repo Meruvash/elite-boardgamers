@@ -24,6 +24,22 @@ P = mesa([['golpe_de_guarda', 'amuleto_de_ervas']]); P.estrada.portao.vultos[0].
 P = mesa([['golpe_de_guarda', null], ['proposta_selada', 'anel_de_guilda']]); joga(P, 0); ok(M.custoDe(P, P.mao.find(c => c.id === 'proposta_selada')) === 1, 'Anel de Guilda: faz Elo sem ícone em comum');
 P = mesa([['golpe_de_guarda', 'gancho_de_ferro']]); P.estrada.portao.vultos[0].vidaBase = 40; joga(P, 0, 1); ok(P.mao.some(c => c.uid === 9100), 'Gancho de Ferro: volta à mão na 1ª vez'); joga(P, 0, 1); ok(!P.mao.some(c => c.uid === 9100), 'Gancho de Ferro: só uma vez por luta');
 
+// ---------- Misturar os caminhos: Confundir e Ameaçar (pedido do autor, 04/12/2026) ----------
+{ const mesa0 = mesa; const mesa2 = mao => { const Q = mesa0(mao); M.treinoFase(Q, 2); Q.dadosFixos = []; Q.acoes = 9; Q.mao = mao.map(([id, esp], i) => ({ uid: 9100 + i, id, mel: { sup: esp || null, inf: null } })); return Q; };
+  // Palavra em Vulto ferido: não zera o dano, deixa Confuso; a próxima Espada gasta o bônus
+  P = mesa2([['golpe_de_guarda', null], ['palavra_mansa', null], ['golpe_de_guarda', null]]); const ix = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), v = M.vultosNaMesa(P)[ix].v; v.vidaBase = 40; P.dadosFixos = Array(60).fill(1);
+  joga(P, 0, ix); const d0 = v.prog.E; ok(d0 > 0 && v.caminho === 'E', 'Espada fere a Pessoa');
+  const pv = M.previa(P, 9101, v.uid); ok(pv && pv.mist === 'confunde', 'a prévia avisa que a Palavra vai confundir');
+  x = joga(P, 1, ix); ok(v.prog.E === d0 && v.caminho === 'E' && v.confuso >= 1 && v.confuso <= M.MISTURA.confusoMax, 'Confundir: o dano fica e o Vulto fica Confuso (' + v.confuso + ')'); ok(x.r.modo === 'confunde' && !x.r.venceu, 'Confundir não vence nem pune');
+  const cf = v.confuso, semBonus = M.previa(P, 9102, v.uid).min - cf; x = joga(P, 2, ix); ok(v.confuso === 0 && x.r.passos.some(q => /está confuso: \+/.test(q.txt || '')) && v.prog.E >= d0 + semBonus + cf, 'a próxima Espada ganha +' + cf + ' e a confusão acaba (dano ' + d0 + '→' + v.prog.E + ')');
+  // Espada em Vulto sendo convencido: não zera a Palavra, +Urgência e −1 Confiança, sem dano
+  P = mesa2([['palavra_mansa', null], ['proposta_selada', null], ['golpe_de_guarda', null]]); const i2 = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), w = M.vultosNaMesa(P)[i2].v; w.palBase = { C: 4, V: 4, U: 6 }; P.dadosFixos = Array(60).fill(9);
+  joga(P, 0, i2); joga(P, 1, i2); const a = { ...w.prog }; ok(w.caminho === 'P' && a.C > 0, 'a Palavra avança (Confiança ' + a.C + ')');
+  const pv2 = M.previa(P, 9102, w.uid); ok(pv2 && pv2.mist === 'ameaca' && pv2.uMin >= 1, 'a prévia avisa que a Espada vai ameaçar');
+  x = joga(P, 2, i2); ok(x.r.modo === 'ameaca' && w.caminho === 'P' && w.prog.E === 0, 'Ameaçar: fica na Palavra e não fere'); ok(w.prog.U > a.U && w.prog.C === a.C - 1 && w.prog.V === a.V, `Ameaçar: Urgência ${a.U}→${w.prog.U}, Confiança ${a.C}→${w.prog.C}`);
+  // Vulto sem progresso nenhum: a carta só troca o caminho, como sempre
+  P = mesa([['golpe_de_guarda', null]]); ok(!M.misturaDe(M.vultosNaMesa(P)[0].v, 'E', false), 'sem progresso, não há mistura'); }
+
 // ---------- Dilemas ----------
 const D = DS.DILEMAS, chefes = ['carpideira', 'senhora_meio_dia', 'barqueiro', 'baba_yaga', 'cavaleiro_verde', 'koschei', 'arawn', 'rei_cinza'];
 for (const id of chefes) {
