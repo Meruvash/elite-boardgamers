@@ -1,5 +1,7 @@
 # Risco, recompensa e o Legado (04/12/2026)
 
+> **Diretriz do autor (04/12/2026): com todas as melhorias do Acampamento (Densidade 0), a Descida completa deve ficar perto de 35%.** É o ponto de equilíbrio do jogo. Toda mudança de regra ou de números deve ser medida no simulador contra esta meta (`node mem.js`, legado completo, 600 Descidas).
+
 ## O pedido do editor
 Um jogo difícil, com risco e recompensa altos, que dá vontade de tentar de novo. Quem morre precisa voltar mais forte: a morte tem que ajudar o jogador a evoluir. É o elemento roguelite.
 

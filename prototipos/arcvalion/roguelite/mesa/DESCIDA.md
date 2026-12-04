@@ -151,3 +151,11 @@ Na mesa física: o chefe não se repete na mesma Descida; as Elites também não
 | Legado completo | cerca de 42% | cerca de 188 |
 
 Onde o robô com o Legado completo mais cai: chefe da Profundeza 4 e o Rei-Cinza.
+
+## Ajuste para a meta de 35% (diretriz do autor, 04/12/2026)
+- **A meta:** com o Legado completo, perto de 35% de Descidas completas (detalhes em LEGADO.md).
+- **Ondas antes do chefe e da Elite:** voltaram a ser 3. Antes do Rei-Cinza, na Profundeza 5, são 4.
+- **A Ira fica mais rápida no fundo:** nas Profundezas 4 e 5, chefes e Elites ganham +1 de Ataque todo turno; nas Profundezas 1 a 3, a cada 2 turnos.
+- **O Elo:** a carta com elo só brilha em verde na mão, sem texto (pedido do autor).
+
+**Medição (600 Descidas, Legado completo):** 36%. Com metade do Legado, cerca de 4%; sem Legado, cerca de 0%.
