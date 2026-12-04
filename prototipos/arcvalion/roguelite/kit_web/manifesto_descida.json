@@ -5,15 +5,23 @@
  },
  "abertura_criptas": {
   "arquivo": "tela/abertura_criptas.webp (1170×2532) e jogo/abertura_criptas.webp (585)",
-  "nota": "Profundeza 1: As Criptas sob Valderren (guardião: carpideira)."
+  "nota": "Profundeza 1: As Criptas sob Valderren (chefe de dificuldade 1)."
  },
  "abertura_rio": {
   "arquivo": "tela/abertura_rio.webp (1170×2532) e jogo/abertura_rio.webp (585)",
-  "nota": "Profundeza 2: O Rio de Cinza (guardião: barqueiro)."
+  "nota": "Profundeza 2: O Rio de Cinza (chefe de dificuldade 2)."
+ },
+ "abertura_saloes": {
+  "arquivo": "tela/abertura_saloes.webp (1170×2532) e jogo/abertura_saloes.webp (585)",
+  "nota": "Profundeza 3: Os Salões Afundados (o outro chefe de dificuldade 2)."
+ },
+ "abertura_floresta": {
+  "arquivo": "tela/abertura_floresta.webp (1170×2532) e jogo/abertura_floresta.webp (585)",
+  "nota": "Profundeza 4: A Floresta sem Sol (chefe de dificuldade 3)."
  },
  "abertura_coracao": {
   "arquivo": "tela/abertura_coracao.webp (1170×2532) e jogo/abertura_coracao.webp (585)",
-  "nota": "Profundeza 3: O Coração da Névoa (guardião: rei_cinza)."
+  "nota": "Profundeza 5: O Coração da Névoa (o Rei-Cinza)."
  },
  "_nota": "Telas em pé, sem texto: o jogo escreve por cima. Cortadas para cobrir 1170×2532 a partir de 1024×1536."
 }

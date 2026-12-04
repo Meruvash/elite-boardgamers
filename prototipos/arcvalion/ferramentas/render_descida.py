@@ -5,9 +5,11 @@ from PIL import Image
 AQ = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQ)
 ART = os.path.join(RAIZ, 'arte', 'ilustracoes', 'descida'); SAIDA = os.path.join(RAIZ, 'roguelite', 'kit_web')
 TELAS = {'fundo_masmorra': 'Fundo das lutas da Descida; o meio do chão fica livre para as peças.',
-         'abertura_criptas': 'Profundeza 1: As Criptas sob Valderren (guardião: carpideira).',
-         'abertura_rio': 'Profundeza 2: O Rio de Cinza (guardião: barqueiro).',
-         'abertura_coracao': 'Profundeza 3: O Coração da Névoa (guardião: rei_cinza).'}
+         'abertura_criptas': 'Profundeza 1: As Criptas sob Valderren (chefe de dificuldade 1).',
+         'abertura_rio': 'Profundeza 2: O Rio de Cinza (chefe de dificuldade 2).',
+         'abertura_saloes': 'Profundeza 3: Os Salões Afundados (o outro chefe de dificuldade 2).',
+         'abertura_floresta': 'Profundeza 4: A Floresta sem Sol (chefe de dificuldade 3).',
+         'abertura_coracao': 'Profundeza 5: O Coração da Névoa (o Rei-Cinza).'}
 
 
 def cobrir(src, W, H):
