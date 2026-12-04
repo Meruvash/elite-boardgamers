@@ -87,6 +87,7 @@ Comando: `node mesa/simular_descida.js 200`.
 | 3 | O Zmei de Três Cabeças | 15/2 ×3 | Três cabeças: ataca 3 vezes; perde uma cabeça a cada 5 de dano |
 | 3 | O Nuckelavee | 14/3 | Bafo negro: −2 de Vida em todo turno, a Defesa não segura |
 
+- **Poderes ligados à lenda** (escolha do autor, 04/12/2026). No novelo, a grade não tem "2 salas vizinhas" fixas: ele revela as salas que você pode alcançar nos 2 andares abaixo, a cada passo.
 - **Audiência:** todo chefe tem roteiro próprio em `audiencia.js` (3 objeções, reações, conversão e recusa). Convertido, cada um dá um poder pelo resto da Descida:
 
 | Chefe | Resistência | Poder como Aliado |
@@ -94,14 +95,14 @@ Comando: `node mesa/simular_descida.js 200`.
 | Carpideira | 5 | cada Pessoa convencida dá +1 Aliado a mais |
 | Senhora do Meio-Dia | 5 | +2 de Vida máxima |
 | Barqueiro | 6 | 3 passos no mapa sem gastar Óleo |
-| Baba Yaga | 6 | a lanterna da cerca: +3 de Óleo máximo e a lanterna cheia |
-| Cavaleiro Verde | 7 | a cinta verde: +1 de Guarda em todo turno |
-| Koschei | 7 | a agulha: +1 de energia no 1º turno de cada luta |
-| Arawn | 7 | dois cães da matilha: +2 Aliados |
+| Baba Yaga | 6 | o novelo: na próxima Profundeza, a cada passo, as salas alcançáveis dos 2 andares de baixo aparecem sem névoa |
+| Cavaleiro Verde | 7 | o cinto verde: 1 vez por luta, o golpe que te deixaria com 0 de Vida te deixa com 1 |
+| Koschei | 7 | o ovo guardado: na próxima luta, a sua Vida não cai abaixo de 1 até o fim do 2º turno |
+| Arawn | 7 | o Cão Branco: no início de cada luta, 2 de dano no Vulto mais à frente |
 | Rei-Cinza | 8 | a Descida termina em vitória pela Palavra |
 
 - **Leitura nossa de uma regra:** o chefe ataca a cada 2 turnos. Por isso o +3 do Cavaleiro Verde vale para o **próximo ataque** dele depois de um turno com 6 ou mais de dano, e não só para o turno seguinte (senão a regra sumiria em metade das vezes).
 - **Medição** (simulador, robô, 200 Descidas; o robô responde a Audiência com nota 1 em cada objeção):
-  - sem Legado, 7% de Descidas completas;
-  - com o Legado completo, 83%.
+  - sem Legado, 4% de Descidas completas; com metade do Legado, 33%;
+  - com o Legado completo, 80% (300 Descidas, já com o mapa novo e os poderes ligados à lenda).
   - Os chefes que mais derrubam sem Legado são Arawn (70% das lutas contra ele) e Koschei (50%). Com o Legado completo, 7% e 12%.
