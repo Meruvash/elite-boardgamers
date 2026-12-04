@@ -884,6 +884,193 @@
   const dilEstado = R => (R.dil = R.dil || { n: {}, passos: 0, pend: [], chefe: {}, ecos: {}, feitos: [] });
   // o próximo dilema do guardião desta Profundeza (cada Profundeza conta 2)
   // 2 dilemas por Profundeza, SORTEADOS a cada partida entre os do guardião dela (sem repetir na mesma Profundeza)
+  // ---------- A HISTÓRIA DE CADA ANDAR (LORE.md, "A história de cada andar") ----------
+  // Pedido do autor (04/12/2026): variação na abertura da Descida e nos eventos comuns, tudo combinando com o guardião
+  // da área, e contando o que está acontecendo em cada andar. Cada partida sorteia 1 abertura da Descida (de 4),
+  // 1 abertura do andar (de 3 por guardião) e os eventos comuns do andar (5 por guardião, sem repetir).
+  // Os efeitos dos eventos comuns repetem os dos 6 eventos antigos (EVENTOS), para a dificuldade não mudar.
+  const ABERTURAS = [
+    LORE_ABERTURA,
+    'Os velhos de Valderren dizem que a cidade tem duas metades: a que se vê e a que a sustenta. A de baixo é a Forração: uma galeria para cada rua, com o mesmo nome. Foi lá no fundo que o Rei-Cinza pôs o trono. A Névoa é a maldade dele subindo pelos poços. Só a luz a segura: os braseiros dos pilares e a lanterna de quem desce. Esta noite mais um braseiro apagou. Você é Arauto, e a lanterna é sua.',
+    'Ontem a Névoa chegou a uma rua que nunca tinha visto Névoa. De manhã faltava gente e sobravam Vultos. Ela sobe da Forração, o avesso de pedra que sustenta Valderren, e vem do trono que o Rei-Cinza pôs lá no fundo. Os braseiros antigos a seguravam. Estão se apagando um por um, e cada um apagou por um motivo que a cidade prefere não lembrar. Você é Arauto. Desce para chegar ao trono antes que ela chegue à Praça.',
+    'A Guilda entrega a cada Arauto uma lanterna, um frasco de óleo e nenhuma explicação. O resto se aprende descendo: que debaixo de cada rua de Valderren há uma galeria com o mesmo nome, que juntas elas se chamam Forração, e que no fundo o Rei-Cinza espera sentado. A Névoa é a maldade dele subindo. Onde ela passa, a pedra muda de lugar e quem perde a esperança vira Vulto. A luz a segura. A sua é pequena.',
+  ];
+  const T1 = (a, b, c) => [{ ...a, ef: { oleo: 4 } }, { ...b, ef: { melhoria: 1 } }, { ...c, ef: { vida: 3 } }];
+  const T2 = (a, b) => [{ ...a, ef: { remover: 1 } }, { ...b, ef: { vida: -2, credito: 3 } }];
+  const T3 = (a, b) => [{ ...a, ef: { carta: 1 } }, { ...b, ef: { credito: 4 } }];
+  const T4 = (a, b) => [{ ...a, ef: { vida: -3, rara: 1 } }, { ...b, ef: {} }];
+  const T5 = (a, b) => [{ ...a, ef: { credito: -3, vida: 5 } }, { ...b, ef: { bau: 1, vida: -1 } }];
+  const T6 = (a, b) => [{ ...a, ef: { remover: 1, credito: 2 } }, { ...b, ef: {} }];
+  const ANDAR = {
+    carpideira: {
+      aberturas: [
+        'Sob o Celeiro, uma escada esquecida desce para as criptas. Há três noites o choro lá de baixo não para, e o trigo de cima amanhece coberto de cinza. Foi aqui que cedeu a primeira galeria, com os pedreiros dentro. A Guilda mandou aterrar e proibiu o luto. Alguém, lá embaixo, está de luto por todos.',
+        'As criptas ficam debaixo do Celeiro, e o braseiro delas apagou no dia em que a Guilda proibiu velar os soterrados. Desde então os Vultos sobem por aqui toda noite, e sobem chorando. Os guardas do Celeiro tapam os ouvidos com cera. Você acende a lanterna e desce sem cera nenhuma.',
+        'Ninguém em Valderren diz o nome dos pedreiros que ficaram debaixo da galeria aterrada. Dá azar, dizem. Lá embaixo alguém diz todos, toda noite, e a cada nome um Vulto se levanta. A escada começa atrás dos sacos de trigo. O choro mostra o caminho.',
+      ],
+      fecho: 'O braseiro sob o Celeiro volta a arder, sozinho. Esta noite ninguém sobe chorando por aqui.',
+      comuns: [
+        { id: 'as_marmitas', titulo: 'As Marmitas', local: 'A boca da galeria aterrada', texto: 'Na boca da galeria aterrada, onze marmitas em fila, ainda fechadas. As famílias trouxeram no dia do desabamento e ninguém teve coragem de levar de volta. Ao lado, a lamparina de azeite do turno, cheia, e a caixa de ferramentas do mestre.',
+          opcoes: T1({ txt: 'Esvaziar a lamparina na sua lanterna', res: 'O azeite é velho e queima com cheiro de casa. Onze famílias o encheram para outra pessoa.' }, { txt: 'Levar a ferramenta do mestre', res: 'O cabo está gasto no lugar exato de uma mão. Serve na sua.' }, { txt: 'Sentar e descansar ao lado delas', res: 'Você não abre nenhuma. Descansa como quem faz companhia.' }) },
+        { id: 'o_edital', titulo: 'O Edital', local: 'A parede do corredor', texto: 'Pregado na pedra, o edital da Guilda: "Fica proibido o luto público pelos acidentes da Forração, para que o medo não se espalhe." Embaixo, a mesma mão que chora nas criptas riscou com a unha um traço por noite. São muitos traços. Ler até o fim dá vontade de largar alguma coisa no chão.',
+          opcoes: T2({ txt: 'Deixar aqui algo que você carrega', res: 'Você pousa no chão o que pesava. Um traço a mais aparece na pedra, e não foi você quem riscou.' }, { txt: 'Arrancar o edital: o selo é de prata', res: 'O papel corta como lâmina. O selo vale três moedas. O choro, lá embaixo, para um instante para ouvir.' }) },
+        { id: 'carpideiras_dispensadas', titulo: 'As Carpideiras Dispensadas', local: 'A sala das mortalhas', texto: 'Um livro de pagamentos da Guilda, aberto numa página antiga: "Carpideiras, para onze enterros: dispensadas. Não haverá enterros." Diz a lenda que, quando ninguém chora um morto, a Carpideira das criptas chora por ele. Eram onze sem ninguém. Ela não parou mais. Na gaveta ficaram os cantos de velório copiados à mão e a paga que as mulheres nunca vieram buscar.',
+          opcoes: T3({ txt: 'Ler os cantos de velório', res: 'A letra é firme no começo e treme no fim. Você aprende uma coisa que elas sabiam.' }, { txt: 'Levar a paga', res: 'Quatro moedas, contadas para onze enterros. Pesam mais do que deviam.' }) },
+        { id: 'onze_pedras', titulo: 'As Onze Pedras', local: 'O aterro', texto: 'Alguém empilhou onze pedras pequenas sobre o aterro, uma para cada pedreiro, já que lápide a Guilda não deixou. Debaixo de cada uma há uma oferenda: uma moeda, um botão, um dente de leite. As pedras estão mornas. Aqui o choro quase não chega.',
+          opcoes: T5({ txt: 'Deixar 3 moedas e montar mais uma pilha', res: 'Você monta a décima segunda, para quem ninguém contou. Pela primeira vez desde a escada, o peito afrouxa.' }, { txt: 'Levar as oferendas', res: 'As pedras esfriam uma por uma enquanto você enche a bolsa. A última queima a sua mão.' }) },
+        { id: 'porta_por_dentro', titulo: 'A Porta por Dentro', local: 'A galeria que cedeu', texto: 'A porta da galeria que cedeu tem marcas de unha do lado de dentro, e uma frase riscada a prego: "Não foi o teto. Foi a porta." Quem escreveu sabia de alguma coisa que a Guilda não pôs no relatório. Pela fresta sai um frio que tem voz. Ele oferece contar o resto.',
+          opcoes: T4({ txt: 'Encostar o ouvido na fresta', res: 'O frio entra pelo ouvido e sai pelo nariz, em sangue. Você fica sabendo como onze homens gastaram a última hora, e o que um deles inventou nela.' }, { txt: 'Seguir sem ouvir', res: 'Há coisas que um Arauto não precisa saber para fazer o serviço. Você repete isso até a curva.' }) },
+      ] },
+    senhora_meio_dia: {
+      aberturas: [
+        'Debaixo dos campos de trigo a pedra é quente, como se o sol atravessasse a terra. A Guilda manda ceifar ao meio-dia, a hora em que ninguém devia estar no campo, porque o trigo paga as escoras. Os ceifeiros têm caído no sulco. Os que se levantam contam de uma mulher de branco que faz uma pergunta.',
+        'O braseiro dos campos apagou num meio-dia de colheita, e ninguém reparou: estava claro demais. Desde então a Névoa sobe por ali na hora mais quente, branca feito poeira de trigo. Dentro dela anda uma mulher que não faz sombra. Você desce pela cisterna seca, com a lanterna acesa em pleno dia.',
+        'Havia um sino que mandava parar a ceifa ao meio-dia. A Guilda travou o sino. Agora quem manda parar é outra, e quem ela para não volta a andar. As galerias sob os campos estão cheias de foices largadas e de chapéus sem dono. Lá de cima vem a voz do capataz, contando fileiras.',
+      ],
+      fecho: 'Lá em cima, o sino do meio-dia toca pela primeira vez em anos. O campo inteiro larga a foice e procura sombra.',
+      comuns: [
+        { id: 'merenda_no_sulco', titulo: 'A Merenda no Sulco', local: 'A galeria dos ceifeiros', texto: 'Num nicho fresco, a merenda de uma turma inteira: pão, uma bilha de água, a almotolia de azeite e uma pedra de amolar das boas. Ninguém veio buscar. Pelas sombras riscadas no chão, largaram tudo ao meio-dia em ponto.',
+          opcoes: T1({ txt: 'Levar o azeite', res: 'Serve na lanterna. Quem o trouxe não vai temperar mais nada.' }, { txt: 'Levar a pedra de amolar', res: 'Com ela, uma coisa sua passa a cortar como foice nova.' }, { txt: 'Comer o pão e beber a água', res: 'O pão ainda está macio. Faz pouco tempo, então.' }) },
+        { id: 'cunha_da_guilda', titulo: 'A Cunha da Guilda', local: 'O pé da torre', texto: 'No pé da torre do sino, um caixote de cunhas de ferro com o selo da Guilda e a ordem escrita: "Travar o sino do meio-dia até o fim da colheita. Quem parar não recebe." Sobrou uma cunha. Serve para travar muita coisa: um sino, uma porta, uma lembrança.',
+          opcoes: T6({ txt: 'Travar aqui algo seu e deixar', res: 'Você calça a cunha e larga o que não queria mais carregar. Debaixo do caixote, duas moedas de quem fez o mesmo.' }, { txt: 'Não tocar no ferro da Guilda', res: 'É o selo que você traz no peito. Você fecha a capa por cima dele e segue.' }) },
+        { id: 'contas_do_capataz', titulo: 'As Contas do Capataz', local: 'O barracão', texto: 'O caderno do capataz, esquecido no barracão. Fileiras ceifadas, ceifeiros caídos, e uma coluna que ele chama de "perguntados". Em cada linha, a pergunta que a mulher de branco fez e o que o ceifeiro respondeu. Os que disseram a verdade têm um risco ao lado. Os outros têm um borrão. Entre as folhas, o dinheiro das pagas que ele não entregou.',
+          opcoes: T3({ txt: 'Estudar as perguntas', res: 'Ela pergunta sempre a mesma coisa com palavras diferentes. Você aprende a ouvir a pergunta que está por trás.' }, { txt: 'Levar as pagas retidas', res: 'Quatro moedas de quem caiu antes de receber. O caderno você deixa.' }) },
+        { id: 'sombra_do_carvalho', titulo: 'A Sombra do Carvalho', local: 'O único carvalho', texto: 'No meio do campo sobrou um carvalho, e debaixo dele a única sombra do meio-dia. Os ceifeiros deixam moedas nas raízes para que ela não acabe. Dizem que a mulher de branco não entra ali: foi ela quem ensinou os antigos a parar à sombra nessa hora, quando o sino ainda tocava por respeito a ela.',
+          opcoes: T5({ txt: 'Deixar 3 moedas e descansar à sombra', res: 'O calor fica do lado de fora da copa. Você dorme sem sonho, o que aqui embaixo é raro.' }, { txt: 'Levar o que há nas raízes', res: 'Quando você se levanta, a sombra encolheu um palmo. O sol acha a sua nuca.' }) },
+        { id: 'chapeu_de_palha', titulo: 'O Chapéu de Palha', local: 'O sulco do meio', texto: 'Um chapéu de palha no sulco, e debaixo dele ninguém. Na fita, bordado, o nome de uma ceifeira e o ano em que o sino foi travado. Foi a primeira a cair. Quem põe o chapéu ouve a pergunta que ela ouviu, e precisa pagar a resposta com alguma coisa.',
+          opcoes: T2({ txt: 'Pôr o chapéu e responder', res: '"Quem mandou ceifar ao meio-dia?" Você responde, e a resposta custa: uma coisa que você sabia deixa de ser sua.' }, { txt: 'Correr para a sombra com o chapéu na mão', res: 'O sol pega você no caminho. Na fita estavam costuradas três moedas, a paga de um dia.' }) },
+      ] },
+    barqueiro: {
+      aberturas: [
+        'O rio subterrâneo não corre com água, e sim com cinza morna. O Barqueiro sempre levou os mortos de Valderren, um por moeda, e nunca passou disso. Desde que a Névoa o tomou, ele vem buscar também os vivos que já quase não têm esperança. O barco tem saído cheio.',
+        'No cais de cinza há uma fila, e nem todos nela estão mortos. Há gente de Valderren que desceu por conta própria, cansada de esperar a Névoa chegar à sua rua. O Barqueiro não tem rosto e não recusa quem paga. Lá em cima, as casas dessa gente ficaram de porta aberta.',
+        'Dizem que o rio era de água quando os braseiros ardiam todos. Agora corre cinza morna, e os barcos que passam levam rostos que você conheceu. Em Valderren voltou o costume antigo de enterrar os mortos com uma moeda na boca. A Guilda cobra imposto sobre a moeda.',
+      ],
+      fecho: 'O farol do cais volta a arder. Na margem, os vivos que esperavam o barco se olham, e começam a subir.',
+      comuns: [
+        { id: 'rol_do_cais', titulo: 'O Rol do Cais', local: 'A casa do cais', texto: 'O rol de passageiros do Barqueiro, pendurado num prego. Antes só tinha mortos. As páginas novas têm outra tinta e outra coluna: "vivos, sem esperança". Ao lado de cada nome, a rua. São as ruas em que o braseiro apagou. Na gaveta, as moedas de quem pagou e ainda não embarcou.',
+          opcoes: T3({ txt: 'Ler os nomes e de onde vieram', res: 'Cada nome é a história de como alguém desistiu. De uma delas você tira o contrário.' }, { txt: 'Levar as moedas da gaveta', res: 'Quatro pessoas ficam sem travessia. Talvez seja um favor.' }) },
+        { id: 'fogueira_da_margem', titulo: 'A Fogueira da Margem', local: 'A margem dos vivos', texto: 'Os que esperam o barco acenderam uma fogueira pequena e dividem o que trouxeram. Ninguém pergunta por que o outro desceu. Passam um chapéu: é para pagar a travessia de quem veio sem moeda. Ou a subida de volta de alguém que mude de ideia.',
+          opcoes: T5({ txt: 'Pôr 3 moedas no chapéu e sentar ao fogo', res: 'Uma mulher divide o pão com você e conta da filha. Quando você se levanta, ela está amarrando as sandálias para subir.' }, { txt: 'Levar o chapéu no escuro', res: 'Ninguém corre atrás. Só olham, e é pior.' }) },
+        { id: 'remo_partido', titulo: 'O Remo Partido', local: 'O barco encalhado', texto: 'Um barco velho do Barqueiro, encalhado na cinza, com o remo partido. No banco, as coisas que os passageiros largaram para caber: retratos, chaves de casa, um sapato de criança. O rio aceita mais uma. Quem larga sai mais leve. Quem mexe na pilha afunda até o joelho na cinza quente.',
+          opcoes: T2({ txt: 'Largar algo seu no banco', res: 'Você pousa o que não quer levar para a outra margem. O barco range, como quem agradece o peso.' }, { txt: 'Revirar a pilha', res: 'A cinza queima até o joelho. Entre as chaves havia três moedas de travessia que ninguém usou.' }) },
+        { id: 'farol_do_cais', titulo: 'O Farol do Cais', local: 'A ponta do cais', texto: 'Na ponta do cais, o farol que mostrava ao Barqueiro onde parar. Era um dos braseiros de Valderren. Apagou quando a cidade deixou de descer para se despedir dos seus mortos. Ainda tem azeite no fundo, uma lente inteira e um banco de pedra que guarda o calor.',
+          opcoes: T1({ txt: 'Levar o azeite do fundo', res: 'É pouco para um farol e muito para uma lanterna.' }, { txt: 'Desmontar a lente', res: 'Presa numa coisa sua, ela junta a luz num ponto só.' }, { txt: 'Sentar no banco morno', res: 'Daqui as famílias acenavam. O calor da pedra ainda é o delas.' }) },
+        { id: 'pedagio_adiantado', titulo: 'O Pedágio Adiantado', local: 'O barco, de passagem', texto: 'O barco passa rente à margem e para diante de você, sem que ninguém reme. A figura na popa estende a mão. Não cobra moeda: cobra adiantado, em sangue, e em troca entrega uma coisa que só tem quem já atravessou todos. É a oferta que ele faz a quem ainda tem esperança de sobra.',
+          opcoes: T4({ txt: 'Pagar adiantado', res: 'A mão dele é fria e seca como cinza. Você sangra o combinado. Ele deixa no cais o que prometeu e segue, sem pressa.' }, { txt: 'Recusar a mão', res: 'Ele espera o tempo de três respirações e rema. Não insiste. Tem certeza de que vocês se veem de novo.' }) },
+      ] },
+    baba_yaga: {
+      aberturas: [
+        'Debaixo da Forja as raízes descem do teto, e entre elas anda uma cabana sobre pés de galinha. A velha que mora nela deu a Valderren o fogo que nunca apaga, o da Forja, em troca de três tarefas. A Guilda ficou com o fogo e esqueceu as tarefas. A velha não esquece nada.',
+        'Os ferreiros de Valderren sabem de onde veio o fogo da Forja e não gostam de falar nisso. Há sete anos um aprendiz desce todo outono e não volta: é o juro da dívida, dizem os mestres, baixinho. A cerca da velha é feita de osso, e tem crescido. Você passa por baixo da Forja, onde o chão ainda é quente, e desce.',
+        'A cabana gira para olhar quem chega. Antes da Névoa, a velha era dura e justa: dava a tarefa, e a quem cumpria dava o que tinha vindo buscar. A Névoa tirou dela a segunda parte. Agora ela só dá a tarefa. Lá em cima, o braseiro da Forja apagou no dia em que a Guilda riscou a dívida do livro.',
+      ],
+      fecho: 'O braseiro sob a Forja acende de novo, com o fogo antigo. Na cerca da velha, as caveiras fecham os olhos.',
+      comuns: [
+        { id: 'fogao_da_cabana', titulo: 'O Fogão da Cabana', local: 'A cozinha', texto: 'A velha saiu no pilão, e a cabana deixou você entrar: gosta de visita educada. No fogão arde o mesmo fogo da Forja, só que mais antigo. Há um pote de banha para lamparina, uma agulha de osso que costura qualquer coisa e um prato de sopa posto para alguém.',
+          opcoes: T1({ txt: 'Encher a lanterna com a banha', res: 'Arde sem fumaça. A cabana estala, satisfeita: você pediu licença ao entrar.' }, { txt: 'Levar a agulha de osso', res: 'A velha vai dar pela falta. Por enquanto, ela remenda melhor que qualquer ferreiro.' }, { txt: 'Tomar a sopa', res: 'Era para o aprendiz, que não vem mais comer. Está quente e é boa.' }) },
+        { id: 'trato_do_fogo', titulo: 'O Trato do Fogo', local: 'O baú da velha', texto: 'O trato original, em casca de bétula: o fogo que não apaga em troca de três tarefas. "Varrer o meu quintal, separar o meu grão, e me dizer a verdade uma vez." Assinam a velha, com a unha, e o primeiro mestre da Guilda, com o selo. As duas primeiras a Guilda não fez por preguiça. A terceira, por princípio.',
+          opcoes: T3({ txt: 'Ler as letras miúdas', res: 'A velha escreve trato como quem tece: sem ponta solta. Você aprende um nó.' }, { txt: 'Arrancar o selo de prata', res: 'O selo sai. A assinatura da velha, feita a unha, fica.' }) },
+        { id: 'lanternas_da_cerca', titulo: 'As Lanternas da Cerca', local: 'A cerca de ossos', texto: 'As caveiras da cerca têm fogo nos olhos e viram para acompanhar você. Cada uma foi de alguém que veio pedir e não cumpriu. Uma estaca tem só um gancho: ali a velha aceita outras coisas, em penhor. A quem deixa algo de bom grado, ela paga. É o que sobrou do tempo em que era justa.',
+          opcoes: T6({ txt: 'Pendurar algo seu no gancho', res: 'As caveiras piscam. A velha paga adiantado: as duas moedas já estão no seu bolso, e você não viu de onde vieram.' }, { txt: 'Passar sem dever nada', res: 'As caveiras acompanham você até a curva. Sem dever nada, você é o primeiro em muito tempo.' }) },
+        { id: 'gato_da_velha', titulo: 'O Gato da Velha', local: 'A soleira', texto: 'Um gato preto do tamanho de um cão barra a soleira. Os contos dizem que quem o trata bem sai vivo da cabana. Ele olha para a sua bolsa e depois para a despensa atrás de si, onde a velha guarda o que tomou dos que não cumpriram.',
+          opcoes: T5({ txt: 'Dar a ele comida boa, que custa 3 moedas', res: 'Ele come, ronrona e lambe os seus arranhões com uma língua de lixa. Saram.' }, { txt: 'Passar por cima dele até a despensa', res: 'Você pega o que quis. Ele deixa quatro riscos na sua perna, para a velha saber quem foi.' }) },
+        { id: 'volta_no_pilao', titulo: 'A Volta no Pilão', local: 'O terreiro', texto: 'O pilão da velha está parado no terreiro, com a vassoura que apaga o rastro. Sobe sozinho se alguém entra. Os ferreiros contam que lá do alto se vê a Forração inteira, e que a subida cobra em sangue pelo nariz. A velha via tudo assim, antes de a Névoa lhe fechar um olho.',
+          opcoes: T4({ txt: 'Entrar no pilão', res: 'O chão some. Você vê as galerias como veias, o trono no fundo e a Forja apagada em cima. Desce tonto, sangrando, e com uma coisa na mão que não estava lá.' }, { txt: 'Deixar o pilão quieto', res: 'A vassoura se mexe sozinha e apaga as suas pegadas até o portão.' }) },
+      ] },
+    cavaleiro_verde: {
+      aberturas: [
+        'Raízes descem do teto como uma floresta de cabeça para baixo. São as da mata de cima, a que Valderren corta para escorar as galerias. Houve um trato com o senhor dela: um golpe por outro, e para cada árvore derrubada uma plantada. A cidade deu os golpes. Agora ele veio buscar os dele, e traz o machado.',
+        'As escoras sob a Muralha são de carvalho, e à noite brotam. Folha verde em madeira morta, no escuro, e os guardas não acham graça. É aviso do Cavaleiro Verde: a floresta quer de volta o que é dela. O braseiro da Muralha apagou quando caiu a centésima árvore sem muda no lugar.',
+        'Todo inverno ele entrava no salão de Valderren, oferecia o pescoço e pedia um golpe, a pagar dali a um ano. Era um jogo, e ensinava a cumprir a palavra. A Névoa tirou o jogo e deixou a cobrança. Sob a Muralha, as raízes abriram a pedra, e é por ali que os Vultos passam.',
+      ],
+      fecho: 'O braseiro da Muralha acende. Nas escoras de carvalho, as folhas que brotavam à noite caem de uma vez, e a madeira sossega.',
+      comuns: [
+        { id: 'acampamento_dos_lenhadores', titulo: 'O Acampamento dos Lenhadores', local: 'A clareira de tocos', texto: 'Um acampamento largado às pressas: a lamparina ainda com azeite, uma machadinha bem amolada cravada num toco, o braseiro de campanha com brasa viva. Nos tocos em volta alguém contou os anéis e escreveu a carvão a idade de cada árvore. A mais nova tinha duzentos anos.',
+          opcoes: T1({ txt: 'Levar o azeite', res: 'Eles saíram correndo e deixaram a luz. Alguma coisa aqui mete mais medo que o escuro.' }, { txt: 'Levar a machadinha', res: 'O fio é de quem sabia amolar. Fica bem numa coisa sua.' }, { txt: 'Aquecer-se na brasa', res: 'O calor sobe pelos braços. Nos tocos, os números a carvão parecem olhar.' }) },
+        { id: 'toco_que_sangra', titulo: 'O Toco que Sangra', local: 'A beira da mata', texto: 'Um toco de carvalho recém-cortado verte seiva vermelha. Os lenhadores dizem que é ferrugem da água. Pelo trato, cada golpe se paga com outro igual, e o toco parece esperar. Quem deixa nele alguma coisa sua sai quite. Quem só mexe leva um galho no rosto.',
+          opcoes: T2({ txt: 'Deixar algo seu sobre o toco', res: 'A seiva para. Um broto verde sai do corte, do tamanho de um dedo.' }, { txt: 'Arrancar as cunhas de bronze cravadas nele', res: 'Um galho baixo acha o seu rosto. As cunhas valem três moedas em qualquer ferreiro.' }) },
+        { id: 'livro_das_mudas', titulo: 'O Livro das Mudas', local: 'A casa do guarda-mata', texto: 'O livro em que o guarda-mata anotava: árvore derrubada, muda plantada. Uma coluna para cada. A da esquerda enche páginas. A da direita para no ano em que a Guilda cortou o ordenado dele, "por economia". Na última folha ele desenhou o Cavaleiro, de memória, e escreveu embaixo como se ganha o jogo dele: "não fugir do segundo golpe."',
+          opcoes: T3({ txt: 'Ler o que ele sabia do Cavaleiro', res: 'O guarda-mata jogou o jogo uma vez, quando moço, e voltou. Você aprende como.' }, { txt: 'Levar o ordenado que ele nunca gastou', res: 'Quatro moedas num lenço. Davam para muitas mudas.' }) },
+        { id: 'fonte_verde', titulo: 'A Fonte Verde', local: 'A capela verde', texto: 'Uma nascente entre raízes, com musgo até o teto. Os que vão enfrentar o Cavaleiro deixam aqui uma oferta e bebem: é costume mais velho que a Muralha. A água fecha ferida. Entre as ofertas há machados de lenhador entregues por arrependimento, e alguns são bons.',
+          opcoes: T5({ txt: 'Deixar 3 moedas e beber', res: 'A água é fria e tem gosto de folha. Os cortes fecham enquanto você olha.' }, { txt: 'Levar uma das ofertas', res: 'O musgo debaixo dos seus pés vira espinho por três passos.' }) },
+        { id: 'jogo_do_golpe', titulo: 'O Jogo do Golpe', local: 'O salão de raízes', texto: 'Um escudeiro de folhas, sem rosto por baixo do elmo, guarda um machado pequeno e oferece o jogo do senhor dele, em tamanho menor: você recebe um golpe agora, de boa vontade, e leva em troca o que ele guarda. É assim que o Cavaleiro ensinava, quando ensinava.',
+          opcoes: T4({ txt: 'Oferecer o ombro', res: 'O golpe é limpo e dói inteiro. O escudeiro se curva e entrega o que guardava. Trato cumprido dos dois lados: aqui embaixo, isso anda raro.' }, { txt: 'Recusar o jogo', res: 'O escudeiro baixa o machado. Não parece surpreso. De Valderren ele já não espera outra coisa.' }) },
+      ] },
+    koschei: {
+      aberturas: [
+        'Abaixo do rio, salões de pedra que a cidade esqueceu. Eram a tesouraria velha da Guilda, e afundaram com tudo dentro. Um hóspede se instalou entre os cofres: Koschei, que não morre porque guardou a morte longe do corpo. A Guilda nunca o expulsou. Os dois se entendem: cada um tem uma coisa escondida que não pode vir à luz.',
+        'As colunas suam cinza, e os ecos respondem antes de você falar. Aqui se guarda. Koschei guarda a morte dele: numa agulha, num ovo, num bicho, num baú, debaixo de um carvalho. A Guilda guarda as contas. Diz a lenda que ele era só um avarento que não quis morrer. A Névoa fez dele o cofre de tudo o que Valderren esconde.',
+        'Faz anos que o dinheiro das escoras some antes de chegar às escoras, e as ruas pobres afundam um dedo por inverno. O dinheiro desce para cá. O braseiro da Tesouraria apagou no dia em que a Guilda abriu um segundo livro de contas e trancou o primeiro. Quem guarda a chave não dorme, não come e não morre.',
+      ],
+      fecho: 'O braseiro da Tesouraria acende, e a luz entra pelas frestas dos cofres. O que estava guardado aqui começa a ser visto.',
+      comuns: [
+        { id: 'livro_oficial', titulo: 'O Livro Oficial', local: 'O cartório', texto: 'O livro de contas que a Guilda mostra: tudo certo, tudo somado, escoras pagas em todas as ruas. Ao lado, recibos de escoras que nunca foram postas, assinados por mestres que você conhece. E um saco das moedas que "sobraram". O livro verdadeiro não está aqui: este foi feito para ser encontrado.',
+          opcoes: T3({ txt: 'Estudar como se mente com números', res: 'Você aprende a ler a conta de trás para a frente. Serve para desmontar a de qualquer um.' }, { txt: 'Levar as sobras', res: 'Quatro moedas de escora. Em alguma rua de cima, uma viga a menos.' }) },
+        { id: 'ninho_vazio', titulo: 'O Ninho Vazio', local: 'O salão dos baús', texto: 'Um baú aberto, forrado de penas, com a forma de um ovo marcada no fundo. É um dos esconderijos falsos: Koschei espalha dezenas, para que ninguém ache o certo. Quem deixa algo num deles o ajuda a confundir a busca, e ele paga pelo serviço, sem agradecer.',
+          opcoes: T6({ txt: 'Deixar algo seu no ninho', res: 'A tampa fecha sozinha. No chão, duas moedas que não estavam ali. Ele paga tudo o que deve, para não dever nada a ninguém.' }, { txt: 'Não ajudar a esconder', res: 'Você deixa o baú aberto, com a marca à vista. É pouco, e é alguma coisa.' }) },
+        { id: 'vigia_dos_cofres', titulo: 'O Vigia dos Cofres', local: 'A sala da guarda', texto: 'Um vigia da Guilda, morto de velho na cadeira, com a lamparina cheia ao lado. Passou a vida guardando uma porta sem saber o que havia atrás. Deixou as ferramentas de serralheiro, um cantil de aguardente e um bilhete: "Nunca perguntei. Era bem pago."',
+          opcoes: T1({ txt: 'Levar o azeite da lamparina', res: 'Ele já não precisa de luz para guardar nada.' }, { txt: 'Levar as ferramentas de serralheiro', res: 'Limas finas, de quem abria e fechava sem deixar marca. Melhoram uma coisa sua.' }, { txt: 'Beber a aguardente à saúde dele', res: 'Desce queimando e esquenta até os pés. O bilhete você põe de volta na mão dele.' }) },
+        { id: 'a_balanca', titulo: 'A Balança', local: 'A sala da pesagem', texto: 'A balança da tesouraria ainda funciona. Num prato, um peso de ferro com a inscrição "o que se deve". O outro prato está vazio e pede. Koschei pesa tudo o que entra e nunca deixa sair: o que alguém põe ali, ele guarda para sempre. Quem tenta levar o ouro dos pratos descobre por que ele não dorme.',
+          opcoes: T2({ txt: 'Pôr algo seu no prato', res: 'Os pratos se igualam. O que você pôs já não está lá, nem em lugar nenhum.' }, { txt: 'Raspar o ouro dos pratos', res: 'A balança fecha como armadilha sobre os seus dedos. Você sai com três lascas de ouro e sangue na manga.' }) },
+        { id: 'pato_de_ferro', titulo: 'O Pato de Ferro', local: 'O corredor dos pedestais', texto: 'Num pedestal, um pato de ferro com dobradiça no peito. É uma das guardas da morte dele, das de mentira: dentro há outra coisa. A dobradiça só abre molhada de sangue. É assim que ele sabe que alguém mexeu, e que esse alguém já pagou.',
+          opcoes: T4({ txt: 'Abrir a dobradiça com o seu sangue', res: 'O ferro bebe devagar. O peito do pato abre, e dentro não há ovo nenhum: há uma coisa que ele tomou de alguém melhor que ele.' }, { txt: 'Deixar o pato fechado', res: 'Você passa. O olho de ferro do pato vira para acompanhar, e isso você prefere não ter visto.' }) },
+      ] },
+    arawn: {
+      aberturas: [
+        'Aqui embaixo vivem as lendas que fugiram do mundo de cima. Arawn é a mais cortês: rei do Outro Mundo, senhor de uma caça que nunca acaba. Tinha um trato antigo com os senhores de Valderren, um ano de serviço em troca de boas colheitas. Um deles pagou com a pessoa errada. A matilha anda solta desde então.',
+        'Ouve-se latido debaixo do Mercado. Cães brancos, de orelhas vermelhas, que os vigias veem de relance nas esquinas ao anoitecer. Por onde eles passam some gente: gente que devia alguma coisa a alguém. Arawn cobra o que lhe enganaram, e a Névoa o ensinou a cobrar com juros.',
+        'O salão de Arawn tem mesa posta, fogo aceso e lei própria: hóspede é sagrado, palavra dada se cumpre, presa é de quem a levantou. Valderren quebrou as três. O braseiro do bairro apagou na noite em que um senhor mandou o criado no lugar dele, com o rosto dele. Você desce para um reino que tem modos.',
+      ],
+      fecho: 'O braseiro sob o Mercado acende. Longe, uma trompa chama, e os cães brancos deixam as esquinas de Valderren.',
+      comuns: [
+        { id: 'mesa_menor', titulo: 'A Mesa Menor', local: 'A antessala', texto: 'Antes do salão há uma mesa menor, para quem está só de passagem. Dela se pode comer sem ficar um ano: basta deixar o preço no prato, como manda a cortesia. Na parede, os presentes que os hóspedes deixaram em séculos de boa educação. Ninguém os vigia. Aqui nunca foi preciso.',
+          opcoes: T5({ txt: 'Deixar 3 moedas no prato e comer', res: 'É a melhor comida que você provou na vida. O mordomo enche o seu copo e não pergunta nada.' }, { txt: 'Levar um presente da parede', res: 'Nada acontece no salão. Na saída, um cão branco morde a sua mão uma vez, com cuidado, como quem carimba.' }) },
+        { id: 'rosto_emprestado', titulo: 'O Rosto Emprestado', local: 'O quarto do criado', texto: 'O quarto do criado que serve aqui há dez anos no lugar do senhor. Num espelho de estanho ele ensaia o rosto do outro toda manhã, para não esquecer. Escreveu um diário com a letra do senhor, e nele conta tudo o que aprendeu servindo um rei que cumpre a palavra. Debaixo do colchão, dez anos de ordenado: Arawn paga em dia.',
+          opcoes: T3({ txt: 'Ler o diário', res: 'Dez anos de um homem aprendendo a ser melhor do que o dono do rosto. Você fica com uma lição dele.' }, { txt: 'Levar parte do ordenado', res: 'Quatro moedas do Outro Mundo. Valem em cima, e ele vai dar pela falta.' }) },
+        { id: 'o_canil', titulo: 'O Canil', local: 'O pátio da matilha', texto: 'O canil está vazio: a matilha caça. Sobraram as lamparinas de sebo, uma coleira de prata trabalhada e a palha quente onde dorme uma ninhada. Os filhotes já têm as orelhas vermelhas. Farejam a sua capa de Arauto e, por ora, abanam o rabo.',
+          opcoes: T1({ txt: 'Levar o sebo das lamparinas', res: 'Queima amarelo e cheira a caça. Serve.' }, { txt: 'Levar a coleira de prata', res: 'Trabalho fino, de um reino que tem ourives. Fica bem numa coisa sua.' }, { txt: 'Deitar um pouco na palha', res: 'Os filhotes se amontoam em você. Dormir sem medo, aqui embaixo, cura.' }) },
+        { id: 'trompa_de_caca', titulo: 'A Trompa de Caça', local: 'A trilha', texto: 'Uma trompa de caça pendurada num galho. Tocada, chama a matilha, e a matilha leva o que você apontar: é assim que Arawn livra os hóspedes de um peso. Sem tocar, dá para arrancar os aros de ouro dela, se você não se importa de ser ouvido.',
+          opcoes: T2({ txt: 'Tocar e apontar algo seu', res: 'Os cães vêm sem ruído, pegam com delicadeza o que você apontou e somem. Não olham para trás.' }, { txt: 'Arrancar os aros de ouro', res: 'A trompa geme sozinha. Um cão chega antes dos outros. Você sai com três aros e uma mordida.' }) },
+        { id: 'um_dia_de_servico', titulo: 'Um Dia de Serviço', local: 'A sala do mordomo', texto: 'O mordomo de Arawn oferece o trato antigo, em miniatura: um dia de serviço, pago em sangue e cansaço, e em troca um dom da casa. "O meu senhor sempre pagou. Foram os de cima que deixaram de cumprir." Ele diz isso sem rancor, o que é pior.',
+          opcoes: T4({ txt: 'Servir o dia', res: 'Você carrega, esfola e corre atrás de cães até as mãos abrirem. No fim, o mordomo entrega o dom com as duas mãos, e agradece.' }, { txt: 'Recusar com cortesia', res: 'O mordomo se curva. "Como quiser. A porta do meu senhor não se fecha a quem recusa de frente."' }) },
+      ] },
+    rei_cinza: {
+      aberturas: [
+        'Aqui a Névoa nasce. Cada passo pesa. Não há mais guardião entre você e o trono: só o que Valderren deixou sem reparo, empilhado ao longo do caminho, e cada pilha tem o tamanho de uma rua. No fundo, o Rei-Cinza espera sentado. Nunca precisou se levantar: a cidade veio descendo até ele.',
+        'No Coração da Névoa a lanterna alumia um passo e meio. As paredes são das casas que afundaram: portas, janelas, um berço. O Rei-Cinza não tomou Valderren à força. Esperou, e a cada maldade sem reparo um braseiro apagou e uma porta se abriu. Faltam poucas. A da sua rua é uma delas.',
+        'Uns dizem que ele foi o primeiro senhor de Valderren, o que mandou tirar a pedra de baixo para erguer a de cima, e que desceu para ver quanto ainda dava para tirar. Outros dizem que ele sempre esteve aqui, e que a cidade foi erguida em cima da fome dele. A Névoa não esclarece. Ela sobe do trono como respiração.',
+      ],
+      fecho: '',
+      comuns: [
+        { id: 'a_sua_rua', titulo: 'A Sua Rua', local: 'Uma casa afundada', texto: 'Uma casa inteira da sua rua, afundada até aqui: você reconhece a aldrava. Dentro, a mesa posta de uma família que saiu às pressas, a almotolia de azeite, uma ferramenta de ofício e a cama ainda feita.',
+          opcoes: T1({ txt: 'Levar o azeite', res: 'É azeite de vizinho. Você promete devolver, e sabe a quem.' }, { txt: 'Levar a ferramenta', res: 'Você já a pediu emprestada uma vez, lá em cima. Desta vez não há a quem pedir.' }, { txt: 'Deitar um instante na cama feita', res: 'O travesseiro ainda cheira a casa. Você se levanta antes de querer ficar.' }) },
+        { id: 'espelho_de_cinza', titulo: 'O Espelho de Cinza', local: 'O corredor dos retratos', texto: 'Um espelho de cinza prensada mostra você como Vulto: o que sobra quando a esperança acaba. A imagem estende a mão e pede uma coisa sua, só uma, "para ir adiantando". Quebrar o espelho corta. Atrás dele há moedas: as dos que quebraram antes e não tiveram tempo de catar.',
+          opcoes: T2({ txt: 'Entregar à imagem o que ela pede', res: 'O Vulto do espelho guarda o que recebeu e baixa a mão. Por ora, é só isso que ele leva.' }, { txt: 'Quebrar o espelho', res: 'A cinza prensada estilhaça como vidro e abre a sua mão. Três moedas rolam de trás dela.' }) },
+        { id: 'conta_dos_braseiros', titulo: 'A Conta dos Braseiros', local: 'A sala do mapa', texto: 'No chão, um mapa de Valderren em pedra, com um braseiro em miniatura em cada bairro. Quase todos apagados, e sob cada um alguém gravou o motivo: "os aterrados", "a ceifa", "a promessa", "a floresta", "o livro", "o criado". É o Rei quem mantém a conta. Dois ainda ardem. Junto ao mapa, as moedas que alguém de cima mandou para que a conta ficasse em segredo.',
+          opcoes: T3({ txt: 'Ler a conta inteira', res: 'Você desceu por todos esses motivos, um andar de cada vez. Lidos em fila, eles ensinam por onde ele entra.' }, { txt: 'Levar o dinheiro do silêncio', res: 'Quatro moedas com o selo que você traz no peito.' }) },
+        { id: 'braseiro_de_bolso', titulo: 'O Braseiro de Bolso', local: 'Um desvão', texto: 'Alguém deixou num desvão um braseiro do tamanho de uma tigela, aceso, com um bilhete: "Quem passar, ponha lenha. Quem puser, descanse." Há um cofrinho para a lenha do próximo e um embrulho de coisas deixadas por quem desceu antes e não voltou a subir.',
+          opcoes: T5({ txt: 'Pagar 3 moedas de lenha e descansar', res: 'A tigela aquece o desvão inteiro. Pelo tempo de um sono, a Névoa fica do lado de fora.' }, { txt: 'Levar o embrulho', res: 'A tigela apaga quando você sai. Não foi você quem soprou. Foi a conta.' }) },
+        { id: 'a_oferta', titulo: 'A Oferta', local: 'A Névoa, em toda parte', texto: 'A Névoa adensa e toma a forma de uma mão aberta. A voz vem de longe, do trono, e é quase gentil: "Todo Arauto chega aqui cansado. Dê-me um pouco de você, e eu lhe dou uma arma contra mim. Gosto que cheguem armados. Assim, quando perdem, sabem que não foi por falta de nada."',
+          opcoes: T4({ txt: 'Aceitar a oferta', res: 'A mão fecha sobre a sua e leva o que pediu. A arma é boa. Ele não mentiu, e é isso que incomoda.' }, { txt: 'Seguir calado', res: 'A mão se desfaz. A voz ri baixo, sem maldade nenhuma, como quem tem tempo.' }) },
+      ] },
+  };
+  // sorteio estável por partida, que não gasta o dado do mapa (a tela pode perguntar quantas vezes quiser)
+  function sorte(R, chave, n) { let h = 2166136261; const s = String(R.seed) + '|' + chave; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % n; }
+  const aberturaDescida = R => ABERTURAS[sorte(R, 'descida', ABERTURAS.length)];
+  function aberturaAndar(R) { const a = ANDAR[chefeDe(R).id]; return a ? a.aberturas[sorte(R, 'andar' + R.prof, a.aberturas.length)] : PROF[R.prof].intro; }
+  const fechoAndar = R => (ANDAR[chefeDe(R).id] || {}).fecho || '';
+  // o evento comum da sala de Mistério: um dos 5 do guardião deste andar, sem repetir; se acabarem, um dos antigos
+  function eventoComum(R) {
+    const id = chefeDe(R).id, lista = (ANDAR[id] || {}).comuns || [], st = R.andar = R.andar || {}, us = st[R.prof] = st[R.prof] || [];
+    const livres = lista.filter(e => !us.includes(e.id)); if (!livres.length) return EVENTOS[Math.floor(R.r() * EVENTOS.length)];
+    const e = livres[Math.floor(R.r() * livres.length)]; us.push(e.id); return { ...e, andar: true, chefeId: id };
+  }
+  // o que você decidiu nos dilemas deste andar e que já corre pelas galerias (a tela do evento comum mostra o último)
+  function rumorDe(R) {
+    const id = chefeDe(R).id, f = ((R.dil || {}).feitos || []).filter(x => x.chefe === id).pop(); if (!f) return null;
+    const dl = (DILEMAS[id] || []).find(x => x.id === f.id), o = dl && dl.opcoes[f.op]; return o && o.eco ? { titulo: dl.titulo, eco: o.eco } : null;
+  }
   const DILEMAS_POR_PROF = 2;
   function proximoDilema(R) {
     const d = dilEstado(R), id = chefeDe(R).id, lista = DILEMAS[id] || []; d.ordem = d.ordem || {};
@@ -917,7 +1104,7 @@
     R.no = { tipo: s.tipo, feito: false, escuro };
     if (s.tipo === 'fenda') { R.fendas++; R.no.moedas = ganhar(R, MOEDAS.fenda); }
     if (s.tipo === 'fenda') { R.no.premio = { mel: oferecerBau(R, 3, 2), esp: oferecerEsp(R, 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
-    if (s.tipo === 'evento') { const dl = proximoDilema(R); R.no.evento = dl ? { ...dl, dilema: true, chefeId: chefeDe(R).id } : EVENTOS[Math.floor(R.r() * EVENTOS.length)]; }
+    if (s.tipo === 'evento') { const dl = proximoDilema(R); R.no.evento = dl ? { ...dl, dilema: true, chefeId: chefeDe(R).id } : eventoComum(R); }
     if (s.tipo === 'mascate') R.no.loja = { cartas: [...sortear(R, CARTAS_POR_RAR.rara, 1), ...sortear(R, [...CARTAS_POR_RAR.incomum, ...CARTAS_POR_RAR.rara, ...CARTAS_POR_RAR.comum], 6)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3 + ((R.fx && R.fx.mascateExtra) || 0)), mel: sortearEsp(R, 2), mels: oferecerMel(R, 3, 0), removeu: false };  // o Mascate sempre traz 1 carta rara e 3 melhorias
     if (s.tipo === 'bau') { R.no.premio = { mel: oferecerBau(R, 3, 0), esp: oferecerEsp(R, 3) }; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.bau); R.no.oleo = OLEO.bau; R.no.moedas = ganhar(R, MOEDAS.bau); }
     if (s.tipo === 'santuario') R.no.forja = oferecerMel(R, 3, 1);
@@ -1041,7 +1228,7 @@
       if (o.chefe) { const m = d.chefe[ev.chefeId] = d.chefe[ev.chefeId] || { vida: 0, atk: 0, resist: 0 }; for (const k of ['vida', 'atk', 'resist']) m[k] += o.chefe[k] || 0; }
       if (o.eco) (d.ecos[ev.chefeId] = d.ecos[ev.chefeId] || []).push(o.eco);
       R.no.res = o.res || ''; R.no.volta = !!o.depois;
-    }
+    } else if (o.res) R.no.res = o.res;
     R.no.feito = true; R.no.pend = pend; return pend;
   }
   // segue: depois do chefe, desce para a próxima Profundeza
@@ -1059,6 +1246,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

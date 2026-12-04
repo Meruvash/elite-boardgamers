@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-222025",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261204-224253",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -231,30 +231,32 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 @keyframes trSeta { 50% { transform: translateY(-7px); } }
 .tr-bal { position: fixed; left: 8px; right: 8px; z-index: 9700; display: flex; gap: 10px; align-items: flex-start; max-width: 520px; margin: 0 auto; padding: 10px 12px; border-radius: 14px; background: linear-gradient(#33263a, #18101c); box-shadow: 0 8px 26px rgba(0,0,0,.75), inset 0 0 0 1.5px #a07c3e; color: var(--creme); animation: sobe .2s ease-out; }
 .tr-bal.topo { top: calc(8px + env(safe-area-inset-top, 0px)); } .tr-bal.baixo { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
-.tr-corvo { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #120b16 url(img/tutorial/corvo.webp) center / cover no-repeat; box-shadow: 0 0 0 2px var(--ouro), 0 3px 8px #000; animation: trCorvo 2.6s ease-in-out infinite; }
+.tr-corvo { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #120b16 url(img/tutorial/corvo.webp) center / cover no-repeat; box-shadow: 0 0 0 2px var(--ouro), 0 3px 8px #000; animation: trCorvo 2.6s ease-in-out infinite; }
 .tr-corvo.grande { width: 104px; height: 104px; } .tr-fim .tr-corvo.ri { background-image: url(img/tutorial/corvo_ri.webp); }
 @keyframes trCorvo { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 95% { transform: rotate(7deg); } }
-.tr-cx { flex: 1; min-width: 0; } .tr-cx small { display: flex; align-items: center; gap: 8px; font: 800 12px var(--f-ui); letter-spacing: .03em; color: var(--ouro); }
+.tr-cx { flex: 1; min-width: 0; } .tr-cx small { display: flex; align-items: center; gap: 8px; font: 800 15px var(--f-ui); letter-spacing: .03em; color: var(--ouro); }
 .tr-cx small i { flex: 1; height: 4px; border-radius: 3px; background: #0d0810; overflow: hidden; } .tr-cx small u { display: block; height: 100%; background: linear-gradient(90deg, #c8452a, #ffd35a); transition: width .3s; }
-.tr-cx p { margin: 4px 0 8px; font: 500 15.5px/1.38 var(--f-txt); color: #efe3cc; } .tr-cx p b { color: #ffe9ad; }
+.tr-cx p { margin: 6px 0 10px; font: 500 20px/1.34 var(--f-txt); color: #f3e9d4; } .tr-cx p b { color: #ffe9ad; }
 .tr-verde { color: #7dffb0 !important; font-style: normal; } .tr-branco { color: #fff !important; font-style: normal; text-shadow: 0 0 6px #fff; }
-.tr-bts { display: flex; gap: 8px; align-items: center; justify-content: space-between; } .tr-bts button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; font: 800 15px var(--f-ui); cursor: pointer; }
-.tr-pular { background: transparent; color: #a99a88; padding-left: 0 !important; text-decoration: underline; } .tr-prox { background: linear-gradient(#c8452a, #8a2414); color: #fff; box-shadow: inset 0 0 0 1.5px var(--ouro); min-width: 110px; }
-.tr-vez { font: 800 13px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: #ffd35a; animation: trSeta .7s ease-in-out infinite; }
+.tr-bts { display: flex; gap: 8px; align-items: center; justify-content: space-between; } .tr-bts button { min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; font: 800 18px var(--f-ui); cursor: pointer; }
+.tr-pular { background: transparent; color: #a99a88; padding-left: 0 !important; text-decoration: underline; } .tr-prox { background: linear-gradient(#c8452a, #8a2414); color: #fff; box-shadow: inset 0 0 0 1.5px var(--ouro); min-width: 130px; }
+.tr-vez { font: 800 17px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: #ffd35a; animation: trSeta .7s ease-in-out infinite; }
 .tr-fim { gap: 10px; text-align: left; justify-items: stretch; } .tr-fim > * { width: min(100%, 460px); margin-left: auto; margin-right: auto; } .tr-fim .tr-corvo { width: 104px; margin: 0 auto; }
 .tr-fim h2 { margin: 0; text-align: center; font: 900 clamp(26px, 8vw, 36px)/1.05 var(--f-tit); color: var(--ouro); } .tr-fim p { max-width: none; margin: 0 0 8px; text-align: left; } .tr-fim .tr-d-sub { text-align: center; }
 .tr-pts { display: flex; gap: 6px; justify-content: center; } .tr-pts i { width: 22px; height: 4px; border-radius: 3px; background: #3a2e40; } .tr-pts i.on { background: var(--ouro); }
 .tr-pag { padding: 12px 14px; border-radius: 14px; background: rgba(18,11,22,.82); box-shadow: inset 0 0 0 1px #6b5a72; } .tr-pag p:last-child { margin-bottom: 0; }
-.tr-lista { margin: 0 0 8px; padding-left: 18px; font: 500 15.5px/1.4 var(--f-txt); color: #e6dac4; } .tr-lista li { margin-bottom: 5px; } .tr-lista b, .tr-pag p b { color: #ffe9ad; }
-.tr-niveis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; } .tr-niveis span { padding: 8px 2px; border-radius: 8px; text-align: center; font: 900 14px var(--f-tit); color: #1a1008; }
+.tr-pag p, .tr-fim > p { font: 500 19px/1.42 var(--f-txt); color: #e6dac4; }
+.tr-lista { margin: 0 0 8px; padding-left: 20px; font: 500 19px/1.42 var(--f-txt); color: #e6dac4; } .tr-lista li { margin-bottom: 9px; } .tr-lista b, .tr-pag p b { color: #ffe9ad; }
+.tr-niveis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; } .tr-niveis span { padding: 8px 2px; border-radius: 8px; text-align: center; font: 900 15px var(--f-tit); color: #1a1008; }
 .tr-niveis .nv1 { background: linear-gradient(#d99a62, #9a5a2c); } .tr-niveis .nv2 { background: linear-gradient(#eef1f4, #9aa3ad); } .tr-niveis .nv3 { background: linear-gradient(#ffe58a, #c9962a); } .tr-niveis .nvr { background: linear-gradient(#d9a8ff, #7a3fc0); color: #fff; }
-.tr-fim .aj-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 0 0 8px; } .tr-fim .aj-leg div { display: flex; gap: 6px; align-items: flex-start; font: 500 13px/1.25 var(--f-txt); color: #d9cbb0; } .tr-fim .aj-leg b { display: block; color: #ffe9ad; }
+.tr-fim .aj-leg { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 10px; } .tr-fim .aj-leg div { display: flex; gap: 8px; align-items: flex-start; font: 500 17px/1.3 var(--f-txt); color: #d9cbb0; } .tr-fim .aj-leg b { display: block; color: #ffe9ad; }
 .tr-nav { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(18,13,22,0), #120d16 30%); } .tr-nav .btn { flex: 1; min-height: 50px; } .tr-nav .btn.sec { flex: 0 0 34%; }
+@media (max-height: 700px) { .tr-cx p { font-size: 18px; line-height: 1.3; margin: 4px 0 8px; } .tr-bts button { min-height: 44px; } .tr-corvo { width: 34px; height: 34px; } }
 @media (prefers-reduced-motion: reduce) { .tr-foco, .tr-foco.anel, .tr-foco.anel::after, .tr-corvo, .tr-vez, .tr-bal { animation: none !important; transition: none !important; } }
 .tut { position: fixed; inset: 0; z-index: 9500; } .tut-foco { position: fixed; border-radius: 12px; box-shadow: 0 0 0 3px #ffd35a, 0 0 0 9999px rgba(6,3,9,.78); transition: all .25s ease; pointer-events: none; }
 .tut-cx { position: fixed; left: 12px; right: 12px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(#2e2233, #18101c); box-shadow: 0 8px 24px rgba(0,0,0,.7), inset 0 0 0 1.5px #8a6a3a; color: var(--creme); animation: sobe .2s ease-out; }
-.tut-cx small { font: 700 12px var(--f-ui); color: var(--creme2); } .tut-cx b { display: block; margin: 1px 0 3px; font: 900 19px var(--f-tit); color: var(--ouro); } .tut-cx p { margin: 0 0 10px; font: 500 16px/1.4 var(--f-txt); color: #e6dac4; }
-.tut-cx div { display: flex; gap: 8px; justify-content: flex-end; } .tut-cx button { padding: 9px 16px; border: 0; border-radius: 10px; font: 800 15px var(--f-ui); cursor: pointer; } .tut-pular { background: transparent; color: var(--creme2); } .tut-prox { background: linear-gradient(#c8452a, #8a2414); color: #fff; box-shadow: inset 0 0 0 1.5px var(--ouro); }
+.tut-cx small { font: 700 15px var(--f-ui); color: var(--creme2); } .tut-cx b { display: block; margin: 1px 0 4px; font: 900 22px var(--f-tit); color: var(--ouro); } .tut-cx p { margin: 0 0 12px; font: 500 19px/1.38 var(--f-txt); color: #e6dac4; }
+.tut-cx div { display: flex; gap: 8px; justify-content: flex-end; } .tut-cx button { min-height: 46px; padding: 9px 18px; border: 0; border-radius: 12px; font: 800 18px var(--f-ui); cursor: pointer; } .tut-pular { background: transparent; color: var(--creme2); } .tut-prox { background: linear-gradient(#c8452a, #8a2414); color: #fff; box-shadow: inset 0 0 0 1.5px var(--ouro); }
 .pop-combo { position: fixed; left: 0; right: 0; bottom: 38%; z-index: 8000; display: flex; justify-content: center; gap: 10px; pointer-events: none; }
 .pop-combo span { display: grid; justify-items: center; padding: 6px 14px; border-radius: 12px; background: rgba(10,6,12,.9); font: 700 13px var(--f-ui); color: #fff; animation: popSobe 1.25s cubic-bezier(.2,.9,.3,1) forwards; }
 .pop-combo b { font: 900 22px/1 var(--f-tit); letter-spacing: .03em; } .pop-combo .elo { box-shadow: inset 0 0 0 2px #5fd39a, 0 0 18px rgba(95,211,154,.8); } .pop-combo .elo b { color: #8fffd6; } .pop-combo .esc { box-shadow: inset 0 0 0 2px #fff, 0 0 18px rgba(255,255,255,.7); } .pop-combo .cor { box-shadow: inset 0 0 0 2px #ffd35a, 0 0 18px rgba(255,210,90,.8); } .pop-combo .cor b { color: #ffd35a; }
@@ -459,6 +461,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .dil-aviso { margin: 8px 0 0; font: 600 13px var(--f-ui); color: #b9a58a; } .dil-custo { margin: 6px 0 0; font: 800 16px var(--f-ui); color: #ff9c7a; }
 .dil-ecos { display: grid; gap: 4px; margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: rgba(40,16,30,.78); box-shadow: inset 0 0 0 1px #8a5a7a; } .dil-ecos b { font: 800 13px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: #e0a8c8; } .dil-ecos span { font: italic 500 15.5px/1.35 var(--f-txt); color: #f0dfe8; } .dil-ecos small { font: 700 13px var(--f-ui); color: #ffd98a; }
 .dil-veu { z-index: 60; }
+.dil-rumor { margin: 8px 0 2px; padding: 8px 10px; border-left: 3px solid #8a5a7a; background: rgba(40,16,30,.6); border-radius: 0 10px 10px 0; font: 600 14px/1.4 var(--f-ui); color: #e6cfe0; } .dil-rumor b { display: block; font-weight: 800; color: #c9a45a; }
 .dil-img { display: block; width: 100%; height: auto; max-height: 26vh; object-fit: cover; object-position: 50% 35%; border-radius: 12px; box-shadow: 0 0 0 1px #6b5330, 0 6px 18px rgba(0,0,0,.5); margin: 2px 0 4px; }
 .chefe-teaser, .chefe-card { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: linear-gradient(#3a1010, #1a0808); box-shadow: inset 0 0 0 1px #a5432c; font: 600 15px/1.35 var(--f-ui); color: #ffd0b8; }
 .chefe-teaser small, .chefe-card small { display: block; margin-top: 4px; color: #e8b8a0; font-weight: 500; }
@@ -976,44 +979,60 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const trUid = id => { const c = P.mao.find(x => x.id === id); return c ? c.uid : -1; };
   const trCm = id => `.mao .cm[data-uid="${trUid(id)}"]`;
   const trVc = nome => nome === 'rei' ? '#rei' : `.mesa .vc[data-v="${(M.vultosNaMesa(P).find(x => x.v.nome === nome) || { v: {} }).v.uid}"]`;
-  const TR_LICAO = ['', 'Lição 1 de 3 · A Espada', 'Lição 2 de 3 · A Palavra', 'Lição 3 de 3 · O chefe', 'Prova final · Sozinho'];
+  const TR_LICAO = ['', 'Lição 1 de 4 · A Espada', 'Lição 2 de 4 · A Palavra', 'Lição 4 de 4 · O chefe', 'Prova final · Sozinho', 'Lição 3 de 4 · Misturar'];
+  // Texto do Corvo: frases curtas, uma ideia por balão (a letra é grande: cada balão tem no máximo umas 5 linhas no celular)
   const TR_PASSOS = [
-    { t: 'fala', txt: 'Crá! Eu sou o <b>Corvo</b>. Vigio esta estrada há muito tempo e já vi muito mercador virar adubo. Três lições curtas e você desce sabendo o que faz. Aqui tudo é de verdade: as cartas, os dados e os tapas.', bt: 'Vamos' },
-    { t: 'fala', foco: () => '.orbe', txt: 'Esta é a sua <b>ENERGIA</b>: 3 por turno. Cada carta gasta o número que está no canto dela. Acabou a energia, acabou a festa.' },
-    { t: 'fala', foco: () => '.arena', txt: 'Os Vultos descem a estrada: <b>Campo, Muralha, Portão</b>. Quem está no Portão ataca a cidade no fim do turno. Quem está na Muralha fica mais forte e desce.' },
-    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'Esta é a <b>Sombra do Medo</b>, já no Portão. O coração é a Vida (7), a garra é o Ataque. <b>Só Espada</b> quer dizer: criatura não conversa, só entende pancada.' },
-    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: 'Toque em <b>GOLPE DE GUARDA</b> e depois na Sombra. A carta dá Espada +2 e você rola 2 dados: cada dado de <b>1 a 7</b> vale +1 de dano.' },
-    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: '2 da carta + 2 dos dados = <b>4 de dano</b>. Ela ficou com 3 e ganhou a etiqueta <b>REVIDA</b>: Vulto ferido que continua de pé bate em você no fim do turno. Moral: termine o que começou.' },
-    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'A Carroças está <b class="tr-verde">VERDE</b> e custa 0. É o <b>ELO</b>: carta com o mesmo ícone da carta anterior (aqui, Espada) custa 1 a menos. E tem o <b>COMBO</b>: cada carta jogada no turno dá +1 às próximas (até +2).' },
+    { t: 'fala', txt: 'Crá! Eu sou o <b>Corvo</b>. Já vi muito mercador virar adubo nesta estrada. Quatro lições curtas e você desce sabendo o que faz.', bt: 'Vamos' },
+    { t: 'fala', txt: 'Aqui tudo é de verdade: as cartas, os dados e os tapas.', bt: 'Certo' },
+    { t: 'fala', foco: () => '.orbe', txt: 'Esta é a sua <b>ENERGIA</b>: 3 por turno. Cada carta gasta o número que está no canto dela.' },
+    { t: 'fala', foco: () => '.arena', txt: 'Os Vultos descem a estrada: <b>Campo, Muralha, Portão</b>. Quem chega ao Portão ataca a cidade no fim do turno.' },
+    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'Esta é a <b>Sombra do Medo</b>. O coração é a Vida (7), a garra é o Ataque. <b>Só Espada</b>: criatura não conversa.' },
+    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: 'Toque em <b>GOLPE DE GUARDA</b> e depois na Sombra. A carta dá +2 e você rola 2 dados: cada dado de <b>1 a 7</b> vale +1 de dano.' },
+    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: '2 da carta + 2 dos dados = <b>4 de dano</b>. Ela ficou de pé e ganhou a etiqueta <b>REVIDA</b>: vai bater em você no fim do turno.' },
+    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'A Carroças está <b class="tr-verde">VERDE</b> e custa 0. É o <b>ELO</b>: carta com o mesmo ícone da anterior custa 1 a menos.' },
+    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'E tem o <b>COMBO</b>: cada carta jogada no turno dá +1 às próximas (até +2).' },
     { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Sombra do Medo', txt: 'Jogue a <b>CARROÇAS</b> na Sombra. De graça. Eu adoro de graça.' },
-    { t: 'fala', foco: () => trCm('golpe_de_guarda_2'), txt: 'Caiu! Você ganhou <b>Guarda 2</b> (segura golpes neste turno) e Crédito. E olha a sua mão: a carta que a Sombra carregava agora é <b>sua</b>. Todo Vulto vencido vira carta na sua mão.' },
-    { t: 'fala', foco: () => trCm('investida'), txt: 'A Investida pisca <b class="tr-verde">VERDE</b> e <b class="tr-branco">BRANCO</b>. Verde é o Elo. Branco é a <b>ESCADA</b>: carta de custo <b>maior</b> que a anterior (2 depois de 1) sobe um degrau e bate +1. Jogue do barato para o caro.' },
+    { t: 'fala', foco: () => trCm('golpe_de_guarda_2'), txt: 'Caiu! Você ganhou <b>Guarda 2</b> e Crédito. E a carta que a Sombra carregava agora é <b>sua</b>: todo Vulto vencido vira carta na sua mão.' },
+    { t: 'fala', foco: () => trCm('investida'), txt: 'A Investida pisca <b class="tr-branco">BRANCO</b>: é a <b>ESCADA</b>. Carta de custo <b>maior</b> que a anterior bate +1. Jogue do barato para o caro.' },
     { t: 'joga', carta: 'investida', alvo: 'Lobo da Fumaça', txt: '<b>INVESTIDA</b> no Lobo. São 4 da carta, +1 da Escada e +2 do Combo. Coitado do Lobo.' },
-    { t: 'fala', foco: () => '.orbe', txt: 'Dois Vultos no mesmo turno dão <b>EMBALO</b>: +1 de energia. A estrada ficou limpa e a cidade está a salvo. Sobrou energia e não há em quem bater. Acontece.' },
-    { t: 'fim', txt: 'Toque em <b>ENCERRAR TURNO</b>. É no fim do turno que os Vultos agem: revidam, atacam do Portão e descem a estrada.' },
-    { t: 'resumo', txt: 'Este é o <b>resumo do turno</b>: quem atacou, quem desceu e o que vem no próximo. Leia sempre. <b>Toque no resumo</b> para continuar.' },
+    { t: 'fala', foco: () => '.orbe', txt: 'Dois Vultos no mesmo turno dão <b>EMBALO</b>: +1 de energia. A estrada ficou limpa e a cidade está a salvo.' },
+    { t: 'fim', txt: 'Toque em <b>ENCERRAR TURNO</b>. É no fim do turno que os Vultos agem: revidam, atacam e descem a estrada.' },
+    { t: 'resumo', txt: 'Este é o <b>resumo do turno</b>: quem atacou e quem desceu. Leia sempre. <b>Toque no resumo</b> para continuar.' },
     { t: 'faz', fase: 2 },
-    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza'), txt: 'Visita! Este é uma <b>PESSOA</b>. Gente não se mata: se <b>CONVENCE</b>, com as cartas azuis de <b>Palavra</b>. Veja as três barrinhas embaixo dele.' },
-    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Para convencer, encha as três: <b>Urgência, Confiança e Valor</b>. Repare no cadeado: o Valor só conta <b>depois</b> que a Urgência estiver cheia. Primeiro o motivo, depois o preço.' },
-    { t: 'joga', carta: 'o_espelho_do_amanha', alvo: 'Arauto do Rei-Cinza', txt: 'Jogue <b>O ESPELHO DO AMANHÃ</b> nele: +2 de Urgência. Na Palavra o dado ajuda quando sai de <b>8 a 20</b>: dá um ícone do tipo que saiu.' },
-    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Urgência cheia: <b>o cadeado abriu</b>. E um dado ainda deu 1 de Confiança de brinde. Falta 1 de Confiança e 1 de Valor.' },
-    { t: 'fala', foco: () => trCm('proposta_selada'), txt: 'A Proposta Selada custa 2, mais que o Espelho (1). Brilho <b class="tr-branco">BRANCO</b>: é a Escada de novo. Na Palavra, cada degrau vale <b>+1 ícone que falta</b>. Combo não é só para quem bate.' },
+    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza'), txt: 'Visita! Este é uma <b>PESSOA</b>. Gente não se mata: se <b>CONVENCE</b>, com as cartas azuis de <b>Palavra</b>.' },
+    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Encha as três barrinhas: <b>Urgência, Confiança e Valor</b>. O cadeado: o Valor só conta <b>depois</b> que a Urgência estiver cheia.' },
+    { t: 'joga', carta: 'o_espelho_do_amanha', alvo: 'Arauto do Rei-Cinza', txt: 'Jogue <b>O ESPELHO DO AMANHÃ</b> nele: +2 de Urgência. Na Palavra, dado de <b>8 a 20</b> dá um ícone do tipo que saiu.' },
+    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Urgência cheia: <b>o cadeado abriu</b>. E um dado deu 1 de Confiança de brinde. Falta 1 de Confiança e 1 de Valor.' },
+    { t: 'fala', foco: () => trCm('proposta_selada'), txt: 'A Proposta custa 2, mais que o Espelho. Brilho <b class="tr-branco">BRANCO</b>: é a Escada. Na Palavra, cada degrau vale <b>+1 ícone que falta</b>.' },
     { t: 'joga', carta: 'proposta_selada', alvo: 'Arauto do Rei-Cinza', txt: '<b>PROPOSTA SELADA</b> no Arauto: +2 de Valor, +1 da Escada, +1 do Combo. Feche o negócio.' },
-    { t: 'fala', foco: () => '.placar', txt: 'Convencido! Ele virou seu <b>ALIADO</b>, deixou a carta dele na sua mão e ainda pagou Crédito. Aliados votam em você quando um chefe aceitar conversar. Dica: os caminhos se misturam. Bater numa Pessoa que já está ouvindo é <b>AMEAÇAR</b>: sobe a Urgência e ela perde 1 de Confiança. Falar com quem já está ferido é <b>CONFUNDIR</b>: a próxima Espada nele bate mais forte.' },
+    { t: 'fala', foco: () => '.placar', txt: 'Convencido! Ele virou seu <b>ALIADO</b>, deixou a carta dele na sua mão e pagou Crédito. Aliados votam em você quando um chefe aceitar conversar.' },
+    { t: 'faz', fase: 5 },
+    { t: 'fala', txt: 'Agora o pulo do gato: <b>misturar</b> Espada e Palavra no mesmo sujeito. Quem aprende isto joga o dobro.', bt: 'Mostre' },
+    { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Este <b>Saqueador</b> já apanhou: tem 4 de dano. Gente ferida não escuta conversa. Mas a Palavra ainda serve para outra coisa.' },
+    { t: 'joga', carta: 'palavra_mansa', alvo: 'Saqueador de Celeiro', txt: 'Jogue a <b>PALAVRA MANSA</b> no Saqueador. Falar com quem já está ferido é <b>CONFUNDIR</b>.' },
+    { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Etiqueta nova: <b>CONFUSO +2</b>. O dano ficou, e a próxima Espada nele bate mais forte. Cada 2 ícones de Palavra dão +1, até +3.' },
+    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Saqueador de Celeiro', txt: '<b>GOLPE DE GUARDA</b> nele, agora: 2 da carta, +2 do Confuso e +1 do Combo. Ele está olhando para o lado errado.' },
+    { t: 'fala', foco: () => trVc('Desertor Assustado') + ' .req', txt: 'Caiu. Agora o <b>Desertor</b>: ele já estava ouvindo. A Confiança está cheia, mas a Urgência está vazia e o cadeado, fechado.' },
+    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'Bater em quem já está ouvindo é <b>AMEAÇAR</b>. O golpe não fere: cada 2 de dano viram +1 de <b>Urgência</b>, e ele perde 1 de <b>Confiança</b>.' },
+    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Desertor Assustado', txt: 'Jogue a <b>CARROÇAS</b> no Desertor. Repare no aviso em cima dele: <b>Ameaça</b>.' },
+    { t: 'fala', foco: () => trVc('Desertor Assustado') + ' .req', txt: 'Urgência cheia, cadeado aberto. Custou 1 de Confiança: medo apressa, mas não faz amigo.' },
+    { t: 'fala', txt: 'Decore: <b>ferido + Palavra = CONFUNDIR</b> (a próxima Espada bate mais). <b>Ouvindo + Espada = AMEAÇAR</b> (sobe a Urgência, cai a Confiança).', bt: 'Decorei' },
     { t: 'fala', txt: 'Hum. Sentiu o chão tremer? Não fui eu.', bt: 'Ai, ai' },
     { t: 'faz', fase: 3 },
-    { t: 'fala', foco: () => '.reimini, #rei', txt: 'Um <b>CHEFE</b>. Três regras, decore: <b>1)</b> ele tem Guarda: com Vulto na estrada, ninguém toca nele. <b>2)</b> Ele <b>revida na hora</b> cada carta que o acerta. <b>3)</b> No fim de <b>todo</b> turno ele bate em você e na cidade.' },
-    { t: 'joga', carta: 'bolsa_de_viagem', alvo: 'Sentinela de Cinza', txt: 'Primeiro, abra a guarda. A <b>BOLSA DE VIAGEM</b> custa 0: jogue na Sentinela. Carta de custo 0 é o melhor começo de Escada que existe.' },
-    { t: 'fala', foco: () => '#rei', txt: 'Guarda aberta. Leia a etiqueta dele: <b>REVIDA NA HORA</b>. E veja a sua mão: o Golpe ficou de graça (Elo) e mais forte (Escada, de 0 para 1).' },
+    { t: 'fala', foco: () => '.reimini, #rei', txt: 'Um <b>CHEFE</b>. Três regras. <b>1)</b> Ele tem Guarda: com Vulto na estrada, ninguém toca nele.' },
+    { t: 'fala', foco: () => '.reimini, #rei', txt: '<b>2)</b> Ele <b>revida na hora</b> cada carta que o acerta. <b>3)</b> No fim de <b>todo</b> turno ele bate em você e na cidade.' },
+    { t: 'joga', carta: 'bolsa_de_viagem', alvo: 'Sentinela de Cinza', txt: 'Primeiro, abra a guarda. A <b>BOLSA DE VIAGEM</b> custa 0: jogue na Sentinela. Custo 0 é o melhor começo de Escada.' },
+    { t: 'fala', foco: () => '#rei', txt: 'Guarda aberta. Leia a etiqueta dele: <b>REVIDA NA HORA</b>. E o seu Golpe ficou de graça (Elo) e mais forte (Escada).' },
     { t: 'joga', carta: 'golpe_de_guarda', alvo: 'rei', txt: '<b>GOLPE DE GUARDA</b> no chefe. Prepare a cara.' },
-    { t: 'fala', foco: () => '.placar', txt: 'Viu? Bateu, levou. Cada carta nele custa Vida sua. Por isso, contra chefe, a conta é esta: <b>poucas cartas, cada uma bem gorda de combo</b>.' },
-    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'rei', txt: '<b>CARROÇAS</b> nele. Custo igual ao da carta anterior <b>mantém</b> o degrau da Escada. E a Guarda vai segurar parte do golpe do fim do turno.' },
+    { t: 'fala', foco: () => '.placar', txt: 'Viu? Bateu, levou. Cada carta nele custa Vida sua. Contra chefe, a conta é: <b>poucas cartas, cada uma bem gorda de combo</b>.' },
+    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'rei', txt: '<b>CARROÇAS</b> nele. Custo igual ao da carta anterior <b>mantém</b> o degrau da Escada. E a Guarda segura parte do golpe dele.' },
     { t: 'joga', carta: 'investida', alvo: 'rei', txt: '<b>INVESTIDA</b>. É o terceiro Elo do turno: fecha a <b>CORRENTE</b> e você compra 1 carta.' },
-    { t: 'fala', foco: () => '#encerrar', txt: 'Corrente fechada, carta nova na mão. Gaste o que sobrou, se quiser, e depois <b>encerre o turno</b>. Agora é ele quem bate. Não diga que eu não avisei.', bt: 'Entendi' },
+    { t: 'fala', foco: () => '#encerrar', txt: 'Corrente fechada, carta nova na mão. Gaste o que sobrou e depois <b>encerre o turno</b>. Agora é ele quem bate.', bt: 'Entendi' },
     { t: 'livre', ate: () => !!U.invasao },
-    { t: 'resumo', txt: 'Aí está: ele atacou a <b>CIDADE</b> e atacou <b>VOCÊ</b>. Todo turno, sem falta. Bairro que cai tira Vida sua, e se todos caírem, acabou. <b>Toque no resumo</b> para continuar.' },
+    { t: 'resumo', txt: 'Ele atacou a <b>CIDADE</b> e atacou <b>VOCÊ</b>. Todo turno. Bairro que cai tira Vida sua. <b>Toque no resumo</b> para continuar.' },
     { t: 'faz', fase: 4 },
-    { t: 'fala', txt: 'Tome um gole do meu cantil: <b>Vida cheia</b>. Prova final, sem a minha asa: <b>derrube a Sombra sozinho</b>. Dica de corvo velho: do barato para o caro, ícone puxando ícone. Bolsa (0), Golpe (1), Investida (2).', bt: 'Deixa comigo' },
+    { t: 'fala', txt: 'Tome um gole do meu cantil: <b>Vida cheia</b>. Prova final, sem a minha asa: <b>derrube a Sombra sozinho</b>.', bt: 'Certo' },
+    { t: 'fala', txt: 'Dica de corvo velho: do barato para o caro, ícone puxando ícone. Bolsa (0), Golpe (1), Investida (2).', bt: 'Deixa comigo' },
     { t: 'livre', ate: () => false },
   ];
   function treinoComecar(depois) {
@@ -1090,7 +1109,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (!bal) { bal = document.createElement('div'); bal.className = 'tr-bal'; document.body.appendChild(bal); }
     if (bal.dataset.k !== chave) {
       bal.dataset.k = chave; const n = P.treino ? P.treino.fase : 1, pct = Math.round(100 * TR.i / (TR_PASSOS.length - 1));
-      bal.innerHTML = `<span class="tr-corvo" aria-hidden="true"></span><div class="tr-cx"><small>${TR_LICAO[n]}<i><u style="width:${pct}%"></u></i></small><p>${s.t === 'joga' && U.mira ? `Isso. Agora toque no alvo que está brilhando.` : s.txt}</p>
+      bal.innerHTML = `<div class="tr-cx"><small><span class="tr-corvo" aria-hidden="true"></span>${TR_LICAO[n]}<i><u style="width:${pct}%"></u></i></small><p>${s.t === 'joga' && U.mira ? `Isso. Agora toque no alvo que está brilhando.` : s.txt}</p>
         <div class="tr-bts"><button class="tr-pular">Pular o treino</button>${s.t === 'fala' ? `<button class="tr-prox">${s.bt || 'Próximo'}</button>` : `<span class="tr-vez">${s.t === 'resumo' ? 'toque no resumo' : 'sua vez'}</span>`}</div></div>`;
       bal.querySelector('.tr-pular').onclick = () => { if (bal.querySelector('.tr-pular').dataset.c) return treinoSair(); const b = bal.querySelector('.tr-pular'); b.dataset.c = 1; b.textContent = 'Pular mesmo?'; };
       const px = bal.querySelector('.tr-prox'); if (px) px.onclick = () => { Som.toca('clique'); TR.i++; TR.visto = -1; treinoBalao(null); treinoTick(); };
@@ -1109,6 +1128,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <li><b>Elo</b> <i class="tr-verde">(verde)</i>: mesmo ícone da carta anterior, custa 1 a menos. Três Elos fecham a Corrente: +1 carta.</li>
       <li><b>Escada</b> <i class="tr-branco">(branco)</i>: custo maior que a anterior, +1 por degrau. Custo igual mantém; menor recomeça.</li>
       <li><b>Combo e Embalo:</b> cada carta dá +1 às próximas (até +2); 2 Vultos vencidos no turno dão +1 de energia.</li>
+      <li><b>Misturar:</b> Palavra em quem já está ferido <b>confunde</b> (a próxima Espada bate mais). Espada em quem já está ouvindo <b>ameaça</b> (sobe a Urgência, cai 1 de Confiança).</li>
       <li><b>Revide:</b> Vulto ferido bate no fim do turno. Chefe revida na hora e bate em você e na cidade todo turno.</li></ul>`],
     ['O mapa da Descida', () => `<p>De cada sala saem <b>2 ou 3 caminhos</b>, sempre para baixo. Não dá para voltar: pense no caminho inteiro.</p>
       <p><b>A lanterna (${IC('oleo')} Óleo):</b> cada passo gasta 1 e mostra as salas logo abaixo. Sem Óleo você anda no escuro e as lutas ficam mais difíceis. <b>Clarear</b> (2 de Óleo) mostra 2 andares e é o único jeito de achar uma Fenda.</p>
@@ -1782,7 +1802,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const t = DU.tela; let h = '';
     if (t === 'prof') {
       const pf = DS.PROF[DR.prof];
-      h = `<div class="prof-cap">Profundeza ${DR.prof + 1} de ${DS.PROF.length}${DR.densidade ? ` · ${esc(LG.DENSIDADE[DR.densidade].nome)}` : ''}</div>${DR.prof === 0 && DR.herdada ? `<p class="sub" style="color:#8fffd6">Carta herdada: <b>${esc(C[DR.herdada].nome)}</b> já está no seu baralho.</p>` : ''}<h1>${esc(pf.nome)}</h1>${DR.prof === 0 ? `<p class="sub lore dil-txt">${esc(DS.LORE_ABERTURA)}</p>` : ''}<p class="sub lore">${esc(pf.intro)}</p>
+      h = `<div class="prof-cap">Profundeza ${DR.prof + 1} de ${DS.PROF.length}${DR.densidade ? ` · ${esc(LG.DENSIDADE[DR.densidade].nome)}` : ''}</div>${DR.prof === 0 && DR.herdada ? `<p class="sub" style="color:#8fffd6">Carta herdada: <b>${esc(C[DR.herdada].nome)}</b> já está no seu baralho.</p>` : ''}<h1>${esc(pf.nome)}</h1>${DR.prof === 0 ? `<p class="sub lore dil-txt">${esc(DS.aberturaDescida(DR))}</p>` : ''}<p class="sub lore${DR.prof === 0 ? '' : ' dil-txt'}">${esc(DS.aberturaAndar(DR))}</p>
         <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(DS.chefeDe(DR).nome)}<small>${esc(DS.chefeDe(DR).habil)}${DS.chefeDe(DR).pal ? '' : ' Só cai pela Espada: não ouve, não negocia.'}${DR.prof === DS.PROF.length - 1 && DR.chefes && DR.chefes[DR.prof] ? ' E, depois dele, o Rei-Cinza.' : ''}</small>${DS.eliteDe(DR) ? `<small><b>Nas salas de elite:</b> ${esc(DS.eliteDe(DR).nome)}. ${esc(DS.eliteDe(DR).habil)}</small>` : ''}</div>${dBarra()}
         <div class="acoesf fixa"><button class="btn" id="d-descer">Descer</button></div>`;
     } else if (t === 'mapa') h = mapaHTML();
@@ -1870,8 +1890,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       const ev = n.evento;
       if (!n.feito && ev.dilema) h += `${dilArte(ev.id)}<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>
         <div class="opc dil-op">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b><small>${esc(DS.efTxt(o.ef || {}) || 'Nada muda agora')}</small></button>`).join('')}</div><p class="dil-aviso">Nenhuma escolha é limpa. O que você fizer aqui volta mais adiante e pesa na luta com o guardião.</p>`;
+      else if (!n.feito && ev.andar) { const rm = DS.rumorDe(DR);
+        h += `<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>${rm ? `<p class="dil-rumor"><b>Corre pelas galerias, sobre “${esc(rm.titulo)}”:</b> ${esc(rm.eco)}</p>` : ''}
+        <div class="opc dil-op">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b><small>${esc(DS.efTxt(o.ef || {}) || 'Nada muda')}</small></button>`).join('')}</div>`; }
       else if (!n.feito) h += `<h2 style="margin-top:6px">${esc(ev.titulo)}</h2><p class="sub lore">${esc(ev.texto)}</p><div class="opc">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b></button>`).join('')}</div>`;
-      else h += `${ev.dilema ? dilArte(ev.id) : ''}<h2 style="margin-top:6px">${esc(ev.titulo)}</h2>${ev.dilema && n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p><p class="dil-aviso">${n.volta ? 'Isto ainda não acabou.' : 'Está feito.'}</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
+      else h += `${ev.dilema ? dilArte(ev.id) : ''}<h2 style="margin-top:6px">${esc(ev.titulo)}</h2>${ev.dilema && n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p><p class="dil-aviso">${n.volta ? 'Isto ainda não acabou.' : 'Está feito.'}</p>` : n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
     } else if (tipo === 'mascate') {
       const L = n.loja, sel = DU.lsel;
       h += `<p class="sub lore">Um mascate de capuz arma a banca num nicho da parede. “Moedas valem mais aqui embaixo, viajante.”</p>
@@ -1931,7 +1954,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (!n.pend) { n.pend = { cartas: p.cartas }; if (p.baus) n.pend.baus = p.baus; }
     if (n.pend.cartaFeita && n.pend.baus && !n.pend.mel) { n.pend.mel = DS_bau(p.raro); n.pend.baus--; }
     let h = `<h1>${n.tipo === 'chefe' ? (p.convertido ? 'O guardião passou para o seu lado' : 'O guardião caiu') : 'Vitória'}</h1>${dBarra()}`;
-    if (n.tipo === 'chefe') h += p.convertido ? `<p class="sub lore">${esc((window.AUDIENCIA.ROTEIRO[p.convertido] || {}).conversao || '')}</p><p class="sub" style="color:#8fffd6"><b>Novo Aliado.</b> ${esc(p.poder || '')}</p><p class="sub">Vida restaurada por completo.</p>` : `<p class="sub lore">${esc(DS.chefeDe(DR).vitoria)}</p><p class="sub">Vida restaurada por completo.</p>`;
+    if (n.tipo === 'chefe') h += p.convertido ? `<p class="sub lore">${esc((window.AUDIENCIA.ROTEIRO[p.convertido] || {}).conversao || '')}</p><p class="sub" style="color:#8fffd6"><b>Novo Aliado.</b> ${esc(p.poder || '')}</p><p class="sub">Vida restaurada por completo.</p>` : `<p class="sub lore">${esc(DS.chefeDe(DR).vitoria)}</p>${DS.fechoAndar(DR) ? `<p class="sub lore dil-txt">${esc(DS.fechoAndar(DR))}</p>` : ''}<p class="sub">Vida restaurada por completo.</p>`;
     h += `<p class="sub">+${p.credito} de Crédito${p.oleo ? ` · +${p.oleo} de Óleo` : ''}.</p>${moedasTxt(p.moedas)}${p.desvendou ? `<p class="sub" style="color:#8fffd6">Você desvendou ${p.desvendou}% da profundeza: as cartas são todas raras e +6 de Crédito.</p>` : ''}${pendHTML(n.pend)}`;
     if (!pendAberto(n.pend) && !(n.pend.baus > 0)) h += `<div class="acoesf fixa"><button class="btn" id="d-seguir">${n.tipo === 'chefe' ? (DR.prof === DS.PROF.length - 1 ? 'Ver o fim' : 'Descer mais') : 'Voltar ao mapa'}</button></div>`;
     return h;
@@ -1996,7 +2019,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     qa('[data-dlenc]').forEach(b => b.onclick = () => { if (DS.comprarMel(DR, DU.lsel.id, +b.dataset.dlenc)) { Som.toca('credito'); DU.lsel = null; } render(); });
     qa('[data-dlrem]').forEach(b => b.onclick = () => { if (DS.removerNaLoja(DR, +b.dataset.dlrem)) { Som.toca('quebra'); DU.lsel = null; } render(); });
   }
-  window.DESCIDA_DEBUG = () => DR;
+  window.DESCIDA_DEBUG = () => DR; window.ARC_RENDER = () => { DU.tela = DR && DR.no ? 'no' : DU.tela; render(); };
   // garantia: o botão principal da tela também aparece no alto (se o pé da tela ficar escondido pela barra do navegador, ainda dá para seguir)
   function botaoNoTopo(cont) {
     // qualquer saída da tela serve: o botão do pé; se não houver, o de pular (Não quero carta nova, Pular melhoria, Não tirar...)

@@ -1164,6 +1164,9 @@
     3: { mao: ['bolsa_de_viagem', 'golpe_de_guarda', 'carrocas_em_barricada', 'investida', 'golpe_de_guarda_2'], dados: [3, 6, 4, 18, 10, 11, 9, 12, 15, 16, 17, 18, 19, 20], chefe: true,
          estrada: { muralha: [['tregua_armada', 3]] } },
     4: { mao: ['bolsa_de_viagem', 'golpe_de_guarda', 'investida', 'carrocas_em_barricada', 'golpe_de_guarda_2'], dados: [] },
+    // Lição "Misturar" (vem depois da 2): um Mercenário que já levou dano (Confundir) e um Arauto que já estava ouvindo (Ameaçar)
+    5: { mao: ['palavra_mansa', 'golpe_de_guarda', 'carrocas_em_barricada'], dados: [9, 12, 3, 3, 5, 4, 6], novoTurno: true,
+         estrada: { portao: [['investida', 9, { caminho: 'E', prog: { E: 4, C: 0, V: 0, U: 0 } }]], muralha: [['o_espelho_do_amanha', null, { caminho: 'P', prog: { E: 0, C: 2, V: 0, U: 0 } }]] } },
   };
   const CHEFE_TREINO = { id: 'treino', img: 'sombra_de_treino', nome: 'Sombra de Treino', vida: 30, atk: 3, pal: null, efeito: null, habil: 'Um eco da Névoa, só para treinar. Revida na hora e bate todo turno, como todo chefe.' };
   function treinoFase(P, n) {
@@ -1175,9 +1178,10 @@
       const ci = D.invasao.find(c => c.distrito === P.dist[P.merc].nome) || D.invasao[0], di = Math.max(0, P.dist.findIndex(d => d.nome === ci.distrito));
       for (const esp of ['campo', 'muralha', 'portao']) {
         const ids = T.estrada[esp];
-        P.estrada[esp] = ids ? { carta: ci, dist: di, vultos: ids.map(x => { const v = vultoDaCarta(novaCarta(Array.isArray(x) ? x[0] : x)); if (Array.isArray(x)) v.vidaBase = x[1]; return v; }) } : null;
+        P.estrada[esp] = ids ? { carta: ci, dist: di, vultos: ids.map(x => { const v = vultoDaCarta(novaCarta(Array.isArray(x) ? x[0] : x)); if (Array.isArray(x)) { if (x[1] != null) v.vidaBase = x[1]; if (x[2]) Object.assign(v, JSON.parse(JSON.stringify(x[2]))); } return v; }) } : null;
       }
     }
+    if (T.novoTurno) { novaRodada(P); comecarTurnoDireto(P); P.mao = T.mao.map(novaCarta); P.dadosFixos = T.dados.slice(); }
     if (T.chefe) {
       P.encontro = { ondas: 0, treino: true, ira: 99, chefe: { ...CHEFE_TREINO } }; P.ondasRest = 0;
       novaRodada(P); comecarTurnoDireto(P); const pas = []; entraChefe(P, pas); pas.forEach(p => registrar(P, p.txt, 'tempo'));
