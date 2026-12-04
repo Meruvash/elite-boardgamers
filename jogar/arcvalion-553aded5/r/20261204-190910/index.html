@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-185114",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261204-190910",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -353,7 +353,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .orbe.cheia { box-shadow: 0 0 0 2px #fff2c0, 0 0 22px #ffcf5a, 0 0 40px rgba(255,180,60,.7); } .orbe .pips i.extra.on { background: #fff2c0; box-shadow: 0 0 6px #ffe7a0; }
 .embalo { position: absolute; left: 70px; top: -2px; z-index: 4; padding: 2px 8px; border-radius: 999px; font: 800 12px var(--f-ui); color: #ffe6a6; background: rgba(40,24,10,.9); box-shadow: inset 0 0 0 1px var(--latao); }
 .tagf { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); z-index: 3; padding: 1px 6px; border-radius: 999px; font: 900 9.5px var(--f-ui); letter-spacing: .08em; color: #fff; background: #c8372a; white-space: nowrap; }
-.prev { position: absolute; left: 4%; right: 4%; top: 30%; z-index: 3; display: grid; justify-items: center; padding: 4px 2px; border-radius: 8px; background: rgba(10,6,12,.88); box-shadow: inset 0 0 0 2px var(--ouro); font: 900 17px/1 var(--f-num); color: #fff; text-align: center; }
+.prev { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); z-index: 3; display: flex; gap: 5px; align-items: baseline; white-space: nowrap; padding: 3px 8px; border-radius: 999px; background: rgba(10,6,12,.9); box-shadow: inset 0 0 0 1.5px var(--ouro), 0 2px 6px #000; font: 900 15px/1 var(--f-num); color: #fff; animation: prevEntra .16s ease-out; }
+@keyframes prevEntra { from { opacity: 0; transform: translateX(-50%) scale(.7); } }
 .prev small { display: block; margin-top: 2px; font: 700 11px/1.1 var(--f-ui); color: var(--ouro); }
 .prev.e b { color: #ff9a7a; } .prev.p b { color: #8fffd6; } .prev .ic { width: 1em; height: 1em; }
 .dt.ameacado { box-shadow: inset 0 0 0 2px #ff5a3a, 0 0 12px rgba(255,70,40,.6); animation: pulsa2 1s ease-in-out infinite alternate; }
@@ -368,8 +369,15 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mao .cm { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out, filter .18s, margin .18s; }
 .mao .cm::after { content: ""; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .2s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255,240,200,.55), rgba(255,200,120,.12) 35%, transparent 60%); mix-blend-mode: screen; }
 .mao .cm.inclina { transition: transform .05s linear; z-index: 3; } .mao .cm.inclina::after, .mao .cm.mirando::after { opacity: 1; }
-.mao .cm.mirando { transform: perspective(700px) translateY(-10%) scale(1.14) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); z-index: 5; filter: drop-shadow(0 10px 18px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,200,80,.9)); }
-.mao .cm.recua { filter: brightness(.6); }
+.mao .cm { transform-origin: var(--ox, 50%) 100%; touch-action: none; }
+.mao .cm.mirando { transform: perspective(900px) translateY(-4%) scale(var(--zoom, 1.5)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); z-index: 8; filter: drop-shadow(0 10px 18px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,200,80,.9)); }
+.mao .cm.recua { filter: brightness(.5); }
+.mao .cm .nao-da { position: absolute; left: 50%; top: -9%; transform: translateX(-50%); z-index: 4; max-width: 96%; padding: 2px 7px; border-radius: 7px; background: rgba(20,8,8,.94); box-shadow: inset 0 0 0 1px #c8452a; color: #ffb39a; font: 700 7.5px/1.2 var(--f-ui); text-align: center; white-space: normal; }
+.mira-dica { cursor: default; flex-wrap: nowrap; } .mira-dica span { flex: 1; min-width: 0; color: #ffe6a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mira-dica.nao span { color: #ff9c7a; }
+.mira-dica button { flex: none; min-height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: #3a2c22; color: var(--ouro); font: 800 12px var(--f-ui); cursor: pointer; } .mira-dica #sel-jogar { background: linear-gradient(#c8452a, #8a2414); color: #fff; } .mira-dica #mira-x { padding: 0 9px; font-size: 15px; }
+/* arrastar a carta até o alvo */
+.cm-voa { position: fixed; z-index: 9100; margin: 0 !important; pointer-events: none; transform: translate(-50%, -62%) scale(.82) rotate(-3deg); filter: drop-shadow(0 14px 18px rgba(0,0,0,.75)) drop-shadow(0 0 12px rgba(255,200,80,.9)); transition: none !important; }
+.mao .cm.saiu { opacity: .25; } .mesa .vc.sob { transform: scale(1.06); filter: drop-shadow(0 0 14px #ffd35a); }
 .gloss { margin-top: 10px; font: 500 14px/1.4 var(--f-txt); color: #d9cbb0; } .gloss p { margin: 6px 0; } .gloss b { color: var(--ouro); }
 /* playmat (princípios do Hearthstone: mesa física, luz quente, brinquedos nos cantos) */
 .mesa.playmat { position: relative; margin: 2px 4px 0; padding: 6px 4px 10px;
@@ -577,7 +585,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const n = Math.max(1, P.mao.length), larg = Math.min(innerWidth, 560) - 34, alt = innerHeight;
     const w = Math.round(Math.max(96, Math.min(140, alt * 0.165)));
     const sob = n > 1 ? Math.min(6, Math.floor((larg - n * w) / (n - 1))) : 6;
-    return `--w:${w}px;--sob:${Math.max(sob, -Math.round(w * 0.62))}px`;
+    return `--w:${w}px;--sob:${Math.max(sob, -Math.round(w * 0.62))}px;--zoom:${alt < 700 ? 1.3 : 1.5}`;
   }
   addEventListener('resize', () => { if (P && !U.folha) render(); });
   function marcasDe(v) { const pal = M.palV(v);
@@ -601,9 +609,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function previaBadge(uid, alvo) {
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
     const pct = Math.round(pv.chance * 100);
-    if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b> de ${pv.resta}<small>${pv.ovo ? 'não cai: ache o ovo' : pct >= 100 ? 'vence!' : `vence ${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
-    const g = ['C', 'V', 'U'].filter(k => pv.base[k]).map(k => `${IC(ICP[k])}+${pv.base[k]}`).join(' ');
-    return `<span class="prev p"><b>${g || 'só dados'}</b>${pv.qualquer ? ` +${pv.qualquer}★` : ''}<small>${pct >= 100 ? 'vence!' : pct ? `vence ${pct}%` : `+${pv.dados} dados`}${pv.zera ? ' · zera a Espada' : ''}</small></span>`;
+    if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b><small>${pv.ovo ? 'ache o ovo' : pct >= 100 ? 'vence!' : `${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
+    // Palavra: os ícones que entram já aparecem nas barrinhas embaixo do Vulto; aqui só a chance
+    return `<span class="prev p"><b>${pct >= 100 ? 'convence!' : pct ? `${pct}%` : `+${pv.dados} dados`}</b>${pv.zera ? '<small>zera a Espada</small>' : ''}</span>`;
   }
   // ---------- tela principal ----------
   function render() {
@@ -651,9 +659,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       </div>
       <div class="base"><div class="orbe ${P.acoes > R.ritmo.acoes ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${R.ritmo.acoes}</small><span class="pips">${Array.from({ length: Math.max(R.ritmo.acoes, P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= R.ritmo.acoes ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
-        ${U.mira ? selecaoHTML()
-          : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
-        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c), cn = M.custoDe(P, c), cb = C[c.id].custo; return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : '')).replace(/<\/button>$/, (cn !== cb ? `<span class="custo-novo" aria-label="custa ${cn} agora">${cn}</span>` : '') + (deg ? `<span class="forca-mais">+${deg * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)}</span>` : '') + '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
+        ${`<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
+        <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c), cn = M.custoDe(P, c), cb = C[c.id].custo; return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : ''), `style="--ox:${P.mao.length > 1 ? Math.round(100 * P.mao.indexOf(c) / (P.mao.length - 1)) : 50}%"`).replace(/<\/button>$/, (cn !== cb ? `<span class="custo-novo" aria-label="custa ${cn} agora">${cn}</span>` : '') + (deg ? `<span class="forca-mais">+${deg * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)}</span>` : '') + (U.mira && U.mira.uid === c.uid ? naoDaHTML(c) : '') + '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
     const mesaEl = $.querySelector('.mesa');
     if (mesaEl) {
@@ -695,20 +702,45 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const como = !pode ? (c.custo > P.acoes ? `Falta energia: custa ${c.custo}, você tem ${P.acoes}.` : 'Não dá para jogar agora.')
       : efeitoSimples ? 'Toque em Jogar (ou na carta de novo).' : n === 0 ? (P.rei && !M.guardaAberta(P) ? 'Sem alvo: o Rei-Cinza está protegido pela Guarda.' : 'Sem alvo para esta carta agora.')
       : n === 1 ? 'Toque no monstro que brilha (ou na carta de novo).' : `Toque num dos ${n} monstros que brilham.`;
-    const tag = ef.cam === 'E' ? '<span class="kw e">Espada</span>' : ef.cam === 'P' ? '<span class="kw p">Palavra</span>' : '<span class="kw x">Efeito</span>';
-    return `<div class="selbar"><div class="sl1">${tag}<b>${esc(c.nome)}</b><span class="custo">${M.custoDe(P, inst) !== c.custo ? `<s>${c.custo}</s> <b class="cn">${M.custoDe(P, inst)}</b>` : c.custo} ⚡</span>${P.combo && ef.cam ? `<span class="kw c">Combo +${Math.min(M.REGRAS.ritmo.comboMax, P.combo)}</span>` : ''}</div>
-      <div class="sl2">${esc(semTag(c.ef))}</div>${ajudaPalavra(inst, ef)}<div class="sl3"><span>${como}</span><span>${pode && (efeitoSimples || n === 1) ? '<button id="sel-jogar">Jogar</button> · ' : ''}<button id="sel-ver">Ver carta</button> · <button id="mira-x">×</button></span></div></div>`;
+    return curtoDe(pode, como, efeitoSimples, n);
   }
+  // Sem bloco de texto nem botões (pedido do autor, 04/12/2026: "as palavras fixas atrapalham"): a carta escolhida cresce e se lê nela mesma,
+  // a prévia aparece no próprio alvo, e a mão não muda de lugar. Só quando a carta NÃO pode ser jogada sai um aviso curto preso a ela.
+  const curtoDe = (pode, como, efeitoSimples, n) => (!pode || (!efeitoSimples && n === 0) ? como : efeitoSimples ? 'Toque de novo para usar' : '');
+  function naoDaHTML() { const t = selecaoHTML(); return t ? `<span class="nao-da">${esc(t)}</span>` : ''; }
   // 3D: a carta inclina com o dedo e ganha um brilho que segue o toque; segurar abre a carta inteira
   function ligarTilt(el) {
-    let t0 = 0, timer = null;
+    let t0 = 0, timer = null, ini = null, voa = null, alvos = null, uid = 0;
     const mover = e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty('--ry', `${(x - .5) * 22}deg`); el.style.setProperty('--rx', `${(.5 - y) * 22}deg`); el.style.setProperty('--gx', `${x * 100}%`); el.style.setProperty('--gy', `${y * 100}%`); };
-    el.addEventListener('pointerdown', e => { t0 = Date.now(); el.classList.add('inclina'); mover(e);
-      clearTimeout(timer); timer = setTimeout(() => { U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
-    el.addEventListener('pointermove', e => { if (el.classList.contains('inclina')) mover(e); });
-    const solta = () => { clearTimeout(timer); el.classList.remove('inclina'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); };
-    el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta); el.addEventListener('pointerleave', solta);
+    const sob = e => { const t = document.elementFromPoint(e.clientX, e.clientY), v = t && t.closest('.mesa .vc'); return v && alvos.has(v.dataset.v === 'rei' ? 'rei' : +v.dataset.v) ? v : null; };
+    const limpa = () => { if (voa) voa.remove(); voa = null; el.classList.remove('saiu'); $.querySelectorAll('.mesa .vc').forEach(v => v.classList.remove('alvo', 'apaga', 'sob')); };
+    el.addEventListener('pointerdown', e => { t0 = Date.now(); ini = { x: e.clientX, y: e.clientY }; el.classList.add('inclina'); mover(e); try { el.setPointerCapture(e.pointerId); } catch (x) {}
+      clearTimeout(timer); timer = setTimeout(() => { if (voa) return; U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
+    // ARRASTAR (como no Hearthstone e no Slay the Spire): puxar a carta para cima solta ela da mão; largar em cima do alvo joga
+    el.addEventListener('pointermove', e => {
+      if (!ini || U.ocupado || (P.treino && TR)) { if (el.classList.contains('inclina')) mover(e); return; }
+      if (!voa) {
+        if (ini.y - e.clientY < 22 || Math.abs(e.clientX - ini.x) > ini.y - e.clientY + 30) { if (el.classList.contains('inclina')) mover(e); return; }
+        uid = +el.dataset.uid; const inst = P.mao.find(c => c.uid === uid), ef = inst && M.EF[inst.id]; if (!inst || !M.podeJogar(P, inst) || !ef.cam) return;
+        alvos = new Set(M.alvosDe(P, inst).map(a => a.esp === 'rei' ? 'rei' : a.v.uid)); if (!alvos.size) return;
+        clearTimeout(timer); el.classList.remove('inclina'); const r = el.getBoundingClientRect();
+        voa = el.cloneNode(true); voa.className = 'cm cm-voa'; voa.removeAttribute('data-uid'); voa.style.cssText = `width:${r.width}px`; document.body.appendChild(voa); el.classList.add('saiu'); Som.toca('sel');
+        $.querySelectorAll('.mesa .vc').forEach(v => v.classList.add(alvos.has(v.dataset.v === 'rei' ? 'rei' : +v.dataset.v) ? 'alvo' : 'apaga'));
+      }
+      voa.style.left = e.clientX + 'px'; voa.style.top = e.clientY + 'px';
+      const s = sob(e); $.querySelectorAll('.mesa .vc.sob').forEach(v => { if (v !== s) v.classList.remove('sob'); }); if (s) s.classList.add('sob');
+    });
+    const solta = e => {
+      clearTimeout(timer); el.classList.remove('inclina'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); ini = null;
+      if (!voa) return;
+      let s = e && e.type === 'pointerup' ? sob(e) : null; const mesaR = $.querySelector('.mesa').getBoundingClientRect();
+      // um alvo só: largar a carta em qualquer ponto da mesa já vale
+      if (!s && e && e.type === 'pointerup' && alvos.size === 1 && e.clientY < mesaR.bottom) { const id = [...alvos][0]; s = $.querySelector(`.mesa .vc[data-v="${id}"]`); }
+      const id = s ? (s.dataset.v === 'rei' ? 'rei' : +s.dataset.v) : null; limpa(); U.segurou = true; setTimeout(() => { U.segurou = false; }, 60);
+      if (id != null) { U.mira = null; Som.toca('jogar'); resolver(uid, id); }
+    };
+    el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
   }
   const SVG_SINO = '<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 3c1.6 0 2.6 1 2.6 2.4v1.3c6 1.3 9.4 6.3 9.4 13.3v8l4 5v2H4v-2l4-5v-8c0-7 3.4-12 9.4-13.3V5.4C17.4 4 18.4 3 20 3z" fill="#c99a3a" stroke="#5a3a10" stroke-width="2"/><path d="M14 18c1-4 3-6 6-6.5" stroke="#ffe6a6" stroke-width="2" fill="none" opacity=".7"/><circle cx="20" cy="39" r="3.4" fill="#8a5a1a" stroke="#3a2008" stroke-width="1.5"/></svg>';
   const SVG_BRASA = '<svg viewBox="0 0 44 44" aria-hidden="true"><path class="chama" d="M22 4c3 7 10 9 10 18a10 10 0 0 1-20 0c0-5 3-7 4-11 2 3 3 4 4 4-1-4 0-8 2-11z" fill="#ff8a2a"/><path class="chama2" d="M22 14c2 4 5 6 5 10a5 5 0 0 1-10 0c0-3 2-4 3-6 1 2 2 2 2 2 0-2 0-4 0-6z" fill="#ffe06a"/><path d="M6 30h32l-4 8H10z" fill="#3a2a22" stroke="#c99a3a" stroke-width="2"/><path d="M14 38l-3 5M30 38l3 5" stroke="#c99a3a" stroke-width="2"/></svg>';
@@ -1230,6 +1262,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelectorAll('.mesa .dt').forEach(b => b.onclick = () => { const d = P.dist[+b.dataset.d];
       U.res = { titulo: d.nome, passos: [d.caido ? 'Caído: perdeu o bônus e as torres.' : 'Bônus: ' + d.bonus, `Integridade ${d.integ}/${d.integMax}.`, d.torres.length ? 'Torres: ' + d.torres.map(t => M.REGRAS.torres[t].nome).join(', ') + '.' : 'Sem torres.', P.merc === +b.dataset.d ? 'O mercador está aqui.' : ''].filter(Boolean) }; U.folha = 'relatorio'; render(); });
     $.querySelector('#mira-x')?.addEventListener('click', () => { U.mira = null; render(); });
+    $.querySelector('.mesa')?.addEventListener('click', e => { if (U.mira && !e.target.closest('.vc, .reimini, .dt, .brinq')) { U.mira = null; render(); } });
     if (U.flash != null) { const el = $.querySelector(`.mesa .vc[data-v="${U.flash}"]`); if (el) el.classList.add('golpe'); U.flash = null; }
     if (U.flutua) { const f = U.flutua; U.flutua = null; const el = $.querySelector(`.mesa .vc[data-v="${f.alvo}"]`) || $.querySelector('.mesa');
       if (el && f.txt) { const n = document.createElement('span'); n.className = 'flut ' + f.cls; n.textContent = f.txt; el.appendChild(n); setTimeout(() => n.remove(), 1400); } }

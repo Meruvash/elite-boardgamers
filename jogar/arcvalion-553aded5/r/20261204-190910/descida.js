@@ -87,8 +87,8 @@
       opcoes: [{ txt: 'Tirar o óleo dela: +4 Óleo', ef: { oleo: 4 } }, { txt: 'Levar a lanterna: +1 melhoria à escolha', ef: { melhoria: 1 } }, { txt: 'Aquecer as mãos e seguir: +3 Vida', ef: { vida: 3 } }] },
     { id: 'eco', titulo: 'O Eco de um Vulto', texto: 'Uma voz repete a última frase de alguém que você perdeu. Se ouvir até o fim, ela leva algo de você.',
       opcoes: [{ txt: 'Ouvir até o fim: tire 1 carta do baralho', ef: { remover: 1 } }, { txt: 'Tapar os ouvidos e correr: −2 Vida, +3 Crédito', ef: { vida: -2, credito: 3 } }] },
-    { id: 'inscricoes', titulo: 'Inscrições na Parede', texto: 'Arranhados na pedra: “A Névoa não nasce. Ela é chamada.” Abaixo, uma lista de nomes. O último é o seu.',
-      opcoes: [{ txt: 'Copiar os nomes: escolha 1 de 3 cartas', ef: { carta: 1 } }, { txt: 'Raspar o seu nome: +4 Crédito', ef: { credito: 4 } }] },
+    { id: 'inscricoes', titulo: 'Inscrições na Parede', texto: 'Arranhados na pedra: “A Névoa não nasce da terra. Ela desce do trono.” Abaixo, os nomes de quem ela já levou. O último espaço está em branco.',
+      opcoes: [{ txt: 'Copiar os nomes: escolha 1 de 3 cartas', ef: { carta: 1 } }, { txt: 'Raspar a prata das letras: +4 Crédito', ef: { credito: 4 } }] },
     { id: 'mercador', titulo: 'O Mercador que Não Envelhece', texto: 'Um homem idêntico a você oferece um negócio. “Sangue por sabedoria. Sempre foi assim.”',
       opcoes: [{ txt: 'Aceitar: −3 Vida e uma carta rara', ef: { vida: -3, rara: 1 } }, { txt: 'Recusar e seguir', ef: {} }] },
     { id: 'altar', titulo: 'A Pedra Fria', texto: 'Uma pedra lisa, morna ao toque, cercada de oferendas de cinza. Quem deixou isso ainda volta aqui.',
@@ -270,11 +270,13 @@
   // ---------- A FORRAÇÃO E OS DILEMAS (lore da Descida, 04/12/2026; LORE.md) ----------
   // Cada Profundeza conta a história do guardião sorteado para ela, em dois dilemas. O primeiro abre a Profundeza;
   // o segundo está na primeira sala de Mistério (ou na porta do guardião, se você não passar por nenhuma).
+  // A Névoa é sobrenatural e vem do Rei-Cinza (correção do autor, 04/12/2026: nada de contrato; ideia de gênero da Wyrdness do Tainted Grail).
+  // Cada maldade que Valderren deixou sem reparo apagou um braseiro e abriu uma porta para ela: é disso que os dilemas tratam.
   // Regras de escrita (pesquisa em LORE.md): nenhuma opção é limpa; não escolher também é escolher e também custa;
   // quem conta a história tem interesse nela; a consequência volta depois, salas adiante, e pesa na luta com o guardião.
   // Cada opção: ef (efeito na hora, mostrado no botão), res (o que acontece), depois { em: salas, txt, ef } (volta mais tarde),
   // chefe { vida, atk, resist } (muda a luta com o guardião) e eco (a frase que chega à porta dele).
-  const LORE_ABERTURA = 'Valderren foi erguida com a pedra tirada de debaixo dela mesma. Cada rua tem, lá embaixo, uma galeria com o mesmo nome: a Forração, o avesso da cidade. Quando o chão começou a ceder, a Guilda chamou a Névoa para segurar os pilares. A Névoa segura. E cobra em nomes. Você é Arauto da Guilda, e mandaram você descer para "desvendar a Névoa". Não disseram que o contrato vence neste inverno.';
+  const LORE_ABERTURA = 'Valderren foi erguida com a pedra tirada de debaixo dela mesma. Cada rua tem, lá embaixo, uma galeria com o mesmo nome: a Forração, o avesso da cidade. No fundo dela o Rei-Cinza pôs o trono. A Névoa é a maldade dele subindo: onde ela chega, a pedra muda de lugar, a memória falha e quem perde a esperança vira Vulto. Só a luz a segura: os braseiros antigos nos pilares de cada bairro e a lanterna de quem desce. Os braseiros estão se apagando, um por um. Você é Arauto e desce para chegar ao trono antes que a Névoa chegue às ruas.';
   const DILEMAS = {
     carpideira: [
       { id: 'livro_dos_soterrados', titulo: 'O Livro dos Soterrados', local: 'Sob o Celeiro',
@@ -322,7 +324,7 @@
     ],
     barqueiro: [
       { id: 'moeda_na_boca', titulo: 'A Moeda na Boca', local: 'A margem do Rio de Cinza',
-        texto: 'Na margem, um morto com a moeda do pedágio ainda na boca. Ao lado, uma viúva sem moeda nenhuma: quer atravessar para ver o filho que a Névoa cobrou. "Ele já não precisa", ela diz, olhando a boca do morto. Sem a moeda, o morto fica na margem para sempre.',
+        texto: 'Na margem, um morto com a moeda do pedágio ainda na boca. Ao lado, uma viúva sem moeda nenhuma: quer atravessar para ver o filho que a Névoa levou. "Ele já não precisa", ela diz, olhando a boca do morto. Sem a moeda, o morto fica na margem para sempre.',
         opcoes: [
           { txt: 'Ficar com a moeda do morto', ef: { credito: 4 }, res: 'É prata velha, das boas. A viúva cospe no chão e o morto não diz nada.',
             depois: { em: 3, txt: 'O morto sem moeda aprendeu o seu nome. Chama da margem, toda vez que você passa por água.', ef: { vida: -2 } }, chefe: { vida: 3, resist: 1 }, eco: 'Há um passageiro sem moeda, e a moeda está com você.' },
@@ -332,13 +334,13 @@
             depois: { em: 2, txt: 'O morto anda atrás de você pela margem, de boca aberta.', ef: { vida: -3 } }, chefe: { vida: -2 }, eco: 'Uma mãe atravessou. Um morto ficou.' },
         ] },
       { id: 'lista_do_barco', titulo: 'A Lista do Barco', local: 'O cais de cinza',
-        texto: 'Pregada no cais, a lista dos nomes que a Névoa cobra neste ano. A tinta ainda está fresca: dá para riscar um, e só um. O seu nome está nela. O de uma criança do Celeiro, também. O barco não parte com lugar vazio.',
+        texto: 'Pregada no cais, a lista de quem a Névoa vem buscar nesta estação: os que já quase não têm esperança. A tinta ainda está fresca: dá para riscar um nome, e só um. O seu está nela. O de uma criança do Celeiro, também. O barco não parte com lugar vazio.',
         opcoes: [
           { txt: 'Riscar o seu nome', ef: { vidaMax: 3 }, res: 'A tinta sai fácil. Você respira como não respirava desde que desceu.',
             depois: { em: 3, txt: 'O barco não parte com lugar vazio. No seu lugar, sentaram a criança.', ef: { vida: -3 } }, chefe: { atk: 1, resist: 1 }, eco: 'Ele sabe quem viaja no seu lugar.' },
           { txt: 'Riscar o nome da criança', ef: { vidaMax: -3 }, res: 'O seu nome parece ficar mais escuro na madeira. Pesa andar.',
             chefe: { resist: -2 }, eco: 'Você deixou o seu nome na lista.' },
-          { txt: 'Não riscar nenhum', ef: {}, res: 'A lista fica como a Guilda escreveu.',
+          { txt: 'Não riscar nenhum', ef: {}, res: 'A lista fica como a Névoa escreveu.',
             chefe: { vida: 4 }, eco: 'A lista está inteira.' },
         ] },
     ],
@@ -388,7 +390,7 @@
     ],
     koschei: [
       { id: 'livro_razao', titulo: 'O Livro-Razão', local: 'A tesouraria afundada',
-        texto: 'Atrás de uma parede falsa, o livro-razão da Guilda: o contrato com a Névoa, e os nomes vendidos ano a ano. Publicar isso derruba a Guilda. E é a Guilda que paga o pão, as escoras e os Arautos. Koschei guarda a própria morte como a Guilda guarda este livro.',
+        texto: 'Atrás de uma parede falsa, o livro-razão da Guilda. Ela sabia. Há anos anota quais braseiros se apagaram e quais ruas seriam deixadas à Névoa primeiro: as que não pagam. Publicar isso derruba a Guilda. E é a Guilda que paga o pão, as escoras e os Arautos. Koschei guarda a própria morte como a Guilda guarda este livro.',
         opcoes: [
           { txt: 'Levar o livro para publicar', ef: { rara: 1 }, res: 'Você lê andando. Aprende mais em uma hora do que em dez anos de Guilda.',
             depois: { em: 3, txt: 'Um cobrador da Guilda seguia você desde a tesouraria. Não veio conversar.', ef: { vida: -4 } }, chefe: { resist: -2 }, eco: 'Alguém não quis esconder.' },
@@ -431,25 +433,25 @@
         ] },
     ],
     rei_cinza: [
-      { id: 'o_contrato', titulo: 'O Contrato', local: 'A antecâmara do trono',
-        texto: 'O contrato inteiro está gravado na parede. O primeiro Mestre da Forração assinou: a Névoa segura os pilares, e a cidade paga em nomes, para sempre. Ele ficou aqui embaixo segurando. É ele no trono. Sem a Névoa, três bairros cedem numa noite. Com ela, a lista nunca acaba. A última assinatura em branco tem o seu nome escrito a lápis.',
+      { id: 'ultima_brasa', titulo: 'A Última Brasa', local: 'Sob a Praça',
+        texto: 'Sob a Praça arde o último braseiro grande da Forração. Enquanto ele arder, o Rei-Cinza não sobe em pessoa. Está quase apagado. Dá para alimentar o fogo com o óleo da sua lanterna, e chegar ao trono no escuro. Ou levar a brasa com você: nada fere tanto a Névoa. Só que aí a Praça passa esta noite sem luz, e há gente dormindo em cima.',
         opcoes: [
-          { txt: 'Jurar quebrar o contrato', ef: { vida: -2 }, res: 'Você risca a parede com a lâmina. Lá em cima, muito longe, um chão estala.',
-            depois: { em: 2, txt: 'O estalo foi de verdade: uma galeria sob o Mercado cedeu quando a Névoa soube do seu juramento. Havia gente em cima.', ef: { vida: -2 } }, chefe: { vida: -4, atk: 1 }, eco: 'Você veio derrubar o que segura a cidade.' },
-          { txt: 'Jurar assinar no lugar dele', ef: { vidaMax: 4 }, res: 'A Névoa encosta em você, quase com carinho. Você entende por que ele ficou.',
-            chefe: { resist: 2, vida: 2 }, eco: 'Você veio pelo trono. Ele não cede o lugar a quem o deseja.' },
-          { txt: 'Não jurar nada', ef: {}, res: 'Você lê até o fim e não decide. O lápis com o seu nome continua lá.',
-            chefe: { vida: 4 }, eco: 'Você chegou sem saber o que quer. Ele sabe.' },
+          { txt: 'Dar o seu óleo ao braseiro', ef: { oleo: -4, vida: -2 }, res: 'O fogo sobe e a Névoa recua da abóbada com um som de pano rasgando. Sua lanterna fica quase vazia e as suas mãos, queimadas.',
+            chefe: { vida: -3, resist: -1 }, eco: 'A Praça tem luz esta noite. Ele sentiu.' },
+          { txt: 'Levar a brasa como arma', ef: { vida: 4 }, res: 'A brasa aquece você por dentro. Atrás, o braseiro fica frio, e a Névoa começa a subir pela Praça.',
+            depois: { em: 2, txt: 'Sem a brasa, a Névoa passou a noite na Praça. Gente que você conhecia acordou sem lembrar o próprio nome. Alguns não acordaram gente.', ef: { vidaMax: -3 } }, chefe: { vida: -4, atk: 1 }, eco: 'Você apagou a Praça para ferir o Rei. Ele acha graça.' },
+          { txt: 'Não tocar no fogo', ef: {}, res: 'Você passa pelo braseiro sem pôr nem tirar. Ele dura o que durar.',
+            depois: { em: 3, txt: 'O último braseiro grande se apagou sozinho.', ef: { vida: -2 } }, chefe: { vida: 4 }, eco: 'O último fogo morreu sem ninguém por perto.' },
         ] },
-      { id: 'ultimo_nome', titulo: 'O Último Nome', local: 'A porta do trono',
-        texto: 'Uma mulher de Valderren espera na porta. Tem três filhos e nenhuma escora paga. "O último nome deste ano é o seu. Ponha o meu no lugar. A Guilda fica devendo a você, e meus filhos comem." Ela já trouxe o lápis.',
+      { id: 'porta_vendida', titulo: 'A Porta Vendida', local: 'A porta do trono',
+        texto: 'Ajoelhado na porta do trono, um vizinho seu de Valderren. Foi ele quem apagou o braseiro do bairro de vocês, em troca de a Névoa poupar a família dele. Poupou. Agora ele quer subir os três filhos antes que o Rei mude de ideia, e não tem força para a escada. "Ele faz o mesmo trato com você", diz. "É só apagar mais um."',
         opcoes: [
-          { txt: 'Aceitar: o nome dela no lugar do seu', ef: { vida: 5, credito: 5 }, res: 'Ela escreve o próprio nome com letra de quem aprendeu tarde. Agradece a você.',
-            depois: { em: 1, txt: 'Três crianças descem a escada chamando pela mãe. A menor pergunta se você é o homem do lápis.', ef: { vidaMax: -2 } }, chefe: { atk: 1, resist: 1 }, eco: 'Mais um nome que você deixou outro pagar.' },
-          { txt: 'Recusar e manter o seu nome', ef: { vidaMax: -2 }, res: 'Você quebra o lápis. Ela xinga você de orgulhoso, e tem razão: os filhos dela continuam com fome.',
-            chefe: { resist: -2 }, eco: 'Você veio com o próprio nome.' },
-          { txt: 'Riscar os dois nomes', ef: {}, res: 'A parede fica com um buraco na lista. Alguém vai ser escrito ali, e você não vai saber quem.',
-            chefe: { vida: 4 }, eco: 'Há um nome em branco, e a Névoa escolhe sozinha.' },
+          { txt: 'Fazer o mesmo trato: apagar mais um braseiro', ef: { vida: 5, credito: 5 }, res: 'A Névoa abre caminho para você como água. O vizinho não consegue olhar para você, nem você para ele.',
+            depois: { em: 1, txt: 'O bairro que você apagou era o da Forja. A Névoa entrou pelas oficinas antes do amanhecer.', ef: { vidaMax: -3 } }, chefe: { atk: 1, resist: 1 }, eco: 'Mais uma porta que Valderren lhe vendeu. Foi você.' },
+          { txt: 'Subir as crianças primeiro', ef: { vidaMax: -2, oleo: -2 }, res: 'Três viagens de escada com uma criança no colo. Você volta à porta do trono sem fôlego e com menos luz.',
+            chefe: { resist: -2 }, eco: 'Você chegou atrasado ao trono, por causa de três crianças.' },
+          { txt: 'Deixá-lo ajoelhado', ef: {}, res: 'Ele vendeu a rua de vocês. Você passa por cima das mãos dele.',
+            chefe: { vida: 4 }, eco: 'Há um homem de joelhos na porta, e três crianças no escuro.' },
         ] },
     ],
   };
