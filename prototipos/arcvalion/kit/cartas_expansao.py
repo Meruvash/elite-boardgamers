@@ -1,0 +1,78 @@
+# Arcvalion, EXPANSÃO "Degraus e Muralhas" (04/12/2026). 16 cartas novas de OFERTA.
+# Pedido do autor (04/12/2026): mais cartas, com custos progressivos para o jogador combar sempre, uma linha mais
+# defensiva e outra mais ofensiva, e escolhas que premiam quem monta e joga a sequência certa.
+# Pesquisa e razões de cada carta: roguelite/mesa/CARTAS_NOVAS.md.
+# Mesmo formato do OFERTA de cartas.py: (frente do mercador com efx, verso de Vulto). O jogo web lê este arquivo
+# por gerar_dados.py. Enquanto a arte não chega, a carta aparece em texto no jogo.
+from cartas import criatura, pessoa
+
+EXPANSAO=[
+ # ---------- custo 0: as que abrem a Escada ----------
+ (dict(nome='Finta',custo=0,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',linha='escada',
+   ef='<b>Espada +1</b> contra 1 Vulto. A próxima carta que você jogar neste turno faz <b>Elo</b> com qualquer ícone (custa 1 a menos).',ap=(0,'+1 Espada'),ar=(0,'−1 Espada'),
+   efx=dict(cam='E',E=1,elo_livre=True)),
+  criatura('Rato de Cinza','1f','Foge: se ficar de pé no fim do turno, volta 1 casa na estrada.',forte=True)),
+ (dict(nome='Meia Palavra',custo=0,vel='R',elem='C',alc='Aqui',rar='comum',molde='palavra',linha='escada',
+   ef='<b>Palavra: +1 Confiança</b> em 1 Vulto. <b>Coringa:</b> esta carta sempre sobe 1 degrau da Escada, e a Escada continua do custo da carta anterior.',ap=(0,'+1 Confiança'),ar=(0,'−1 ícone'),
+   efx=dict(cam='P',ic=dict(C=1),coringa=True)),
+  pessoa('Aprendiz de Escriba','1f',dict(C=2,V=1,U=2),'Eu só copio o que me mandam.','Confiança','Olhe a próxima Invasão','Escriba de Cinza')),
+ (dict(nome='Ataduras',custo=0,vel='R',elem='EC',alc='Aqui',rar='comum',molde='espada',linha='defesa',
+   ef='<b>Espada +1</b> contra 1 Vulto. Recupere <b>1 de Vida</b>, ou <b>3</b> se você tem Guarda. <b>Esgota.</b> <b>Sem pena</b> se não vencer.',ap=(0,'+1 Defesa'),ar=(0,'−1 Espada'),
+   efx=dict(cam='E',E=1,cura=1,cura_se_guarda=3,esgota=True,sem_pena=True)),
+  pessoa('Curandeira da Vila','1f',dict(C=2,V=1,U=2),'Remédio eu tenho. Falta quem mereça.','Confiança','Recupere 2 de Vida','Envenenadora de Cinza')),
+ # ---------- custo 1 ----------
+ (dict(nome='Parede de Escudos',custo=1,vel='R',elem='E',alc='Aqui',rar='comum',molde='espada',linha='defesa',
+   ef='<b>Espada +1</b> contra 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno. Se você já tinha Guarda, <b>+3 Defesa a mais</b>. <b>Sem pena</b> se não vencer.',ap=(1,'+2 Defesa'),ar=(1,'O Vulto ganha +1 Ataque'),
+   efx=dict(cam='E',E=1,def_=2,def_se_guarda=3,sem_pena=True)),
+  criatura('Besouro de Ferrugem','1F','Casca: o primeiro golpe de Espada nele em cada turno perde 1.',forte=True)),
+ (dict(nome='Escuta Paciente',custo=1,vel='R',elem='CU',alc='Aqui',rar='comum',molde='palavra',linha='defesa',
+   ef='<b>Palavra: +1 Confiança e +1 Urgência</b> em 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno.',ap=(1,'+1 ícone à escolha'),ar=(1,'−1 ícone'),
+   efx=dict(cam='P',ic=dict(C=1,U=1),def_=2)),
+  pessoa('Pastor sem Rebanho','1F',dict(C=2,V=2,U=2),'Levaram as ovelhas. Depois levaram o cão.','Urgência','+1 Esperança','Pastor de Cinza')),
+ (dict(nome='Contragolpe',custo=1,vel='R',elem='E',alc='Aqui',rar='incomum',molde='espada',linha='defesa',
+   ef='<b>Espada +1</b> contra 1 Vulto, e <b>+1 para cada ponto de Guarda</b> que você tem agora (até +6).',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=1,E_por_guarda=1,max=6)),
+  criatura('Javali de Brasa','2f','Investe: se chegar ao Portão, ataca com +1.',forte=True)),
+ (dict(nome='Espinhos da Muralha',custo=1,vel='R',elem='E',alc='Aqui',rar='incomum',molde='espada',linha='defesa',
+   ef='<b>Espada +1</b> contra 1 Vulto. O Distrito ganha <b>+2 Defesa</b> neste turno. No fim deste turno, cada Vulto ou chefe que bater em você <b>perde 2 de Vida</b> (não cai por isso). <b>Sem pena</b> se não vencer.',ap=(1,'+2 Defesa'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=1,def_=2,espinhos=2,sem_pena=True)),
+  criatura('Ouriço de Cinza','1F','Espinhos: quem falhar na Espada contra ele perde 1 de Vida a mais.',forte=True)),
+ (dict(nome='Degrau por Degrau',custo=1,vel='R',elem='EE',alc='Aqui',rar='incomum',molde='espada',linha='escada',
+   ef='<b>Espada +1</b> contra 1 Vulto. Cada degrau da Escada vale <b>+2</b> nesta carta, em vez de +1.',ap=(1,'+1 Espada'),ar=(1,'−1 Espada'),
+   efx=dict(cam='E',E=1,E_por_degrau=1)),
+  criatura('Cabra do Penhasco','1F','Salta: ignora a primeira Fortificação tirada dela.',forte=True)),
+ (dict(nome='Mudança de Passo',custo=1,vel='R',elem='EU',alc='Aqui',rar='incomum',molde='espada',linha='escada',
+   ef='<b>Espada +1</b> contra 1 Vulto. A próxima carta que você jogar neste turno <b>não recomeça a Escada</b>, mesmo que custe menos.',ap=(1,'+1 Espada'),ar=(1,'−1 dado'),
+   efx=dict(cam='E',E=1,segura_escada=True)),
+  pessoa('Dançarina da Feira','2f',dict(C=2,V=2,U=3),'Dancei para reis. Para a Cinza eu não danço.','Autoridade','Compre 1 carta','Dançarina de Cinza')),
+ # ---------- custo 2 ----------
+ (dict(nome='Golpe de Misericórdia',custo=2,vel='R',elem='EE',alc='Aqui',rar='comum',molde='espada',linha='ataque',
+   ef='<b>Espada +3</b> contra 1 Vulto. Se ele já foi ferido neste turno, <b>Espada +4 a mais</b>.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada'),
+   efx=dict(cam='E',E=3,se_ferido=4)),
+  criatura('Urso da Fuligem','2f','Pesado: não anda no turno em que foi ferido.',forte=True)),
+ (dict(nome='Argumento em Três Tempos',custo=2,vel='R',elem='CUM',alc='Aqui',rar='incomum',molde='palavra',linha='escada',
+   ef='<b>Palavra: +1 Confiança, +1 Urgência e +1 Valor</b> em 1 Vulto. Cada degrau da Escada vale <b>+2 ícones</b> nesta carta, em vez de +1.',ap=(2,'+1 ícone à escolha'),ar=(2,'−1 ícone'),
+   efx=dict(cam='P',ic=dict(C=1,U=1,V=1),qualquer_por_degrau=1)),
+  pessoa('Juiz Deposto','2F',dict(C=3,V=2,U=3),'Julguei homens melhores que você.','Autoridade','+1 Esperança e 1 Crédito','Juiz de Cinza')),
+ (dict(nome='Muralha Viva',custo=2,vel='R',elem='EC',alc='Aqui',rar='incomum',molde='espada',linha='defesa',
+   ef='<b>Espada +2</b> contra 1 Vulto. O Distrito ganha <b>+4 Defesa</b> neste turno. Neste turno a sua Guarda segura o golpe do chefe <b>inteiro, menos 1</b> (em vez da metade). <b>Sem pena</b> se não vencer.',ap=(2,'+3 Defesa'),ar=(2,'O Vulto ganha +2 Ataque'),
+   efx=dict(cam='E',E=2,def_=4,guarda_cheia=True,sem_pena=True)),
+  criatura('Golem de Entulho','2F','Maciço: Espada de 3 ou menos não o fere.',forte=True)),
+ (dict(nome='Tempestade de Aço',custo=2,vel='R',elem='EE',alc='Aqui',rar='incomum',molde='espada',linha='ataque',
+   ef='<b>Espada +2</b> contra 1 Vulto e <b>Espada +2</b> contra cada outro Vulto na estrada.',ap=(2,'+2 Espada'),ar=(2,'−2 Espada'),
+   efx=dict(cam='E',E=2,todos=2)),
+  criatura('Enxame de Cinza','2f','Muitos: cada golpe de Espada nele tira no máximo 4.',forte=True)),
+ (dict(nome='Mestre de Armas',custo=2,vel='R',elem='EE',alc='Aqui',rar='rara',molde='espada',linha='escada',
+   ef='<b>Espada +2</b> contra 1 Vulto, e <b>+2 para cada custo diferente</b> entre as cartas que você já jogou neste turno (até +6).',ap=(2,'+2 Espada'),ar=(2,'−2 Espada'),
+   efx=dict(cam='E',E=2,por_custos=2,max=6)),
+  pessoa('Capitão Aposentado','3f',dict(C=3,V=3,U=3),'Ensinei a Guarda inteira. Ninguém me ouviu.','Autoridade','Compre 2 cartas','Capitão de Cinza')),
+ # ---------- custo 3: os remates ----------
+ (dict(nome='Machado do Carrasco',custo=3,vel='R',elem='EEE',alc='Aqui',rar='rara',molde='espada',linha='ataque',
+   ef='<b>Espada +5</b> contra 1 Vulto. No <b>degrau 3</b> da Escada (o mais alto), <b>Espada +6 a mais</b>.',ap=(3,'+3 Espada'),ar=(3,'−3 Espada'),
+   efx=dict(cam='E',E=5,se_degrau=3,E_degrau=6)),
+  criatura('Touro de Cinza','3f','Fúria: ganha +1 de Ataque cada vez que é ferido e fica de pé.',forte=True)),
+ (dict(nome='Juramento Público',custo=3,vel='R',elem='CUM',alc='Aqui',rar='rara',molde='palavra',linha='ataque',
+   ef='<b>Palavra: +2 Confiança, +2 Urgência e +1 Valor</b> em 1 Vulto. Se convencer, ganhe <b>1 Aliado a mais</b> e recupere <b>2 de Vida</b>.',ap=(3,'+2 ícones à escolha'),ar=(3,'−2 ícones'),
+   efx=dict(cam='P',ic=dict(C=2,U=2,V=1),vit_aliado=1,vit_cura=2)),
+  pessoa('Arauto Banido','3F',dict(C=4,V=3,U=3),'Eu anunciei a queda de três casas. A sua é a quarta.','Autoridade','+1 Esperança e 2 Crédito','Arauto de Cinza')),
+]

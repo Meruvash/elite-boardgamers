@@ -9,6 +9,8 @@ MOLDE = os.path.join(AQ, 'molde'); SAIDA = os.path.join(RAIZ, 'roguelite', 'kit_
 ILU = os.path.join(RAIZ, 'arte', 'ilustracoes'); MELH = os.path.join(RAIZ, 'arte', 'cartas', 'melhorias')
 sys.path.insert(0, MOLDE); sys.path.insert(0, os.path.join(RAIZ, 'kit'))
 import cartas as K
+from cartas_expansao import EXPANSAO   # expansão "Degraus e Muralhas" (04/12/2026), mesma oferta
+OFERTA = K.OFERTA + EXPANSAO
 from encaixes import recortar, SLOTS, D as FUNDO_ENTALHE
 from render_roguelite import comp
 
@@ -22,8 +24,8 @@ MOLD = {'golpe_de_guarda': 'espada', 'golpe_de_guarda_2': 'espada', 'investida':
         'golpe_do_cacador': 'espada', 'carga_ao_portao': 'espada', 'a_palavra_do_cacador': 'palavra', 'aperto_de_mao_no_portao': 'palavra'}
 CAMINHO = {'espada': 'Espada', 'palavra': 'Palavra', 'mercador': 'Mercador'}
 GRUPOS = (('Inicial', K.INICIAIS), ('Guardião', K.GUARDIAO), ('Vigia-Mor', K.VIGIAMOR),
-          ('Comum', [x for x in K.OFERTA if x[0]['rar'] == 'comum']), ('Incomum', [x for x in K.OFERTA if x[0]['rar'] == 'incomum']),
-          ('Rara', [x for x in K.OFERTA if x[0]['rar'] == 'rara']))
+          ('Comum', [x for x in OFERTA if x[0]['rar'] == 'comum']), ('Incomum', [x for x in OFERTA if x[0]['rar'] == 'incomum']),
+          ('Rara', [x for x in OFERTA if x[0]['rar'] == 'rara']))
 NV = {'f': ('FRACO', ''), 'F': ('FORTE', '')}
 TIPO_OBJ = {'Preço': 'Preço', 'Confiança': 'Confiança', 'Autoridade': 'Autoridade', 'Prazo': 'Prazo'}
 
@@ -31,7 +33,7 @@ TIPO_OBJ = {'Preço': 'Preço', 'Confiança': 'Confiança', 'Autoridade': 'Autor
 def arte(nome):
     p = os.path.join(ILU, nome + '.png')
     if os.path.exists(p): return p
-    for pasta in ('kit', 'oferta'):
+    for pasta in ('kit', 'oferta', 'expansao'):
         p = os.path.join(ILU, pasta, nome + '.png')
         if os.path.exists(p): return p
     return p   # ainda não gerada: só falha se a carta for renderizada
