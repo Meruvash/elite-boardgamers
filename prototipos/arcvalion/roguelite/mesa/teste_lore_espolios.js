@@ -57,6 +57,21 @@ P = mesa([['golpe_de_guarda', 'gancho_de_ferro']]); P.estrada.portao.vultos[0].v
   // Vulto sem progresso nenhum: a carta só troca o caminho, como sempre
   P = mesa([['golpe_de_guarda', null]]); ok(!M.misturaDe(M.vultosNaMesa(P)[0].v, 'E', false), 'sem progresso, não há mistura'); }
 
+// ---------- Preceitos que mudam como a carta joga (Etapa 1) ----------
+{ const m2 = mao => { const Q = mesa(mao.map(([id]) => [id, null])); M.treinoFase(Q, 2); Q.acoes = 9; Q.dadosFixos = Array(60).fill(1);
+    Q.mao = mao.map(([id, sup, inf], i) => ({ uid: 9100 + i, id, mel: { sup: sup || null, inf: inf || null } })); const k = M.vultosNaMesa(Q).findIndex(q => M.palV(q.v)), z = M.vultosNaMesa(Q)[k].v; z.vidaBase = 60; z.palBase = { C: 3, V: 3, U: 3 }; return { Q, k, z }; };
+  let t = m2([['proposta_selada', null, 'a_porta_aberta']]); P = t.Q; const pv0 = M.previa(P, 9100, t.z.uid).dados; t.z.avancos = 1; ok(pv0 === M.previa(P, 9100, t.z.uid).dados + 1, 'A Porta Aberta: +1 dado na primeira carta no alvo');
+  t = m2([['proposta_selada', null, 'o_sinal_verde']]); P = t.Q; joga(P, 0, t.k); ok(t.z.prog.V > 0 && t.z.prog.U < 3, 'O Sinal Verde: o Valor conta sem a Urgência cheia (V ' + t.z.prog.V + ')');
+  t = m2([['o_espelho_do_amanha', null, 'a_sombra_do_vizinho']]); P = t.Q; t.z.prog.U = 2; t.z.caminho = 'P'; joga(P, 0, t.k); ok(t.z.prog.U === 3 && t.z.prog.V >= 2, 'A Sombra do Vizinho: a Urgência que sobra vira Valor (V ' + t.z.prog.V + ')');
+  t = m2([['palavra_mansa', null, 'o_caminho_desenhado']]); P = t.Q; t.z.prog.C = 3; t.z.caminho = 'P'; const ant = t.z.prog.U + t.z.prog.V; joga(P, 0, t.k); ok(t.z.prog.U + t.z.prog.V >= ant + 3, 'O Caminho Desenhado: com a Confiança cheia, +2 ícones à escolha');
+  t = m2([['palavra_mansa', null, 'o_fio_de_ariadne']]); P = t.Q; t.z.palBase = { C: 1, V: 0, U: 0 }; P.descarte = [{ uid: 1, id: 'investida', mel: { sup: null, inf: null } }]; x = joga(P, 0, t.k); ok(x.r.venceu && P.mao.some(c => c.id === 'investida'), 'O Fio de Ariadne: ao convencer, compra 1 carta');
+  t = m2([['palavra_mansa', null, 'o_alivio_vendido']]); P = t.Q; t.z.palBase = { C: 1, V: 0, U: 0 }; P.vida = 10; x = joga(P, 0, t.k); ok(x.r.venceu && P.vida === 12, 'O Alívio Vendido: ao convencer, +2 de Vida');
+  t = m2([['golpe_de_guarda', null, 'o_peso_do_silencio']]); P = t.Q; t.z.caminho = 'P'; t.z.prog = { E: 0, C: 2, V: 0, U: 0 }; x = joga(P, 0, t.k); ok(x.r.modo === 'ameaca' && t.z.prog.C === 2 && t.z.prog.U >= 2, 'O Peso do Silêncio: ameaçar não tira Confiança, e o ícone do Preceito entra (U ' + t.z.prog.U + ')');
+  t = m2([['palavra_mansa', null, 'a_acusacao_honesta'], ['palavra_mansa', 'lamina_dentada', null]]); P = t.Q; t.z.caminho = 'E'; t.z.prog.E = 3; joga(P, 0, t.k); const cA = t.z.confuso; ok(cA >= 3, 'A Acusação Honesta: +2 de Confuso ao confundir (' + cA + ')');
+  joga(P, 1, t.k); ok(t.z.confuso - cA >= 1 + 2 + 1, 'Espólio de Espada em carta de Palavra soma no Confuso (' + cA + '→' + t.z.confuso + ')');
+  // a oferta traz os dois tipos
+  let mist = 0; for (let sd = 1; sd <= 60; sd++) { const R = DS.nova(sd * 13, 'dados', null, 0); const o = DS.sortearEsp(R, 3), tp = new Set(o.map(id => M.MEL[id].tipo)); if (tp.size === 2) mist++; } ok(mist === 60, 'toda oferta de 3 tem Espólio e Preceito (' + mist + ' de 60)'); }
+
 // ---------- Dilemas ----------
 const D = DS.DILEMAS, chefes = ['carpideira', 'senhora_meio_dia', 'barqueiro', 'baba_yaga', 'cavaleiro_verde', 'koschei', 'arawn', 'rei_cinza'];
 for (const id of chefes) {

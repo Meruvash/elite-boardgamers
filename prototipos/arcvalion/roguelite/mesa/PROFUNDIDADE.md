@@ -212,3 +212,48 @@ A lista completa das 41 páginas abertas, com o que cada uma diz e o que não fo
 - O texto do Rei-Cinza diz "não perde mais de 8 por turno"; o código usa 5.
 - `kit/cartas.py` ainda guarda listas antigas de Preceitos e Espólios com textos e custos diferentes dos que o jogo usa.
 - Um comentário em `descida.js` diz que a Elite dá Espólio; o prêmio de luta só entrega melhorias passivas.
+
+## 9. Decisões do autor (04/12/2026) e o que já entrou
+
+Respostas do autor:
+
+- "Carta física pode pedir pra gerar." As etapas podem mudar texto impresso; a outra sessão refaz as cartas.
+- "A Guilda dos mercadores é outra coisa, independente das Famílias, mas faz negócios com elas porque toda cidade precisa dos recursos."
+- "As Famílias têm boa parte do controle sobre os Bairros e pode haver representantes das famílias neles."
+- "Você propõe os líderes das casas."
+- Confundir e Ameaçar: precisam combar em cartas consecutivas, sem parar em 3; um bom combo pode deixar a luta até 10% mais fácil; valem para chefes, com regra diferente para o Imortal. Feito: ver `INTERPRETACOES.md`, "Misturar, segunda versão".
+
+### Etapa 1, primeira parte (publicada)
+
+- **Os 8 Preceitos mudam como a carta joga** (`PRECEITO` em `motor_mesa.js`; texto em `kit/espolios_expansao.py`). O ícone impresso continua valendo.
+
+| Preceito | Continua dando | Regra nova |
+|---|---|---|
+| A Porta Aberta | +1 Confiança | Primeira carta neste alvo: +1 dado |
+| O Fio de Ariadne | +1 Confiança, +1 dado | Ao convencer com esta carta, compre 1 carta |
+| O Peso do Silêncio | +1 Urgência, +1 dado | Ameaçar com esta carta não tira Confiança |
+| O Sinal Verde | +1 ícone à escolha | Passa pelo cadeado: o Valor conta sem a Urgência cheia |
+| A Sombra do Vizinho | +2 Urgência | A Urgência que sobrar desta carta vira Valor |
+| O Caminho Desenhado | +1 Valor, +1 Urgência | Confiança do alvo já cheia: +2 ícones à escolha |
+| O Alívio Vendido | +2 Valor | Ao convencer com esta carta, recupere 2 de Vida |
+| A Acusação Honesta | +2 Confiança | Ao Confundir com esta carta, +2 de Confuso |
+
+- **Cruzar os encaixes.** Um Preceito numa carta de Espada passa a servir: quando a carta Ameaça, os ícones do Preceito entram na conversa. Um Espólio de Espada numa carta de Palavra também: quando a carta Confunde, o +Espada dele soma no Confuso. Antes, o encaixe "errado" não fazia nada.
+- **Oferta com os dois tipos.** Toda oferta de 2 ou mais traz pelo menos 1 Espólio e 1 Preceito.
+- **Registro de uso** (adiantado da Etapa 6): o aparelho guarda em quantas Descidas cada carta, Espólio, Preceito e melhoria esteve e em quantas houve vitória (`L.uso` em `legado.js`). Ainda não há tela para ver.
+- **Medição (robô, 400 Descidas, tudo no máximo):** 33% de vitória, contra 38% antes dos Preceitos novos. O robô não sabe usar Preceito, e agora recebe um em toda oferta. A diferença está dentro do que ele oscila.
+
+Falta da Etapa 1: forjar um Espólio ou Preceito em duas versões no Santuário, e a decisão sobre o verso (o Vulto da carta ficar mais forte).
+
+### Líderes das Casas (proposta)
+
+| Casa | Matéria-prima | Bairro onde manda | Líder proposto | Como negocia |
+|---|---|---|---|---|
+| Vhalden | Grão | Celeiro e os campos | **Lorde Aldric Vhalden**, o Celeireiro | Objeção de Prazo: "A colheita não espera a sua lanterna." |
+| Therion | Ferro | Forja | **Mestre Ordan Therion**, mestre-ferreiro | Objeção de Preço: "Ferro bom se paga antes." |
+| Druvar | Madeira | Muralha | **Capitã Harla Druvar**, das Lanças | Objeção de Confiança: "Arauto promete. Quem segura a Muralha sou eu." |
+| Lenmark | Pergaminho | Mercado | **Dama Isolde Lenmark**, a Escrivã-mor | Objeção de Autoridade: "Está escrito? Então não existe." |
+| Corwen | Sal | O cais e os poços (sem bairro; tem representante no Mercado) | **Mestra Brida Corwen**, a Salineira | Objeção de Preço: "Sal conserva. Promessa, não." |
+| Sevrin | Cera | Os braseiros de todos os bairros | **Guardiã Maelle Sevrin**, a Cereira | Objeção de Autoridade: "O fogo é da cidade. Eu só não deixo apagar." |
+
+"Lorde Aldric" e "Mestra Brida" são os dois nomes que o documento original já citava; a Casa de cada um foi escolha minha. A Casa Sevrin (selo: Chama) fica ligada aos braseiros da lore da Descida, que são o que segura a Névoa. A Guilda dos Mercadores, que emprega o Arauto, compra de todas elas e não manda em nenhuma.

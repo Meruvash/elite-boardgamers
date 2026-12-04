@@ -174,6 +174,10 @@
     m.lembNovas = [];
     (R.convertidosIds || []).forEach(id => { if (!L.lembrancas[id]) { L.lembrancas[id] = { nv: 1, usos: 0 }; m.lembNovas.push(id); } });
     if (L.lembranca && L.lembrancas[L.lembranca]) L.lembrancas[L.lembranca].usos = (L.lembrancas[L.lembranca].usos || 0) + 1;
+    // REGISTRO DE USO (PROFUNDIDADE.md, Etapa 6 adiantada): em quantas Descidas cada carta, Espólio, Preceito e melhoria esteve, e em quantas delas houve vitória.
+    // Fica só no aparelho. Serve para calibrar a dificuldade com partidas reais, sem depender do robô.
+    try { const u = L.uso = L.uso || {}, ids = new Set(); (R.baralho || []).forEach(c => { ids.add(c.id); if (c.mel) { c.mel.sup && ids.add(c.mel.sup); c.mel.inf && ids.add(c.mel.inf); } }); Object.keys(R.mels || {}).forEach(k => ids.add('mel:' + k));
+      ids.forEach(id => { const x = u[id] = u[id] || [0, 0]; x[0]++; if (R.fim === 'vitoria') x[1]++; }); const d = L.usoDens = L.usoDens || {}, kd = String(R.densidade || 0), y = d[kd] = d[kd] || [0, 0]; y[0]++; if (R.fim === 'vitoria') y[1]++; } catch (e) {}
     if (R.fim === 'vitoria') {
       L.vitorias++;
       if (R.aspecto) L.stats.vitAsp[R.aspecto] = true;

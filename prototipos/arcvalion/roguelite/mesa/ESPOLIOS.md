@@ -59,3 +59,7 @@ Medição rápida com o robô (o autor avisou que ele não é confiável), Acamp
 O robô encaixa o Espólio numa carta qualquer e não compra no Mascate. Uma pessoa que escolhe a carta certa tira mais proveito; quanto mais, só o teste do autor mostra.
 
 Teste: `node teste_lore_espolios.js`.
+
+## Preceitos de comportamento e encaixes cruzados (04/12/2026)
+
+Ver `PROFUNDIDADE.md`, seção 9: os 8 Preceitos ganharam uma regra cada, o Preceito numa carta de Espada entra quando ela Ameaça, e o Espólio de Espada numa carta de Palavra soma quando ela Confunde. Toda oferta de 2 ou mais traz os dois tipos.

@@ -75,7 +75,10 @@
   // molde da carta (espada, palavra ou mercador): é o que as condições "se já jogou carta de ..." leem
   function MOLDE(id) { const c = CARTA[id]; if (c && c.molde) return c.molde; const ef = EF[id] || {}; return ef.cam === 'E' ? 'espada' : ef.cam === 'P' ? 'palavra' : 'mercador'; }
   // ESPÓLIOS que mudam COMO a carta joga (04/12/2026; ESPOLIOS.md). Os de número (+Espada, +ícone, +dado) seguem pelo fr da carta.
-  const ESP = { escudo_de_carvalho: { guarda: 2 }, couraca_amassada: { guarda: 3 }, escudo_de_ferro_batido: { guarda: 1 }, elmo_de_vigia: { compra: 1 }, botas_de_estrada: { coringa: true },
+  // PRECEITOS que mudam como a carta joga (Etapa 1 de PROFUNDIDADE.md, 04/12/2026). O ícone impresso continua valendo (melSoma).
+  const PRECEITO = { a_porta_aberta: { dadoPrimeiro: 1 }, o_fio_de_ariadne: { vitCompra: 1 }, o_peso_do_silencio: { ameacaLimpa: true }, o_sinal_verde: { semCadeado: true },
+    a_sombra_do_vizinho: { sobraValor: true }, o_caminho_desenhado: { seConfianca: 2 }, o_alivio_vendido: { vitCuraP: 2 }, a_acusacao_honesta: { confusoMais: 2 } };
+  const ESP = { ...PRECEITO, escudo_de_carvalho: { guarda: 2 }, couraca_amassada: { guarda: 3 }, escudo_de_ferro_batido: { guarda: 1 }, elmo_de_vigia: { compra: 1 }, botas_de_estrada: { coringa: true },
     cinto_de_couro_cru: { vitAcao: 1 }, bainha_oleada: { custo: -1 }, amuleto_de_ervas: { vitCura: 2 }, anel_de_guilda: { elo: true }, gancho_de_ferro: { volta: true } };
   const espDe = (inst, k) => { let s = 0; for (const l of ['sup', 'inf']) { const e = inst.mel && inst.mel[l] && ESP[inst.mel[l]]; if (e && e[k]) s += e[k] === true ? 1 : e[k]; } return s; };
   function custoBase(P, inst) { const c = CARTA[inst.id], d = P.rodadaF && P.rodadaF.desconto; if (inst.pronta === P.rodada) return 0; return Math.max(0, c.custo + espDe(inst, 'custo') - (d && MOLDE(inst.id) === d.molde ? d.n : 0)); }
@@ -402,6 +405,7 @@
     // dados
     let nd = REGRAS.dados[P.vigilia] + dadosRef + melDados(inst, cam) + ((P.leg && P.leg.mel && P.leg.mel.sorte) || 0);
     if (ef.dadoPrimeiro && v.avancos === 0) nd++;
+    if (espDe(inst, 'dadoPrimeiro') && v.avancos === 0) { nd += espDe(inst, 'dadoPrimeiro'); pas.push({ t: 'efeito', txt: 'A Porta Aberta: primeira carta neste alvo, +1 dado.' }); }
     if (cam === 'P' && P.mao.some(x => x.id === 'vicio_medo_de_insistir')) {
       const p = rei ? REI_PAL(P) : palV(v); if (p.U > v.prog.U) { nd = Math.max(0, nd - 1); pas.push({ t: 'vicio', txt: 'Medo de Insistir na mão: 1 dado a menos (Urgência).' }); }
     }
@@ -415,10 +419,10 @@
     let venceu = false, camVenceu = null;
     const reiMisto = rei && !!P.rei.pal && P.rei.efeito !== 'ovo' && !globalThis.SEM_MISTURA;   // no chefe os dois caminhos andam juntos e a mistura entra como bônus (Koschei fica de fora)
     if (modo === 'confunde') {
-      confundir(P, v, ic.C + ic.V + ic.U + qualquer + rol.filter(x => x.f !== 'E').length, pas, false);
+      confundir(P, v, ic.C + ic.V + ic.U + qualquer + rol.filter(x => x.f !== 'E').length, pas, false, inst);
     } else if (modo === 'ameaca') {
       const need = palV(v), antes = { ...v.prog };
-      ameacar(P, v, E + rol.filter(x => x.f === 'E').length, need, pas, false);
+      ameacar(P, v, E + rol.filter(x => x.f === 'E').length, need, pas, false, inst);
       pas.push({ t: 'progresso', cam: 'P', antes, prog: { ...v.prog }, precisa: need });
       venceu = PAL.every(k => v.prog[k] >= need[k]);
     } else if (cam === 'E') {
@@ -432,7 +436,7 @@
       if (rei && P.rei.efeito === 'ovo' && !P.rei.ovo && v.prog.E >= P.rei.vida) { v.prog.E = P.rei.vida - 1; pas.push({ t: 'efeito', txt: `A morte no ovo: ${P.rei.nome} não cai pela Espada enquanto você não completar uma trilha de Palavra nele.` }); }
       pas.push({ t: 'progresso', cam, ganho, total: v.prog.E, precisa: rei ? P.rei.vida : vidaV(v) });
       venceu = v.prog.E >= (rei ? P.rei.vida : vidaV(v));
-      if (reiMisto && !venceu && ganho > 0 && PAL.some(k => v.prog[k] > 0)) { ameacar(P, v, ganho, REI_PAL(P), pas, true); if (PAL.every(k => v.prog[k] >= REI_PAL(P)[k])) { venceu = true; camVenceu = 'P'; } }
+      if (reiMisto && !venceu && ganho > 0 && PAL.some(k => v.prog[k] > 0)) { ameacar(P, v, ganho, REI_PAL(P), pas, true, inst); if (PAL.every(k => v.prog[k] >= REI_PAL(P)[k])) { venceu = true; camVenceu = 'P'; } }
       if (venceu && rei && P.rei.efeito === 'golpe_por_golpe' && !P.rei.voltou) { venceu = false; P.rei.voltou = true; v.prog.E = Math.floor(P.rei.vida / 2); pas.push({ t: 'rei', txt: `A cabeça volta: ${P.rei.nome} pega a própria cabeça do chão e se levanta com metade da Vida.` }); }
       if (venceu && rei && P.rei.efeito === 'rei_fases' && (P.rei.fase || 1) === 1) { venceu = false; P.rei.fase = 2; v.prog.E = Math.floor(P.rei.vida * 0.2); P.rei.atk++; pas.push({ t: 'rei', txt: `A Cinza se levanta: ${P.rei.nome} renasce com ${P.rei.vida - Math.floor(P.rei.vida * 0.2)} de Vida e +1 de Ataque.` }); }
     } else {
@@ -440,13 +444,16 @@
       for (const x of rol) if (x.f === 'C' || x.f === 'V' || x.f === 'U') ic[x.f]++; else if (x.f === 'X') qualquer++;
       // Portão: Urgência primeiro; o Valor só conta com a Urgência cheia. O "qualquer" vai para o que falta, na ordem U, C, V.
       const antes = { ...v.prog };
+      if (espDe(inst, 'seConfianca') && v.prog.C >= need.C) { qualquer += espDe(inst, 'seConfianca'); pas.push({ t: 'efeito', txt: `O Caminho Desenhado: a Confiança já estava cheia, +${espDe(inst, 'seConfianca')} ícones à escolha.` }); }
+      if (espDe(inst, 'sobraValor')) { const sb = Math.max(0, v.prog.U + ic.U - need.U); if (sb) { ic.V += sb; pas.push({ t: 'efeito', txt: `A Sombra do Vizinho: a Urgência que sobrou vira +${sb} Valor.` }); } }
       v.prog.U = Math.min(need.U, v.prog.U + ic.U); v.prog.C = Math.min(need.C, v.prog.C + ic.C);
       for (const k of ['U', 'C']) while (qualquer > 0 && v.prog[k] < need[k]) { v.prog[k]++; qualquer--; }
-      if (v.prog.U >= need.U) { v.prog.V = Math.min(need.V, v.prog.V + ic.V); while (qualquer > 0 && v.prog.V < need.V) { v.prog.V++; qualquer--; } }
+      if (v.prog.U < need.U && espDe(inst, 'semCadeado') && (ic.V || qualquer)) pas.push({ t: 'efeito', txt: 'O Sinal Verde: esta carta passa pelo cadeado, o Valor conta mesmo sem a Urgência cheia.' });
+      if (v.prog.U >= need.U || espDe(inst, 'semCadeado')) { v.prog.V = Math.min(need.V, v.prog.V + ic.V); while (qualquer > 0 && v.prog.V < need.V) { v.prog.V++; qualquer--; } }
       else if (ic.V) pas.push({ t: 'portao', txt: `Portão: o Valor (${ic.V}) não conta, a Urgência não está cheia.` });
       pas.push({ t: 'progresso', cam, antes, prog: { ...v.prog }, precisa: need });
       venceu = PAL.every(k => v.prog[k] >= need[k]);
-      if (reiMisto && !venceu && v.prog.E > 0) confundir(P, v, PAL.reduce((t, k) => t + v.prog[k] - antes[k], 0), pas, true);
+      if (reiMisto && !venceu && v.prog.E > 0) confundir(P, v, PAL.reduce((t, k) => t + v.prog[k] - antes[k], 0), pas, true, inst);
       if (rei && P.rei.efeito === 'ovo' && !P.rei.ovo && PAL.some(k => v.prog[k] >= need[k])) { P.rei.ovo = true; pas.push({ t: 'efeito', txt: `Você achou o ovo: agora a Espada pode derrubar ${P.rei.nome}.` }); }
       if (ef.naoDevasta && v.prog.U >= need.U && !rei) { P.rodadaF.naoDevasta.add(v.uid); pas.push({ t: 'efeito', txt: `${v.nome} não devasta nesta rodada (Urgência completa).` }); }
     }
@@ -508,15 +515,16 @@
     for (const k of PAL) base[k] += melSoma(inst, k);
     const qualq0 = melSoma(inst, 'T') + combo + qT + degrauDe(P, inst) * degMult(P) + (P.leg && P.leg.mel && P.leg.mel.lingua && !P.rodadaF.linguaUsada ? P.leg.mel.lingua : 0) + (P.leg && P.leg.aspecto && P.leg.aspecto.id === 'negociante' && !P.rodadaF.aspUsado ? (P.leg.aspecto.bonus || 1) : 0);
     if (P.mao.some(x => x.id === 'vicio_medo_de_insistir') && need.U > prog0.U) nd = Math.max(0, nd - 1);
+    nd += v.avancos === 0 ? espDe(inst, 'dadoPrimeiro') : 0; const semCad = !!espDe(inst, 'semCadeado'), sbV = !!espDe(inst, 'sobraValor'), seC = prog0.C >= need.C ? espDe(inst, 'seConfianca') : 0;
     const N = 600; let ok = 0;
     for (let t = 0; t < N; t++) {
-      const ic = { ...base }; let q = qualq0;
+      const ic = { ...base }; let q = qualq0 + seC;
       if (firme) q += Math.floor(nd / 2);
       else for (let d = 0; d < nd; d++) { const f = face(1 + Math.floor(Math.random() * 20)); if (f === 'C' || f === 'V' || f === 'U') ic[f]++; else if (f === 'X') q++; }
-      const pr = { ...prog0 };
+      const pr = { ...prog0 }; if (sbV) ic.V += Math.max(0, pr.U + ic.U - need.U);
       pr.U = Math.min(need.U, pr.U + ic.U); pr.C = Math.min(need.C, pr.C + ic.C);
       for (const k of ['U', 'C']) while (q > 0 && pr[k] < need[k]) { pr[k]++; q--; }
-      if (pr.U >= need.U) { pr.V = Math.min(need.V, pr.V + ic.V); while (q > 0 && pr.V < need.V) { pr.V++; q--; } }
+      if (pr.U >= need.U || semCad) { pr.V = Math.min(need.V, pr.V + ic.V); while (q > 0 && pr.V < need.V) { pr.V++; q--; } }
       if (PAL.every(k => pr[k] >= need[k])) ok++;
     }
     return { tambem: rei && P.rei.efeito !== 'ovo' && v.prog.E > 0 ? 'confunde' : null, cam, base, qualquer: qualq0, combo, dados: nd, need, prog: prog0, chance: ok / N, zera: v.caminho === 'E' && !ef.troca && !junto };
@@ -570,6 +578,8 @@
   function efeitosDepois(P, inst, ef, v, al, venceu, cam, primeira, pas) {
     if (ef.compra) comprar(P, ef.compra, pas);
     if (espDe(inst, 'compra') && !(P.rodadaF.espCompra && P.rodadaF.espCompra.has(inst.uid))) { (P.rodadaF.espCompra = P.rodadaF.espCompra || new Set()).add(inst.uid); pas.push({ t: 'efeito', txt: 'Elmo de Vigia:' }); comprar(P, 1, pas); }
+    if (venceu && cam === 'P' && espDe(inst, 'vitCompra')) { pas.push({ t: 'efeito', txt: 'O Fio de Ariadne: convenceu, compre 1 carta.' }); comprar(P, espDe(inst, 'vitCompra'), pas); }
+    if (venceu && cam === 'P' && espDe(inst, 'vitCuraP')) { const a0 = P.vida; P.vida = Math.min(P.vidaMax || REGRAS.vida, P.vida + espDe(inst, 'vitCuraP')); if (P.vida > a0) pas.push({ t: 'efeito', txt: `O Alívio Vendido: convenceu, +${P.vida - a0} de Vida.` }); }
     if (venceu && espDe(inst, 'vitAcao')) { P.acoes += espDe(inst, 'vitAcao'); pas.push({ t: 'energia', txt: 'Cinto de Couro Cru: +1 de energia.' }); }
     if (venceu && espDe(inst, 'vitCura')) { const a0 = P.vida; P.vida = Math.min(P.vidaMax || REGRAS.vida, P.vida + espDe(inst, 'vitCura')); if (P.vida > a0) pas.push({ t: 'efeito', txt: `Amuleto de Ervas: +${P.vida - a0} de Vida.` }); }
     if (ef.acao) { P.acoes += ef.acao; pas.push({ t: 'efeito', txt: `+${ef.acao} ação.` }); }
@@ -771,18 +781,24 @@
     if (cam === 'E' && v.caminho === 'P' && PAL.some(k => v.prog[k] > 0)) return 'ameaca';
     return null;
   }
-  function confundir(P, v, icones, pas, chefe) {
-    const n = chefe ? Math.floor(icones / MISTURA.iconesPorConfuso) : Math.max(1, Math.ceil(icones / MISTURA.iconesPorConfuso)), mt = mistTurno(P, v), seq = mt.conf;
+  // CRUZAR OS ENCAIXES: Espólio de Espada numa carta de Palavra soma no Confuso; Preceito numa carta de Espada entra na conversa quando ela Ameaça.
+  function confundir(P, v, icones, pas, chefe, inst) {
+    const extra = inst ? melSoma(inst, 'E') + espDe(inst, 'confusoMais') : 0;
+    const n = (chefe ? Math.floor(icones / MISTURA.iconesPorConfuso) : Math.max(1, Math.ceil(icones / MISTURA.iconesPorConfuso))) + extra, mt = mistTurno(P, v), seq = mt.conf;
     if (chefe && !n && !seq) return;
+    if (extra) pas.push({ t: 'efeito', txt: `O encaixe desta carta soma +${extra} ao Confuso.` });
     mt.conf++; v.confuso = (v.confuso || 0) + n + seq;
     pas.push({ t: 'efeito', txt: `Confundir${seq ? ` (${seq + 1}ª seguida, +${seq})` : ''}: ${chefe ? `${v.nome} já estava ferido: a conversa também o confunde` : `${v.nome} já estava ferido e não escuta, mas hesita`}. A próxima Espada nele ganha +${v.confuso}.${v.confuso >= MISTURA.atordoado ? ' Atordoado: ela também dá +1 de energia.' : v.confuso >= MISTURA.desnorteado ? ' Desnorteado: ele não vai revidar.' : ''}` });
   }
-  function ameacar(P, v, dano, need, pas, chefe) {
-    const antes = { ...v.prog }, u = chefe ? Math.floor(dano / MISTURA.danoPorUrgencia) : Math.max(1, Math.ceil(dano / MISTURA.danoPorUrgencia)), mt = mistTurno(P, v); mt.ame++;
+  function ameacar(P, v, dano, need, pas, chefe, inst) {
+    const pc = inst ? { U: melSoma(inst, 'U'), C: melSoma(inst, 'C'), V: melSoma(inst, 'V'), T: melSoma(inst, 'T') } : { U: 0, C: 0, V: 0, T: 0 };
+    const antes = { ...v.prog }, u = (chefe ? Math.floor(dano / MISTURA.danoPorUrgencia) : Math.max(1, Math.ceil(dano / MISTURA.danoPorUrgencia))) + pc.U, mt = mistTurno(P, v); mt.ame++;
     const sobra = Math.max(0, v.prog.U + u - need.U); v.prog.U = Math.min(need.U, v.prog.U + u);
-    if (mt.ame === 1) v.prog.C = Math.max(0, v.prog.C - MISTURA.perdeConfianca);
-    if (mt.ame >= MISTURA.sobraViraValor && sobra && v.prog.U >= need.U) v.prog.V = Math.min(need.V, v.prog.V + sobra);
-    pas.push({ t: 'efeito', txt: `Ameaçar${mt.ame > 1 ? ` (${mt.ame}ª seguida)` : ''}: ${v.nome} estava ouvindo você. ${chefe ? 'O golpe fere e assusta' : 'O golpe não fere'}: +${v.prog.U - antes.U} Urgência${v.prog.V > antes.V ? `, +${v.prog.V - antes.V} Valor (a Urgência que sobrou)` : ''}${antes.C > v.prog.C ? `, −${antes.C - v.prog.C} Confiança` : mt.ame > 1 ? ', sem perder Confiança' : ''}.` });
+    if (mt.ame === 1 && !(inst && espDe(inst, 'ameacaLimpa'))) v.prog.C = Math.max(0, v.prog.C - MISTURA.perdeConfianca);
+    v.prog.C = Math.min(need.C, v.prog.C + pc.C); let q = pc.T; while (q > 0 && v.prog.C < need.C) { v.prog.C++; q--; }
+    if (v.prog.U >= need.U || (inst && espDe(inst, 'semCadeado'))) { v.prog.V = Math.min(need.V, v.prog.V + pc.V); while (q > 0 && v.prog.V < need.V) { v.prog.V++; q--; } }
+    if ((mt.ame >= MISTURA.sobraViraValor || (inst && espDe(inst, 'sobraValor'))) && sobra && v.prog.U >= need.U) v.prog.V = Math.min(need.V, v.prog.V + sobra);
+    pas.push({ t: 'efeito', txt: `Ameaçar${mt.ame > 1 ? ` (${mt.ame}ª seguida)` : ''}: ${v.nome} estava ouvindo você. ${chefe ? 'O golpe fere e assusta' : 'O golpe não fere'}: +${v.prog.U - antes.U} Urgência${v.prog.V > antes.V ? `, +${v.prog.V - antes.V} Valor (a Urgência que sobrou)` : ''}${antes.C > v.prog.C ? `, −${antes.C - v.prog.C} Confiança` : v.prog.C > antes.C ? `, +${v.prog.C - antes.C} Confiança (Preceito)` : mt.ame > 1 || (inst && espDe(inst, 'ameacaLimpa')) ? ', sem perder Confiança' : ''}.` });
     if (mt.ame === MISTURA.apavorado) { if (chefe) { P.rodadaF.guarda = (P.rodadaF.guarda || 0) + MISTURA.guardaApavorado; pas.push({ t: 'efeito', txt: `Apavorado: ${v.nome} recua. +${MISTURA.guardaApavorado} de Guarda para você.` }); } else { P.rodadaF.naoDevasta.add(v.uid); v.desnorteado = P.rodada; pas.push({ t: 'efeito', txt: `Apavorado: ${v.nome} não ataca, não anda e não revida neste turno.` }); } }
   }
   // quantas vezes este alvo já foi confundido / ameaçado neste turno
@@ -1225,7 +1241,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
