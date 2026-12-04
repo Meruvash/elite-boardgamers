@@ -246,7 +246,7 @@ CHEFES=[
  dict(id='carpideira',nome='A Carpideira da Névoa',dificuldade=1,vida=13,atk=3,pal=dict(C=2,V=2,U=3),sala='sala_chefe_criptas',
   regras=['<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno.','<b>Pranto:</b> na metade da Vida, recupera 4 e chama 2 Vultos.'],fala='Choro por todos que a Névoa levou. Logo chorarei por você.'),
  dict(id='senhora_meio_dia',nome='A Senhora do Meio-Dia',dificuldade=1,vida=12,atk=3,pal=dict(C=2,V=1,U=3),sala='sala_chefe_meio_dia',origem='Eslava (Południca)',
-  regras=['<b>Pergunta do meio-dia:</b> encerrou o turno com ação sobrando, perde 2 de Vida.','<b>Sol a pino:</b> a cada 3 turnos, ataca em dobro; no turno seguinte, descansa.'],
+  regras=['<b>Pergunta do meio-dia:</b> encerrou o turno com ação sobrando, perde 2 de Vida.','<b>Sol a pino:</b> a cada 3 turnos, ataca em dobro.'],
   fala='Responda antes que o sol se mova. Quem hesita, eu ceifo.',vitoria='A sombra volta ao chão. O sol de pedra se apaga e a escada aparece.'),
  dict(id='barqueiro',nome='O Barqueiro sem Rosto',dificuldade=2,vida=17,atk=4,pal=dict(C=3,V=3,U=3),sala='sala_chefe_rio',
   regras=['<b>Pedágio:</b> a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida.','<b>Moeda na boca:</b> todo turno leva 1 carta da sua mão; todas voltam quando ele cai.'],fala='Toda travessia tem preço. O seu já foi pago por outros.'),
@@ -264,7 +264,8 @@ CHEFES=[
   fala='Você caçou na minha terra. Ou paga com sangue, ou fazemos um acordo.',vitoria='O rei sopra a trompa e a matilha recua para a névoa. O acordo está feito.'),
 ]
 # Chefes mais fortes e 5 Profundezas (autor, 04/12/2026; roguelite/mesa/DESCIDA.md): todo chefe e toda Elite ataca todo turno,
-# revida (REVIDE) e entra depois de 3 ondas (o Rei-Cinza, depois de 2; na Profundeza 5 a Elite é a comum, sem criatura; meta de 35% de Descidas completas com o Legado inteiro, mesa/LEGADO.md). P1 dificuldade 1; P2 e P3 os dois de dificuldade 2, sem repetir; P4 um de
+# revida (REVIDE), está na mesa desde o 1º turno da luta e, no fim de todo turno, ataca a cidade (o bairro mais forte, contra a Defesa dele)
+# e o mercador; a Guarda segura no máximo metade do golpe do chefe ("O chefe SEMPRE bate", DESCIDA.md). Antes: entrava depois de 3 ondas (o Rei-Cinza, depois de 2; na Profundeza 5 a Elite é a comum, sem criatura; meta de 35% de Descidas completas com o Legado inteiro, mesa/LEGADO.md). P1 dificuldade 1; P2 e P3 os dois de dificuldade 2, sem repetir; P4 um de
 # dificuldade 3; P5 o Rei-Cinza da Descida (REI_DESCIDA). Elites: P2 Vodianói; P3 e P4 criaturas de dificuldade 3, sem repetir. Audiência: votam no máximo 3 Aliados; o Rei-Cinza resiste 9.
 REVIDE='<b>Revide:</b> se aguenta um golpe de Espada, bate de volta no fim do turno com o Ataque inteiro.'
 # Ira (regra geral, fora da carta, 04/12/2026; era "Fúria", trocado para não confundir com Fúria Crescente e Fúria do Sangue): todo chefe e toda Elite ganha +1 de Ataque a cada 2 turnos na mesa em todas as Profundezas. O Rei-Cinza não tem Ira: as 3 fases são a fúria dele (Acampamento 2.0, mesa/LEGADO.md, 04/12/2026).
