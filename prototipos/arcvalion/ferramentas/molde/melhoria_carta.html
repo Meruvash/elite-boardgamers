@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<!-- Cartas de melhoria (Espólio e Preceito), frente e verso. Mesmo vocabulário das peças da mesa: ferro escuro, filete de latão,
+     quadro de pergaminho. A faixa do lado do entalhe guarda a aba (ícone e número) na altura do encaixe; a outra altura sai furada
+     depois (render_melhorias.py), para a outra melhoria aparecer. Espólio: bronze e couro. Preceito: tinta azul. -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:transparent}
+#c{position:relative;width:1360px;height:2048px;border-radius:72px;overflow:hidden;font-family:"Source Serif 4",serif;color:#1e1712}
+.esp{--f1:#3d2616;--f2:#170d07;--tinta:#7a1a12;--real:#e6c97a}
+.pre{--f1:#1d3446;--f2:#0a141c;--tinta:#1d4e66;--real:#9fd0e0}
+#c{background:radial-gradient(120% 80% at 50% 30%,var(--f1),var(--f2) 72%);box-shadow:inset 0 0 0 10px #0b0d12,inset 0 0 0 18px #c9a048,inset 0 0 0 24px #3c2c14,inset 0 0 60px 30px rgba(0,0,0,.6)}
+.grao{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.faixa-lado{position:absolute;top:24px;bottom:24px;width:175px;background:linear-gradient(90deg,#14161c,#23262e 50%,#14161c);box-shadow:inset 0 0 0 3px #3c2c14}
+.faixa-lado::before{content:'';position:absolute;top:0;bottom:0;width:6px;background:#c9a048}
+.dir .faixa-lado{right:0}.dir .faixa-lado::before{left:0}.esq .faixa-lado{left:0}.esq .faixa-lado::before{right:0}
+.slot{position:absolute;width:175px;height:240px;border:3px dashed rgba(201,160,72,.35)}
+.mod{position:absolute;width:175px;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 0 24px rgba(0,0,0,.6)}
+.mod .n{font:800 70px/1 "Barlow Condensed";text-shadow:0 3px 0 #000}.mod .l{font:800 24px/1 "Barlow Semi Condensed";letter-spacing:.08em;text-transform:uppercase}
+.mod svg{width:62px;height:62px}.mod .row{display:flex;align-items:center;gap:4px}
+.janela{position:absolute;top:60px;height:960px;border-radius:30px 30px 8px 8px;background-size:cover;background-position:center;box-shadow:0 0 0 6px #0b0d12,0 0 0 12px #c9a048,0 0 0 16px #3c2c14}
+.dir .janela{left:60px;right:235px}.esq .janela{left:235px;right:60px}
+.v .janela{filter:grayscale(.85) sepia(.25) hue-rotate(220deg) brightness(.72) contrast(1.1)}
+.v .janela::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(80% 70% at 50% 45%,transparent 30%,rgba(40,20,60,.75))}
+.moeda{position:absolute;top:34px;width:190px;height:190px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 38% 32%,#f6dc8e,#c9a048 45%,#8a6424 80%);box-shadow:0 0 0 6px #0b0d12,0 0 0 11px #3c2c14,0 10px 24px rgba(0,0,0,.7);color:#2a1d10}
+.dir .moeda{left:34px}.esq .moeda{right:34px}
+.moeda b{font:800 104px/0.9 "Barlow Condensed"}.moeda i{font:italic 700 22px "Barlow Semi Condensed";letter-spacing:.08em;text-transform:uppercase;font-style:normal}
+.faixa{position:absolute;top:990px;height:130px;display:flex;align-items:center;justify-content:center;border-radius:14px;padding:0 40px;
+ background:linear-gradient(#efe2c0,#d9c595);box-shadow:0 0 0 6px #0b0d12,0 0 0 11px #c9a048,0 8px 20px rgba(0,0,0,.6);font:700 84px/1 "Barlow Condensed";color:#2a1d10;white-space:nowrap;overflow:hidden}
+.dir .faixa{left:40px;right:215px}.esq .faixa{left:215px;right:40px}
+.tipo{position:absolute;top:1145px;height:60px;display:flex;justify-content:space-between;align-items:center;font:italic 700 34px "Barlow Semi Condensed";letter-spacing:.08em;text-transform:uppercase;color:var(--real)}
+.dir .tipo{left:80px;right:255px}.esq .tipo{left:255px;right:80px}
+.tipo em{font-style:normal;color:#f4ead2}
+.tx{position:absolute;top:1225px;bottom:150px;border-radius:18px;background:linear-gradient(#f3e8cc,#e6d6ad);box-shadow:0 0 0 6px #0b0d12,0 0 0 11px #c9a048;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 60px;font:400 64px/1.25 "Source Serif 4";overflow:hidden}
+.dir .tx{left:70px;right:245px}.esq .tx{left:245px;right:70px}
+.tx b{font:800 .96em "Barlow Semi Condensed";color:var(--tinta)}.tx .fl{margin-top:30px;font-style:italic;color:#5a4632;font-size:.7em}
+.chip .ic{display:inline-flex;width:78px;height:78px}.chip .ic svg{width:100%;height:100%}
+.chip{margin-top:0!important;display:inline-flex;align-items:center;gap:14px;margin:26px 0 6px;padding:14px 40px;border-radius:16px;color:#fff;font:800 92px/1 "Barlow Condensed";text-shadow:0 3px 0 rgba(0,0,0,.5);box-shadow:inset 0 0 0 4px rgba(255,255,255,.2)}
+.ft{position:absolute;bottom:70px;height:50px;display:flex;justify-content:space-between;align-items:center;font:600 28px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:#a99a83}
+.dir .ft{left:90px;right:265px}.esq .ft{left:265px;right:90px}
+</style></head><body><div id="c"></div>
+<script>
+const S={E:'<svg viewBox="0 0 24 24"><path d="M19 3l2 2-9 9-2-2zM9 13l2 2-3 3 1 1-2 2-1-1-2 2-1-1 2-2-1-1 2-2 1 1z" fill="#fff"/></svg>',
+C:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z" fill="#fff"/></svg>',
+M:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M8.5 9l3.5 7 3.5-7" stroke="#fff" stroke-width="2.4" fill="none"/></svg>',
+U:'<svg viewBox="0 0 24 24"><path d="M6 3h12v2c0 4-4 5-4 7s4 3 4 7v2H6v-2c0-4 4-5 4-7S6 9 6 5z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M9 18h6l-3-3z" fill="#fff"/></svg>',
+D:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="8" cy="8" r="1.8" fill="#fff"/><circle cx="16" cy="16" r="1.8" fill="#fff"/><circle cx="12" cy="12" r="1.8" fill="#fff"/></svg>',
+S:'<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#fff"/></svg>',
+R:'<svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" stroke="#fff" stroke-width="2.4" fill="none"/></svg>',
+O:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg>',
+G:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#c9a048"/><text x="12" y="16.5" font-size="12" text-anchor="middle" font-weight="800" fill="#24140c" font-family="Barlow Condensed">¢</text></svg>',
+T:'<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9H22l-6 4.6 2.3 7.2L12 16.3 5.7 20.7 8 13.5 2 8.9h7.4z" fill="#fff"/></svg>',
+F:'<svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12h-5v-6H9v6z" fill="#fff"/></svg>'};
+const COR={E:'#9a2a1c',C:'#2f7f99',M:'#a07a1c',U:'#5e4890',D:'#3a3a3a',S:'#4a5a6a',R:'#3e6a3e',O:'#3a3a3a',G:'#5a4020',T:'#7a5a10',F:'#3a3027'};
+const SLOT={sup:520,inf:1240};
+window.montar=function(X){
+  const c=document.getElementById('c'), fr=X.face==='frente', lado=fr?'dir':'esq', x=fr?1360-175:0, Y=SLOT[X.enc];
+  c.className=(X.tipo==='Espólio'?'esp ':'pre ')+lado+(fr?'':' v');
+  const pecas=X.fr.map(([n,k])=>`<div class="row"><span class="n">${n}</span>${S[k]||''}</div>`).join('');
+  let h=`<div class="janela" style="background-image:url(${X.arte})"></div><div class="faixa-lado"></div>`;
+  for(const k in SLOT) h+=`<div class="slot" style="left:${x}px;top:${SLOT[k]}px"></div>`;
+  const enc=X.enc==='sup'?'encaixe de cima':'encaixe de baixo';
+  if(fr){
+    h+=`<div class="mod" style="left:${x}px;top:${Y}px;background:${COR[X.cor]}">${pecas}<span class="l">${X.rot||''}</span></div>`;
+    h+=`<div class="moeda"><b>${X.custo}</b><i>Crédito</i></div><div class="faixa">${X.nome}</div>
+        <div class="tipo"><span>${X.tipo}${X.raro?' · raro':''}</span><span><em>${enc}</em></span></div>
+        <div class="tx"><div><span class="chip" style="background:${COR[X.cor]}">${X.fr.map(([n,k])=>`${n}<i class="ic">${S[k]||''}</i>`).join(' ')}</span></div><div>${X.texto}</div><div class="fl">Encaixe atrás da carta: a aba aparece pelo entalhe.</div></div>
+        <div class="ft"><span>Arcvalion · Melhoria</span><span>${X.tipo}</span></div>`;
+  } else {
+    h+=`<div class="mod" style="left:${x}px;top:${Y}px;background:${X.vcor}"><span class="n">${X.vn}</span><span class="l">${X.vl}</span></div>`;
+    h+=`<div class="faixa">${X.nome}</div>
+        <div class="tipo"><span>Verso · ${X.tipo}</span><span><em>${enc}</em></span></div>
+        <div class="tx"><div>O Vulto desta carta ganha</div><div><span class="chip" style="background:${X.vcor}">${X.vtx}</span></div>
+        <div class="fl">${X.notaV}</div></div>
+        <div class="ft"><span>Arcvalion · Melhoria</span><span>a Cinza cobra</span></div>`;
+  }
+  c.innerHTML=h+'<div class="grao"></div>';
+  return document.fonts.ready.then(()=>{document.querySelectorAll('.faixa,.tx').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);
+    while((e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)&&s>14){s-=2;e.style.fontSize=s+'px';}});
+    return new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=X.arte;});});
+};
+window.PRONTO=true;
+</script></body></html>

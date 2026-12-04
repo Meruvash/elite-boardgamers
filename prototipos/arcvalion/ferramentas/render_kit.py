@@ -110,8 +110,9 @@ def fr(b): return [round(b[0] / 1360, 4), round(b[1] / 2048, 4), round(b[2] / 13
 
 def main():
     cartas = dados()
-    so = sys.argv[1:]
-    if so: cartas = [c for c in cartas if c['id'] in so or c['id'].replace('_vulto', '') in so]
+    so = [x for x in sys.argv[1:] if not x.startswith('--')]; so_mel = '--melhorias' in sys.argv
+    if so_mel: cartas = []
+    elif so: cartas = [c for c in cartas if c['id'] in so or c['id'].replace('_vulto', '') in so]
     tmp = tempfile.mkdtemp()
     for c in cartas:
         fundo = os.path.join(tmp, f"f_{c['id']}.png")
@@ -124,8 +125,10 @@ const b=await chromium.launch();const p=await b.newPage({viewport:{width:1360,he
 await p.goto('file://'+process.argv[3]);await p.waitForFunction(()=>window.PRONTO);const P={};
 for(const c of L){P[c.id]=await p.evaluate(D=>window.montar(D),c);await p.waitForTimeout(80);await p.screenshot({path:c.png,omitBackground:true});}
 fs.writeFileSync(process.argv[4],JSON.stringify(P));await b.close();})();""")
-    subprocess.run(['node', js, lista, os.path.join(MOLDE, 'kit_carta.html'), out], check=True, cwd=RAIZ)
-    P = json.load(open(out))
+    P = {}
+    if cartas:
+        subprocess.run(['node', js, lista, os.path.join(MOLDE, 'kit_carta.html'), out], check=True, cwd=RAIZ)
+        P = json.load(open(out))
     mp = os.path.join(SAIDA, 'manifesto.json')
     man = json.load(open(mp)) if os.path.exists(mp) else {}
     man.setdefault('cartas', {}); man.setdefault('melhorias', {})
@@ -148,7 +151,7 @@ fs.writeFileSync(process.argv[4],JSON.stringify(P));await b.close();})();""")
         else:
             e['vulto'] = c['id'] + '_vulto'
         man['cartas'][c['id']] = e
-    if not so:   # melhorias: já renderizadas de cartas.py (ferramentas: molde3/render_melhorias.py), mesmo tamanho da carta
+    if not so or so_mel:   # melhorias: já renderizadas de cartas.py (ferramentas: molde3/render_melhorias.py), mesmo tamanho da carta
         for m in K.MELHORIAS:
             s = slug(m['nome'])
             for face in ('frente', 'verso'):
