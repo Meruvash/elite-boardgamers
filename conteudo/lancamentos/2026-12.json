@@ -2,8 +2,239 @@
  "mes": "2026-12",
  "label": "Dezembro de 2026",
  "titulo_previstos": "Previstos para dezembro",
- "total": 17,
+ "total": 29,
  "lancados": [
+  {
+   "id_jogo": 79872,
+   "nome": "Blind Jack",
+   "url": "https://ludopedia.com.br/jogo/blind-jack",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/79872_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 82982,
+   "nome": "Colegas",
+   "url": "https://ludopedia.com.br/jogo/colleagues",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/82982_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 87334,
+   "nome": "Dino Racer",
+   "url": "https://ludopedia.com.br/jogo/dino-racer",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/87334_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 82248,
+   "nome": "Got Five!",
+   "url": "https://ludopedia.com.br/jogo/got-five",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/82248_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 86354,
+   "nome": "Hope Valley",
+   "url": "https://ludopedia.com.br/jogo/hope-valley",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/86354_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 9570,
+    "nome": "Art ao Cubo",
+    "url": "https://ludopedia.com.br/editora/9570/Art ao Cubo"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 84649,
+   "nome": "International Super Star 7",
+   "url": "https://ludopedia.com.br/jogo/international-super-star-7",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/84649_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 9570,
+    "nome": "Art ao Cubo",
+    "url": "https://ludopedia.com.br/editora/9570/Art ao Cubo"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 35662,
+   "nome": "Match Perfeito",
+   "url": "https://ludopedia.com.br/jogo/master-dater",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/35662_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 54600,
+   "nome": "Natureza",
+   "url": "https://ludopedia.com.br/jogo/nature",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/54600_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 87239,
+   "nome": "PAC-MAN Labirinto Frenético",
+   "url": "https://ludopedia.com.br/jogo/pac-man-craze-maze",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/87239_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 12894,
+   "nome": "Tirinhas Canceladas",
+   "url": "https://ludopedia.com.br/jogo/joking-hazard",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/12894_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4541,
+    "nome": "Grok Games",
+    "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 90045,
+   "nome": "Tormenta20 - Bestiário de Arton",
+   "url": "https://ludopedia.com.br/jogo/tormenta20-bestiario-de-arton",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/90045_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 2,
+   "editora": {
+    "id": 3355,
+    "nome": "Jambô Editora",
+    "url": "https://ludopedia.com.br/editora/3355/Jambô Editora"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
   {
    "id_jogo": 82854,
    "nome": "Vudú: Quadrinhos Vs. Mangás",
@@ -206,6 +437,27 @@
     "id": 92,
     "nome": "Asmodee (Galápagos)",
     "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 4,
+    "label": "Em Pré Venda",
+    "slug": "pre-venda"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 80261,
+   "nome": "Koi",
+   "url": "https://ludopedia.com.br/jogo/koi-ii",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/80261_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 8985,
+    "nome": "Jelly Monster",
+    "url": "https://ludopedia.com.br/editora/8985/Jelly Monster"
    },
    "status": {
     "id": 4,

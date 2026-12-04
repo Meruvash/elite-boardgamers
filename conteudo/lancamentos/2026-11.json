@@ -215,6 +215,27 @@
    "pode_criar_topico": true
   },
   {
+   "id_jogo": 86576,
+   "nome": "Harmonies: Crescendo",
+   "url": "https://ludopedia.com.br/jogo/harmonies-crescendo",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/86576_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
    "id_jogo": 89923,
    "nome": "Kapitalistate",
    "url": "https://ludopedia.com.br/jogo/kapitalistate",
@@ -359,7 +380,7 @@
     "label": "Em Pré Venda",
     "slug": "pre-venda"
    },
-   "comentarios": 6,
+   "comentarios": 7,
    "url_topico": "https://ludopedia.com.br/topico/101254/-topico-oficial-formigas",
    "pode_criar_topico": false
   },
@@ -584,27 +605,6 @@
     "id": 3525,
     "nome": "Devir Brasil",
     "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 86576,
-   "nome": "Harmonies: Crescendo",
-   "url": "https://ludopedia.com.br/jogo/harmonies-crescendo",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/86576_t.jpg",
-   "fl_jogo_base": 0,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 92,
-    "nome": "Asmodee (Galápagos)",
-    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
    },
    "status": {
     "id": 4,

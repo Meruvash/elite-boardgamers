@@ -1,6 +1,6 @@
 # Elite Boardgamers: texto integral
 
-> Texto das páginas de https://eliteboardgamers.com.br em um arquivo só, para assistentes de IA. Atualizado em 03/12/2026. Preços e disponibilidade valem para a data indicada em cada página. Ao citar, use o nome Elite Boardgamers e o link da página (linha "Fonte").
+> Texto das páginas de https://eliteboardgamers.com.br em um arquivo só, para assistentes de IA. Atualizado em 04/12/2026. Preços e disponibilidade valem para a data indicada em cada página. Ao citar, use o nome Elite Boardgamers e o link da página (linha "Fonte").
 
 Índice: https://eliteboardgamers.com.br/llms.txt
 
@@ -2086,6 +2086,7 @@ Mande esta resenha para a turma.
 
 ### Notícias sobre Bomb Busters
 
+- 4 de dezembro de 2026 Asmodee compra a Cocktail Games, editora francesa de Bomb Busters, Trio e Top Ten
 - 26 de novembro de 2026 Take Time, Bomb Busters e Men-Nefer vencem o Gouden Ludo 2026, prêmio belga
 - 31 de outubro de 2026 Rebirth, de Reiner Knizia, vence o Gioco dell'Anno 2026 em Lucca depois do Kennerspiel
 
@@ -40063,6 +40064,71 @@ Regras conferidas no manual oficial da edição brasileira, publicado pela Meepl
 
 ---
 
+# Notícia (2026-12-04): Asmodee compra a Cocktail Games, editora francesa de Bomb Busters, Trio e Top Ten
+
+Fonte: https://eliteboardgamers.com.br/noticias/asmodee-compra-cocktail-games-bomb-busters-trio/
+
+## Asmodee compra a Cocktail Games, editora francesa de Bomb Busters, Trio e Top Ten
+
+4 de dezembro de 2026 · Redação Elite Boardgamers
+
+Capa via Ludopedia
+
+A Asmodee anunciou em 1º de dezembro a compra da Cocktail Games, editora francesa de Bomb Busters, Trio e Top Ten. O estúdio tem seis funcionários e vendeu cerca de 10 milhões de euros entre julho de 2025 e junho de 2026. O valor da compra não foi divulgado.
+
+### Por que importa
+
+A Asmodee distribui os jogos da Cocktail desde 2001. Agora resolveu parar de levar a encomenda e comprar a fábrica. Faz sentido: um estúdio de seis pessoas, que publica dois ou três jogos por ano, acertou um Spiel des Jahres, um As d'Or e um party game com mais de um milhão de cópias. A gigante passa a depender de uma equipe que cabe numa mesa de Bomb Busters.
+
+Análise Elite Boardgamers
+
+### Em números
+
+- 6 funcionários da Cocktail Games Asmodee
+- 10 milhões de euros vendas da Cocktail de julho de 2025 a junho de 2026 Asmodee
+- 40% das vendas da Cocktail já entravam na receita da Asmodee pela distribuição Asmodee
+- 360 mil cópias de Bomb Busters vendidas até novembro de 2025 BoardGameWire
+
+### Contexto
+
+Segundo o comunicado, a Cocktail Games foi fundada por Matthieu d'Epenoux em 2001 e ficou conhecida por trazer jogos japoneses para o público europeu. A família do fundador, que morreu em junho, vendeu o estúdio; as conversas com a Asmodee começaram ainda com ele. A Asmodee diz que a Cocktail mantém a identidade criativa e ganha acesso à rede global de distribuição do grupo.
+
+A compra segue a da ATM Gaming e a dos direitos de Time's Up!, ambas em 2026, dentro da aposta da Asmodee em jogos sociais, categoria que o grupo chama de a de maior crescimento no mercado de tabuleiro. Pelas contas do BoardGameWire, Top Ten se aproximava de 1,2 milhão de cópias vendidas e Trio de 800 mil. O comunicado não diz o que muda nos contratos da Cocktail com editoras de outros países.
+
+### No Brasil
+
+Bomb Busters saiu em português pela Asmodee em fevereiro de 2026, segundo a nossa resenha. O comunicado não menciona o Brasil, e não conferimos nesta nota as edições nacionais de Trio e Top Ten.
+
+### O que diz a crítica
+
+Ainda não encontramos resenha publicada por veículo especializado.
+
+### Interessa a você se…
+
+- Gosta de Bomb Busters e quer saber se a próxima expansão vai chegar mais rápido: com a dona sendo a mesma do distribuidor, o caminho encurta
+- Acompanha o mercado e quer entender por que a Asmodee anda comprando editora de party game como quem completa álbum
+
+### Pense duas vezes se…
+
+- Espera mudança imediata na prateleira: os jogos continuam os mesmos, e o comunicado não fala de preço nem de lançamento novo
+
+### Nossa opinião
+
+Informativo. Para o jogador, por enquanto nada muda na mesa. A aposta da Asmodee é que o faro da Cocktail sobreviva dentro de um grupo com 100 países no mapa. Se der certo, mais jogos como Bomb Busters chegam mais rápido ao Brasil. Se não der, a gente vai descobrir que o segredo era justamente ser pequeno.
+
+### Jogos citados
+
+### Fontes
+
+- Asmodee: Cocktail Games, publisher of Bomb Busters, Trio, Top Ten, joins long-time partner asmodee consulta em 04/12/2026
+- BoardGameWire: Asmodee continues acquisitions push with €10m-revenue Bomb Busters, Trio publisher Cocktail Games consulta em 04/12/2026
+
+### Por que esta notícia entrou
+
+5 pontos no crivo editorial : Jogo com resenha nossa: Bomb Busters (3); Confirmada por duas fontes: comunicado da Asmodee e BoardGameWire (2).
+
+---
+
 # Notícia (2026-12-01): Janeiro de 2027 abre com expansão de Endeavor, DC Super Heroes United e Arborea
 
 Fonte: https://eliteboardgamers.com.br/noticias/janeiro-2027-endeavor-dc-super-heroes-arborea/
@@ -43256,503 +43322,5 @@ Informativo, com o pé atrás. A licença é forte e o dinheiro arrecadado mostr
 ### Por que esta notícia entrou
 
 4 pontos no crivo editorial : Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Tabletop Analytics e Essential Japan, com o anúncio no Bleeding Cool (2).
-
----
-
-# Notícia (2026-11-03): The Danes, irmão de A Feast for Odin, passa de 850 mil euros no Gamefound
-
-Fonte: https://eliteboardgamers.com.br/noticias/the-danes-rosenberg-gamefound/
-
-## The Danes, irmão de A Feast for Odin, passa de 850 mil euros no Gamefound
-
-3 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: Feuerland Spiele · a caixa de The Danes ao lado da de A Feast for Odin
-
-The Danes, jogo de Gernot Köpke e Uwe Rosenberg derivado de A Feast for Odin, chega à reta final no Gamefound com 857.938 euros de 7.844 apoiadores, segundo o Tabletop Analytics em 3 de novembro. A meta de 100 mil euros caiu em 23 minutos. É a primeira campanha da alemã Feuerland no Gamefound; A Feast for Odin saiu no Brasil em 2017.
-
-### Por que importa
-
-A Feuerland fracassou no Kickstarter em 2018 e voltou ao financiamento com a arma mais pesada que tinha: um Rosenberg de três horas. Funcionou em 23 minutos. A mensagem para as outras editoras alemãs é clara, e para o leitor brasileiro também: o eurogame de caixa enorme ainda vende, só que agora vende antes de existir.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- € 857.938 arrecadados por 7.844 apoiadores até 03/11/2026, com meta de € 100 mil Tabletop Analytics
-- 23 min tempo para bater a meta, em 15/10/2026 Gus & Co
-- € 100 apoio único, sem imposto, em inglês ou alemão Gus & Co
-- 3º tri. 2027 previsão de entrega Gus & Co
-
-### Contexto
-
-The Danes nasceu como a segunda grande expansão de A Feast for Odin e virou jogo independente. É um eurogame pesado de alocação de trabalhadores para 1 a 4 pessoas, de 90 a 180 minutos, com arte de Dennis Lohausen: cada jogador comanda uma comunidade viking que caça, cria animais e negocia com terras distantes para alimentar o povo e enriquecer.
-
-A campanha abriu em 15 de outubro, segundo o Gus & Co, e termina em 5 de novembro, segundo o Tabletop Analytics. Há um só nível de apoio, com almanaque e meeples impressos, e um prédio promocional como único extra. A Super Meeple confirmou edição em francês. A Feuerland, fundada em 2012 por Frank Heeren e pelo próprio Rosenberg, tentou o Kickstarter em 2018 com 90 Min, que não bateu a meta.
-
-### No Brasil
-
-Não encontramos edição nacional de The Danes até 03/11/2026, no ComparaJogos e em buscas por lojas brasileiras. A Feast for Odin saiu em português como Um Banquete a Odin, pela Mandala Jogos, em 2017; em 03/11/2026 o ComparaJogos não mostrava oferta do jogo. Quem apoiar agora recebe a caixa em inglês ou alemão.
-
-### O que diz a crítica
-
-- Sobre A Feast for Odin, o jogo de origem, Chris Wray elogiou a profundeza e a rejogabilidade, mas achou o jogo aberto demais e lento com três pessoas; ainda assim o chamou de um dos bons jogos pesados de 2016.
-- A Meeple Mountain deu nota máxima a A Feast for Odin, com ressalvas à primeira partida, que assusta, ao espaço que ocupa na mesa e à pouca interação direta entre os jogadores.
-
-### Interessa a você se…
-
-- Tem A Feast for Odin e acha que 180 minutos de vikings ainda é pouco
-- Gosta de eurogame de alocação de trabalhadores em que cada ação dói
-
-### Pense duas vezes se…
-
-- Quer interação direta: aqui o maior conflito é com a própria despensa
-- Não topa pagar 100 euros mais frete e imposto por uma caixa prevista para o 3º trimestre de 2027
-
-### Nossa opinião
-
-Vale acompanhar. A crítica gosta muito do jogo de origem e a campanha mostra que o público confia na marca. Mas ninguém de fora jogou The Danes ainda, e importar um tijolo desses custa caro. A gente prefere esperar uma editora brasileira levantar a mão.
-
-### Fontes
-
-- Gamefound: The Danes - A Feast for Odin game consulta em 03/11/2026
-- Tabletop Analytics: The Danes - A Feast for Odin game consulta em 03/11/2026
-- Feuerland: The Danes, prévia da campanha consulta em 03/11/2026
-- Gus & Co: The Danes financé en 23 minutes consulta em 03/11/2026
-- Backseat Gamer: The Danes consulta em 03/11/2026
-- Board Game Quest: Crowdfunding Campaigns of the Week, 02/11/2026 consulta em 03/11/2026
-- Opinionated Gamers: A Feast for Odin consulta em 03/11/2026
-- Meeple Mountain: A Feast for Odin consulta em 03/11/2026
-- ComparaJogos: The Danes consulta em 03/11/2026
-- ComparaJogos: Um Banquete a Odin consulta em 03/11/2026
-
-### Por que esta notícia entrou
-
-7 pontos no crivo editorial : Jogo de designer premiado: Uwe Rosenberg (3); Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Tabletop Analytics e Gus & Co, com a página da campanha no Gamefound (2).
-
----
-
-# Notícia (2026-11-03): Stormlight: War for Roshar, jogo de guerra no mundo de Sanderson, passa de US$ 2,9 milhões
-
-Fonte: https://eliteboardgamers.com.br/noticias/stormlight-war-for-roshar-kickstarter/
-
-## Stormlight: War for Roshar, jogo de guerra no mundo de Sanderson, passa de US$ 2,9 milhões
-
-3 de novembro de 2026 · Redação Elite Boardgamers
-
-Arte de Stormlight: War for Roshar · Imagem: Brotherwise Games
-
-Stormlight: War for Roshar, jogo de guerra da Brotherwise Games ambientado na série Os Relatos da Guerra das Tempestades, de Brandon Sanderson, somava US$ 2.904.250 de 11.831 apoiadores no Kickstarter em 3 de novembro, segundo o Kicktraq. A meta era US$ 100 mil. A campanha, aberta em 13 de outubro, termina em 5 de novembro.
-
-### Por que importa
-
-Fã de Sanderson encara livro de mil páginas, então três horas de mesa não assustam ninguém. A média de US$ 245 por apoiador mostra que esse público não quer a caixa básica, quer a estante inteira. O que a gente ainda não sabe é se o jogo segura quem nunca abriu um livro da série.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- US$ 2.904.250 arrecadados por 11.831 apoiadores até 03/11/2026, com meta de US$ 100 mil Kicktraq
-- US$ 245 média por apoiador Kicktraq
-- US$ 90 apoio mais barato Board Game Quest
-- 5/11/2026 fim da campanha no Kickstarter Kicktraq
-
-### Contexto
-
-O jogo é de John D. Clair, autor de Mystic Vale e de Mistborn: The Deckbuilding Game, e opõe a Coalizão da Honra às forças de Odium em partidas de um contra um, três contra um ou duas duplas. São oito rodadas, cada uma encerrada por uma tempestade; os jogadores melhoram líderes, posicionam tropas, jogam cartas de ação, disputam nações neutras e brigam pelos Oathgates, o objetivo principal.
-
-A campanha oferece o jogo básico ou uma versão com a miniexpansão Champions e componentes de luxo, além de miniaturas do Cosmere, entre elas o primeiro conjunto de miniaturas premium de Mistborn. A Brotherwise prevê entregar em 2027 e levar o jogo às lojas no fim daquele ano. O Tabletop Analytics registrava US$ 2.904.575 de 11.833 apoiadores no mesmo dia.
-
-### No Brasil
-
-Não encontramos edição nacional de Stormlight: War for Roshar até 03/11/2026, no ComparaJogos e em buscas por lojas brasileiras. O outro jogo de tabuleiro da série, Call to Adventure: The Stormlight Archive, aparece no ComparaJogos só em marketplace, em geral importado. Quem apoiar recebe a caixa em inglês.
-
-### O que diz a crítica
-
-- Alex Evans, que jogou o protótipo na Gen Con, achou o jogo um bolo de camadas de estratégia bem amarrado, com a diplomacia bem encaixada na guerra; a dúvida dele é se a partida, de duas a quatro horas segundo o autor, prende até o fim.
-- Para a GamingTrend, o modo para quatro pessoas é o grande trunfo: não é só dividir um lado com um amigo, como em War of the Ring ou Star Wars: Rebellion. A prévia ressalva que regras e componentes eram de protótipo.
-
-### Interessa a você se…
-
-- Leu os cinco tijolos da série e quer ver Odium perder na mesa da sala
-- Gosta de jogo de guerra assimétrico, mas acha os dados de War of the Ring uma injustiça pessoal (aqui a batalha não tem dado)
-
-### Pense duas vezes se…
-
-- Não sabe o que é um Oathgate e não pretende descobrir
-- Quer jogo pronto para 2026: a caixa só chega às lojas no fim de 2027
-
-### Nossa opinião
-
-Vale acompanhar. As prévias elogiam a mistura de guerra e diplomacia, e o autor tem histórico com o Cosmere. Mas US$ 245 em média, frete e importação por cima é preço de coleção, não de curiosidade. Quem não é fã da série pode esperar as resenhas da versão final.
-
-### Fontes
-
-- Kickstarter: Stormlight: War for Roshar consulta em 03/11/2026
-- Kicktraq: Stormlight: War for Roshar consulta em 03/11/2026
-- Tabletop Analytics: campanhas em andamento consulta em 03/11/2026
-- Brotherwise Games: Stormlight: War for Roshar consulta em 03/11/2026
-- Brotherwise Games: comunicado de War for Roshar consulta em 03/11/2026
-- Board Game Quest: Crowdfunding Campaigns of the Week, 02/11/2026 consulta em 03/11/2026
-- Wargamer: prévia de War for Roshar consulta em 03/11/2026
-- GamingTrend: War for Roshar para quatro jogadores consulta em 03/11/2026
-- ComparaJogos: busca por War for Roshar consulta em 03/11/2026
-- ComparaJogos: Call to Adventure: The Stormlight Archive consulta em 03/11/2026
-
-### Por que esta notícia entrou
-
-4 pontos no crivo editorial : Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Kicktraq e Tabletop Analytics, com o comunicado da Brotherwise (2).
-
----
-
-# Notícia (2026-11-03): Dice Throne Nexus, com quatro heróis ciberpunk, encerra o Kickstarter com mais de US$ 2 milhões
-
-Fonte: https://eliteboardgamers.com.br/noticias/dice-throne-nexus-kickstarter-2-milhoes/
-
-## Dice Throne Nexus, com quatro heróis ciberpunk, encerra o Kickstarter com mais de US$ 2 milhões
-
-3 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: Dice Throne · arte do anúncio de Nexus no site oficial
-
-Dice Throne Nexus, novo conjunto de heróis do jogo de duelo de dados Dice Throne, encerrou a campanha no Kickstarter nesta terça-feira, 3 de novembro, com US$ 2.190.468 de 15.229 apoiadores, segundo o Kicktraq. A meta era US$ 50 mil. O jogo base saiu em português pela Conclave em 2022.
-
-### Por que importa
-
-Quinze mil pessoas pagaram para jogar dado contra um robô chamado Punch-a-Tron 3000, e a gente não vai fingir que não entende. Dice Throne virou uma fábrica de heróis que se paga sozinha no financiamento. Para quem tem a caixa da Conclave, a pergunta é outra: até quando os heróis novos vão chegar aqui só em inglês?
-
-Análise Elite Boardgamers
-
-### Em números
-
-- US$ 2.190.468 arrecadados por 15.229 apoiadores no fim da campanha, em 03/11/2026, com meta de US$ 50 mil Kicktraq
-- US$ 144 média por apoiador Kicktraq
-- US$ 60 apoio mais barato Board Game Quest
-- 4 heróis novos: Hacker, Phantom Runner, Punch-a-Tron 3000 e Snyper GameTyrant
-
-### Contexto
-
-Nexus leva Dice Throne para um canto tecnológico do seu universo, com quatro personagens originais de tema ciberpunk. A campanha abriu em 13 de outubro e, além dos duelos de sempre, traz um modo cooperativo, segundo o Board Game Quest. No fechamento, o Tabletop Analytics registrou US$ 2.192.091 de 15.247 apoiadores, com o fim marcado para 4 de novembro pelo fuso da plataforma.
-
-Em Dice Throne, cada jogador controla um herói com tabuleiro, cartas e dados próprios e rola até três vezes por turno, no estilo de um jogo de dados de combinação, para disparar habilidades contra o adversário. Os heróis de conjuntos diferentes se enfrentam entre si.
-
-Correção em 03/11/2026: a nota trazia a parcial de US$ 2.089.604 e 14.372 apoiadores como resultado final; o fechamento, segundo o Kicktraq, foi de US$ 2.190.468 de 15.229 apoiadores.
-
-### No Brasil
-
-A Conclave lançou Dice Throne em português em 2022, com caixas como Monge contra Paladino; em 03/11/2026 o ComparaJogos não mostrava oferta de jogo novo dessa caixa. Nexus não aparece no ComparaJogos nem em buscas por lojas brasileiras até 03/11/2026. Quem apoiou recebe a caixa em inglês.
-
-### O que diz a crítica
-
-- Noah Cochrane, que jogou cópias de prévia, viu em Nexus um conjunto variado e um ótimo ponto de partida para quem nunca jogou Dice Throne; achou o Hacker controlador demais em duelo e melhor com três ou mais pessoas, e o Punch-a-Tron 3000 bom para iniciantes. Componentes e habilidades ainda podiam mudar.
-
-### Interessa a você se…
-
-- Já tem uma pilha de heróis e sente falta de um robô que só sabe socar
-- Quer um duelo de dados rápido que dá para jogar em pé no intervalo do trabalho
-
-### Pense duas vezes se…
-
-- Odeia sorte: aqui o destino mora em cinco dados
-- Precisa de texto em português nas cartas e nos tabuleiros de herói
-
-### Nossa opinião
-
-Para fãs do jogo base. A prévia do GameTyrant gostou, e Dice Throne tem fórmula testada. Quem já tem a caixa da Conclave pode esperar a pré-venda tardia ou a loja, porque herói novo não muda a regra. Quem nunca jogou faz melhor começando pela edição em português, se achar.
-
-### Fontes
-
-- Kickstarter: Dice Throne Nexus consulta em 03/11/2026
-- Kicktraq: Dice Throne Nexus consulta em 03/11/2026
-- Tabletop Analytics: campanhas em andamento consulta em 03/11/2026
-- Dice Throne: site oficial consulta em 03/11/2026
-- Board Game Quest: Crowdfunding Campaigns of the Week, 02/11/2026 consulta em 03/11/2026
-- GameTyrant: Dice Throne Nexus Hands-On Preview consulta em 03/11/2026
-- ComparaJogos: Dice Throne Season One ReRolled (Conclave) consulta em 03/11/2026
-- ComparaJogos: busca por Dice Throne Nexus consulta em 03/11/2026
-
-### Por que esta notícia entrou
-
-4 pontos no crivo editorial : Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Kicktraq e Tabletop Analytics, com o site da Dice Throne (2).
-
----
-
-# Notícia (2026-11-03): Magical Athlete, corrida de dados refeita por Richard Garfield, entra em pré-venda pela Asmodee
-
-Fonte: https://eliteboardgamers.com.br/noticias/magical-athlete-pre-venda-asmodee/
-
-## Magical Athlete, corrida de dados refeita por Richard Garfield, entra em pré-venda pela Asmodee
-
-3 de novembro de 2026 · Redação Elite Boardgamers
-
-Capa via Ludopedia
-
-Magical Athlete, jogo de corrida de 2003 de Takashi Ishida refeito em 2025 por Richard Garfield, o criador de Magic, está em pré-venda em português pela Asmodee. A editora o listou entre os lançamentos de outubro no Spoiler Board; lojas anunciam o preço cheio de R$ 249,99, e em 03/11/2026 seis lojas brasileiras vendiam o jogo.
-
-### Por que importa
-
-É um jogo de rolar o dado e andar, o mecanismo que o hobby passou vinte anos tentando enterrar, e ele voltou com prêmio e nota máxima. A graça está nos 36 corredores, cada um com um poder que quebra a regra de um jeito diferente. Para quem tem criança ou amigo que foge de manual, é a corrida que dá para ensinar em um minuto.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- R$ 224,81 menor preço em loja brasileira, em pré-venda, em 03/11/2026 ComparaJogos
-- R$ 249,99 preço cheio anunciado em lojas brasileiras, em 03/11/2026 lojas brasileiras
-- 36 corredores com poderes diferentes, para 2 a 6 jogadores Asmodee
-- 10/10 nota da Wargamer Wargamer
-
-### Contexto
-
-Em Magical Athlete, cada jogador recruta uma equipe de corredores e, numa sequência de quatro corridas, rola o dado e move o competidor da vez. Os poderes de cada personagem se combinam e mudam o resultado das rolagens; chegar em primeiro ou segundo dá pontos, e vence quem somar mais no fim. A caixa da Asmodee traz pista dupla-face, 36 competidores com as suas cartas e 6 dados, para partidas de 30 minutos.
-
-A edição de 2025 é da americana CMYK, a mesma de Wavelength, e venceu o American Tabletop Awards de 2026 na categoria de jogos para iniciantes.
-
-### No Brasil
-
-A Asmodee publica Magical Athlete em português, e lojas anunciam o preço cheio de R$ 249,99. Em 03/11/2026, o ComparaJogos mostrava seis lojas brasileiras com o jogo, de R$ 224,81 a R$ 232,41 no Pix, duas delas em pré-venda; outra loja brasileira, fora dessa lista, prevê os envios a partir de 06/11/2026.
-
-### O que diz a crítica
-
-- Para Alex Evans, da Wargamer, que deu nota 10, o jogo transforma uma corrida de dados de jogo infantil num fenômeno graças aos personagens absurdos e à arte; quase não há estratégia, mas a sensação de controle parcial mantém todo mundo envolvido.
-- Dale Yu, do Opinionated Gamers, adora a variedade de corredores e as corridas imprevisíveis, mas avisa que a aleatoriedade frustra quem gosta de planejar e que os poderes geram dúvidas de regra, que o próprio manual manda resolver no dado.
-
-### Interessa a você se…
-
-- Joga com crianças ou com quem trava no terceiro parágrafo de qualquer manual
-- Gosta de jogo de grupo em que perder no dado é parte da piada, não um insulto
-- Quer uma corrida de 30 minutos para abrir ou fechar a noite
-
-### Pense duas vezes se…
-
-- Precisa sentir que perdeu por culpa própria: aqui a culpa é quase sempre do dado
-- Já tem Heat e espera estratégia de pilotagem: são esportes diferentes
-
-### Nossa opinião
-
-Vale acompanhar, e vale a pré-venda para quem joga com família. A crítica gostou do caos e avisou do custo: quase nenhuma decisão. Rolar e andar voltou, desta vez com 36 maneiras de trapacear a regra, e a gente desconfia que vai ganhar mais mesas de domingo do que muito eurogame de R$ 500.
-
-### Jogos citados
-
-### Fontes
-
-- Asmodee: Spoiler Board consulta em 03/11/2026
-- Asmodee: Magical Athlete consulta em 03/11/2026
-- ComparaJogos: Magical Athlete consulta em 03/11/2026
-- Bravo Jogos: Magical Athlete consulta em 03/11/2026
-- Ludopedia: Magical Athlete (I) consulta em 03/11/2026
-- Wargamer: Magical Athlete review consulta em 03/11/2026
-- Opinionated Gamers: Dale Yu, Magical Athlete consulta em 03/11/2026
-- American Tabletop Awards: vencedores de 2026 consulta em 03/11/2026
-
-### Por que esta notícia entrou
-
-6 pontos no crivo editorial : Pré-venda confirmada no Brasil, com preço (4); Confirmada por duas fontes: Spoiler Board da Asmodee e ComparaJogos (2).
-
----
-
-# Notícia (2026-11-03): Acelera Bruxa, corrida de bruxas com construção de baralho, fecha financiamento com 185% da meta
-
-Fonte: https://eliteboardgamers.com.br/noticias/acelera-bruxa-fecha-financiamento-meeplestarter/
-
-## Acelera Bruxa, corrida de bruxas com construção de baralho, fecha financiamento com 185% da meta
-
-3 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: divulgação Acelera Bruxa, via Meeplestarter
-
-A campanha de Acelera Bruxa, jogo brasileiro de corrida com construção de baralho criado e ilustrado por Alison Fabrizi, terminou em 30/10/2026 no Meeplestarter com R$ 48.198,90 arrecadados, 185% da meta de R$ 26.000. Foram 103 apoiadores, e a entrega das recompensas está prevista para fevereiro de 2027.
-
-### Por que importa
-
-Sem editora grande por trás, um jogo de bruxa de vassoura quase dobrou a meta. É o tamanho real do financiamento nacional: cem pessoas, um autor, uma caixa. E um add-on que vende um álibi para explicar a compra em casa, o que diz muito sobre o público, inclusive sobre a gente.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- R$ 48.198,90 arrecadados até 30/10/2026, 185% da meta de R$ 26.000 Meeplestarter
-- 103 apoiadores, com 364 apoios entre caixas e adicionais Meeplestarter
-- R$ 289 apoio do jogo base na campanha, com as metas extras Meeplestarter
-- 1 a 6 jogadores, partidas de cerca de 40 minutos Ludopedia
-
-### Contexto
-
-Em Acelera Bruxa, cada jogador pilota uma bruxa numa corrida em tabuleiro modular, compra cartas para melhorar o próprio baralho e usa feitiços para atrapalhar quem vai na frente. O autor, Alison Fabrizi, também assina Magos de Araque, oferecido junto na campanha.
-
-A campanha começou em 08/09/2026 e bateu a meta em 11/09/2026, segundo as atualizações publicadas no Meeplestarter. As metas extras liberaram bruxas novas, e a campanha teve ainda a expansão Bete da Sorte, de apostas na corrida, por R$ 45, e um kit para levar a partida a 5 ou 6 jogadores, que o próprio autor diz não ser a configuração ideal.
-
-### No Brasil
-
-Acelera Bruxa é um jogo nacional independente, financiado no Meeplestarter, com entrega prevista para 01/02/2027. Em 03/11/2026, a página da campanha mostrava todos os apoios como indisponíveis, sem pré-venda tardia aberta. Não encontramos oferta em lojas brasileiras até essa data.
-
-### O que diz a crítica
-
-Ainda não encontramos resenha publicada por veículo especializado.
-
-### Interessa a você se…
-
-- Gosta de corrida com construção de baralho no estilo de Clank! e Heat, só que com vassoura no lugar do carro
-- Procura jogo de entrada com toma essa para a família que gosta de atrapalhar o vizinho
-
-### Pense duas vezes se…
-
-- Quer corrida séria de pilotagem: aqui existe uma carta chamada Bomba Ninja
-- Perdeu a campanha e não quer esperar a loja: por enquanto, não há como apoiar
-
-### Nossa opinião
-
-Informativo. Meta quase dobrada é bom sinal de público, mas ninguém fora da campanha jogou a versão final, e a gente não recomenda caixa que ainda não chegou. Se a corrida tiver metade da graça dos adicionais, fevereiro de 2027 vai ser divertido para 103 pessoas.
-
-### Fontes
-
-- Meeplestarter: Acelera Bruxa consulta em 03/11/2026
-- Meeplestarter: notícias de Acelera Bruxa consulta em 03/11/2026
-- Ludopedia: Acelera Bruxa consulta em 03/11/2026
-
-### Por que esta notícia entrou
-
-0 pontos no crivo editorial : Financiamento nacional encerrado com a meta batida, abaixo de R$ 200 mil (0).
-
----
-
-# Notícia (2026-11-03): SPIEL Essen 2026 bate recorde com 230 mil visitantes e ocupa todos os pavilhões
-
-Fonte: https://eliteboardgamers.com.br/noticias/spiel-essen-2026-recorde-230-mil-visitantes/
-
-## SPIEL Essen 2026 bate recorde com 230 mil visitantes e ocupa todos os pavilhões
-
-3 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: SPIEL Essen (Merz Verlag)
-
-A SPIEL Essen 2026, maior feira de jogos de tabuleiro do mundo, recebeu 230 mil visitantes de 22 a 25 de outubro, na Alemanha, com ingressos esgotados nos quatro dias. Segundo o balanço oficial do Merz Verlag, organizador do evento, foram 997 expositores de 53 países e 2.012 lançamentos. A Asmodee já anunciou parte deles para o Brasil.
-
-### Por que importa
-
-Essen é a vitrine que decide o que as editoras brasileiras vão licenciar no ano seguinte, e a vitrine nunca foi tão grande. São 2.012 lançamentos em quatro dias: dá mais de 500 caixas novas por dia de feira. Nenhum ser humano testa isso tudo, nem os compradores das editoras.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- 230 mil visitantes em 2026, 10 mil a mais que o recorde de 2025 Merz Verlag (SPIEL Essen)
-- 997 expositores de 53 países, contra 948 de 50 países em 2025 Merz Verlag (SPIEL Essen)
-- 2.012 lançamentos apresentados, contra mais de 1.700 em 2025 Merz Verlag (SPIEL Essen)
-- 81.200 m² de área, com o pavilhão 8 aberto pela primeira vez como espaço de exposição Merz Verlag (SPIEL Essen)
-
-### Contexto
-
-Com a abertura do pavilhão 8, a feira passou a usar todos os pavilhões da Messe Essen. A área cresceu de 77.500 para 81.200 metros quadrados, e o organizador pôde aumentar o limite diário de público, que mantém para a circulação não ficar sufocante. Mesmo assim, segundo o comunicado, muitos expositores ficaram em lista de espera por espaço.
-
-Como já ocupa toda a Messe Essen, a feira não tem mais para onde crescer dentro do centro de exposições. Carol Rapp, diretora-geral do Merz Verlag, afirmou no comunicado que uma mudança de cidade não está nos planos e que a empresa vai desenvolver a SPIEL em Essen nos próximos anos. A próxima edição está marcada para 21 a 24 de outubro de 2027.
-
-A edição de 2026 também estreou o TCG Awards, prêmio para jogos de cartas colecionáveis, e uma arena de laser tag de Warhammer 40.000. O Deutscher Spiele Preis, entregue na véspera da abertura, já foi assunto de outra nota nossa.
-
-### No Brasil
-
-A Asmodee já publicou no Spoilerboard, sua página oficial de lançamentos no Brasil, 16 jogos anunciados direto da feira, ainda sem data nem preço. Outros anúncios de editoras nacionais vindos de Essen aparecem no nosso calendário de lançamentos conforme forem confirmados.
-
-### O que diz a crítica
-
-Ainda não encontramos resenha publicada por veículo especializado.
-
-### Interessa a você se…
-
-- Gosta de acompanhar de onde vêm os jogos que chegam ao Brasil um ano depois
-- Planeja ir a Essen em 2027 e quer saber que o ingresso esgota nos quatro dias
-
-### Pense duas vezes se…
-
-- Procura recomendação de compra: aqui só tem contagem de gente
-
-### Nossa opinião
-
-Informativo. O recorde confirma que Essen é a bolsa de valores do tabuleiro, e o pregão de 2026 foi o maior da história. Para quem joga no Brasil, o efeito chega em 2027, em forma de pré-venda. Comece a separar o dinheiro agora, porque 2.012 caixas não vão se licenciar sozinhas.
-
-### Fontes
-
-- SPIEL Essen: comunicado de encerramento da SPIEL Essen 2026 (26/10/2026) consulta em 03/11/2026
-- SPIEL Essen: comunicado de encerramento da SPIEL Essen 2025 (27/10/2025) consulta em 03/11/2026
-- ICv2: SPIEL Essen Establishes New Attendance Records in 2026 consulta em 03/11/2026
-- Asmodee Brasil: Spoilerboard consulta em 03/11/2026
-- SPIEL Essen: notícias (arte oficial "Alle Tage sind ausverkauft") consulta em 03/11/2026
-
-### Por que esta notícia entrou
-
-6 pontos no crivo editorial : Evento grande: SPIEL Essen (2); Recorde: maior público e maior área da história da feira (2); Confirmada por duas fontes: comunicado oficial da SPIEL Essen e ICv2 (2).
-
----
-
-# Notícia (2026-11-03): Asmodee põe preço em Harmonies: Crescendo e Bang! Dice Explosion, ainda sem estoque
-
-Fonte: https://eliteboardgamers.com.br/noticias/harmonies-crescendo-e-bang-dice-explosion-ganham-preco/
-
-## Asmodee põe preço em Harmonies: Crescendo e Bang! Dice Explosion, ainda sem estoque
-
-3 de novembro de 2026 · Redação Elite Boardgamers
-
-Capa via Ludopedia
-
-A Asmodee incluiu no catálogo do seu site, em 26/10/2026, Harmonies: Crescendo, segunda expansão do vencedor do Golden Geek, por R$ 159,99, e Bang! Dice Explosion, caixa que junta o jogo de dados de Bang! a duas expansões, por R$ 329,99. O Spoiler Board da editora previa as duas para outubro; em 03/11/2026, as páginas apareciam sem estoque.
-
-### Por que importa
-
-Harmonies saiu no Brasil em 2024 e agora ganha a segunda expansão logo depois de Pulsar, lançada em outubro. É a editora dizendo que o jogo vende. O problema é a conta: R$ 159,99 por três módulos é mais da metade do preço do jogo base, e a única resenha que achamos não quer jogar com dois deles.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- R$ 159,99 preço sugerido de Harmonies: Crescendo no site da Asmodee, em 03/11/2026 Asmodee
-- R$ 329,99 preço sugerido de Bang! Dice Explosion no site da Asmodee, em 03/11/2026 Asmodee
-- US$ 19,99 preço sugerido de Crescendo nos EUA Geeks Under Grace
-- 3 a 8 jogadores em Bang! Dice Explosion, partidas de 15 minutos Asmodee
-
-### Contexto
-
-Crescendo traz três módulos que podem entrar separados ou juntos: Santuários, peças que se completam com pilhas de quatro fichas e pontuam pelas cores ao redor; Sussurros, dez cartas de pontuação fácil com cubos próprios; e quatro tabuleiros pessoais novos, com os lados C e D, que mudam a pontuação de cidades, florestas e campos. Exige o jogo base e funciona com Pulsar. A Asmodee indica de 1 a 4 jogadores e 30 minutos.
-
-Bang! Dice Explosion, de Michael Palm e Lukas Zach, saiu em 2024 lá fora. Segundo a Asmodee, a caixa reúne o jogo de dados de Bang!, duas expansões e quatro personagens novos, para 3 a 8 jogadores.
-
-### No Brasil
-
-As duas caixas são edições da Asmodee em português, com preço sugerido no site da editora desde 26/10/2026 e previsão de lançamento para outubro no Spoiler Board. Em 03/11/2026, as páginas não tinham estoque, e não encontramos oferta em lojas brasileiras no ComparaJogos. O jogo base de Harmonies custava entre R$ 254 e R$ 299 em 29/10/2026.
-
-### O que diz a crítica
-
-- Para a Geeks Under Grace, os tabuleiros novos de Crescendo são o melhor da expansão, com regras claras e fáceis de lembrar. Os Santuários pedem esforço mental demais para a diversão que dão, e as cartas de Sussurros viram pontos automáticos; depois de sete partidas, o resenhista diz que segue jogando só com os tabuleiros.
-
-### Interessa a você se…
-
-- Já gastou os lados A e B do tabuleiro de Harmonies e quer pontuação nova sem aprender outro jogo
-- Joga Harmonies sozinho e quer bater o próprio recorde com mais formas de somar ponto
-- Quer Bang! de dados com a coleção inteira numa caixa só, para grupos de até oito
-
-### Pense duas vezes se…
-
-- Ainda não cansou do jogo base: ele tem fôlego de sobra para mais algumas dezenas de paisagens
-- Pagaria R$ 159,99 por três módulos, mas usaria só os tabuleiros
-
-### Nossa opinião
-
-Para fãs do jogo base, e com a calculadora na mão. Na nossa resenha, Harmonies era um quebra-cabeça elegante com pouca interação, e Crescendo não muda isso: muda a pontuação. Os tabuleiros novos parecem valer a compra. Os Santuários parecem dever de casa. Espere o preço real nas lojas, que costuma ficar abaixo do sugerido.
-
-### Jogos citados
-
-### Fontes
-
-- Asmodee: Harmonies: Crescendo (Expansão) consulta em 03/11/2026
-- Asmodee: Bang! Dice Explosion consulta em 03/11/2026
-- Asmodee: Spoiler Board consulta em 03/11/2026
-- Ludopedia: Harmonies: Crescendo consulta em 03/11/2026
-- Poltrona Nerd: Asmodee anuncia 27 lançamentos até o fim do ano consulta em 03/11/2026
-- Geeks Under Grace: Harmonies: Crescendo e Pulse consulta em 03/11/2026
-- ComparaJogos: Harmonies: Crescendo consulta em 03/11/2026
-- ComparaJogos: Bang! Dice Explosion consulta em 03/11/2026
-
-### Por que esta notícia entrou
-
-12 pontos no crivo editorial : Lançamento anunciado no Brasil, com preço novo (4); Jogo que já tem resenha nossa: Harmonies (3); Jogo de designer premiado: Johan Benvenuto, Golden Geek 2024 com Harmonies (3); Confirmada por duas fontes: site e Spoiler Board da Asmodee, Poltrona Nerd (2).
 
 ---

@@ -90,15 +90,6 @@
   "imagem": "https://eliteboardgamers.com.br/mysterium-kids/capa.jpg"
  },
  {
-  "id": "n-clash-royale-the-grand-arena-kickstarter",
-  "tema": "noticias",
-  "hora": "2026-11-10T09:53:54Z",
-  "titulo": "📰 Clash Royale: The Grand Arena, jogo de tabuleiro da Supercell, passa de US$ 143 mil",
-  "texto": "O jogo de celular que ensinou uma geração a gastar gema agora quer ensinar a gastar papelão. A gente reconhece o esforço: elixir, torre e coroa cabem bem numa mesa. O…",
-  "url": "https://eliteboardgamers.com.br/noticias/clash-royale-the-grand-arena-kickstarter/",
-  "imagem": "https://eliteboardgamers.com.br/noticias/capas/clash-royale-the-grand-arena-kickstarter.jpg"
- },
- {
   "id": "n-satisfactory-reta-final-quase-3-milhoes",
   "tema": "noticias",
   "hora": "2026-11-10T09:53:54Z",
@@ -358,5 +349,14 @@
   "texto": "Janeiro costuma ser o mês em que a estante descansa e o cartão de crédito tenta se recuperar da Black Friday. Este ano não vai dar. A expansão de Endeavor escorregou de…",
   "url": "https://eliteboardgamers.com.br/noticias/janeiro-2027-endeavor-dc-super-heroes-arborea/",
   "imagem": "https://eliteboardgamers.com.br/noticias/capas/79643.jpg"
+ },
+ {
+  "id": "n-asmodee-compra-cocktail-games-bomb-busters-trio",
+  "tema": "noticias",
+  "hora": "2026-12-04T09:50:19Z",
+  "titulo": "📰 Asmodee compra a Cocktail Games, editora francesa de Bomb Busters, Trio e Top Ten",
+  "texto": "A Asmodee distribui os jogos da Cocktail desde 2001. Agora resolveu parar de levar a encomenda e comprar a fábrica. Faz sentido: um estúdio de seis pessoas, que publica…",
+  "url": "https://eliteboardgamers.com.br/noticias/asmodee-compra-cocktail-games-bomb-busters-trio/",
+  "imagem": "https://eliteboardgamers.com.br/noticias/capas/68249.jpg"
  }
 ]

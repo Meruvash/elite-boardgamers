@@ -2,6 +2,12 @@
  "edicao": "2026-12-01",
  "em_alta": [
   {
+   "nome": "Cocktail Games",
+   "motivo": "Comprada pela Asmodee; é a editora de Bomb Busters, Trio e Top Ten",
+   "link": "noticias/asmodee-compra-cocktail-games-bomb-busters-trio/",
+   "id_ludopedia": 68249
+  },
+  {
    "nome": "Nemesis: Legacy",
    "motivo": "Vira o tabuleiro mais financiado da história, com mais de €13,2 milhões",
    "link": "noticias/nemesis-legacy-recorde-financiamento-ano-416-milhoes/",
@@ -24,12 +30,6 @@
    "motivo": "Fecha no Gamefound e passa de US$ 5,7 milhões",
    "link": "noticias/arkham-horror-remastered-fecha-gamefound-5-milhoes/",
    "id_ludopedia": "arkham-horror-remastered-fecha-gamefound-5-milhoes"
-  },
-  {
-   "nome": "Harmonies: Crescendo",
-   "id_ludopedia": 86576,
-   "motivo": "Entra em pré-venda nas lojas brasileiras com Coffee Rush: Inverno",
-   "link": "noticias/coffee-rush-inverno-harmonies-crescendo-pre-venda/"
   }
  ],
  "financiamentos": [
