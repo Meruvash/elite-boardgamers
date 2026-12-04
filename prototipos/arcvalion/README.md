@@ -6,6 +6,7 @@ Arquivos de protótipo; não fazem parte do site.
 
 - O jogo digital é o playtest: toda regra passa primeiro pelo celular. O que funcionar vem para a mesa; o que não funcionar sai das duas versões.
 - **O digital é o cânone** (autor, 04/12/2026: "Tudo que eu fizer no digital é canon"). Toda mudança aplicada no jogo digital (texto de carta, número, regra, Espólio, Preceito) atualiza na hora o jogo físico: a fonte das cartas (`kit/cartas.py` e afins) e o manual recebem o texto digital, e as cartas impressas são geradas de novo. Cartas e Espólios antigos seguem as regras novas. Não espere confirmação para acompanhar: só avise o autor do que mudou.
+- **Prévia sempre** (autor, 04/12/2026): toda arte nova vai para o autor ver, numa folha de contato enviada na conversa, assim que sai, sem esperar ele pedir.
 - Dúvida de design se resolve pesquisando como os jogos de sucesso fazem (Slay the Spire, Vampire Crawlers, Balatro).
 - Pergunta ao autor só com a pesquisa pronta: opções lado a lado, cada uma com o jogo que a usa e a fonte, e uma recomendação. Nunca uma pergunta solta, sem evidência.
 
