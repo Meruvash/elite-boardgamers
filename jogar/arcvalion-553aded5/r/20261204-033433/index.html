@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-025429";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var v="20261204-033433";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -256,8 +256,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .iv-l.amar { border-color: #ffcf5a; background: rgba(255,207,90,.1); } .iv-l.amar.forte { background: rgba(255,170,60,.24); border-color: #ff9a3a; }
 .iv-l.roxo { border-color: #a98cf0; background: rgba(169,140,240,.12); } .iv-l.laranja { border-color: #ff9a3a; background: rgba(255,154,58,.1); } .iv-l.verde { border-color: #47c29a; background: rgba(71,194,154,.12); }
 .iv-d { flex: none; width: 58px; height: 42px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); } .iv-d.ic { width: 36px; height: 36px; object-fit: contain; box-shadow: none; margin: 0 11px; } .iv-d.vazio { width: 0; }
-.iv-pe { position: sticky; bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); margin: 8px calc(-1 * max(4vw, 12px)) calc(-1 * max(16px, env(safe-area-inset-bottom))); padding: 14px max(4vw, 12px) max(16px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(8,4,10,0), rgba(8,4,10,.97) 30%); }
-.iv-ok { width: 100%; }
+
 
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
@@ -267,6 +266,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .int.ataca { color: #fff; background: linear-gradient(#7a1a10, #3a0805); box-shadow: inset 0 0 0 1px #ff7a4a, 0 0 10px rgba(255,80,40,.45); } .int.ataca small { color: #ffd0b8; }
 .int.leve { opacity: .8; }
 .vc.frente { box-shadow: 0 0 0 2px #ff7a4a, 0 0 16px rgba(255,90,40,.7); }
+.vc .brasa { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 10px var(--f-ui); letter-spacing: .06em; color: #2a1000; white-space: nowrap; background: radial-gradient(120% 140% at 50% 120%, #fff1a0, #ffb030 50%, #e0601a); box-shadow: 0 0 10px #ff9a30, 0 0 22px rgba(255,120,30,.7); animation: chama 1.2s ease-in-out infinite alternate; }
+.vc:has(.brasa) { filter: drop-shadow(0 0 8px rgba(255,140,40,.8)); }
+.orbe.cheia { box-shadow: 0 0 0 2px #fff2c0, 0 0 22px #ffcf5a, 0 0 40px rgba(255,180,60,.7); } .orbe .pips i.extra.on { background: #fff2c0; box-shadow: 0 0 6px #ffe7a0; }
+.embalo { position: absolute; left: 70px; top: -2px; z-index: 4; padding: 2px 8px; border-radius: 999px; font: 800 12px var(--f-ui); color: #ffe6a6; background: rgba(40,24,10,.9); box-shadow: inset 0 0 0 1px var(--latao); }
 .tagf { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); z-index: 3; padding: 1px 6px; border-radius: 999px; font: 900 9.5px var(--f-ui); letter-spacing: .08em; color: #fff; background: #c8372a; white-space: nowrap; }
 .prev { position: absolute; left: 4%; right: 4%; top: 30%; z-index: 3; display: grid; justify-items: center; padding: 4px 2px; border-radius: 8px; background: rgba(10,6,12,.88); box-shadow: inset 0 0 0 2px var(--ouro); font: 900 17px/1 var(--f-num); color: #fff; text-align: center; }
 .prev small { display: block; margin-top: 2px; font: 700 11px/1.1 var(--f-ui); color: var(--ouro); }
@@ -471,7 +474,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     return [v.caminho === 'P' && pal ? ['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${v.prog[k]}/${pal[k]}`).join(' ') : '', v.fort ? `+${v.fort} Fort.` : '', v.caido ? 'Caído' : '']; }
   function vultoCarta(v, frente) {
     const alvo = U.mira && U.mira.alvos.has(v.uid), vida = M.vidaV(v), resta = v.caminho === 'E' ? vida - v.prog.E : vida;
-    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
+    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${v.brasa ? '<span class="brasa" title="Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
   }
   // o resultado previsto da carta selecionada neste alvo (como o número de dano do Slay the Spire)
   function previaBadge(uid, alvo) {
@@ -524,7 +527,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
       </div>
-      <div class="base"><div class="orbe" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${R.ritmo.acoes}</small><span class="pips">${Array.from({ length: R.ritmo.acoes }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''}"></i>`).join('')}</span></div>${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
+      <div class="base"><div class="orbe ${P.acoes > R.ritmo.acoes ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${R.ritmo.acoes}</small><span class="pips">${Array.from({ length: Math.max(R.ritmo.acoes, P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= R.ritmo.acoes ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
         ${U.mira ? selecaoHTML()
           : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>`}
@@ -574,7 +577,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (t.tentativa) {
       const r = t.tentativa, d = r.passos.find(p => p.t === 'dados'), pr = r.passos.find(p => p.t === 'progresso');
       const dados = d ? d.rol.map((x, i) => `<span class="d20 ${(d.cam === 'E' && x.f === 'E') || (d.cam === 'P' && x.f !== 'E') ? 'ok' : ''} ${x.f === 'X' ? 'X' : ''}" style="animation-delay:${i * 90}ms">${x.n ?? '✓'}<small>${M.NOME_IC[x.f].split(' ')[0]}</small></span>`).join('') : '';
-      const extra = r.passos.filter(p => ['dano', 'combo', 'vence', 'falha', 'vicio', 'portao'].includes(p.t) || /Vida|Suspeita|vencido|Combo/.test(p.txt || '')).map(p => p.txt).filter(Boolean);
+      const extra = r.passos.filter(p => ['energia', 'dano', 'combo', 'vence', 'falha', 'vicio', 'portao'].includes(p.t) || /Vida|Suspeita|vencido|Combo/.test(p.txt || '')).map(p => p.txt).filter(Boolean);
       return `<div class="toast ${r.venceu ? 'v' : 'f'}" id="toast"><div class="tt"><b>${r.venceu ? 'Venceu!' : r.caminho === 'E' ? 'Golpe' : 'Conversa'}</b> <span>${r.caminho === 'E' ? 'Espada' : 'Palavra'} contra ${esc(r.rei ? 'o Rei-Cinza' : r.alvo.nome)}</span></div>
         <div class="dados">${dados}</div>${pr ? `<div class="tp">${pr.cam === 'E' ? `Espada +${pr.ganho}: ${pr.total}/${pr.precisa}` : ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${pr.prog[k]}/${pr.precisa[k]}`).join(' ')}</div>` : ''}
         ${extra.length ? `<ul>${[...new Set(extra)].slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
@@ -619,13 +622,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function invasaoHTML() {
     const iv = U.invasao; if (!iv) return '';
     const aconteceu = iv.resumo.length ? iv.resumo : [linhaIv('verde', '', 'Nada atacou a cidade', 'Os Vultos não chegaram a nenhum bairro.')];
-    const atraso = k => `style="animation-delay:${k * 380}ms"`;
+    const atraso = k => `style="animation-delay:${Math.min(k, 8) * 70}ms"`;
     let k = 0;
     return `<div class="invasao" id="invasao"><div class="iv-caixa">
       <h2>${P.fim ? 'Fim da luta' : `Fim do turno ${P.rodada - 1}`}</h2>
       <h3>O que aconteceu</h3><ul class="iv-lista">${aconteceu.map(x => x.replace('<li ', `<li ${atraso(k++)} `)).join('')}</ul>
       ${iv.prox.length ? `<h3 class="prox">No próximo turno</h3><ul class="iv-lista">${iv.prox.map(x => x.replace('<li ', `<li ${atraso(k++)} `)).join('')}</ul>` : ''}
-      <div class="iv-pe"><button class="btn iv-ok" id="inv-ok">Entendi</button></div></div></div>`;
+      </div></div>`;
   }
   let timerToast = null, timerFim = null;
   function mostrarToast(t) {
@@ -764,7 +767,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (pas.some(p => p.t === 'rei')) setTimeout(() => Som.toca('reiEntra'), 1100);
     if (pas.some(p => p.t === 'cai') || P.fim) { setTimeout(() => { Som.toca('boom'); tremer(true); }, 500); }
     render();
-    clearTimeout(timerToast);  // não fecha sozinha: a pessoa lê no tempo dela e toca em "Entendi"
+    // fecha sozinha em 2,5 s (pedido do editor, 04/12/2026); tocar na tela fecha antes
+    clearTimeout(timerToast); timerToast = setTimeout(fecharInvasao, 2500);
   }
   function fecharInvasao() {
     clearTimeout(timerToast); if (!U.invasao) return;
@@ -775,7 +779,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#ver-log')?.addEventListener('click', () => { U.folha = 'log'; render(); });
     $.querySelector('#encerrar')?.addEventListener('click', () => { Som.toca('encerrar'); encerrarTurno(); });
     $.querySelector('#toast')?.addEventListener('click', () => { U.toast = null; render(); });
-    $.querySelector('#inv-ok')?.addEventListener('click', fecharInvasao);
+    $.querySelector('#invasao')?.addEventListener('click', fecharInvasao);
     // toque na carta: efeito joga na hora; ataque com 1 alvo vai sozinho; com vários, toque no monstro
     // 1º toque seleciona a carta (ela sobe, mostra o que faz e o resultado previsto em cada alvo); tocar no alvo joga.
     // Tocar de novo na carta joga quando há um só alvo ou quando é carta de efeito. Segurar abre a carta inteira.

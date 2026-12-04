@@ -24,7 +24,7 @@
     limiteMao: [4, 5, 6],              // pacote das 4, regra 2
     // RITMO ROGUELITE (PROPOSTA do editor, 03/12/2026: "tem que ter carta disponível o tempo todo", combos estilo Slay the Spire).
     // Não está no SISTEMA_DO_JOGO.md. Com ritmo desligado, o jogo é o Teste 1 do kit sem mudança.
-    ritmo: { maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true, bauCredito: 3, reiAtk: 4, reiCada: 2, integridade: 4, etapa: 3, precoCarta: 4, precoRemover: 3, guardaSoEstrada: true, danoQueda: 3, descartaMao: true, ganhoSemPena: 3 },
+    ritmo: { venceAcao: 0, embaloCada: 2, embaloMax: 99, brasaChance: 0.04, brasaAcao: 1, acoesMax: 12, maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true, bauCredito: 3, reiAtk: 4, reiCada: 2, integridade: 4, etapa: 3, precoCarta: 4, precoRemover: 3, guardaSoEstrada: true, danoQueda: 3, descartaMao: true, ganhoSemPena: 3 },
     recrutar: [null, 3, 4],            // Crédito por degrau (Sentinela não recruta: os Ofícios são do Guardião e do Vigia-Mor)
     torres: { balestra: { nome: 'Balestra', custo: 3 }, muralha: { nome: 'Muralha Reforçada', custo: 2 }, tenda: { nome: 'Tenda de Parlamento', custo: 3 } },
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
@@ -74,7 +74,7 @@
   D.cartas.filter(c => c.origem === 'oferta' && c.efx).forEach(c => { const x = { ...c.efx }; if (x.def_) { x.defBonus = x.def_; delete x.def_; } if (x.cred) { x.credJogar = x.cred; delete x.cred; } EF[c.id] = x; });
   // molde da carta (espada, palavra ou mercador): é o que as condições "se já jogou carta de ..." leem
   function MOLDE(id) { const c = CARTA[id]; if (c && c.molde) return c.molde; const ef = EF[id] || {}; return ef.cam === 'E' ? 'espada' : ef.cam === 'P' ? 'palavra' : 'mercador'; }
-  function custoDe(P, inst) { const c = CARTA[inst.id], d = P.rodadaF && P.rodadaF.desconto; return Math.max(0, c.custo - (d && MOLDE(inst.id) === d.molde ? d.n : 0)); }
+  function custoDe(P, inst) { const c = CARTA[inst.id], d = P.rodadaF && P.rodadaF.desconto; if (inst.pronta === P.rodada) return 0; return Math.max(0, c.custo - (d && MOLDE(inst.id) === d.molde ? d.n : 0)); }
   // "Compre 1 carta": 1 carta do descarte, ao acaso (sem descarte, das Brumas)
   function comprar(P, n, pas) { let k = 0; for (let j = 0; j < n; j++) { let c = null; if (P.descarte.length) c = P.descarte.splice(Math.floor(P.r() * P.descarte.length), 1)[0]; else c = tirarDasBrumas(P, pas); if (!c) break; P.mao.push(c); k++; } if (k && pas) pas.push({ t: 'compra', txt: `Comprou ${k} carta${k > 1 ? 's' : ''}.` }); return k; }
   const IC_MEL = { E: 'E', C: 'C', M: 'V', U: 'U' };
@@ -96,6 +96,9 @@
   let UID = 1;
   const novaCarta = id => ({ uid: UID++, id, mel: { sup: null, inf: null } });
   // O Vulto no verso, com as faces de trás das melhorias encaixadas.
+  // Vulto de Brasa (pedido do editor, 04/12/2026): uma parte dos Vultos carrega uma brasa visível; vencê-lo dá energia extra
+  // e a carta volta pronta (custo 0 neste turno). Embalo: cada vitória pode devolver energia (REGRAS.ritmo.venceAcao).
+  function marcarBrasa(P, v) { if (P.ritmo && P.r() < (REGRAS.ritmo.brasaChance || 0)) v.brasa = true; return v; }
   function vultoDaCarta(inst) {
     const b = CARTA[inst.id].vulto, criatura = !b.pal;
     let vida = b.vida, atk = b.atk; const pal = b.pal ? { C: b.pal.C || 0, V: b.pal.V || 0, U: b.pal.U || 0 } : null;
@@ -159,7 +162,7 @@
       for (const esp of ['muralha', 'campo'].slice(0, REGRAS.ritmo.ondasIniciais)) {
         if (P.encontro) { if (P.ondasRest <= 0) break; P.ondasRest--; }
         const ci = P.invasao.shift(); P.invasaoDesc.push(ci);
-        const c = tirarDasBrumas(P); const vs = c ? [vultoDaCarta(c)] : []; if (P.encontro && P.encontro.elite) vs.forEach(v => { v.fort++; });
+        const c = tirarDasBrumas(P); const vs = c ? [marcarBrasa(P, vultoDaCarta(c))] : []; if (P.encontro && P.encontro.elite) vs.forEach(v => { v.fort++; });
         P.estrada[esp] = { carta: ci, dist: P.dist.findIndex(d => d.nome === ci.distrito), vultos: vs };
         registrar(P, `Ritmo: a estrada já começa com ${vs.map(v => v.nome).join(', ') || 'nada'} (${ci.nome}).`);
       }
@@ -192,7 +195,7 @@
     else if (opcao === 'chamar') {
       // INTERPRETAÇÃO: o Vulto chamado fica Acampado no seu Distrito (é enfrentado ali) e depois você move 1 Distrito, se quiser.
       const c = tirarDasBrumas(P);
-      if (c) { const v = vultoDaCarta(c); d.acamp.push(v); registrar(P, `Chamar das Brumas: ${v.nome} entra no ${d.nome}.`); }
+      if (c) { const v = marcarBrasa(P, vultoDaCarta(c)); d.acamp.push(v); registrar(P, `Chamar das Brumas: ${v.nome} entra no ${d.nome}.`); }
       if (arg.mover != null && vizinho(P.merc, arg.mover)) { P.merc = arg.mover; registrar(P, `Mercador vai para o ${P.dist[P.merc].nome}.`); }
     } else return false;
     P.rodadaF.cresceu = true; return true;
@@ -516,6 +519,14 @@
     }
     tirarDaMesa(P, v);
     P.mao.push(v.carta); P.vultosVencidos++;
+    if (P.ritmo) {
+      // Embalo: a cada N vitórias no mesmo turno, +1 de energia (a 2ª, a 4ª...)
+      P.rodadaF.vitorias = (P.rodadaF.vitorias || 0) + 1;
+      const embalo = REGRAS.ritmo.embaloCada && P.rodadaF.vitorias % REGRAS.ritmo.embaloCada === 0 && P.rodadaF.vitorias / REGRAS.ritmo.embaloCada <= (REGRAS.ritmo.embaloMax ?? 99) ? 1 : 0;
+      const ganho = (REGRAS.ritmo.venceAcao || 0) + embalo + (v.brasa ? REGRAS.ritmo.brasaAcao || 0 : 0);
+      if (v.brasa) v.carta.pronta = P.rodada;
+      if (ganho) { P.acoes = Math.min(REGRAS.ritmo.acoesMax || 99, P.acoes + ganho); pas.push({ t: 'energia', n: ganho, brasa: !!v.brasa, txt: v.brasa ? `Brasa! ${v.nome} vencido: +${ganho} de energia, e ${CARTA[v.carta.id].nome} volta pronta (custo 0 neste turno).` : `Embalo: ${P.rodadaF.vitorias} vitórias neste turno, +${ganho} de energia.` }); }
+    }
     if (P.ritmo && REGRAS.ritmo.compraVence) { const n = tirarDasBrumas(P, pas); if (n) { P.mao.push(n); pas.push({ t: 'compra', txt: `Ritmo: vencer compra 1 carta (${CARTA[n.id].nome}).` }); } }
     P.prestigio += 1; const esp = cam === 'P' ? 2 : 1; ganharEsperanca(P, esp, pas);
     const txt = [`${v.nome} vencido pela ${cam === 'E' ? 'Espada' : 'Palavra'}: a carta ${CARTA[v.carta.id].nome} vai para a mão. +1 Prestígio, +${esp} Esperança.`];
@@ -732,7 +743,7 @@
         const dois = P.nivel && NIVEIS[P.nivel] ? P.rodada >= NIVEIS[P.nivel].de : false;
         const n = 1 + (dois || (!P.encontro && P.relogio >= REGRAS.relogio - REGRAS.zonaVermelha) ? 1 : 0);
         const vs = [];
-        for (let k = 0; k < n; k++) { const c = tirarDasBrumas(P, pas); if (!c) break; const v = vultoDaCarta(c); if (ci.id === 'boatos_no_mercado') v.fort = 1; if (P.encontro && P.encontro.elite) v.fort++; vs.push(v); }
+        for (let k = 0; k < n; k++) { const c = tirarDasBrumas(P, pas); if (!c) break; const v = marcarBrasa(P, vultoDaCarta(c)); if (ci.id === 'boatos_no_mercado') v.fort = 1; if (P.encontro && P.encontro.elite) v.fort++; vs.push(v); }
         nova = { carta: ci, dist: di, vultos: vs };
         pas.push({ t: 'explorar', rumo: ci.distrito, nomes: vs.map(v => v.nome), efeito: ci.efeito || '', txt: `Explorar: ${ci.nome} (rumo ao ${ci.distrito})${vs.length ? ' com ' + vs.map(v => v.nome).join(' e ') : ', sem Vultos'}.${ci.efeito ? ' ' + ci.efeito : ''}` });
       }
