@@ -4964,7 +4964,7 @@
    "tipo": "Espólio",
    "encaixe": "sup",
    "custo": 2,
-   "texto": "Ao falhar na Espada, +2 Defesa contra o golpe do Vulto.",
+   "texto": "Ao jogar esta carta, ganhe 2 de Guarda.",
    "vulto_ganha": "+1 Vida"
   },
   "escudo_de_ferro_batido": {
@@ -4972,7 +4972,7 @@
    "tipo": "Espólio",
    "encaixe": "sup",
    "custo": 3,
-   "texto": "+1 Espada e, ao falhar, +1 Defesa. Raro.",
+   "texto": "+1 Espada e, ao jogar, 1 de Guarda. Raro.",
    "vulto_ganha": "+1 Ataque"
   },
   "elmo_rachado": {
@@ -4988,7 +4988,7 @@
    "tipo": "Espólio",
    "encaixe": "sup",
    "custo": 3,
-   "texto": "+1 Espada. Ao jogar, olhe a próxima carta de Invasão. Raro.",
+   "texto": "+1 Espada. Na primeira vez em cada turno que jogar esta carta, compre 1 carta. Raro.",
    "vulto_ganha": "+1 Ataque"
   },
   "couraca_amassada": {
@@ -4996,7 +4996,7 @@
    "tipo": "Espólio",
    "encaixe": "sup",
    "custo": 3,
-   "texto": "Ao falhar na Espada, +3 Defesa contra o golpe do Vulto.",
+   "texto": "Ao jogar esta carta, ganhe 3 de Guarda.",
    "vulto_ganha": "+1 Vida"
   },
   "botas_de_estrada": {
@@ -5004,7 +5004,7 @@
    "tipo": "Espólio",
    "encaixe": "sup",
    "custo": 2,
-   "texto": "O Alcance sobe um passo: Aqui, Vizinho, Qualquer.",
+   "texto": "Esta carta sempre sobe 1 degrau da Escada, seja qual for o custo.",
    "vulto_ganha": "+1 Ataque"
   },
   "cinto_de_couro_cru": {
@@ -5012,7 +5012,7 @@
    "tipo": "Espólio",
    "encaixe": "sup",
    "custo": 2,
-   "texto": "Quando esta carta for Reforço, soma 1 a mais.",
+   "texto": "Quando esta carta vencer um Vulto, ganhe 1 de energia.",
    "vulto_ganha": "+1 Vida"
   },
   "cinto_de_fivela_de_bronze": {
@@ -5028,7 +5028,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 2,
-   "texto": "+1 Confiança. Ao jogar, olhe a próxima carta das suas Brumas. (Guia, Lei 8)",
+   "texto": "+1 Confiança. Se esta for a primeira carta neste alvo, role 1 dado a mais. (Guia, Lei 8)",
    "vulto_ganha": "+1 Confiança"
   },
   "o_fio_de_ariadne": {
@@ -5036,7 +5036,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 3,
-   "texto": "+1 Confiança e +1 dado nas tentativas de Palavra. (Guia, Lei 9)",
+   "texto": "+1 Confiança e +1 dado de Palavra. Ao convencer com esta carta, compre 1 carta. (Guia, Lei 9)",
    "vulto_ganha": "+1 Confiança"
   },
   "o_peso_do_silencio": {
@@ -5044,7 +5044,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 2,
-   "texto": "+1 Urgência e +1 dado nas tentativas de Palavra. (Guia, Lei 12)",
+   "texto": "+1 Urgência e +1 dado de Palavra. Ameaçar com esta carta não tira Confiança. (Guia, Lei 12)",
    "vulto_ganha": "+1 Urgência"
   },
   "o_sinal_verde": {
@@ -5052,7 +5052,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 2,
-   "texto": "+1 ícone da Palavra, do tipo que você escolher. (Guia, Lei 13)",
+   "texto": "+1 ícone à escolha. Esta carta passa pelo cadeado: o Valor conta mesmo sem a Urgência cheia. (Guia, Lei 13)",
    "vulto_ganha": "+1 Urgência"
   },
   "a_sombra_do_vizinho": {
@@ -5060,7 +5060,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 3,
-   "texto": "+2 Urgência. (Guia, Lei 19)",
+   "texto": "+2 Urgência. A Urgência que sobrar desta carta vira Valor. (Guia, Lei 19)",
    "vulto_ganha": "+1 Urgência"
   },
   "o_caminho_desenhado": {
@@ -5068,7 +5068,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 3,
-   "texto": "+1 Valor e +1 Urgência. (Guia, Lei 20)",
+   "texto": "+1 Valor e +1 Urgência. Se a Confiança do alvo já está cheia, +2 ícones à escolha. (Guia, Lei 20)",
    "vulto_ganha": "+1 Valor"
   },
   "o_alivio_vendido": {
@@ -5076,7 +5076,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 3,
-   "texto": "+2 Valor. O Valor só conta com a Urgência cheia. (Guia, Lei 21)",
+   "texto": "+2 Valor. Ao convencer com esta carta, recupere 2 de Vida. (Guia, Lei 21)",
    "vulto_ganha": "+1 Valor"
   },
   "a_acusacao_honesta": {
@@ -5084,7 +5084,7 @@
    "tipo": "Preceito",
    "encaixe": "inf",
    "custo": 3,
-   "texto": "+2 Confiança. (Guia, Lei 23)",
+   "texto": "+2 Confiança. Ao Confundir com esta carta, +2 de Confuso. (Guia, Lei 23)",
    "vulto_ganha": "+1 Confiança"
   },
   "bainha_oleada": {

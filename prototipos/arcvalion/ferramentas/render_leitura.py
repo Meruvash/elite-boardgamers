@@ -8,13 +8,6 @@ from PIL import Image
 import render_kit as RK
 import molde_leitura
 
-# Texto digital (motor_mesa.js, TEXTO_NOVO, branch do jogo web, 04/12/2026): estas quatro mudaram no digital v0.3.
-TEXTO_NOVO = {
-    'carrocas_em_barricada': '<b>Espada +2</b> contra 1 Vulto. O Distrito onde você está ganha <b>+2 Defesa</b> neste turno.',
-    'escudo_da_muralha': '<b>Espada +2</b> contra 1 Vulto. O Distrito onde você está ganha <b>+3 Defesa</b> neste turno e você recupera <b>2 de Vida</b>.',
-    'bolsa_de_viagem': '<b>Espada +1</b> contra 1 Vulto. Ganhe <b>2 Crédito</b>.',
-    'tregua_armada': '<b>Palavra: +1 ícone à escolha</b> em 1 Pessoa. Se ela estava na Espada, passa para a Palavra sem perder o progresso.',
-}
 SAIDA = os.path.join(RK.SAIDA, 'leitura')
 
 
@@ -27,7 +20,6 @@ def main():
         im, B = molde_leitura.gerar(m); p = os.path.join(tmp, f'{m}.png'); j = os.path.join(tmp, f'{m}.json')
         im.save(p); json.dump(B, open(j, 'w')); molduras[m] = (p, j)
     for c in cartas:
-        if c['id'] in TEXTO_NOVO: c['x'] = TEXTO_NOVO[c['id']]
         fundo = os.path.join(tmp, f"f_{c['id']}.png")
         c['B'] = RK.comp(molduras[c['mold']][0], molduras[c['mold']][1], c['arte'], fundo, c.get('desloc', .5))
         c['fundo'] = 'file://' + fundo; c['png'] = os.path.join(tmp, f"r_{c['id']}.png")

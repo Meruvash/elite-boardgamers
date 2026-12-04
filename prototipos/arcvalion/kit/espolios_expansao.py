@@ -16,4 +16,13 @@ TEXTO_DIGITAL={
  'elmo_de_vigia':'+1 Espada. Na primeira vez em cada turno que jogar esta carta, compre 1 carta. Raro.',
  'botas_de_estrada':'Esta carta sempre sobe 1 degrau da Escada, seja qual for o custo.',
  'cinto_de_couro_cru':'Quando esta carta vencer um Vulto, ganhe 1 de energia.',
+ # PRECEITOS (Etapa 1 de PROFUNDIDADE.md, 04/12/2026): o ícone continua; cada um ganhou uma regra que muda como a carta joga
+ 'a_porta_aberta':'+1 Confiança. Se esta for a primeira carta neste alvo, role 1 dado a mais.',
+ 'o_fio_de_ariadne':'+1 Confiança e +1 dado de Palavra. Ao convencer com esta carta, compre 1 carta.',
+ 'o_peso_do_silencio':'+1 Urgência e +1 dado de Palavra. Ameaçar com esta carta não tira Confiança.',
+ 'o_sinal_verde':'+1 ícone à escolha. Esta carta passa pelo cadeado: o Valor conta mesmo sem a Urgência cheia.',
+ 'a_sombra_do_vizinho':'+2 Urgência. A Urgência que sobrar desta carta vira Valor.',
+ 'o_caminho_desenhado':'+1 Valor e +1 Urgência. Se a Confiança do alvo já está cheia, +2 ícones à escolha.',
+ 'o_alivio_vendido':'+2 Valor. Ao convencer com esta carta, recupere 2 de Vida.',
+ 'a_acusacao_honesta':'+2 Confiança. Ao Confundir com esta carta, +2 de Confuso.',
 }
