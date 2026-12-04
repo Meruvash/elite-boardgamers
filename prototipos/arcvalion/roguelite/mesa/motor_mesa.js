@@ -129,7 +129,7 @@
   // Apoio que fala em dados dá dados extras; "Falhou: sem penalidade" tira a penalidade; "+2 Defesa" protege ao falhar.
   function reforcoDe(inst) {
     const c = CARTA[inst.id]; if (!c.ap) return null;
-    const t = c.ap[1], cinto = (inst.mel.sup === 'cinto_de_couro_cru') ? 1 : 0;
+    const t = c.ap[1], cinto = 0;   // o Cinto de Couro Cru agora dá energia ao vencer (ESP.vitAcao), não Reforço
     if (/dados/.test(t)) { const n = +(t.match(/\+(\d)\s*dados/) || [0, 2])[1]; return { dados: n, paga: /Pague 2/.test(t) ? 2 : 0, n: cinto, texto: t }; }
     if (/sem penalidade/.test(t)) return { semPena: true, n: cinto, texto: t };
     const n = +(t.match(/\+(\d)/) || [0, 0])[1];
@@ -620,12 +620,16 @@
       if ((m.id === 'o_fio_de_ariadne' || m.id === 'o_peso_do_silencio') && cam === 'P') s++; }
     return s;
   }
+  // Texto canônico (04/12/2026): os escudos dão Guarda ao jogar (ESP.guarda). A Defesa antiga ao falhar saiu.
   function melDefesa(inst) {
+    return 0;
     let s = 0;
     for (const lado of ['sup', 'inf']) { const m = inst.mel[lado] && MEL[inst.mel[lado]]; if (m) for (const [n, i] of m.fr) if (i === 'S') s += +n; }
     return s;
   }
+  // Texto canônico (04/12/2026): A Porta Aberta e o Elmo de Vigia não olham mais Brumas nem Invasão.
   function olharMel(P, inst, pas) {
+    return;
     for (const lado of ['sup', 'inf']) {
       const m = inst.mel[lado]; if (m === 'a_porta_aberta' && P.brumas[0]) pas.push({ t: 'olhar', txt: `A Porta Aberta: o próximo Vulto das Brumas é ${CARTA[P.brumas[0].id].vulto.nome}.` });
       if (m === 'elmo_de_vigia' && P.invasao[0]) pas.push({ t: 'olhar', txt: `Elmo de Vigia: a próxima Invasão é ${P.invasao[0].nome}.` });
