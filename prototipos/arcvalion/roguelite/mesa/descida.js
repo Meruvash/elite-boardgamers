@@ -235,7 +235,7 @@
   // A Névoa engrossa: chefes e Elites ganham Vida a cada Profundeza abaixo da primeira (meta do autor: tudo no máximo, perto de 40%)
   const VIDA_PROF = 0;
   // Vida dos chefes em dobro e das Elites +50% (pedido do autor, 04/12/2026: "ele morre como um monstro normal"); a Palavra sobe 50%
-  const VIDA_CHEFE = 1.5, VIDA_ELITE = 1.25, PAL_CHEFE = 1.5;
+  const VIDA_CHEFE = 1, VIDA_ELITE = 1, PAL_CHEFE = 1;  // as cartas (kit/cartas.py, ebb20ce) já trazem a Vida ×1,5, as Elites ×1,25 e a Palavra ×1,5: o digital usa os números impressos
   const forte = (c, m) => ({ ...c, vida: Math.round(c.vida * m), pal: c.pal ? { C: Math.ceil(c.pal.C * PAL_CHEFE), V: Math.ceil(c.pal.V * PAL_CHEFE), U: Math.ceil(c.pal.U * PAL_CHEFE) } : null, habil: habilDigital(c, Math.round(c.vida * m)) });
   // o texto da regra com os números do jogo digital (a carta impressa traz os números da mesa física)
   function habilDigital(c, vida) {
@@ -247,7 +247,7 @@
       zmei: `Três cabeças: ataca 3 vezes por turno. A cada ${Math.ceil(vida / 3)} de dano que sofre, perde uma cabeça (um ataque).`,
       rei_cinza: `Três fases. Ao cair pela primeira vez, renasce com ${vida - Math.floor(vida * 0.2)} de Vida e +1 de Ataque. Na metade dessa Vida, arde: cada carta que você joga custa 1 de Vida, e ele não perde mais de ${Math.ceil(vida * 0.25)} por turno.`,
     }[c.id];
-    return (t || c.habil) + ' Revida na hora: cada carta que o acerta e não o derruba leva um golpe de volta.';
+    return c.id === 'rei_cinza' ? t : c.habil;  // o texto impresso já traz os números e o Revide na hora
   }
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];

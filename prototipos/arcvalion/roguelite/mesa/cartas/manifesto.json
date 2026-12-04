@@ -3409,8 +3409,53 @@
   "carpideira": {
    "nome": "A Carpideira da Névoa",
    "lado": "vulto",
-   "vida_base": 13,
+   "vida_base": 20,
    "ataque_base": 3,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8506,
+     0.5787,
+     0.8789
+    ],
+    "V": [
+     0.611,
+     0.8506,
+     0.6537,
+     0.8789
+    ],
+    "U": [
+     0.686,
+     0.8506,
+     0.7287,
+     0.8789
+    ]
+   }
+  },
+  "barqueiro": {
+   "nome": "O Barqueiro sem Rosto",
+   "lado": "vulto",
+   "vida_base": 26,
+   "ataque_base": 4,
    "familia": "Chefe",
    "vida": [
     0.0706,
@@ -3451,11 +3496,11 @@
     ]
    }
   },
-  "barqueiro": {
-   "nome": "O Barqueiro sem Rosto",
+  "senhora_meio_dia": {
+   "nome": "A Senhora do Meio-Dia",
    "lado": "vulto",
-   "vida_base": 17,
-   "ataque_base": 4,
+   "vida_base": 18,
+   "ataque_base": 3,
    "familia": "Chefe",
    "vida": [
     0.0706,
@@ -3496,55 +3541,10 @@
     ]
    }
   },
-  "senhora_meio_dia": {
-   "nome": "A Senhora do Meio-Dia",
-   "lado": "vulto",
-   "vida_base": 12,
-   "ataque_base": 3,
-   "familia": "Chefe",
-   "vida": [
-    0.0706,
-    0.4468,
-    0.1882,
-    0.543
-   ],
-   "ataque": [
-    0.7926,
-    0.4453,
-    0.9324,
-    0.5381
-   ],
-   "marcas": [
-    0.2132,
-    0.459,
-    0.7794,
-    0.5371
-   ],
-   "palavra": {
-    "C": [
-     0.536,
-     0.8506,
-     0.5787,
-     0.8789
-    ],
-    "V": [
-     0.611,
-     0.8506,
-     0.6537,
-     0.8789
-    ],
-    "U": [
-     0.6801,
-     0.8506,
-     0.7228,
-     0.8789
-    ]
-   }
-  },
   "vodianoi": {
    "nome": "O Vodianói",
    "lado": "vulto",
-   "vida_base": 13,
+   "vida_base": 16,
    "ataque_base": 3,
    "familia": "Elite",
    "vida": [
@@ -3570,7 +3570,7 @@
   "twrch_trwyth": {
    "nome": "Twrch Trwyth, o Javali-Rei",
    "lado": "vulto",
-   "vida_base": 16,
+   "vida_base": 20,
    "ataque_base": 4,
    "familia": "Elite",
    "vida": [
@@ -3596,7 +3596,7 @@
   "zmei": {
    "nome": "O Zmei de Três Cabeças",
    "lado": "vulto",
-   "vida_base": 15,
+   "vida_base": 19,
    "ataque_base": 2,
    "familia": "Elite",
    "vida": [
@@ -3622,7 +3622,7 @@
   "nuckelavee": {
    "nome": "O Nuckelavee",
    "lado": "vulto",
-   "vida_base": 14,
+   "vida_base": 18,
    "ataque_base": 3,
    "familia": "Elite",
    "vida": [
@@ -3648,7 +3648,7 @@
   "baba_yaga": {
    "nome": "A Baba Yaga",
    "lado": "vulto",
-   "vida_base": 16,
+   "vida_base": 24,
    "ataque_base": 4,
    "familia": "Chefe",
    "vida": [
@@ -3683,9 +3683,9 @@
      0.8789
     ],
     "U": [
-     0.686,
+     0.6868,
      0.8506,
-     0.7287,
+     0.7294,
      0.8789
     ]
    }
@@ -3693,52 +3693,7 @@
   "cavaleiro_verde": {
    "nome": "O Cavaleiro Verde",
    "lado": "vulto",
-   "vida_base": 22,
-   "ataque_base": 4,
-   "familia": "Chefe",
-   "vida": [
-    0.0706,
-    0.4468,
-    0.1882,
-    0.543
-   ],
-   "ataque": [
-    0.7926,
-    0.4453,
-    0.9324,
-    0.5381
-   ],
-   "marcas": [
-    0.2132,
-    0.459,
-    0.7794,
-    0.5371
-   ],
-   "palavra": {
-    "C": [
-     0.536,
-     0.8506,
-     0.5787,
-     0.8789
-    ],
-    "V": [
-     0.6132,
-     0.8506,
-     0.6559,
-     0.8789
-    ],
-    "U": [
-     0.689,
-     0.8506,
-     0.7316,
-     0.8789
-    ]
-   }
-  },
-  "koschei": {
-   "nome": "Koschei, o Imortal",
-   "lado": "vulto",
-   "vida_base": 20,
+   "vida_base": 33,
    "ataque_base": 4,
    "familia": "Chefe",
    "vida": [
@@ -3773,17 +3728,17 @@
      0.8789
     ],
     "U": [
-     0.689,
+     0.6868,
      0.8506,
-     0.7316,
+     0.7294,
      0.8789
     ]
    }
   },
-  "arawn": {
-   "nome": "Arawn, Rei do Outro Mundo",
+  "koschei": {
+   "nome": "Koschei, o Imortal",
    "lado": "vulto",
-   "vida_base": 21,
+   "vida_base": 30,
    "ataque_base": 4,
    "familia": "Chefe",
    "vida": [
@@ -3812,15 +3767,60 @@
      0.8789
     ],
     "V": [
-     0.6132,
+     0.611,
      0.8506,
-     0.6559,
+     0.6537,
      0.8789
     ],
     "U": [
-     0.6912,
+     0.6868,
      0.8506,
-     0.7338,
+     0.7294,
+     0.8789
+    ]
+   }
+  },
+  "arawn": {
+   "nome": "Arawn, Rei do Outro Mundo",
+   "lado": "vulto",
+   "vida_base": 32,
+   "ataque_base": 4,
+   "familia": "Chefe",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8506,
+     0.5787,
+     0.8789
+    ],
+    "V": [
+     0.611,
+     0.8506,
+     0.6537,
+     0.8789
+    ],
+    "U": [
+     0.6868,
+     0.8506,
+     0.7294,
      0.8789
     ]
    }

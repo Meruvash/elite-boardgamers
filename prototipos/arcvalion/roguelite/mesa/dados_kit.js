@@ -2434,17 +2434,17 @@
    "id": "carpideira",
    "nome": "A Carpideira da Névoa",
    "dificuldade": 1,
-   "vida": 13,
+   "vida": 20,
    "atk": 3,
    "pal": {
-    "C": 2,
-    "V": 2,
-    "U": 3
+    "C": 3,
+    "V": 3,
+    "U": 5
    },
    "sala": "sala_chefe_criptas",
    "regras": [
     "<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno.",
-    "<b>Pranto:</b> na metade da Vida, recupera 4 e chama 2 Vultos."
+    "<b>Pranto:</b> na metade da Vida, recupera 6 e chama 2 Vultos."
    ],
    "fala": "Choro por todos que a Névoa levou. Logo chorarei por você."
   },
@@ -2452,12 +2452,12 @@
    "id": "senhora_meio_dia",
    "nome": "A Senhora do Meio-Dia",
    "dificuldade": 1,
-   "vida": 12,
+   "vida": 18,
    "atk": 3,
    "pal": {
-    "C": 2,
-    "V": 1,
-    "U": 3
+    "C": 3,
+    "V": 2,
+    "U": 5
    },
    "sala": "sala_chefe_meio_dia",
    "origem": "Eslava (Południca)",
@@ -2472,12 +2472,12 @@
    "id": "barqueiro",
    "nome": "O Barqueiro sem Rosto",
    "dificuldade": 2,
-   "vida": 17,
+   "vida": 26,
    "atk": 4,
    "pal": {
-    "C": 3,
-    "V": 3,
-    "U": 3
+    "C": 5,
+    "V": 5,
+    "U": 5
    },
    "sala": "sala_chefe_rio",
    "regras": [
@@ -2490,18 +2490,18 @@
    "id": "baba_yaga",
    "nome": "A Baba Yaga",
    "dificuldade": 2,
-   "vida": 16,
+   "vida": 24,
    "atk": 4,
    "pal": {
-    "C": 3,
-    "V": 3,
-    "U": 2
+    "C": 5,
+    "V": 5,
+    "U": 3
    },
    "sala": "sala_chefe_baba_yaga",
    "origem": "Eslava (Baba Yaga)",
    "regras": [
     "<b>Tarefa impossível:</b> turno com carta de Palavra, ela ataca −2; sem, ataca +2.",
-    "<b>O caldeirão:</b> na metade da Vida, recupera 6; depois, +2 a cada turno sem Palavra."
+    "<b>O caldeirão:</b> na metade da Vida, recupera 8; depois, +2 a cada turno sem Palavra."
    ],
    "fala": "Veio por vontade própria ou foi mandado? Responda direito.",
    "vitoria": "A cabana dobra as pernas e se deita. A velha aponta a escada e some no mato."
@@ -2510,17 +2510,17 @@
    "id": "cavaleiro_verde",
    "nome": "O Cavaleiro Verde",
    "dificuldade": 3,
-   "vida": 22,
+   "vida": 33,
    "atk": 4,
    "pal": {
-    "C": 4,
-    "V": 3,
-    "U": 4
+    "C": 6,
+    "V": 5,
+    "U": 6
    },
    "sala": "sala_chefe_cavaleiro",
    "origem": "Inglesa (Sir Gawain e o Cavaleiro Verde, séc. XIV)",
    "regras": [
-    "<b>Golpe por golpe:</b> depois de um turno em que você tirou 6+ de Vida dele, o próximo ataque vem com +3.",
+    "<b>Golpe por golpe:</b> depois de um turno em que você tirou 9+ de Vida dele, o próximo ataque vem com +3.",
     "<b>A cabeça volta:</b> na primeira vez que cai, se levanta com metade da Vida."
    ],
    "fala": "Um golpe seu agora. Um golpe meu depois. Esse é o trato.",
@@ -2530,18 +2530,18 @@
    "id": "koschei",
    "nome": "Koschei, o Imortal",
    "dificuldade": 3,
-   "vida": 20,
+   "vida": 30,
    "atk": 4,
    "pal": {
-    "C": 3,
-    "V": 4,
-    "U": 4
+    "C": 5,
+    "V": 6,
+    "U": 6
    },
    "sala": "sala_chefe_koschei",
    "origem": "Eslava (A morte de Koschei, o Imortal)",
    "regras": [
     "<b>A morte no ovo:</b> pela Espada, não cai abaixo de 1 de Vida até você completar uma trilha de Palavra.",
-    "<b>Imortal:</b> não perde mais de 8 de Vida por turno."
+    "<b>Imortal:</b> não perde mais de 9 de Vida por turno."
    ],
    "fala": "Pode me cortar quanto quiser. Minha morte não está aqui.",
    "vitoria": "O ovo racha, a agulha quebra. O velho rei vira pó dentro da coroa."
@@ -2550,12 +2550,12 @@
    "id": "arawn",
    "nome": "Arawn, Rei do Outro Mundo",
    "dificuldade": 3,
-   "vida": 21,
+   "vida": 32,
    "atk": 4,
    "pal": {
-    "C": 4,
-    "V": 4,
-    "U": 3
+    "C": 6,
+    "V": 6,
+    "U": 5
    },
    "sala": "sala_chefe_arawn",
    "origem": "Galesa (Pwyll, Primeiro Ramo do Mabinogi)",
@@ -2572,7 +2572,7 @@
    "id": "vodianoi",
    "nome": "O Vodianói",
    "dificuldade": 2,
-   "vida": 13,
+   "vida": 16,
    "atk": 3,
    "pal": null,
    "sala": "sala_chefe_vodianoi",
@@ -2587,7 +2587,7 @@
    "id": "twrch_trwyth",
    "nome": "Twrch Trwyth, o Javali-Rei",
    "dificuldade": 3,
-   "vida": 16,
+   "vida": 20,
    "atk": 4,
    "pal": null,
    "sala": "sala_chefe_twrch",
@@ -2602,13 +2602,13 @@
    "id": "zmei",
    "nome": "O Zmei de Três Cabeças",
    "dificuldade": 3,
-   "vida": 15,
+   "vida": 19,
    "atk": 2,
    "pal": null,
    "sala": "sala_chefe_zmei",
    "origem": "Eslava (Zmei)",
    "regras": [
-    "<b>Três cabeças:</b> ataca 3 vezes por turno. A cada 5 de dano que sofre, perde uma cabeça (um ataque)."
+    "<b>Três cabeças:</b> ataca 3 vezes por turno. A cada 7 de dano que sofre, perde uma cabeça (um ataque)."
    ],
    "fala": "Uma cabeça pergunta, outra ri, a terceira já tem fome.",
    "vitoria": "A última cabeça se cala. O ouro do covil é seu."
@@ -2617,7 +2617,7 @@
    "id": "nuckelavee",
    "nome": "O Nuckelavee",
    "dificuldade": 3,
-   "vida": 14,
+   "vida": 18,
    "atk": 3,
    "pal": null,
    "sala": "sala_chefe_nuckelavee",
