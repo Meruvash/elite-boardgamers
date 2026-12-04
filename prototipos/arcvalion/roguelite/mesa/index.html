@@ -307,6 +307,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 @keyframes pulsaSala { to { transform: translate(-50%, -50%) scale(1.08); } }
 .dm-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 600 11.5px var(--f-ui); color: var(--creme2); margin-bottom: 70px; } .dm-leg img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
 .lcarta { display: grid; gap: 3px; } .rar { font: 800 11px var(--f-ui); text-align: center; border-radius: 6px; padding: 1px 0; } .rar.comum { background: #3a3440; color: #d8d0e0; } .rar.incomum { background: #1f4a6a; color: #cfe8ff; } .rar.rara { background: #6a4a10; color: #ffe6a6; }
+.btn-topo span { display: inline-block; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .btn-topo { position: sticky; top: 0; z-index: 5; float: right; margin: 0 0 6px 8px; padding: 6px 12px; border-radius: 999px; font: 800 13px var(--f-ui); color: #fff2d0; background: radial-gradient(120% 150% at 50% 125%, #ff9040 0%, #c0381e 45%, #5e110a); box-shadow: inset 0 0 0 1px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
 .verso.chefep { display: grid; grid-template-rows: auto 1fr auto auto auto; gap: 1.5cqw; padding: 4cqw; border-radius: 4cqw; background: linear-gradient(#2a1418, #120a0d); box-shadow: inset 0 0 0 1.2cqw #a5432c, inset 0 0 0 2cqw #2a0e0a, 0 0 18px rgba(200,60,40,.4); }
 .verso.vultop { background: linear-gradient(#1e1a2a, #0d0b14); box-shadow: inset 0 0 0 1.2cqw #6c5a8a, inset 0 0 0 2cqw #1a1426; } .verso.vultop.pessoa { box-shadow: inset 0 0 0 1.2cqw #b08a3a, inset 0 0 0 2cqw #2a1e0a; } .vultop .cp-nome { color: #e6d6ff; } .vultop.pessoa .cp-nome { color: #ffe0a0; }
@@ -1051,6 +1052,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (p.ganhou) h += `<p class="sub">Ganhou <b>${esc(C[p.ganhou].nome)}</b> (rara).</p>`;
     if (p.mel && !p.melFeito) { const m = DU.pmel ? M.MEL[DU.pmel] : null;
       h += `<div class="rot"><span>Escolha a melhoria</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${p.mel.map(id => `<button class="cm ${DU.pmel === id ? 'on' : ''}" data-pmel="${id}"><img src="cartas/mao/${id}_frente.webp" alt=""></button>`).join('')}</div>`;
+      h += `<div class="acoesf"><button class="btn sec" id="p-melpular">Pular melhoria</button></div>`;
       if (m) h += `<p style="font-size:14px"><b>${esc(m.nome)}</b>: ${esc(m.texto)}</p><div class="rot"><span>Em qual carta?</span></div>${escolherCartaDoBaralho('data-penc', c => !c.mel[m.enc])}`; }
     if (p.cartas && !p.cartaFeita) h += `<div class="rot"><span>Carta nova: toque 2× na que você quer</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${p.cartas.map((id, i) => `<div class="lcarta">${cartaHTML({ id, mel: { sup: null, inf: null }, uid: 7000 + i }, DU.pcarta === id ? 'on armada' : '', `data-pcarta="${id}"`, 'jogo')}<span class="rar ${DS.raridade(id)}">${DU.pcarta === id ? 'Toque de novo para levar' : RAR_NOME[DS.raridade(id)]}</span></div>`).join('')}</div>
       ${DU.pcarta ? `<p style="font-size:14px;margin:4px 0"><b>${esc(C[DU.pcarta].nome)}</b> (${C[DU.pcarta].custo} ⚡): ${semTag(M.TEXTO_NOVO[DU.pcarta] || C[DU.pcarta].ef)}</p>` : ''}<div class="acoesf"><button class="btn sec" id="p-pular">Não quero carta nova</button></div>`;
@@ -1097,6 +1099,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       DU.ptroca = k; Som.toca('sel'); render(); });
     q('#p-manter')?.addEventListener('click', () => { p.trocaFeita = true; DU.ptroca = null; render(); });
     q('#p-pular')?.addEventListener('click', () => { p.cartaFeita = true; DU.pcarta = null; render(); });
+    q('#p-melpular')?.addEventListener('click', () => { p.melFeito = true; p.baus = 0; DU.pmel = null; render(); });
     qa('[data-prem]').forEach(b => b.onclick = () => { if (DS.tirarCarta(DR, +b.dataset.prem)) { Som.toca('quebra'); p.removeu = true; } render(); });
     q('#p-naorem')?.addEventListener('click', () => { p.removeu = true; render(); });
     // Mascate
@@ -1110,8 +1113,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   window.DESCIDA_DEBUG = () => DR;
   // garantia: o botão principal da tela também aparece no alto (se o pé da tela ficar escondido pela barra do navegador, ainda dá para seguir)
   function botaoNoTopo(cont) {
-    if (!cont) return; const orig = cont.querySelector('.acoesf.fixa .btn:not(.sec):not([disabled])') || cont.querySelector('.acoesf.fixa .btn:not([disabled])'); if (!orig) return;
-    const b = document.createElement('button'); b.className = 'btn-topo'; b.type = 'button'; b.textContent = orig.textContent.trim() + ' ›'; b.onclick = () => orig.click();
+    // qualquer saída da tela serve: o botão do pé; se não houver, o de pular (Não quero carta nova, Pular melhoria, Não tirar...)
+    if (!cont) return; const sai = [...cont.querySelectorAll('.acoesf .btn:not([disabled])')];
+    const orig = cont.querySelector('.acoesf.fixa .btn:not(.sec):not([disabled])') || cont.querySelector('.acoesf.fixa .btn:not([disabled])') || sai[sai.length - 1]; if (!orig) return;
+    const b = document.createElement('button'); b.className = 'btn-topo'; b.type = 'button'; b.setAttribute('aria-label', orig.textContent.trim()); b.innerHTML = `<span>${esc(orig.textContent.trim())}</span> ›`; b.onclick = () => orig.click();
     cont.prepend(b);
   }
   // ---------- Jornada ----------
