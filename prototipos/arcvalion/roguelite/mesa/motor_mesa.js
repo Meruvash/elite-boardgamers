@@ -74,7 +74,23 @@
   D.cartas.filter(c => c.origem === 'oferta' && c.efx).forEach(c => { const x = { ...c.efx }; if (x.def_) { x.defBonus = x.def_; delete x.def_; } if (x.cred) { x.credJogar = x.cred; delete x.cred; } EF[c.id] = x; });
   // molde da carta (espada, palavra ou mercador): é o que as condições "se já jogou carta de ..." leem
   function MOLDE(id) { const c = CARTA[id]; if (c && c.molde) return c.molde; const ef = EF[id] || {}; return ef.cam === 'E' ? 'espada' : ef.cam === 'P' ? 'palavra' : 'mercador'; }
-  function custoDe(P, inst) { const c = CARTA[inst.id], d = P.rodadaF && P.rodadaF.desconto; if (inst.pronta === P.rodada) return 0; return Math.max(0, c.custo - (d && MOLDE(inst.id) === d.molde ? d.n : 0)); }
+  function custoBase(P, inst) { const c = CARTA[inst.id], d = P.rodadaF && P.rodadaF.desconto; if (inst.pronta === P.rodada) return 0; return Math.max(0, c.custo - (d && MOLDE(inst.id) === d.molde ? d.n : 0)); }
+  // O Elo (combo por ícones, 04/12/2026; COMBO.md): a carta que tem um ícone em comum com a carta jogada antes dela
+  // custa 1 a menos. Cada ícone (Espada, Confiança, Valor, Urgência) só faz elo uma vez por turno: para seguir a corrente,
+  // é preciso trocar de ícone, e as cartas com 2 ou 3 ícones são as pontes. Os 4 elos no mesmo turno fecham a Corrente: +1 de energia e 1 carta.
+  const ICONES = id => [...new Set((CARTA[id].elem || '').split(''))];
+  function eloDe(P, inst) {
+    const rf = P.rodadaF; if (!P.ritmo || REGRAS.ritmo.elo === false || !rf || !rf.ultimaElem || custoBase(P, inst) <= 0) return null;
+    return ICONES(inst.id).find(k => rf.ultimaElem.includes(k) && !(rf.elos && rf.elos.has(k))) || null;
+  }
+  function custoDe(P, inst) { return Math.max(0, custoBase(P, inst) - (eloDe(P, inst) ? 1 : 0)); }
+  const NOME_ELO = { E: 'Espada', C: 'Confiança', M: 'Valor', U: 'Urgência' };
+  function registrarElo(P, inst, elo, pas) {
+    const rf = P.rodadaF; rf.elos = rf.elos || new Set();
+    if (elo) { rf.elos.add(elo); pas.push({ t: 'combo', txt: `Elo de ${NOME_ELO[elo]}: ${CARTA[inst.id].nome} custou 1 a menos.` }); }
+    rf.ultimaElem = ICONES(inst.id).join('');
+    if (rf.elos.size >= 4 && !rf.corrente) { rf.corrente = true; P.acoes++; comprar(P, 1, pas); pas.push({ t: 'energia', txt: 'Corrente completa (os 4 elos): +1 de energia e 1 carta.' }); }
+  }
   // "Compre 1 carta": 1 carta do descarte, ao acaso (sem descarte, das Brumas)
   function comprar(P, n, pas) { let k = 0; for (let j = 0; j < n; j++) { let c = null; if (P.descarte.length) c = P.descarte.splice(Math.floor(P.r() * P.descarte.length), 1)[0]; else c = tirarDasBrumas(P, pas); if (!c) break; P.mao.push(c); k++; } if (k && pas) pas.push({ t: 'compra', txt: `Comprou ${k} carta${k > 1 ? 's' : ''}.` }); return k; }
   const IC_MEL = { E: 'E', C: 'C', M: 'V', U: 'U' };
@@ -293,7 +309,7 @@
     } else if (v.caminho && v.caminho !== cam) { v.prog = { E: 0, C: 0, V: 0, U: 0 }; pas.push({ t: 'zera', txt: 'Trocou de caminho: o progresso zerou.' }); }
     v.caminho = cam;
     const jog = P.rodadaF.jogou, molde = MOLDE(inst.id), primeira = jog.total === 0;
-    P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++; batida(P, pas);
+    const elo = eloDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++; batida(P, pas); registrarElo(P, inst, elo, pas);
     const comboAntes = P.combo;
     if (ef.perde_vida) { P.vida -= ef.perde_vida; pas.push({ t: 'dano', txt: `${c.nome}: −${ef.perde_vida} de Vida.` }); }
     if (P.rodadaF.moedaCred && /M/.test(c.elem || '')) { P.credito++; pas.push({ t: 'cred', txt: '+1 Crédito (Bolsa Cheia).' }); }
@@ -697,7 +713,7 @@
       const extra = P.rodadaF.moeda > 0 ? ef.moeda : 0; P.credito += ef.cred + extra;
       pas.push({ t: 'efeito', txt: `Bolsa de Viagem: +${ef.cred + extra} Crédito.` });
     } else if (ef.efeito === 'vicio') pas.push({ t: 'efeito', txt: 'Medo de Insistir jogado: vai para o descarte (conta 1 Ampulheta).' });
-    batida(P, pas); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.descarte.push(inst); P.rodadaF.jogou[MOLDE(inst.id)]++; P.rodadaF.jogou.total++;
+    batida(P, pas); const elo = eloDe(P, inst); P.acoes -= custoDe(P, inst); P.mao.splice(i, 1); P.descarte.push(inst); registrarElo(P, inst, elo, pas); P.rodadaF.jogou[MOLDE(inst.id)]++; P.rodadaF.jogou.total++;
     if (MOEDA(c)) P.rodadaF.moeda++;
     if (inst.mel.sup === 'cinto_de_fivela_de_bronze') P.credito++;
     pas.forEach(p => registrar(P, p.txt));
@@ -732,9 +748,11 @@
   // teto de dano por turno (Koschei, o Imortal; o Rei-Cinza na 3ª fase)
   function tetoRei(P) { const r = P.rei; if (!r) return null; if (r.efeito === 'ovo') return 8; if (r.efeito === 'rei_fases' && r.fase === 3) return 8; return null; }
   function batida(P, pas) { if (P.rei && P.rei.efeito === 'rei_fases' && P.rei.fase === 3 && !P.fim) { P.vida--; pas.push({ t: 'dano', txt: `${P.rei.nome} arde: −1 de Vida pela carta jogada.` }); } }
-  function revideRei(P) { return Math.max(1, P.rei.atk - (REGRAS.ritmo.revideMenos || 0)) + ((P.leg && P.leg.revideExtra) || 0); }
+  function revideRei(P) { return P.rei.atk + ((P.leg && P.leg.revideExtra) || 0); }  // o chefe revida com o Ataque inteiro
   function inicioDoTurnoChefe(P) {
     const r = P.rei; if (!r || P.fim) return;
+    // Fúria (todo chefe e Elite da Descida): a cada 2 turnos na mesa, +1 de Ataque. Quem demora apanha mais.
+    if (P.encontro && P.encontro.chefe) { r.turnos = (r.turnos || 0) + 1; if (r.turnos % 2 === 0) { r.atk++; registrar(P, `Fúria: ${r.nome} está há ${r.turnos} turnos na mesa e ganha +1 de Ataque (agora ${r.atk}).`, 'invasao'); P.rodadaF.furia = r.atk; } }
     // Moeda na boca (Barqueiro): leva 1 carta da sua mão para o barco; devolve tudo quando cai
     if (r.efeito === 'pedagio' && P.mao.length > 2) { const k = Math.floor(P.r() * P.mao.length), c = P.mao.splice(k, 1)[0]; (r.barco = r.barco || []).push(c); registrar(P, `Moeda na boca: ${r.nome} leva ${CARTA[c.id].nome} para o barco.`, 'invasao'); P.rodadaF.barcoLevou = CARTA[c.id].nome; }
     // A caçada (Arawn): os Cães Brancos na estrada ficam mais fortes a cada turno
@@ -1030,7 +1048,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

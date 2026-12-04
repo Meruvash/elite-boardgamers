@@ -39,3 +39,33 @@ Turnos da Descida com **3 Vultos ou mais** na mesa, em que o robô limpou tudo, 
 | +1 de energia a cada vitória | cerca de 41% (forte demais) |
 
 Um jogador que planeja deve passar um pouco desses números. Se ficar fácil demais, o ajuste está em `REGRAS.ritmo` (`embaloCada`, `brasaChance`, `brasaAcao`, `acoesMax`).
+
+## O Elo: combo por ícones (04/12/2026)
+**O problema do playtest:** a energia nunca passava de 3 e quase não havia combo. O pedido: um combo que exija escolher as cartas certas, com limite.
+
+**O que pesquisamos (fontes consultadas em 04/12/2026):**
+- **Star Realms, habilidade de aliado:** a carta ganha um bônus quando há outra da mesma facção em jogo; cada habilidade só vale 1 vez por turno. Fontes: [FAQ oficial](https://www.starrealms.com/?p=50), [regras (rulespal)](https://rulespal.com/star-realms/rulebook).
+- **Dominion, as "vilas":** cartas com +Ações deixam encadear outras cartas, mas só funcionam se o baralho for montado para isso. Fontes: [Village](https://wiki.dominionstrategy.com/index.php/Village), [Terminal draw](https://wiki.dominionstrategy.com/index.php/Terminal_draw).
+- **Hearthstone, a palavra-chave Combo:** a carta fica mais forte se outra carta já foi jogada no turno. Fontes: [Keywords](https://hearthstone.wiki.gg/wiki/Keywords), [Rogue (Liquipedia)](https://liquipedia.net/hearthstone/Rogue).
+- **Balatro:** a graça está em escolher quais cartas juntar e em ver os números subindo. Fontes: [PC Gamer](https://www.pcgamer.com/balatro-tips/), [GameSpot](https://GameSpot.com/reviews/balatro-review-one-more-blind/1900-6418192/).
+
+Usamos só as ideias de gênero. O Elo usa os ícones que já estão impressos nas cartas do Arcvalion.
+
+**A regra:**
+- **Elo:** a carta que tem um ícone em comum com a carta jogada logo antes custa 1 a menos. Os ícones são Espada, Confiança, Valor e Urgência.
+- **Limite:** cada ícone só faz elo 1 vez por turno. Para seguir a corrente, é preciso trocar de ícone. As cartas com 2 ou 3 ícones são as pontes.
+- **Corrente:** os 4 elos no mesmo turno dão +1 de energia e 1 carta.
+- Carta que já custa 0 não gasta o elo, mas passa o ícone adiante.
+
+**Na tela:** a carta com elo brilha em verde e mostra "ELO: custa X". A barra da Corrente mostra os 4 ícones: aceso é o que já fez elo, com anel é o que a próxima carta precisa ter. Tocar na barra abre a explicação.
+
+**Medição (robô, que não procura os elos de propósito):**
+
+| | Cartas por turno | Turnos com 4 cartas ou mais |
+| --- | --- | --- |
+| Sem o Elo | 3,3 | 38% |
+| Com o Elo | 4,0 | 56% |
+
+**Para compensar,** os chefes ficaram mais duros. Eles revidam com o Ataque inteiro e ganham Fúria: +1 de Ataque a cada 2 turnos na mesa.
+
+Descidas completas: sem Legado, 1%; metade, 7%; Legado completo, cerca de 51%.
