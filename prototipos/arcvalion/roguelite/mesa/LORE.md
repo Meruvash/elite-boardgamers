@@ -78,67 +78,200 @@ As lendas de cada guardião (a moeda na boca, as tarefas e a cabana, o jogo do g
 
 ## Como funciona no jogo
 
-- **Dois dilemas por Profundeza**, os dois da história do guardião sorteado para ela. O primeiro abre a Profundeza. O segundo está na primeira sala de Mistério; se você não passar por nenhuma, ele acontece na porta do guardião.
+- **Dois dilemas por Profundeza, sorteados a cada partida.** Cada guardião tem 7 histórias. A partida sorteia 2 para a Profundeza dele, sem repetir: a primeira sai de 7 e a segunda, das 6 que sobram (42 ordens possíveis por guardião). A primeira abre a Profundeza. A segunda está na primeira sala de Mistério; se você não passar por nenhuma, ela acontece na porta do guardião. Pedido do autor (04/12/2026): "pelo menos 6 opções de lore sorteadas para cada situação".
 - **Três opções**, sempre. A terceira é não se meter.
 - **O botão mostra só o efeito imediato** (por exemplo: +6 Crédito, −3 Vida, "Nada muda agora").
 - **A consequência volta** 1 a 3 salas adiante, numa tela própria. Na porta do guardião, tudo o que faltava volta de uma vez.
 - **A luta com o guardião muda**: Vida, Ataque e Resistência na Audiência sobem ou descem conforme as duas escolhas. A sala dele mostra "O que você fez chegou antes de você", com uma frase por escolha e a soma dos efeitos.
 - Depois dos dois dilemas, as salas de Mistério voltam a ter os eventos comuns.
 
-### Os 16 dilemas
+### Os 56 dilemas
 
-O texto completo está em `descida.js` (`DILEMAS`). Resumo das escolhas e do que elas fazem ao guardião:
+O texto completo está em `descida.js` (`DILEMAS` e `MAIS_DILEMAS`).
+
+| Guardião | As 7 histórias |
+|---|---|
+| Carpideira | O Livro dos Soterrados; A Menina do Sino; O Velório Escondido; A Lápide Trocada; A Última Vela; O Sobrevivente; A Pedra do Aterro |
+| Senhora do Meio-Dia | A Foice Parada; A Pergunta; A Água do Meio-Dia; A Criança no Trigo; O Espantalho; O Sino Travado; A Charada |
+| Barqueiro | A Moeda na Boca; A Lista do Barco; O Passageiro Vivo; A Moeda Pintada; A Corda do Cais; Os Dois Irmãos; O Recado da Outra Margem |
+| Baba Yaga | As Tarefas da Guilda; O Pilão Rachado; A Cerca; A Menina e o Forno; O Portão que Range; Grão por Grão; O Fogo Emprestado |
+| Cavaleiro Verde | O Último Carvalho; Um Golpe por Outro; O Cinto Escondido; O Machado na Parede; A Muda de Carvalho; O Ganho do Dia; A Cabeça no Chão |
+| Koschei | O Livro-Razão; A Agulha do Soldado; A Lebre do Carvalho; O Cofre das Escoras; A Prisioneira; O Acorrentado; As Moedas Contadas |
+| Arawn | O Lugar Trocado; A Presa da Matilha; O Caldeirão; O Cervo Abatido; O Cão na Armadilha; O Segundo Golpe; O Banquete |
+| Rei-Cinza | A Última Brasa; A Porta Vendida; O Vulto que Você Conhece; A Coroa no Chão; O Guarda que Ficou; A Voz na Névoa; A Escada de Volta |
+
+Resumo das 168 escolhas e do que elas fazem ao guardião (tabela gerada do código):
 
 | Guardião | Dilema | Opção | Agora | Depois | Na luta |
 |---|---|---|---|---|---|
 | Carpideira | O Livro dos Soterrados | Levar o livro à Guilda | +6 Crédito | −2 Vida máxima | Vida +2, Resistência +1 |
-| | | Ler os nomes em voz alta | −3 Vida | | Vida −4, Resistência −1 |
-| | | Deixar com o velho | | −2 Vida | Vida +3 |
-| | A Menina do Sino | Tirar a corda à força | +3 Óleo | (só história) | Ataque +1 |
-| | | Tocar no lugar dela | −3 Vida, +1 Espólio | | Resistência −1 |
-| | | Passar sem olhar | | −3 Vida | Vida +2 |
-| Senhora do Meio-Dia | A Foice Parada | Terminar a ceifa | +5 Crédito | (só história) | Vida +3, Resistência +1 |
-| | | Carregar o ceifeiro | −2 Óleo, −1 Vida | −2 Vida | Vida −2, Resistência −1 |
-| | | Não se meter | | +3 Crédito | Ataque +1 |
-| | A Pergunta | Dizer a verdade | −3 Vida | | Ataque −1, Resistência −1 |
-| | | Mentir | | −2 Vida máxima | Resistência +1 |
-| | | Calar | −2 Vida | | Vida +2 |
-| Barqueiro | A Moeda na Boca | Ficar com a moeda | +4 Crédito | −2 Vida | Vida +3, Resistência +1 |
-| | | Pagar a travessia da viúva | −3 Crédito | | Resistência −1 |
-| | | Dar a moeda do morto à viúva | | −3 Vida | Vida −2 |
-| | A Lista do Barco | Riscar o seu nome | +3 Vida máxima | −3 Vida | Ataque +1, Resistência +1 |
-| | | Riscar o da criança | −3 Vida máxima | | Resistência −2 |
-| | | Não riscar | | | Vida +4 |
-| Baba Yaga | As Tarefas da Guilda | Fazer a tarefa | −3 Vida, −2 Óleo, +1 Aliado | | Ataque −1 |
-| | | Roubar o fogo e fugir | +4 Óleo, +1 Aliado | −4 Vida | Ataque +1, Resistência +1 |
-| | | Levar só o recado | +3 Crédito | −2 Vida máxima | Vida +3 |
-| | O Pilão Rachado | Levar ao ferreiro | +1 melhoria | | Vida +4 |
-| | | Quebrar de vez | −2 Vida | (só história) | Vida −4, Resistência +1 |
-| | | Deixar | | −2 Vida | Vida +3 |
-| Cavaleiro Verde | O Último Carvalho | Deixar derrubar | +6 Crédito | | Vida +3, Ataque +1 |
-| | | Impedir | −4 Crédito | −4 Vida | Resistência −2 |
-| | | Não se meter | | | Vida +3 |
-| | Um Golpe por Outro | Dar o golpe no lenhador | −2 Vida máxima | | Vida −2, Ataque −1 |
-| | | Oferecer o seu braço | −5 Vida | | Vida −3, Resistência −2 |
-| | | Calar os dois com moedas | −3 Crédito | −2 Vida | Vida +4, Ataque +1 |
-| Koschei | O Livro-Razão | Levar para publicar | +1 carta rara | −4 Vida | Resistência −2 |
-| | | Queimar e receber | +8 Crédito | | Vida +4, Resistência +1 |
-| | | Fechar a parede | | −3 Crédito | Ataque +1 |
-| | A Agulha do Soldado | Quebrar a agulha | −3 Vida | | Vida −4 |
-| | | Guardar a agulha | +1 Aliado | −3 Vida máxima | Resistência +1 |
-| | | Deixar o baú | | | Vida +3 |
-| Arawn | O Lugar Trocado | Levar o criado e dever o ano | −3 Vida máxima, +1 Aliado | | Resistência −2 |
-| | | Cobrar o silêncio do senhor | +7 Crédito | −2 Vida | Vida +2, Ataque +1 |
-| | | Contar a Arawn | | −4 Vida | Vida +3, Resistência −1 |
-| | A Presa da Matilha | Ficar entre os cães e o homem | −4 Vida, +1 Aliado | | Ataque +1, Resistência −1 |
-| | | Entregar o homem | +3 Óleo, +2 Vida | −2 Vida máxima | Resistência +1 |
-| | | Dar a sua comida aos cães | −3 Crédito, −1 Vida | | Vida +2 |
-| Rei-Cinza | A Última Brasa | Dar o seu óleo ao braseiro | −4 Óleo, −2 Vida | | Vida −3, Resistência −1 |
-| | | Levar a brasa como arma | +4 Vida | −3 Vida máxima | Vida −4, Ataque +1 |
-| | | Não tocar no fogo | | −2 Vida | Vida +4 |
-| | A Porta Vendida | Fazer o mesmo trato e apagar um braseiro | +5 Vida, +5 Crédito | −3 Vida máxima | Ataque +1, Resistência +1 |
-| | | Subir as crianças primeiro | −2 Vida máxima, −2 Óleo | | Resistência −2 |
-| | | Deixá-lo ajoelhado | | | Vida +4 |
+|  |  | Ler os nomes em voz alta, um por um | −3 Vida |  | Vida −4, Resistência −1 |
+|  |  | Deixar o livro com o velho e seguir |  | −2 Vida | Vida +3 |
+|  | A Menina do Sino | Tirar a corda da mão dela à força | +3 Óleo | (só história) | Ataque +1 |
+|  |  | Tocar o sino no lugar dela até ela dormir | −3 Vida, +1 Espólio |  | Resistência −1 |
+|  |  | Passar sem olhar |  | −3 Vida | Vida +2 |
+|  | O Velório Escondido | Assinar como testemunha | +5 Crédito | −2 Vida máxima | Vida +3, Resistência +1 |
+|  |  | Entrar e ficar de guarda na porta até o fim | −3 Vida |  | Vida −3, Resistência −1 |
+|  |  | Seguir sem assinar nem entrar |  | −2 Vida | Vida +3 |
+|  | A Lápide Trocada | Aceitar a metade e sair | +6 Crédito |  | Vida +3, Ataque +1 |
+|  |  | Pagar a pedra e devolver à viúva | −4 Crédito |  | Vida −2, Resistência −1 |
+|  |  | Quebrar a bancada do canteiro | −1 Vida | −3 Vida | Vida −2, Ataque +1 |
+|  | A Última Vela | Pôr a vela no braseiro | +2 Óleo | −2 Vida máxima | Vida −3 |
+|  |  | Levar a vela para a enfermaria | −2 Vida |  | Ataque +1, Resistência −1 |
+|  |  | Dar o óleo da sua lanterna ao braseiro | −4 Óleo |  | Vida −2, Resistência −1 |
+|  | O Sobrevivente | Contar a verdade à moça |  | −2 Vida | Resistência −2 |
+|  |  | Guardar o segredo: ele paga pelo silêncio | +4 Crédito |  | Vida +3, Resistência +1 |
+|  |  | Fazer o pedreiro contar ele mesmo | −2 Vida |  | Vida −3 |
+|  | A Pedra do Aterro | Autorizar a retirada | +5 Crédito |  | Vida +4, Ataque +1 |
+|  |  | Negar e mandar buscar pedra longe | −3 Crédito | −3 Vida | Resistência −2 |
+|  |  | Não autorizar nem negar |  | −3 Vida | Vida +3 |
+| Senhora do Meio-Dia | A Foice Parada | Pegar a foice e terminar a ceifa | +5 Crédito | (só história) | Vida +3, Resistência +1 |
+|  |  | Carregar o ceifeiro até a sombra | −1 Vida, −2 Óleo | −2 Vida | Vida −2, Resistência −1 |
+|  |  | Não se meter |  | +3 Crédito | Ataque +1 |
+|  | A Pergunta | Dizer a verdade: "A Guilda. Eu também." | −3 Vida |  | Ataque −1, Resistência −1 |
+|  |  | Mentir: "Foi o capataz." |  | −2 Vida máxima | Resistência +1 |
+|  |  | Ficar calado | −2 Vida |  | Vida +2 |
+|  | A Água do Meio-Dia | Dar a ela a sua água | −2 Vida |  | Vida −2, Resistência −1 |
+|  |  | Tirar o balde do capataz à força | −1 Vida, +1 Aliado | −2 Vida | Ataque +1 |
+|  |  | Deixar a regra como está | +3 Crédito | −2 Vida máxima | Vida +3, Resistência +1 |
+|  | A Criança no Trigo | Carregar a criança até a sombra | −1 Vida, −2 Óleo |  | Ataque −1, Resistência −1 |
+|  |  | Pagar o dia da mãe para ela mesma levar | −4 Crédito |  | Resistência −2 |
+|  |  | Seguir: não é sua filha |  | −3 Vida máxima | Vida +4 |
+|  | O Espantalho | Escrever que foi o sol | +1 Aliado | −4 Crédito | Resistência +1 |
+|  |  | Escrever o que viu |  | −2 Vida máxima | Vida +2, Resistência −1 |
+|  |  | Não escrever nada | −2 Vida |  | Vida +3 |
+|  | O Sino Travado | Tirar a cunha | +2 Vida | −4 Vida | Resistência −2 |
+|  |  | Mandar o menino descer | +4 Crédito |  | Vida +3, Resistência +1 |
+|  |  | Deixar o menino decidir |  | −2 Vida | Ataque +1 |
+|  | A Charada | Soprar a resposta | +1 Aliado |  | Ataque +1, Resistência +1 |
+|  |  | Pedir que a pergunta seja feita a você | −4 Vida |  | Vida −2, Resistência −2 |
+|  |  | Não interferir |  | −2 Vida máxima | Vida +3 |
+| Barqueiro | A Moeda na Boca | Ficar com a moeda do morto | +4 Crédito | −2 Vida | Vida +3, Resistência +1 |
+|  |  | Pagar a travessia da viúva do seu bolso | −3 Crédito |  | Resistência −1 |
+|  |  | Dar a moeda do morto à viúva |  | −3 Vida | Vida −2 |
+|  | A Lista do Barco | Riscar o seu nome | +3 Vida máxima | −3 Vida | Ataque +1, Resistência +1 |
+|  |  | Riscar o nome da criança | −3 Vida máxima |  | Resistência −2 |
+|  |  | Não riscar nenhum |  |  | Vida +4 |
+|  | O Passageiro Vivo | Arranjar o lugar para ele | +7 Crédito | −3 Vida | Vida +3, Ataque +1 |
+|  |  | Convencê-lo a voltar para casa | −2 Vida |  | Vida −2, Resistência −1 |
+|  |  | Deixar que ele se entenda com o barco |  | −2 Vida | Vida +3 |
+|  | A Moeda Pintada | Trocar pela sua moeda | −3 Crédito |  | Vida −2, Resistência −1 |
+|  |  | Avisar o Barqueiro | +3 Óleo | −2 Vida máxima | Ataque +1, Resistência −1 |
+|  |  | Fingir que não viu |  | −3 Vida | Vida +4 |
+|  | A Corda do Cais | Pagar a travessia dos nove | −9 Crédito |  | Vida −3, Resistência −2 |
+|  |  | Pagar só o que ainda sabe o nome | −2 Crédito | −3 Vida | Resistência −1 |
+|  |  | Deixar a corda como está |  |  | Vida +4 |
+|  | Os Dois Irmãos | Dar a moeda ao mais novo |  | −3 Óleo | Vida +2 |
+|  |  | Dar a moeda ao mais velho |  | −3 Vida | Resistência −1 |
+|  |  | Pagar a segunda moeda | −3 Crédito |  | Vida −2, Resistência −1 |
+|  | O Recado da Outra Margem | Levar o recado como foi dito |  | −2 Vida máxima | Resistência −2 |
+|  |  | Vender o segredo ao filho que cuidou dela | +6 Crédito |  | Vida +3, Ataque +1 |
+|  |  | Não levar recado nenhum |  |  | Vida +3 |
+| Baba Yaga | As Tarefas da Guilda | Fazer a tarefa no lugar do rapaz | −3 Vida, −2 Óleo, +1 Aliado |  | Ataque −1 |
+|  |  | Roubar o fogo da caveira e fugir com o rapaz | +4 Óleo, +1 Aliado | −4 Vida | Ataque +1, Resistência +1 |
+|  |  | Deixar o rapaz e levar o recado dele para a mãe | +3 Crédito | −2 Vida máxima | Vida +3 |
+|  | O Pilão Rachado | Levar o pilão ao ferreiro | +1 melhoria |  | Vida +4 |
+|  |  | Quebrar o pilão de vez | −2 Vida | (só história) | Vida −4, Resistência +1 |
+|  |  | Deixar onde está |  | −2 Vida | Vida +3 |
+|  | A Cerca | Comprar a caveira e pôr na estaca | −3 Crédito |  | Vida +3, Ataque −1 |
+|  |  | Deixar a estaca vazia |  | −2 Vida máxima | Ataque +1 |
+|  |  | Arrancar a estaca | −3 Vida |  | Vida −3, Resistência +1 |
+|  | A Menina e o Forno | Levar o fogo e deixar a menina | +5 Óleo | −2 Vida máxima | Vida +3 |
+|  |  | Ficar no lugar dela até a tarefa acabar | −4 Vida, +1 Aliado |  | Ataque −1, Resistência −1 |
+|  |  | Fugir com a menina, sem fogo | −2 Vida | −2 Crédito | Ataque +1 |
+|  | O Portão que Range | Dar o óleo, o pão e a fita | −1 Vida, −2 Óleo | −3 Vida | Ataque +1, Resistência −1 |
+|  |  | Avisar a velha | +1 melhoria |  | Vida +3, Resistência −1 |
+|  |  | Não se meter |  | −2 Vida | Vida +2 |
+|  | Grão por Grão | Dar a sua ração aos ratos | −3 Vida, +1 Aliado |  | Ataque −1 |
+|  |  | Separar os grãos com ele | −2 Vida, −3 Óleo |  | Resistência −2 |
+|  |  | Dizer ao aprendiz que desista |  | −2 Vida | Vida +3 |
+|  | O Fogo Emprestado | Deixar o sorteio valer | +1 melhoria |  | Vida +3, Ataque −1 |
+|  |  | Oferecer o seu ano no lugar | −4 Vida máxima |  | Ataque −1, Resistência −2 |
+|  |  | Recusar o empréstimo |  | −4 Vida | Vida +2 |
+| Cavaleiro Verde | O Último Carvalho | Deixar derrubar e receber da Guilda | +6 Crédito |  | Vida +3, Ataque +1 |
+|  |  | Impedir os lenhadores | −4 Crédito | −4 Vida | Resistência −2 |
+|  |  | Não se meter |  |  | Vida +3 |
+|  | Um Golpe por Outro | Dar o golpe no lenhador | −2 Vida máxima |  | Vida −2, Ataque −1 |
+|  |  | Oferecer o seu braço ao golpe | −5 Vida |  | Vida −3, Resistência −2 |
+|  |  | Calar os dois com moedas | −3 Crédito | −2 Vida | Vida +4, Ataque +1 |
+|  | O Cinto Escondido | Não ter visto | +1 Aliado |  | Vida +2, Ataque +1 |
+|  |  | Fazer o guarda devolver |  | −2 Vida máxima | Resistência −2 |
+|  |  | Ficar você com o cinto | +3 Vida máxima |  | Ataque +1, Resistência +1 |
+|  | O Machado na Parede | Autorizar o uso | +6 Crédito |  | Vida +4, Ataque +1 |
+|  |  | Deixar na parede: dez dias de serrote |  | −4 Vida | Resistência −2 |
+|  |  | Levar o machado de volta à floresta | −2 Vida |  | Vida −4 |
+|  | A Muda de Carvalho | Tirar a velha dali | +4 Crédito |  | Vida +3, Ataque +1 |
+|  |  | Mandar abrir o poço em outro lugar | −4 Crédito | −3 Vida | Vida −2, Resistência −2 |
+|  |  | Passar ao largo |  | −2 Vida máxima | Vida +3 |
+|  | O Ganho do Dia | Dizer que foram dois | +1 Aliado |  | Ataque +1, Resistência +1 |
+|  |  | Dizer que foram três |  | −2 Vida máxima | Resistência −2 |
+|  |  | Dar a sua comida no lugar do coelho | −3 Vida |  | Vida −3 |
+|  | A Cabeça no Chão | Ajudar a queimar | +5 Crédito | −3 Vida | Vida −3, Ataque +2 |
+|  |  | Deixar a cabeça onde ele possa achar | −2 Vida |  | Resistência −2 |
+|  |  | Ir embora |  |  | Vida +3 |
+| Koschei | O Livro-Razão | Levar o livro para publicar | +1 carta rara | −4 Vida | Resistência −2 |
+|  |  | Queimar o livro e receber pelo silêncio | +8 Crédito |  | Vida +4, Resistência +1 |
+|  |  | Fechar a parede e deixar onde está |  | −3 Crédito | Ataque +1 |
+|  | A Agulha do Soldado | Quebrar a agulha | −3 Vida |  | Vida −4 |
+|  |  | Guardar a agulha: o velho passa a servir você | +1 Aliado | −3 Vida máxima | Resistência +1 |
+|  |  | Deixar o baú fechado |  |  | Vida +3 |
+|  | A Lebre do Carvalho | Ajudar a pegar a lebre | +3 Vida | −3 Vida máxima | Vida −4, Ataque +1 |
+|  |  | Desarmar o laço e dar a sua comida | −3 Vida |  | Resistência −1 |
+|  |  | Não se meter com a lebre nem com a fome |  | −2 Vida | Vida +3 |
+|  | O Cofre das Escoras | Levar para você | +9 Crédito | −3 Vida máxima | Ataque +1, Resistência +1 |
+|  |  | Levar e entregar ao bairro | −2 Vida | −3 Vida | Resistência −2 |
+|  |  | Deixar no baú |  |  | Vida +3 |
+|  | A Prisioneira | Perguntar onde está o ovo |  | −3 Vida máxima | Vida −6 |
+|  |  | Não perguntar e arrombar a porta | −4 Vida, +1 Aliado |  | Ataque +1, Resistência −1 |
+|  |  | Deixá-la onde está |  |  | Vida +3, Resistência +1 |
+|  | O Acorrentado | Dar os três baldes | −2 Vida | −2 Vida máxima | Vida −5, Ataque +1 |
+|  |  | Dar um balde só |  |  | Vida −2 |
+|  |  | Não dar água |  | −2 Vida | Vida +3 |
+|  | As Moedas Contadas | Tomar as moedas | +7 Crédito |  | Vida −3, Ataque +1 |
+|  |  | Tomar e entregar à filha | −1 Vida |  | Vida −2, Resistência −1 |
+|  |  | Deixar o velho contar |  | −2 Vida | Vida +3 |
+| Arawn | O Lugar Trocado | Levar o criado de volta e ficar devendo o ano | −3 Vida máxima, +1 Aliado |  | Resistência −2 |
+|  |  | Deixar como está e cobrar o silêncio do senhor | +7 Crédito | −2 Vida | Vida +2, Ataque +1 |
+|  |  | Contar a troca a Arawn |  | −4 Vida | Vida +3, Resistência −1 |
+|  | A Presa da Matilha | Ficar entre os cães e o homem | −4 Vida, +1 Aliado |  | Ataque +1, Resistência −1 |
+|  |  | Entregar o homem | +2 Vida, +3 Óleo | −2 Vida máxima | Resistência +1 |
+|  |  | Dar a sua comida aos cães e sair | −1 Vida, −3 Crédito |  | Vida +2 |
+|  | O Caldeirão | Pôr a carne por ele | +1 Aliado |  | Ataque +1 |
+|  |  | Mandá-lo voltar à Muralha |  | −2 Vida | Resistência −2 |
+|  |  | Dividir a sua comida, crua mesmo | −2 Vida |  | Vida +2 |
+|  | O Cervo Abatido | Aceitar o quarto | +4 Vida |  | Ataque +1, Resistência +1 |
+|  |  | Fazer devolver a carcaça | −2 Vida | −2 Vida | Resistência −2 |
+|  |  | Não tocar em nada |  | −3 Vida | Vida +3 |
+|  | O Cão na Armadilha | Deixar o armadilheiro matar | +3 Crédito | −3 Vida | Ataque +2 |
+|  |  | Abrir a armadilha | −2 Vida |  | Vida −2, Resistência −2 |
+|  |  | Seguir |  |  | Vida +3 |
+|  | O Segundo Golpe | Dar o segundo golpe | +8 Crédito |  | Vida +5, Ataque +1 |
+|  |  | Recusar e esperar com ele | −2 Vida |  | Resistência −3 |
+|  |  | Deixá-lo no vau |  | −2 Vida | Vida +3 |
+|  | O Banquete | Comer no lugar do menino | +4 Vida, −4 Vida máxima |  | Resistência −3 |
+|  |  | Tirar o menino à força | −3 Vida | −2 Vida | Ataque +1 |
+|  |  | Deixar o menino à mesa | +3 Óleo | −2 Vida máxima | Vida +3 |
+| Rei-Cinza | A Última Brasa | Dar o seu óleo ao braseiro | −2 Vida, −4 Óleo |  | Vida −3, Resistência −1 |
+|  |  | Levar a brasa como arma | +4 Vida | −3 Vida máxima | Vida −4, Ataque +1 |
+|  |  | Não tocar no fogo |  | −2 Vida | Vida +4 |
+|  | A Porta Vendida | Fazer o mesmo trato: apagar mais um braseiro | +5 Vida, +5 Crédito | −3 Vida máxima | Ataque +1, Resistência +1 |
+|  |  | Subir as crianças primeiro | −2 Vida máxima, −2 Óleo |  | Resistência −2 |
+|  |  | Deixá-lo ajoelhado |  |  | Vida +4 |
+|  | O Vulto que Você Conhece | Abrir caminho pela lâmina | −3 Vida máxima |  | Vida −4 |
+|  |  | Ficar e falar até ele lembrar | −4 Vida, +1 Aliado |  | Ataque +1, Resistência −2 |
+|  |  | Dar a volta pelo escuro | −3 Óleo | −3 Vida | Vida +3 |
+|  | A Coroa no Chão | Pôr a coroa | +2 Aliado | −4 Vida máxima | Resistência +2 |
+|  |  | Pisar na coroa | −3 Vida |  | Vida −4, Ataque +1 |
+|  |  | Deixar onde está |  | −3 Vida | Vida +3 |
+|  | O Guarda que Ficou | Ficar a noite no lugar dele | −4 Vida, +3 Óleo |  | Vida −3, Resistência −2 |
+|  |  | Levar o Sentinela com você | +1 Aliado | −3 Vida | Ataque +1 |
+|  |  | Seguir: você tem um rei para enfrentar |  | −2 Vida máxima | Vida +4 |
+|  | A Voz na Névoa | Dar uma lembrança e ver | +3 Vida, tira 1 carta |  | Vida −2, Resistência +1 |
+|  |  | Recusar e tapar os ouvidos | −3 Vida |  | Resistência −2 |
+|  |  | Ouvir sem responder |  | −2 Vida máxima | Vida +3 |
+|  | A Escada de Volta | Dar a lanterna | −6 Óleo |  | Ataque +1, Resistência −2 |
+|  |  | Guiar você mesmo e voltar | −3 Vida, −3 Óleo |  | Vida +2, Resistência −2 |
+|  |  | Negar: a cidade precisa deles | +1 Aliado | −3 Vida máxima | Vida +3 |
 
 Padrão dos números: pegar o dinheiro ou se poupar deixa o guardião mais forte ou menos disposto a ouvir; o gesto que custa caro agora o enfraquece ou baixa a Resistência dele na Audiência; não se meter quase sempre dá Vida a ele.
 
@@ -149,7 +282,7 @@ Medição rápida com o robô escolhendo ao acaso entre as 3 opções (Acampamen
 ## O que ainda falta (não está no jogo)
 
 - Reacender braseiros como coisa que se faz no mapa (hoje eles só existem na história).
-- Ilustração dos 16 dilemas (pedida à sessão das artes em 04/12/2026).
+- Ilustração dos 56 dilemas (pedida à sessão das artes em 04/12/2026).
 - O final: hoje vencer o Rei-Cinza termina a Descida do mesmo jeito. Proposta para a próxima versão: finais diferentes conforme o Rei-Cinza cai pela Espada ou é convencido na Audiência, e conforme quantos braseiros você deixou acesos.
 - As Elites (Vodianói, Twrch Trwyth, Zmei, Nuckelavee) ainda não têm dilema.
 - Nomes de bairro nas salas do mapa ("Sob o Mercado", "Sob a Forja"), para a Forração aparecer também no desenho.
