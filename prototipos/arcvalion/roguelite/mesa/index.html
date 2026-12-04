@@ -186,6 +186,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .aud-sua { font: italic 500 15px/1.4 var(--f-txt); color: var(--creme2); margin: 8px 0; padding-left: 10px; border-left: 3px solid #6b5530; }
 .aud-nota { font: 600 14px var(--f-ui); margin: 4px 0; } .aud-nota.n0 b { color: #ff8a6a; } .aud-nota.n1 b { color: #ffe6a6; } .aud-nota.n2 b { color: #8fffd6; } .aud-nota small { color: var(--creme2); }
 .aud-conta { display: grid; gap: 4px; margin: 8px 0; } .aud-conta div { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.05); font: 600 14px var(--f-ui); } .aud-conta .tot { background: rgba(224,178,90,.16); font-size: 16px; } .aud-conta b { color: var(--ouro); }
+.lg-mem { display: flex; gap: 6px; align-items: center; margin: 6px 0; font: 800 18px var(--f-ui); color: var(--ouro); } .lg-mem .ic { width: 1.4em; height: 1.4em; } .lg-mem small { font: 600 13px var(--f-ui); color: var(--creme2); }
+.lg-lista { display: grid; gap: 6px; margin-bottom: 8px; }
+.lg-m { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(20,14,24,.85); box-shadow: inset 0 0 0 1px #4a3a2a; } .lg-m.tem { box-shadow: inset 0 0 0 1px #8a6a3a; }
+.lg-m > div { flex: 1; min-width: 0; } .lg-m b { display: block; font: 800 15px var(--f-ui); color: #ffe6a6; } .lg-m small { display: block; font: 500 13px/1.3 var(--f-ui); color: var(--creme2); }
+.lg-m .btn { flex: none; min-width: 64px; padding: 8px 10px; font: 800 15px var(--f-ui); text-transform: none; }
+.lg-pips { display: flex; gap: 3px; margin-top: 4px; } .lg-pips i { width: 14px; height: 6px; border-radius: 3px; background: #2a2030; box-shadow: inset 0 0 0 1px #6b5530; } .lg-pips i.on { background: var(--ouro); }
+.lg-max { font: 800 12px var(--f-ui); color: #8fffd6; }
+.lg-ganho h2 { font-size: 19px; margin: 10px 0 4px; } .lg-ganho h2 b { color: var(--ouro); }
 .reimini { position: relative; z-index: 5; display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border-radius: 10px; text-align: left; background: linear-gradient(90deg, rgba(90,20,16,.85), rgba(30,10,12,.75)); box-shadow: inset 0 0 0 1px #a5432c; color: #ffd0b8; }
 .reimini img { width: 34px; height: 46px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; filter: saturate(.7) brightness(.8); }
 .reimini b { display: block; font: 800 14px var(--f-ui); color: #ffb08a; } .reimini small { display: block; font: 600 12px/1.2 var(--f-ui); color: #e8b8a0; } .reimini .ic { width: 1.1em; height: 1.1em; vertical-align: -2px; }
@@ -246,6 +254,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .int.ataca { color: #fff; background: linear-gradient(#7a1a10, #3a0805); box-shadow: inset 0 0 0 1px #ff7a4a, 0 0 10px rgba(255,80,40,.45); } .int.ataca small { color: #ffd0b8; }
 .int.leve { opacity: .8; }
 .vc.frente { box-shadow: 0 0 0 2px #ff7a4a, 0 0 16px rgba(255,90,40,.7); }
+.vc .revide { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 10.5px var(--f-ui); color: #fff; white-space: nowrap; background: #c8372a; box-shadow: 0 0 0 1px #ffb08a, 0 0 12px rgba(200,55,42,.8); }
+.guarda-sel { position: absolute; left: 70px; top: 22px; z-index: 4; padding: 2px 8px; border-radius: 999px; font: 800 12px var(--f-ui); color: #cfe8ff; background: rgba(20,40,60,.92); box-shadow: inset 0 0 0 1px #5aa0e0; } .guarda-sel .ic { width: 1.1em; height: 1.1em; vertical-align: -3px; margin-right: 2px; }
 .vc .brasa { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 10px var(--f-ui); letter-spacing: .06em; color: #2a1000; white-space: nowrap; background: radial-gradient(120% 140% at 50% 120%, #fff1a0, #ffb030 50%, #e0601a); box-shadow: 0 0 10px #ff9a30, 0 0 22px rgba(255,120,30,.7); animation: chama 1.2s ease-in-out infinite alternate; }
 .vc:has(.brasa) { filter: drop-shadow(0 0 8px rgba(255,140,40,.8)); }
 .orbe.cheia { box-shadow: 0 0 0 2px #fff2c0, 0 0 22px #ffcf5a, 0 0 40px rgba(255,180,60,.7); } .orbe .pips i.extra.on { background: #fff2c0; box-shadow: 0 0 6px #ffe7a0; }
@@ -389,6 +399,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 <script src="motor_mesa.js"></script>
 <script src="jornada.js"></script>
 <script src="audiencia.js"></script>
+<script src="legado.js"></script>
 <script src="descida.js"></script>
 <script src="vendor/zzfx.micro.min.js"></script>
 <script src="vendor/howler.core.min.js"></script>
@@ -451,7 +462,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     return [v.caminho === 'P' && pal ? ['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${v.prog[k]}/${pal[k]}`).join(' ') : '', v.fort ? `+${v.fort} Fort.` : '', v.caido ? 'Caído' : '']; }
   function vultoCarta(v, frente) {
     const alvo = U.mira && U.mira.alvos.has(v.uid), vida = M.vidaV(v), resta = v.caminho === 'E' ? vida - v.prog.E : vida;
-    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${v.brasa ? '<span class="brasa" title="Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
+    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
   }
   // o resultado previsto da carta selecionada neste alvo (como o número de dano do Slay the Spire)
   function previaBadge(uid, alvo) {
@@ -463,7 +474,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // ---------- tela principal ----------
   function render() {
-    if (!P) return DR ? (Som.laco('mapa'), descidaTela()) : J ? jornadaTela() : (Som.laco('titulo'), titulo());
+    if (!P) return DR ? (Som.laco('mapa'), descidaTela()) : DU.tela === 'acampamento' ? (Som.laco('mapa'), acampamentoTela()) : J ? jornadaTela() : (Som.laco('titulo'), titulo());
     Som.laco('luta');
     // a Audiência pendente abre sozinha assim que a tela fica livre (não importa por qual caminho a Palavra completou)
     if (P.audiencia && P.audiencia.aberta && !P.fim && !U.folha && !U.toast && !U.invasao && !U.ocupado) { clearTimeout(timerFim); U.aud = { i: -1, notas: [], res: [], txt: '' }; U.folha = 'audiencia'; }
@@ -504,7 +515,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
       </div>
-      <div class="base"><div class="orbe ${P.acoes > R.ritmo.acoes ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${R.ritmo.acoes}</small><span class="pips">${Array.from({ length: Math.max(R.ritmo.acoes, P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= R.ritmo.acoes ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
+      <div class="base"><div class="orbe ${P.acoes > R.ritmo.acoes ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${R.ritmo.acoes}</small><span class="pips">${Array.from({ length: Math.max(R.ritmo.acoes, P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= R.ritmo.acoes ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
         ${U.mira ? selecaoHTML()
           : `<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>`}
@@ -575,6 +586,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     pas.forEach(p => {
       if (p.t === 'devastar') { const d = P.dist[p.di]; out.push(linhaIv('verm', distImg(d.nome), `Os Vultos atacaram ${oA(d.nome)}`, p.dano > 0 ? `Ataque ${p.ataque} contra Defesa ${p.def}: ${oAm(d.nome)} perdeu ${p.dano} de vida do bairro (sobra ${Math.max(0, d.integ)} de ${d.integMax}).` : `Ataque ${p.ataque} contra Defesa ${p.def}: a defesa segurou, ninguém perdeu nada.`)); }
       else if (p.t === 'cai') { const d = P.dist[p.di]; out.push(linhaIv('verm forte', distImg(d.nome), `${OA(d.nome)} CAIU`, 'O bairro perdeu o bônus e as torres.')); }
+      else if (p.t === 'revide' || p.t === 'chefe') out.push(linhaIv('verm forte', `<img class="iv-d ic" src="img/ic_ataque.png" alt="">`, `${esc(p.nome)} ${p.t === 'revide' ? 'revidou' : 'atacou você'}: −${p.dano} de Vida`, p.guarda ? `A Guarda segurou ${p.guarda}.` : p.t === 'revide' ? 'Você atacou e ele ficou de pé.' : 'Com a guarda aberta, o chefe bate em você.'));
       else if (p.t === 'dano') out.push(linhaIv('verm', `<img class="iv-d ic" src="img/ic_vida.png" alt="">`, 'Você se feriu', esc(p.txt)));
       else if (p.t === 'explorar') out.push(linhaIv('roxo', distImg(p.rumo), p.nomes && p.nomes.length ? `Chegaram Vultos novos: ${esc(p.nomes.join(' e '))}` : 'Chegou uma onda sem Vultos', `${p.nomes && p.nomes.length ? 'Entraram' : 'Entrou'} no CAMPO, a caminho ${doDa(p.rumo)}.${p.efeito ? ' ' + esc(p.efeito) : ''}`));
       else if (p.t === 'acampa') out.push(linhaIv('laranja', distImg(p.distNome), `${esc(p.nomes.join(', '))} ${p.nomes.length > 1 ? 'acamparam' : 'acampou'} ${noNa(p.distNome)}`, p.nomes.length > 1 ? 'Ficam lá e somam força em todo ataque a esse bairro.' : 'Fica lá e soma força em todo ataque a esse bairro.'));
@@ -593,6 +605,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (it.muralha) out.push(linhaIv('amar', distImg(it.muralha.distNome), `Na MURALHA: ${esc(nomes('muralha'))} ${vb('muralha', 'vai ficar mais forte', 'vão ficar mais fortes')}`, `${vb('muralha', 'Ganha', 'Ganham')} +1 Fortificação. Depois ${vb('muralha', 'chega', 'chegam')} ao Portão para atacar ${oAm(it.muralha.distNome)}.`));
     if (it.campo) out.push(linhaIv('amar', distImg(it.campo.distNome), `No CAMPO: ${esc(nomes('campo'))} ${vb('campo', 'vai andar', 'vão andar')}`, `${vb('campo', 'Segue', 'Seguem')} para a Muralha, a caminho ${doDa(it.campo.distNome)}.`));
     if (it.rei) out.push(linhaIv('amar forte', distImg(it.rei.distNome), `O chefe vai atacar ${oA(it.rei.distNome)}`, `Ataque ${it.rei.ataque} contra Defesa ${it.rei.defesa}: ${it.rei.dano > 0 ? `${oAm(it.rei.distNome)} perde ${it.rei.dano} de vida do bairro` : 'a defesa segura'}.`));
+    const fer = P.rodadaF && P.rodadaF.feridos ? M.vultosNaMesa(P).filter(x => P.rodadaF.feridos.has(x.v.uid)) : [];
+    fer.forEach(x => out.push(linhaIv('verm', `<img class="iv-d ic" src="img/ic_ataque.png" alt="">`, `${esc(x.v.nome)} vai revidar: −${M.revideDe(P, x.v)} de Vida`, 'Vença esse Vulto ou jogue uma carta de Defesa (dá Guarda) antes de encerrar o turno.')));
     if (!out.length) out.push(linhaIv('verde', '', 'A estrada está vazia', 'Nenhum ataque à vista no próximo turno.'));
     return out;
   }
@@ -1134,10 +1148,37 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   async function copiar(e) { const b = e.currentTarget; try { await navigator.clipboard.writeText(relatorio()); b.textContent = 'Copiado'; } catch (err) { b.textContent = 'Não deu para copiar'; } }
 
   // ---------- título ----------
+  // ---------- o Legado: Memórias, Acampamento e Densidade da Névoa (legado.js, LEGADO.md) ----------
+  const LG = window.LEGADO;
+  function novaDescida() {
+    const L = LG.carregar(); OPT.seed = (Date.now() % 1e6) | 0;
+    try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {}
+    DR = DS.nova(OPT.seed, OPT.estilo, L, Math.min(L.densidade || 0, L.densidadeMax || 0)); DU = { tela: 'prof' }; Som.toca('encerrar'); render();
+  }
+  function acampamentoTela() {
+    const L = LG.carregar();
+    const linhas = LG.MELHORIAS.map(m => { const n = LG.nivel(L, m.id), c = LG.custo(L, m), max = m.custos.length;
+      return `<div class="lg-m ${n ? 'tem' : ''}"><div><b>${esc(m.nome)}</b><small>${esc(m.texto)}</small><span class="lg-pips">${Array.from({ length: max }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</span></div>
+        ${c == null ? '<span class="lg-max">Completo</span>' : `<button class="btn ${L.memorias >= c ? '' : 'sec'}" data-lgc="${m.id}" ${L.memorias >= c ? '' : 'disabled'}>${c}</button>`}</div>`; }).join('');
+    const dens = LG.DENSIDADE.map((d, i) => `<button class="op ${(L.densidade || 0) === i ? 'on' : ''}" data-lgd="${i}" ${i > (L.densidadeMax || 0) ? 'disabled' : ''}><b>${i}. ${esc(d.nome)}</b><small>${i > (L.densidadeMax || 0) ? 'Vença a Descida no nível anterior para liberar.' : `${esc(d.texto)} Memórias ×${d.mult}.`}</small></button>`).join('');
+    $.innerHTML = `<div class="jt descida fundo"><h1>O Acampamento</h1>
+      <p class="sub lore">Na boca do poço, os que voltaram contam o que viram lá embaixo. Cada lembrança deixa o próximo mais forte.</p>
+      <div class="lg-mem">${IC('estrela_da_manha')}<b>${L.memorias}</b> Memórias <small>· ${L.descidas} ${L.descidas === 1 ? 'Descida' : 'Descidas'}, ${L.vitorias} ${L.vitorias === 1 ? 'vitória' : 'vitórias'}</small></div>
+      <p class="sub" style="font-size:13.5px">Toda Descida rende Memórias, vencendo ou caindo: cada Vulto vencido, cada luta, elite, chefe, Fenda e o quanto você desvendou da Névoa. Aqui elas viram força para sempre.</p>
+      <div class="rot"><span>Melhorias permanentes</span></div><div class="lg-lista">${linhas}</div>
+      <div class="rot"><span>Densidade da Névoa (mais perigo, mais Memórias)</span></div><div class="opc">${dens}</div>
+      <div class="acoesf fixa"><button class="btn sec" id="lg-voltar">Voltar</button><button class="btn" id="lg-descer">Começar a Descida</button></div></div>`;
+    botaoNoTopo($.querySelector('.jt'));
+    $.querySelectorAll('[data-lgc]').forEach(b => b.onclick = () => { const L2 = LG.carregar(); if (LG.comprar(L2, b.dataset.lgc)) { LG.salvar(L2); Som.toca('credito'); } render(); });
+    $.querySelectorAll('[data-lgd]').forEach(b => b.onclick = () => { const L2 = LG.carregar(); L2.densidade = +b.dataset.lgd; LG.salvar(L2); Som.toca('clique'); render(); });
+    $.querySelector('#lg-voltar').onclick = () => { DU = { tela: null }; render(); };
+    $.querySelector('#lg-descer').onclick = () => novaDescida();
+  }
   function titulo() {
     // os botões de começar ficam logo abaixo do título (a tela do iPhone no Safari tem uns 660 px úteis); as opções vão para baixo
     $.innerHTML = `<div class="titulo"><h1>ARCVALION</h1><p>Toda noite, Vultos sobem das masmorras sob Valderren. Alguém precisa descer e desvendar a Névoa.</p>
       <button class="btn grande" id="descida">Começar a Descida</button>
+      <button class="btn sec grande" id="acampamento">Acampamento · ${LG.carregar().memorias} Memórias</button>
       <button class="btn sec grande" id="jogar">Partida rápida</button>
       <small style="color:var(--creme2);max-width:30em">A Descida: desça às masmorras sob Valderren, escolha o caminho, junte cartas e enfrente os guardiões da Névoa.</small>
       <details class="opcoes"><summary>Opções</summary>
@@ -1150,7 +1191,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       </details></div>`;
     $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); $.querySelector('.opcoes').open = true; });
     $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); $.querySelector('.opcoes').open = true; });
-    $.querySelector('#descida').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} DR = DS.nova(OPT.seed, OPT.estilo); DU = { tela: 'prof' }; Som.toca('encerrar'); render(); };
+    $.querySelector('#descida').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} novaDescida(); };
+    $.querySelector('#acampamento').onclick = () => { DU = { tela: 'acampamento' }; Som.toca('clique'); render(); };
     $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida({ ...OPT, ritmo: true, nivel: 'normal' }); M.comecarTurnoDireto(P); U.folha = null; render(); };
   }
   // ---------- A Descida (mapa que desce, salas, chefes, prêmios) ----------
@@ -1163,7 +1205,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const t = DU.tela; let h = '';
     if (t === 'prof') {
       const pf = DS.PROF[DR.prof];
-      h = `<div class="prof-cap">Profundeza ${DR.prof + 1} de ${DS.PROF.length}</div><h1>${esc(pf.nome)}</h1><p class="sub lore">${esc(pf.intro)}</p>
+      h = `<div class="prof-cap">Profundeza ${DR.prof + 1} de ${DS.PROF.length}${DR.densidade ? ` · ${esc(LG.DENSIDADE[DR.densidade].nome)}` : ''}</div>${DR.prof === 0 && DR.herdada ? `<p class="sub" style="color:#8fffd6">Carta herdada: <b>${esc(C[DR.herdada].nome)}</b> já está no seu baralho.</p>` : ''}<h1>${esc(pf.nome)}</h1><p class="sub lore">${esc(pf.intro)}</p>
         <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(pf.chefe.nome)}<small>${esc(pf.chefe.habil)}</small></div>${dBarra()}
         <div class="acoesf fixa"><button class="btn" id="d-descer">Descer</button></div>`;
     } else if (t === 'mapa') h = mapaHTML();
@@ -1176,7 +1218,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <p class="sub lore">${v ? esc(DS.PROF[DS.PROF.length - 1].chefe.vitoria) : `Você caiu em ${esc(DS.PROF[DR.prof].nome)}. Outro mercador terá de descer.`}</p>
         <div class="hist">${DR.historico.map(x => `<div>${esc(DS.PROF[x.prof].nome)} · andar ${x.andar + 1} · ${esc(DS.NO[x.tipo].nome)}: ${x.resultado === 'vitoria' ? 'vitória' : 'derrota'} em ${x.turnos} turnos</div>`).join('')}</div>
         <div class="mini-stats" style="margin-top:8px"><div>Lutas vencidas: ${DR.lutas}</div><div>Cartas no baralho: ${DR.baralho.length}</div></div>
-        <div class="acoesf fixa"><button class="btn" id="d-nova">Nova Descida</button></div>`;
+        ${(() => { const L = LG.carregar(), m = LG.entregar(L, DR), p = m.por, nomes = { tentativa: 'Por descer', vultos: 'Vultos vencidos', lutas: 'Lutas', elites: 'Elites', chefes: 'Chefes', fendas: 'Fendas', desvendar: 'Névoa desvendada', fim: 'Descida completa' };
+          return `<div class="lg-ganho"><h2>${v ? 'Você volta com' : 'Mesmo caindo, você leva'} <b>${m.total}</b> Memórias</h2>
+            <div class="aud-conta">${Object.keys(p).filter(k => p[k]).map(k => `<div><span>${nomes[k]}</span><b>+${p[k]}</b></div>`).join('')}${m.mult > 1 ? `<div><span>Densidade da Névoa</span><b>×${m.mult}</b></div>` : ''}<div class="tot"><span>Agora você tem</span><b>${L.memorias}</b></div></div>
+            <p class="sub">Gaste no Acampamento para voltar mais forte.</p></div>`; })()}
+        <div class="acoesf fixa"><button class="btn sec" id="d-acamp">Acampamento</button><button class="btn" id="d-nova">Nova Descida</button></div>`;
     }
     $.innerHTML = `<div class="jt descida ${t === 'prof' ? 'prof' + DR.prof : t === 'mapa' ? 'corte' : 'fundo'}" ${t === 'mapa' ? `style="--corte:url(img/nevoa/${CORTE[DR.prof] || CORTE[0]}.webp)"` : ''}>${h}</div>`;
     ligarDescida(); botaoNoTopo($.querySelector('.jt'));
@@ -1278,7 +1324,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     q('#d-descer')?.addEventListener('click', () => { DU = { tela: 'mapa' }; render(); });
     q('#d-baralho')?.addEventListener('click', () => { DU.volta = DU.tela; DU.tela = 'baralho'; render(); });
     q('#d-voltar')?.addEventListener('click', () => { DU.tela = DU.volta || 'mapa'; render(); });
-    q('#d-nova')?.addEventListener('click', () => { DR = null; DU = { tela: null }; OPT.seed = (Date.now() % 1e6) | 0; render(); });
+    q('#d-nova')?.addEventListener('click', () => { DR = null; novaDescida(); });
+    q('#d-acamp')?.addEventListener('click', () => { DR = null; DU = { tela: 'acampamento' }; render(); });
     qa('[data-sala]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.sala.split(':').map(Number); const novaLaje = !DR.mapa[a][i].revelada, oleoAntes = DR.oleo;
       const n = DS.entrar(DR, a, i); if (!n) return; Som.toca('passo'); if (novaLaje) setTimeout(() => Som.toca('nevoa'), 120); if (oleoAntes > 0 && DR.oleo === 0) setTimeout(() => Som.toca('lanternaFalha'), 300);
       if (n.vazia) { DU = { tela: 'mapa', msg: n.tipo === 'corredor' ? 'Corredor vazio. Só pedra fria e silêncio.' : '' }; return render(); }
