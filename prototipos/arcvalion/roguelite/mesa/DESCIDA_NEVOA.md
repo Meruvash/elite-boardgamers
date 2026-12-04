@@ -53,4 +53,4 @@ Os detalhes estão em `../PEDIDOS_DE_ARTE.md`, na seção "Descida pela Névoa".
   - a câmara do chefe com os olhos brilhando;
   - a luta no escuro com +1 onda;
   - o prêmio por desvendar.
-- **Falta:** trocar as peças provisórias pela arte de `kit_web/descida/` quando chegar.
+- **Arte e sons:** chegaram em 04/12/2026 (`img/nevoa/` e os sons `passo_pedra`, `nevoa_abrindo`, `lanterna_acendendo`, `lanterna_falhando`).

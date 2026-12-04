@@ -1,0 +1,222 @@
+{
+ "laje": {
+  "laje_nevoa_1": {
+   "arquivo": "descida/laje_nevoa_1.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "laje_nevoa_2": {
+   "arquivo": "descida/laje_nevoa_2.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "laje_nevoa_3": {
+   "arquivo": "descida/laje_nevoa_3.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  }
+ },
+ "sala": {
+  "sala_corredor": {
+   "arquivo": "descida/sala_corredor.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_luta": {
+   "arquivo": "descida/sala_luta.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_elite": {
+   "arquivo": "descida/sala_elite.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_bau": {
+   "arquivo": "descida/sala_bau.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_mascate": {
+   "arquivo": "descida/sala_mascate.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_santuario": {
+   "arquivo": "descida/sala_santuario.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_misterio": {
+   "arquivo": "descida/sala_misterio.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_fenda": {
+   "arquivo": "descida/sala_fenda.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_escada": {
+   "arquivo": "descida/sala_escada.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_criptas": {
+   "arquivo": "descida/sala_chefe_criptas.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_rio": {
+   "arquivo": "descida/sala_chefe_rio.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  },
+  "sala_chefe_coracao": {
+   "arquivo": "descida/sala_chefe_coracao.webp",
+   "tamanho": [
+    512,
+    512
+   ]
+  }
+ },
+ "rastro": {
+  "rastro_garras": {
+   "arquivo": "descida/rastro_garras.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  },
+  "rastro_marcas": {
+   "arquivo": "descida/rastro_marcas.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  },
+  "rastro_metal": {
+   "arquivo": "descida/rastro_metal.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  },
+  "rastro_moedas": {
+   "arquivo": "descida/rastro_moedas.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  },
+  "rastro_brasa": {
+   "arquivo": "descida/rastro_brasa.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  },
+  "rastro_eco": {
+   "arquivo": "descida/rastro_eco.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  }
+ },
+ "peca": {
+  "ic_oleo": {
+   "arquivo": "descida/ic_oleo.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  },
+  "peao_lanterna": {
+   "arquivo": "descida/peao_lanterna.webp",
+   "tamanho": [
+    256,
+    256
+   ],
+   "fundo": "transparente"
+  },
+  "chefe_brilho": {
+   "arquivo": "descida/chefe_brilho.webp",
+   "tamanho": [
+    512,
+    512
+   ],
+   "fundo": "transparente (luz sobre a névoa)"
+  }
+ },
+ "corte": {
+  "corte_criptas": {
+   "arquivo": "descida/corte_criptas.webp",
+   "tamanho": [
+    1170,
+    2532
+   ]
+  },
+  "corte_rio": {
+   "arquivo": "descida/corte_rio.webp",
+   "tamanho": [
+    1170,
+    2532
+   ]
+  },
+  "corte_coracao": {
+   "arquivo": "descida/corte_coracao.webp",
+   "tamanho": [
+    1170,
+    2532
+   ]
+  }
+ },
+ "textura": {
+  "nevoa_camada": {
+   "arquivo": "descida/nevoa_camada.webp",
+   "tamanho": [
+    1024,
+    1024
+   ],
+   "repete": "sem emenda nas 4 bordas",
+   "nota": "Feita em código (ruído periódico). Duas camadas deslizando em sentidos opostos dão o movimento."
+  }
+ },
+ "_nota": "Peças do mapa da Descida pela Névoa. Sem texto. Salas e lajes 512×512 vistas de cima; rastros, peão e ícone de Óleo 256×256 com fundo transparente; brilho do chefe 512×512, transparente; cortes em pé 1170×2532, com o meio escuro para a grade."
+}

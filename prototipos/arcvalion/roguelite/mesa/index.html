@@ -302,37 +302,34 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .dbar-baralho { display: inline-flex; gap: 3px; align-items: center; font: 800 16px var(--f-num); color: var(--ouro); text-decoration: underline; }
 .dmapa { position: relative; margin: 4px 0 10px; }
 /* Descida pela Névoa (peças provisórias em CSS até a arte de kit_web/descida chegar) */
-.jbar .sem-oleo { color: #ff8a6a; } .jbar svg.ic { width: 1.15em; height: 1.15em; vertical-align: -3px; }
+.jbar .sem-oleo { color: #ff8a6a; }
 .dl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 600 13.5px var(--f-ui); color: var(--creme2); margin: 4px 0; } .dl-top b { color: #8fffd6; }
 .dl-top .btn { flex: none; padding: 7px 12px; font: 800 14px var(--f-ui); text-transform: none; letter-spacing: 0; } .dl-top .btn svg.ic { width: 1.1em; height: 1.1em; vertical-align: -3px; }
 .dl-msg { margin: 4px 0; padding: 6px 10px; border-radius: 8px; background: rgba(224,178,90,.14); font: 600 13.5px var(--f-ui); color: #ffe6a6; }
 .dgrade { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; padding: 6px; border-radius: 12px; background: #0b0810; box-shadow: inset 0 0 0 1px #3a2c22, inset 0 0 30px #000; }
 .dl { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; display: grid; place-items: center; align-content: center; gap: 2px; padding: 4px; text-align: center;
-  background: radial-gradient(70% 70% at 50% 40%, #3a3436, #1b1719); box-shadow: inset 0 0 0 1px #4a3f38, inset 0 -6px 12px rgba(0,0,0,.6); }
+  background: #1b1719 center / cover no-repeat; box-shadow: inset 0 0 0 1px #4a3f38, inset 0 -6px 12px rgba(0,0,0,.6); }
+.jt.descida.corte { background: linear-gradient(rgba(10,7,12,.35), rgba(10,7,12,.55)), var(--corte) center top / cover; }
 .dl.rocha { background: repeating-linear-gradient(135deg, #141014 0 6px, #19141a 6px 12px); box-shadow: none; opacity: .7; }
-.dl .nv { position: absolute; inset: -20%; pointer-events: none; background: radial-gradient(40% 35% at 30% 40%, rgba(200,190,215,.55), transparent 70%), radial-gradient(45% 40% at 70% 65%, rgba(170,160,190,.5), transparent 70%), radial-gradient(60% 50% at 50% 50%, rgba(120,110,140,.6), transparent 80%); filter: blur(3px); animation: neblina 7s ease-in-out infinite alternate; }
-@keyframes neblina { to { transform: translate(6%, -4%) scale(1.08); } }
+.dl .nv, .dl-chefe .nv { position: absolute; inset: 0; pointer-events: none; background: url(img/nevoa/nevoa_camada.webp) 0 0 / 220% auto repeat, url(img/nevoa/nevoa_camada.webp) 50% 50% / 300% auto repeat; opacity: .8; animation: neblina 26s linear infinite; }
+@keyframes neblina { to { background-position: 220% 0, -300% 40%; } }
 .dl.revelada .nv { display: none; } .dl.rastro .nv { opacity: .55; }
-.dl.revelada { background: radial-gradient(80% 80% at 50% 35%, #5a4630, #231a12); box-shadow: inset 0 0 0 1px #8a6a3a, inset 0 -6px 12px rgba(0,0,0,.5); }
-.dl.revelada.t-corredor, .dl.revelada.t-entrada { background: radial-gradient(80% 80% at 50% 35%, #3e3630, #1c1714); }
-.dl.revelada.t-fenda { background: radial-gradient(70% 70% at 50% 40%, #8a6a1a, #2a1e08); box-shadow: inset 0 0 0 2px #ffcf5a, 0 0 12px rgba(255,200,80,.5); }
-.dl.revelada.t-elite { background: radial-gradient(80% 80% at 50% 35%, #5a2a50, #1a0818); }
-.dl img { position: relative; width: 46%; height: auto; } .dl img.rs { opacity: .85; filter: drop-shadow(0 0 6px rgba(255,210,120,.7)); }
-.dl small { position: relative; font: 700 10.5px/1.05 var(--f-ui); color: var(--creme); text-shadow: 0 1px 2px #000; }
+.dl.revelada { box-shadow: inset 0 0 0 1px #8a6a3a, inset 0 -6px 12px rgba(0,0,0,.35); align-content: end; }
+.dl.revelada.t-fenda { box-shadow: inset 0 0 0 2px #ffcf5a, 0 0 12px rgba(255,200,80,.5); }
+.dl img { position: relative; width: 56%; height: auto; } .dl img.rs { filter: drop-shadow(0 0 8px rgba(255,210,120,.8)); }
+.dl small { position: relative; padding: 1px 5px; border-radius: 5px; background: rgba(10,6,12,.62); font: 700 10.5px/1.1 var(--f-ui); color: var(--creme); text-shadow: 0 1px 2px #000; }
 .dl.rastro small { color: #ffe6a6; }
 .dl.visitada::after { content: ''; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 2px rgba(143,255,214,.55); pointer-events: none; }
 .dl.pode { cursor: pointer; box-shadow: inset 0 0 0 2px var(--ouro), 0 0 14px rgba(255,200,80,.55); animation: pulsaLaje 1.1s ease-in-out infinite alternate; }
 @keyframes pulsaLaje { to { box-shadow: inset 0 0 0 2px #fff2c0, 0 0 22px rgba(255,200,80,.85); } }
-.dl.aqui { background: radial-gradient(70% 70% at 50% 45%, #a07030, #3a2410); }
-.dl .peao { position: absolute; inset: 18%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fff6d0 0 12%, #ffcf5a 24%, rgba(255,170,60,.45) 45%, transparent 70%); animation: chama 1.4s ease-in-out infinite alternate; }
+.dl small { z-index: 2; }
+.dl .peao { position: absolute; left: 20%; top: 6%; width: 60%; height: 60%; pointer-events: none; filter: drop-shadow(0 0 10px rgba(255,190,90,.9)); animation: chama 1.4s ease-in-out infinite alternate; }
 @keyframes chama { to { transform: scale(1.12); opacity: .85; } }
 .dgrade.escuro .dl:not(.aqui) { filter: brightness(.55); }
-.dl-chefe { grid-column: 1 / -1; position: relative; height: 120px; border-radius: 10px; overflow: hidden; display: grid; place-items: end center; padding: 8px; background: #120608; box-shadow: inset 0 0 0 1px #6a2a20; }
-.dl-chefe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: blur(5px) brightness(.35) saturate(.6); }
-.dl-chefe.revelada img, .dl-chefe.pode img { filter: blur(1px) brightness(.6); }
-.dl-chefe::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at 50% 40%, transparent, rgba(30,24,40,.85)), radial-gradient(40% 50% at 20% 70%, rgba(170,160,190,.45), transparent 70%), radial-gradient(40% 50% at 80% 30%, rgba(170,160,190,.4), transparent 70%); }
-.dl-chefe .olhos { position: absolute; top: 34%; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; } .dl-chefe .olhos i { width: 12px; height: 6px; border-radius: 50%; background: #ff5a3a; box-shadow: 0 0 10px #ff3a1a, 0 0 22px #ff3a1a; animation: chama 2s ease-in-out infinite alternate; }
-.dl-chefe b { position: relative; font: 800 14px var(--f-ui); color: #ffb08a; text-shadow: 0 1px 3px #000; }
+.dl-chefe { grid-column: 1 / -1; position: relative; height: 150px; border-radius: 10px; overflow: hidden; display: grid; place-items: end center; padding: 8px; background: #120608 center 40% / cover no-repeat; box-shadow: inset 0 0 0 1px #6a2a20; }
+.dl-chefe:not(.revelada) { filter: brightness(.55) saturate(.7); } .dl-chefe.pode { filter: none; }
+.dl-chefe .brilho { position: absolute; left: 50%; top: 50%; width: 150px; transform: translate(-50%, -55%); mix-blend-mode: screen; animation: chama 2.4s ease-in-out infinite alternate; pointer-events: none; }
+.dl-chefe b { position: relative; padding: 2px 8px; border-radius: 6px; background: rgba(10,6,12,.6); font: 800 14px var(--f-ui); color: #ffb08a; text-shadow: 0 1px 3px #000; }
 .dl-chefe.pode { cursor: pointer; box-shadow: inset 0 0 0 2px #ff7a4a, 0 0 18px rgba(255,90,60,.6); }
 .dmapa svg { position: absolute; inset: 0; width: 100%; height: 100%; } .dmapa line { stroke: rgba(224,178,90,.35); stroke-width: .6; stroke-dasharray: 2 1.6; vector-effect: non-scaling-stroke; } .dmapa line.feito { stroke: var(--ouro); stroke-dasharray: none; stroke-width: 2; }
 .dmapa line { stroke-width: 2px; }
@@ -378,9 +375,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   for (const id in (M.TEXTO_NOVO || {})) if (C[id]) C[id].ef = M.TEXTO_NOVO[id];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const semTag = s => String(s ?? '').replace(/<[^>]+>/g, '');
-  const IC = n => n === 'oleo' ? IC_OLEO : `<img class="ic" src="img/ic_${n}.png" alt="">`;
-  // Óleo da lanterna: frasco provisório em SVG até a arte (ic_oleo) chegar
-  const IC_OLEO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v3l3 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l3-4z" fill="#3a2a14" stroke="#e0b25a" stroke-width="1.4"/><path d="M8.4 13h7.2v7a.8.8 0 0 1-.8.8H9.2a.8.8 0 0 1-.8-.8z" fill="#f0a030"/><ellipse cx="12" cy="13" rx="3.6" ry=".9" fill="#ffd27a"/></svg>';
+  const IC = n => n === 'oleo' ? '<img class="ic" src="img/nevoa/ic_oleo.webp" alt="">' : `<img class="ic" src="img/ic_${n}.png" alt="">`;
+  // arte da Descida pela Névoa (kit_web/descida, sessão das cartas): salas reveladas, rastros e câmaras dos chefes
+  const SALA_IMG = { luta: 'sala_luta', elite: 'sala_elite', bau: 'sala_bau', mascate: 'sala_mascate', santuario: 'sala_santuario', evento: 'sala_misterio', fenda: 'sala_fenda', corredor: 'sala_corredor', entrada: 'sala_escada' };
+  const RASTRO_IMG = { luta: 'rastro_garras', elite: 'rastro_marcas', bau: 'rastro_metal', mascate: 'rastro_moedas', santuario: 'rastro_brasa', evento: 'rastro_eco' };
+  const CHEFE_SALA = ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_coracao'], CORTE = ['corte_criptas', 'corte_rio', 'corte_coracao'];
   const ICP = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia' };
   // cartas renderizadas pela sessão das cartas (kit_web, de kit/cartas.py): frentes, versos de Vulto, Rei-Cinza e melhorias
   // as cartas de oferta ainda não têm arte renderizada: usam a carta em texto (frente) e um painel (verso) até chegarem
@@ -624,6 +623,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       palavra: 'palavra_avanca', acordo: 'palavra_acordo', dados: ['dado_rolando_1', 'dado_rolando_2', 'dado_rolando_3'], dado_cai: ['dado_caindo_1', 'dado_caindo_2', 'dado_caindo_3'],
       efeito: 'estrela_brilho', credito: 'moedas', encerrar: 'botao_clique', clique: 'botao_clique', recompensa: 'recompensa_carta', sino: 'invasao_sino', devastar: 'invasao_devastar',
       boom: 'distrito_cai', fort: 'fortificacao', chega: 'vulto_chega', criatura: 'vulto_criatura', pessoa: 'vulto_pessoa', vultoMorre: 'vulto_derrota',
+      passo: ['passo_pedra_1', 'passo_pedra_2', 'passo_pedra_3'], nevoa: 'nevoa_abrindo', lanterna: 'lanterna_acendendo', lanternaFalha: 'lanterna_falhando',
       reiEntra: 'rei_entrada', reiGolpe: 'rei_golpe', reiCai: 'rei_queda', bau: 'bau_abrir', vitoria: 'tela_vitoria', derrota: 'tela_derrota', vence: 'espada_vence', defesa: 'fortificacao', quebra: null, brasa: null, erro: null };
     const LACOS = { luta: 'musica_luta', mapa: 'laco_taverna', titulo: 'laco_vento' };
     let ctx = null, mestre = null, buf = {}, laco = null, lacoQuer = null;
@@ -1039,7 +1039,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         <div class="mini-stats" style="margin-top:8px"><div>Lutas vencidas: ${DR.lutas}</div><div>Cartas no baralho: ${DR.baralho.length}</div></div>
         <div class="acoesf fixa"><button class="btn" id="d-nova">Nova Descida</button></div>`;
     }
-    $.innerHTML = `<div class="jt descida ${t === 'prof' ? 'prof' + DR.prof : 'fundo'}">${h}</div>`;
+    $.innerHTML = `<div class="jt descida ${t === 'prof' ? 'prof' + DR.prof : t === 'mapa' ? 'corte' : 'fundo'}" ${t === 'mapa' ? `style="--corte:url(img/nevoa/${CORTE[DR.prof] || CORTE[0]}.webp)"` : ''}>${h}</div>`;
     ligarDescida(); botaoNoTopo($.querySelector('.jt'));
     if (t === 'mapa') { const el = $.querySelector('.dl.aqui'); if (el) el.scrollIntoView({ block: 'center' }); }
   }
@@ -1050,23 +1050,23 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const laje = (s, a, i) => {
       const v = DS.vista(DR, a, i), k = `${a}:${i}`, aqui = DR.pos.a === a && DR.pos.i === i, ok = pode.has(k);
       if (v === 'rocha') return `<div class="dl rocha"></div>`;
-      let miolo = '', rot = '';
-      if (v === 'revelada') { const N = DS.NO[s.tipo]; miolo = `<img src="img/ic_${N.icone}.png" alt="">`; rot = N.nome; }
-      else if (v === 'rastro') { const T = DS.RASTRO[s.tipo]; miolo = T.icone ? `<img class="rs" src="img/ic_${T.icone}.png" alt="">` : ''; rot = T.nome; }
-      return `<button class="dl ${v} t-${v === 'revelada' ? s.tipo : 'x'} ${s.visitada ? 'visitada' : ''} ${aqui ? 'aqui' : ''} ${ok ? 'pode' : ''}" data-sala="${k}" ${ok ? '' : 'disabled'} aria-label="${esc(rot || 'Névoa')}">
-        <span class="nv"></span>${miolo}${rot ? `<small>${esc(rot)}</small>` : ''}${aqui ? '<span class="peao" aria-hidden="true"></span>' : ''}</button>`;
+      let miolo = '', rot = '', fundo = `img/nevoa/laje_nevoa_${(a * 3 + i) % 3 + 1}.webp`;
+      if (v === 'revelada') { rot = DS.NO[s.tipo].nome; fundo = `img/nevoa/${SALA_IMG[s.tipo] || 'sala_corredor'}.webp`; }
+      else if (v === 'rastro') { const T = DS.RASTRO[s.tipo]; miolo = RASTRO_IMG[s.tipo] ? `<img class="rs" src="img/nevoa/${RASTRO_IMG[s.tipo]}.webp" alt="">` : ''; rot = T.nome; }
+      return `<button class="dl ${v} t-${v === 'revelada' ? s.tipo : 'x'} ${s.visitada ? 'visitada' : ''} ${aqui ? 'aqui' : ''} ${ok ? 'pode' : ''}" data-sala="${k}" ${ok ? '' : 'disabled'} aria-label="${esc(rot || 'Névoa')}" style="background-image:url(${fundo})">
+        ${v === 'revelada' ? '' : '<span class="nv"></span>'}${miolo}${rot ? `<small>${esc(rot)}</small>` : ''}${aqui ? '<img class="peao" src="img/nevoa/peao_lanterna.webp" alt="">' : ''}</button>`;
     };
     const linhas = DR.mapa.slice(0, DS.ANDARES - 1).map((l, a) => l.map((s, i) => laje(s, a, i)).join('')).join('');
     const ultimo = DS.ANDARES - 1, chefeRev = DR.mapa[ultimo][0].revelada, chegou = DR.pos.a === ultimo - 1;
-    const chefe = `<button class="dl-chefe ${chefeRev ? 'revelada' : ''} ${chegou ? 'pode' : ''}" data-sala="${ultimo}:${DR.pos.i}" ${chegou ? '' : 'disabled'}>
-      ${pf.chefe.img ? `<img src="cartas/jogo/${pf.chefe.img}.webp" alt="">` : ''}<span class="olhos" aria-hidden="true"><i></i><i></i></span><b>${chegou ? `Descer até ${esc(pf.chefe.nome)}` : 'Algo espera no fundo'}</b></button>`;
+    const chefe = `<button class="dl-chefe ${chefeRev ? 'revelada' : ''} ${chegou ? 'pode' : ''}" data-sala="${ultimo}:${DR.pos.i}" ${chegou ? '' : 'disabled'} style="background-image:url(img/nevoa/${CHEFE_SALA[DR.prof] || CHEFE_SALA[0]}.webp)">
+      ${chefeRev ? '' : '<span class="nv"></span><img class="brilho" src="img/nevoa/chefe_brilho.webp" alt="">'}<b>${chegou ? `Descer até ${esc(pf.chefe.nome)}` : 'Algo espera no fundo'}</b></button>`;
     return `<h1 style="font-size:22px">${esc(pf.nome)}</h1>${dBarra()}
       <div class="dl-top"><span>Desvendado <b>${pct}%</b>${pct >= O.desvendar * 100 ? ' · prêmio extra no fundo' : ` · ${Math.round(O.desvendar * 100)}% dá prêmio extra`}</span>
         <button class="btn sec" id="d-clarear" ${DR.oleo < O.clarear ? 'disabled' : ''}>Clarear (${O.clarear} ${IC('oleo')})</button></div>
       ${DU.msg ? `<p class="dl-msg">${esc(DU.msg)}</p>` : ''}
       <p class="sub" style="margin:2px 0 6px;font-size:13px">${DR.oleo ? 'Toque numa laje vizinha para andar (1 de Óleo). A lanterna mostra o rastro do que está ao lado.' : 'Sem Óleo: você anda no escuro, sem ver rastros, e cada luta traz 1 onda a mais.'}</p>
       <div class="dgrade ${DR.oleo ? '' : 'escuro'}" style="--lx:${DR.pos.i};--ly:${DR.pos.a}">${linhas}${chefe}</div>
-      <div class="dm-leg">${['luta', 'elite', 'bau', 'mascate', 'santuario', 'evento'].map(k => `<span><img src="img/ic_${DS.RASTRO[k].icone}.png" alt="">${DS.RASTRO[k].nome}: ${DS.NO[k].nome}</span>`).join('')}</div>`;
+      <div class="dm-leg">${['luta', 'elite', 'bau', 'mascate', 'santuario', 'evento'].map(k => `<span><img src="img/nevoa/${RASTRO_IMG[k]}.webp" alt="">${DS.RASTRO[k].nome}: ${DS.NO[k].nome}</span>`).join('')}</div>`;
   }
   function noHTML() {
     const n = DR.no, tipo = n.tipo, NO = DS.NO[tipo];
@@ -1140,11 +1140,12 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     q('#d-baralho')?.addEventListener('click', () => { DU.volta = DU.tela; DU.tela = 'baralho'; render(); });
     q('#d-voltar')?.addEventListener('click', () => { DU.tela = DU.volta || 'mapa'; render(); });
     q('#d-nova')?.addEventListener('click', () => { DR = null; DU = { tela: null }; OPT.seed = (Date.now() % 1e6) | 0; render(); });
-    qa('[data-sala]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.sala.split(':').map(Number); const n = DS.entrar(DR, a, i); if (!n) return; Som.toca('sel');
+    qa('[data-sala]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.sala.split(':').map(Number); const novaLaje = !DR.mapa[a][i].revelada, oleoAntes = DR.oleo;
+      const n = DS.entrar(DR, a, i); if (!n) return; Som.toca('passo'); if (novaLaje) setTimeout(() => Som.toca('nevoa'), 120); if (oleoAntes > 0 && DR.oleo === 0) setTimeout(() => Som.toca('lanternaFalha'), 300);
       if (n.vazia) { DU = { tela: 'mapa', msg: n.tipo === 'corredor' ? 'Corredor vazio. Só pedra fria e silêncio.' : '' }; return render(); }
       DU = { tela: 'no' }; render(); });
-    q('#d-clarear')?.addEventListener('click', () => { const n = DS.clarear(DR); if (!n) return; Som.toca('efeito'); DU = { tela: 'mapa', msg: n.some(x => x.tipo === 'fenda') ? 'A luz encontrou uma Fenda escondida!' : n.length ? `A luz revelou ${n.length} ${n.length === 1 ? 'sala' : 'salas'}.` : 'Nada novo à vista.' }; render(); });
-    q('#d-reabastecer')?.addEventListener('click', () => { DS.reabastecer(DR); n.pend = {}; Som.toca('efeito'); render(); });
+    q('#d-clarear')?.addEventListener('click', () => { const n = DS.clarear(DR); if (!n) return; Som.toca('lanterna'); setTimeout(() => Som.toca('nevoa'), 250); DU = { tela: 'mapa', msg: n.some(x => x.tipo === 'fenda') ? 'A luz encontrou uma Fenda escondida!' : n.length ? `A luz revelou ${n.length} ${n.length === 1 ? 'sala' : 'salas'}.` : 'Nada novo à vista.' }; render(); });
+    q('#d-reabastecer')?.addEventListener('click', () => { DS.reabastecer(DR); n.pend = {}; Som.toca('lanterna'); render(); });
     q('#d-loleo')?.addEventListener('click', () => { if (DS.comprarOleo(DR)) Som.toca('credito'); render(); });
     q('#d-lutar')?.addEventListener('click', () => { P = DS.iniciarLuta(DR, { distrito: OPT.distrito }); U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] }; Som.toca('encerrar'); render(); });
     q('#d-seguir')?.addEventListener('click', () => { const antes = DR.prof; DS.seguir(DR); DU = { tela: DR.fim ? 'final' : DR.prof !== antes ? 'prof' : 'mapa' }; render(); });

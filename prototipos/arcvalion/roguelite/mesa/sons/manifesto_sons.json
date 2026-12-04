@@ -402,5 +402,84 @@
     "atribuicao": null,
     "data_baixado": "2026-12-03",
     "notas": "Battle Theme B for RPG (cynicmusic), orquestral; usados 0-63 s (antes do acorde final), emenda em crossfade de 2 s. Para laço sem falha, tocar via Web Audio (decodeAudioData + loop); o MP3 leva o tag LAME de atraso do codificador. Arquivos de origem: battleThemeB.mp3. Loudness final -20.4 LUFS, pico -7.7 dBTP."
+  },
+  "nevoa_abrindo": {
+    "arquivo": "nevoa_abrindo.mp3",
+    "duracao_s": 1.04,
+    "licenca": "CC0 1.0",
+    "autor": "rubberduck; Almitory",
+    "fonte_url": [
+      "https://opengameart.org/content/100-cc0-sfx-2",
+      "https://opengameart.org/content/air-woosh-move"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Sopro macio: air_02 (rubberduck, 100 CC0 SFX #2) + air_move (Almitory) por baixo, ambos com passa-baixas para tirar o chiado. Escolhido sem audição: conferir no jogo. Arquivos de origem: sfx100v2_air_02.ogg, air_move.wav. Loudness final -16.8 LUFS, pico -2.3 dBTP."
+  },
+  "passo_pedra": {
+    "arquivo": "passo_pedra.mp3",
+    "duracao_s": 0.42,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Cópia de passo_pedra_1. Fantozzi-StoneL1 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneL1.flac. Loudness final -17.0 LUFS, pico -2.3 dBTP."
+  },
+  "passo_pedra_1": {
+    "arquivo": "passo_pedra_1.mp3",
+    "duracao_s": 0.42,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Fantozzi-StoneL1 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneL1.flac. Loudness final -17.0 LUFS, pico -2.3 dBTP."
+  },
+  "passo_pedra_2": {
+    "arquivo": "passo_pedra_2.mp3",
+    "duracao_s": 0.39,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Fantozzi-StoneR2 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneR2.flac. Loudness final -16.4 LUFS, pico -2.4 dBTP."
+  },
+  "passo_pedra_3": {
+    "arquivo": "passo_pedra_3.mp3",
+    "duracao_s": 0.39,
+    "licenca": "CC0 1.0",
+    "autor": "Fantozzi",
+    "fonte_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Fantozzi-StoneL3 (passo em superfície dura) com eco curto de sala de pedra. Arquivos de origem: Fantozzi-StoneL3.flac. Loudness final -16.8 LUFS, pico -2.4 dBTP."
+  },
+  "lanterna_acendendo": {
+    "arquivo": "lanterna_acendendo.mp3",
+    "duracao_s": 1.18,
+    "licenca": "CC0 1.0",
+    "autor": "qubodup; rubberduck",
+    "fonte_url": [
+      "https://opengameart.org/content/flare-ignition",
+      "https://opengameart.org/content/80-cc0-rpg-sfx"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "ignition (qubodup, fósforo riscado e acendendo) + spell_fire_07 (rubberduck, 80 CC0 RPG SFX) abafado como a chama pegando no pavio. Escolhido sem audição: conferir no jogo. Arquivos de origem: ignition.flac, spell_fire_07.ogg. Loudness final -17.0 LUFS, pico -1.1 dBTP."
+  },
+  "lanterna_falhando": {
+    "arquivo": "lanterna_falhando.mp3",
+    "duracao_s": 1.33,
+    "licenca": "CC0 1.0",
+    "autor": "AntumDeluge; bart",
+    "fonte_url": [
+      "https://opengameart.org/content/fire-crackling",
+      "https://opengameart.org/content/steam-release-sounds"
+    ],
+    "atribuicao": null,
+    "data_baixado": "2026-12-04",
+    "notas": "Chama tremulando e apagando: trecho de fire-1 (AntumDeluge) com dois tremolos irregulares (7 e 11,3 Hz) e fade, + chiado curto de steam hisses Marker #1 (bart) abafado no fim, como o pavio se apagando. Montagem, escolhida sem audição: conferir no jogo. Arquivos de origem: fire-1.wav, steam hisses - Marker #1.wav. Loudness final -16.2 LUFS, pico -2.3 dBTP."
   }
 }
