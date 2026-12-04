@@ -193,6 +193,36 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .lg-m .btn { flex: none; min-width: 64px; padding: 8px 10px; font: 800 15px var(--f-ui); text-transform: none; }
 .lg-pips { display: flex; gap: 3px; margin-top: 4px; } .lg-pips i { width: 14px; height: 6px; border-radius: 3px; background: #2a2030; box-shadow: inset 0 0 0 1px #6b5530; } .lg-pips i.on { background: var(--ouro); }
 .lg-max { font: 800 12px var(--f-ui); color: #8fffd6; }
+/* O TREINO com o Corvo */
+.tr-veu { position: fixed; inset: 0; z-index: 9600; }
+.tr-foco { position: fixed; z-index: 9650; border-radius: 12px; pointer-events: none; transition: left .2s ease, top .2s ease, width .2s ease, height .2s ease; }
+.tr-foco.escuro { box-shadow: 0 0 0 3px #ffd35a, 0 0 0 9999px rgba(6,3,9,.72); }
+.tr-foco.anel { box-shadow: 0 0 0 3px #ffd35a, 0 0 18px 4px rgba(255,211,90,.75); animation: trPulso 1s ease-in-out infinite; }
+.tr-foco.anel::after { content: ''; position: absolute; left: 50%; top: -20px; width: 0; height: 0; margin-left: -9px; border: 9px solid transparent; border-top: 12px solid #ffd35a; border-bottom: 0; filter: drop-shadow(0 2px 2px #000); animation: trSeta .7s ease-in-out infinite; }
+@keyframes trPulso { 50% { box-shadow: 0 0 0 5px #fff1b8, 0 0 26px 9px rgba(255,211,90,.95); } }
+@keyframes trSeta { 50% { transform: translateY(-7px); } }
+.tr-bal { position: fixed; left: 8px; right: 8px; z-index: 9700; display: flex; gap: 10px; align-items: flex-start; max-width: 520px; margin: 0 auto; padding: 10px 12px; border-radius: 14px; background: linear-gradient(#33263a, #18101c); box-shadow: 0 8px 26px rgba(0,0,0,.75), inset 0 0 0 1.5px #a07c3e; color: var(--creme); animation: sobe .2s ease-out; }
+.tr-bal.topo { top: calc(8px + env(safe-area-inset-top, 0px)); } .tr-bal.baixo { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+.tr-corvo { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #120b16 url(img/playmat/brinquedo_corvo_pousado.webp) center 30% / 150% no-repeat; box-shadow: 0 0 0 2px var(--ouro), 0 3px 8px #000; animation: trCorvo 2.6s ease-in-out infinite; }
+.tr-corvo.grande { width: 92px; height: 92px; }
+@keyframes trCorvo { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 95% { transform: rotate(7deg); } }
+.tr-cx { flex: 1; min-width: 0; } .tr-cx small { display: flex; align-items: center; gap: 8px; font: 800 11px var(--f-ui); letter-spacing: .03em; color: var(--ouro); }
+.tr-cx small i { flex: 1; height: 4px; border-radius: 3px; background: #0d0810; overflow: hidden; } .tr-cx small u { display: block; height: 100%; background: linear-gradient(90deg, #c8452a, #ffd35a); transition: width .3s; }
+.tr-cx p { margin: 4px 0 8px; font: 500 14.5px/1.38 var(--f-txt); color: #efe3cc; } .tr-cx p b { color: #ffe9ad; }
+.tr-verde { color: #7dffb0 !important; font-style: normal; } .tr-branco { color: #fff !important; font-style: normal; text-shadow: 0 0 6px #fff; }
+.tr-bts { display: flex; gap: 8px; align-items: center; justify-content: space-between; } .tr-bts button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; font: 800 14px var(--f-ui); cursor: pointer; }
+.tr-pular { background: transparent; color: #a99a88; padding-left: 0 !important; text-decoration: underline; } .tr-prox { background: linear-gradient(#c8452a, #8a2414); color: #fff; box-shadow: inset 0 0 0 1.5px var(--ouro); min-width: 110px; }
+.tr-vez { font: 800 12px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: #ffd35a; animation: trSeta .7s ease-in-out infinite; }
+.tr-fim { gap: 10px; text-align: left; justify-items: stretch; } .tr-fim > * { width: min(100%, 460px); margin-left: auto; margin-right: auto; } .tr-fim .tr-corvo { width: 92px; margin: 0 auto; }
+.tr-fim h2 { margin: 0; text-align: center; font: 900 clamp(26px, 8vw, 36px)/1.05 var(--f-tit); color: var(--ouro); } .tr-fim p { max-width: none; margin: 0 0 8px; text-align: left; } .tr-fim .tr-d-sub { text-align: center; }
+.tr-pts { display: flex; gap: 6px; justify-content: center; } .tr-pts i { width: 22px; height: 4px; border-radius: 3px; background: #3a2e40; } .tr-pts i.on { background: var(--ouro); }
+.tr-pag { padding: 12px 14px; border-radius: 14px; background: rgba(18,11,22,.82); box-shadow: inset 0 0 0 1px #6b5a72; } .tr-pag p:last-child { margin-bottom: 0; }
+.tr-lista { margin: 0 0 8px; padding-left: 18px; font: 500 14.5px/1.4 var(--f-txt); color: #e6dac4; } .tr-lista li { margin-bottom: 5px; } .tr-lista b, .tr-pag p b { color: #ffe9ad; }
+.tr-niveis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; } .tr-niveis span { padding: 8px 2px; border-radius: 8px; text-align: center; font: 900 13px var(--f-tit); color: #1a1008; }
+.tr-niveis .nv1 { background: linear-gradient(#d99a62, #9a5a2c); } .tr-niveis .nv2 { background: linear-gradient(#eef1f4, #9aa3ad); } .tr-niveis .nv3 { background: linear-gradient(#ffe58a, #c9962a); } .tr-niveis .nvr { background: linear-gradient(#d9a8ff, #7a3fc0); color: #fff; }
+.tr-fim .aj-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 0 0 8px; } .tr-fim .aj-leg div { display: flex; gap: 6px; align-items: flex-start; font: 500 12.5px/1.25 var(--f-txt); color: #d9cbb0; } .tr-fim .aj-leg b { display: block; color: #ffe9ad; }
+.tr-nav { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(18,13,22,0), #120d16 30%); } .tr-nav .btn { flex: 1; min-height: 50px; } .tr-nav .btn.sec { flex: 0 0 34%; }
+@media (prefers-reduced-motion: reduce) { .tr-foco, .tr-foco.anel, .tr-foco.anel::after, .tr-corvo, .tr-vez, .tr-bal { animation: none !important; transition: none !important; } }
 .tut { position: fixed; inset: 0; z-index: 9500; } .tut-foco { position: fixed; border-radius: 12px; box-shadow: 0 0 0 3px #ffd35a, 0 0 0 9999px rgba(6,3,9,.78); transition: all .25s ease; pointer-events: none; }
 .tut-cx { position: fixed; left: 12px; right: 12px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(#2e2233, #18101c); box-shadow: 0 8px 24px rgba(0,0,0,.7), inset 0 0 0 1.5px #8a6a3a; color: var(--creme); animation: sobe .2s ease-out; }
 .tut-cx small { font: 700 11px var(--f-ui); color: var(--creme2); } .tut-cx b { display: block; margin: 1px 0 3px; font: 900 19px var(--f-tit); color: var(--ouro); } .tut-cx p { margin: 0 0 10px; font: 500 15px/1.4 var(--f-txt); color: #e6dac4; }
@@ -542,6 +572,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function render() {
     if (!P) return DR ? (Som.laco('mapa'), descidaTela()) : DU.tela === 'acampamento' ? (Som.laco('mapa'), acampamentoTela()) : J ? jornadaTela() : (Som.laco('titulo'), titulo());
     Som.laco('luta');
+    if (P.treino && P.fim) return treinoFimTela();
     // a Audiência pendente abre sozinha assim que a tela fica livre (não importa por qual caminho a Palavra completou)
     if (P.audiencia && P.audiencia.aberta && !P.fim && !U.folha && !U.toast && !U.invasao && !U.ocupado) { clearTimeout(timerFim); U.aud = { i: -1, notas: [], res: [], txt: '' }; U.folha = 'audiencia'; }
     const R = M.REGRAS;
@@ -746,7 +777,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (P.loja) { U.folha = 'loja'; return render(); }
     if (P.audiencia && P.audiencia.aberta && U.folha !== 'audiencia') { clearTimeout(timerFim); U.aud = { i: -1, notas: [], res: [], txt: '' }; U.folha = 'audiencia'; Som.toca('reiEntra'); return render(); }
     render();
-    if (P.acoes <= 0 || !P.mao.some(jogavel)) { clearTimeout(timerFim); timerFim = setTimeout(() => { if (P && !P.fim && !U.folha) encerrarTurno(); }, 1500); }
+    if (!P.treino && (P.acoes <= 0 || !P.mao.some(jogavel))) { clearTimeout(timerFim); timerFim = setTimeout(() => { if (P && !P.fim && !U.folha) encerrarTurno(); }, 1500); }
   }
   // jogar em três tempos (princípio do Hearthstone): a carta voa até o alvo, o golpe faz impacto, o número aparece
   function jogar(uid, alvo) {
@@ -833,6 +864,187 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       ov.querySelector('.tut-pular').onclick = fim; ov.querySelector('.tut-prox').onclick = () => { if (++i >= passos.length) fim(); else mostra(); };
     };
     mostra();
+  }
+  // ===== O TREINO: tutorial jogável com o Corvo (pedido do autor, 04/12/2026: "bastante divertido e minuciosamente explicativo") =====
+  // É uma luta de verdade (MESA.treino), com a mesa, a mão e os dados combinados. O Corvo fala, aponta e só libera o toque certo.
+  // Tipos de passo: fala (Próximo), joga (carta + alvo), fim (Encerrar turno), resumo (tela de fim de turno), faz (monta a lição), livre (joga sozinho).
+  let TR = null;
+  const trUid = id => { const c = P.mao.find(x => x.id === id); return c ? c.uid : -1; };
+  const trCm = id => `.mao .cm[data-uid="${trUid(id)}"]`;
+  const trVc = nome => nome === 'rei' ? '#rei' : `.mesa .vc[data-v="${(M.vultosNaMesa(P).find(x => x.v.nome === nome) || { v: {} }).v.uid}"]`;
+  const TR_LICAO = ['', 'Lição 1 de 3 · A Espada', 'Lição 2 de 3 · A Palavra', 'Lição 3 de 3 · O chefe', 'Prova final · Sozinho'];
+  const TR_PASSOS = [
+    { t: 'fala', txt: 'Crá! Eu sou o <b>Corvo</b>. Vigio esta estrada há muito tempo e já vi muito mercador virar adubo. Três lições curtas e você desce sabendo o que faz. Aqui tudo é de verdade: as cartas, os dados e os tapas.', bt: 'Vamos' },
+    { t: 'fala', foco: () => '.orbe', txt: 'Esta é a sua <b>ENERGIA</b>: 3 por turno. Cada carta gasta o número que está no canto dela. Acabou a energia, acabou a festa.' },
+    { t: 'fala', foco: () => '.arena', txt: 'Os Vultos descem a estrada: <b>Campo, Muralha, Portão</b>. Quem está no Portão ataca a cidade no fim do turno. Quem está na Muralha fica mais forte e desce.' },
+    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'Esta é a <b>Sombra do Medo</b>, já no Portão. O coração é a Vida (7), a garra é o Ataque. <b>Só Espada</b> quer dizer: criatura não conversa, só entende pancada.' },
+    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: 'Toque em <b>GOLPE DE GUARDA</b> e depois na Sombra. A carta dá Espada +2 e você rola 2 dados: cada dado de <b>1 a 7</b> vale +1 de dano.' },
+    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: '2 da carta + 2 dos dados = <b>4 de dano</b>. Ela ficou com 3 e ganhou a etiqueta <b>REVIDA</b>: Vulto ferido que continua de pé bate em você no fim do turno. Moral: termine o que começou.' },
+    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'A Carroças está <b class="tr-verde">VERDE</b> e custa 0. É o <b>ELO</b>: carta com o mesmo ícone da carta anterior (aqui, Espada) custa 1 a menos. E tem o <b>COMBO</b>: cada carta jogada no turno dá +1 às próximas (até +2).' },
+    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Sombra do Medo', txt: 'Jogue a <b>CARROÇAS</b> na Sombra. De graça. Eu adoro de graça.' },
+    { t: 'fala', foco: () => trCm('golpe_de_guarda_2'), txt: 'Caiu! Você ganhou <b>Guarda 2</b> (segura golpes neste turno) e Crédito. E olha a sua mão: a carta que a Sombra carregava agora é <b>sua</b>. Todo Vulto vencido vira carta na sua mão.' },
+    { t: 'fala', foco: () => trCm('investida'), txt: 'A Investida pisca <b class="tr-verde">VERDE</b> e <b class="tr-branco">BRANCO</b>. Verde é o Elo. Branco é a <b>ESCADA</b>: carta de custo <b>maior</b> que a anterior (2 depois de 1) sobe um degrau e bate +1. Jogue do barato para o caro.' },
+    { t: 'joga', carta: 'investida', alvo: 'Lobo da Fumaça', txt: '<b>INVESTIDA</b> no Lobo. São 4 da carta, +1 da Escada e +2 do Combo. Coitado do Lobo.' },
+    { t: 'fala', foco: () => '.orbe', txt: 'Dois Vultos no mesmo turno dão <b>EMBALO</b>: +1 de energia. A estrada ficou limpa e a cidade está a salvo. Sobrou energia e não há em quem bater. Acontece.' },
+    { t: 'fim', txt: 'Toque em <b>ENCERRAR TURNO</b>. É no fim do turno que os Vultos agem: revidam, atacam do Portão e descem a estrada.' },
+    { t: 'resumo', txt: 'Este é o <b>resumo do turno</b>: quem atacou, quem desceu e o que vem no próximo. Leia sempre. <b>Toque no resumo</b> para continuar.' },
+    { t: 'faz', fase: 2 },
+    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza'), txt: 'Visita! Este é uma <b>PESSOA</b>. Gente não se mata: se <b>CONVENCE</b>, com as cartas azuis de <b>Palavra</b>. Veja as três barrinhas embaixo dele.' },
+    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Para convencer, encha as três: <b>Urgência, Confiança e Valor</b>. Repare no cadeado: o Valor só conta <b>depois</b> que a Urgência estiver cheia. Primeiro o motivo, depois o preço.' },
+    { t: 'joga', carta: 'o_espelho_do_amanha', alvo: 'Arauto do Rei-Cinza', txt: 'Jogue <b>O ESPELHO DO AMANHÃ</b> nele: +2 de Urgência. Na Palavra o dado ajuda quando sai de <b>8 a 20</b>: dá um ícone do tipo que saiu.' },
+    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Urgência cheia: <b>o cadeado abriu</b>. E um dado ainda deu 1 de Confiança de brinde. Falta 1 de Confiança e 1 de Valor.' },
+    { t: 'fala', foco: () => trCm('proposta_selada'), txt: 'A Proposta Selada custa 2, mais que o Espelho (1). Brilho <b class="tr-branco">BRANCO</b>: é a Escada de novo. Na Palavra, cada degrau vale <b>+1 ícone que falta</b>. Combo não é só para quem bate.' },
+    { t: 'joga', carta: 'proposta_selada', alvo: 'Arauto do Rei-Cinza', txt: '<b>PROPOSTA SELADA</b> no Arauto: +2 de Valor, +1 da Escada, +1 do Combo. Feche o negócio.' },
+    { t: 'fala', foco: () => '.placar', txt: 'Convencido! Ele virou seu <b>ALIADO</b>, deixou a carta dele na sua mão e ainda pagou Crédito. Aliados votam em você quando um chefe aceitar conversar. Aviso: bater numa Pessoa <b>zera</b> a conversa. Escolha um caminho e vá até o fim.' },
+    { t: 'fala', txt: 'Hum. Sentiu o chão tremer? Não fui eu.', bt: 'Ai, ai' },
+    { t: 'faz', fase: 3 },
+    { t: 'fala', foco: () => '.reimini, #rei', txt: 'Um <b>CHEFE</b>. Três regras, decore: <b>1)</b> ele tem Guarda: com Vulto na estrada, ninguém toca nele. <b>2)</b> Ele <b>revida na hora</b> cada carta que o acerta. <b>3)</b> No fim de <b>todo</b> turno ele bate em você e na cidade.' },
+    { t: 'joga', carta: 'bolsa_de_viagem', alvo: 'Sentinela de Cinza', txt: 'Primeiro, abra a guarda. A <b>BOLSA DE VIAGEM</b> custa 0: jogue na Sentinela. Carta de custo 0 é o melhor começo de Escada que existe.' },
+    { t: 'fala', foco: () => '#rei', txt: 'Guarda aberta. Leia a etiqueta dele: <b>REVIDA NA HORA</b>. E veja a sua mão: o Golpe ficou de graça (Elo) e mais forte (Escada, de 0 para 1).' },
+    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'rei', txt: '<b>GOLPE DE GUARDA</b> no chefe. Prepare a cara.' },
+    { t: 'fala', foco: () => '.placar', txt: 'Viu? Bateu, levou. Cada carta nele custa Vida sua. Por isso, contra chefe, a conta é esta: <b>poucas cartas, cada uma bem gorda de combo</b>.' },
+    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'rei', txt: '<b>CARROÇAS</b> nele. Custo igual ao da carta anterior <b>mantém</b> o degrau da Escada. E a Guarda vai segurar parte do golpe do fim do turno.' },
+    { t: 'joga', carta: 'investida', alvo: 'rei', txt: '<b>INVESTIDA</b>. É o terceiro Elo do turno: fecha a <b>CORRENTE</b> e você compra 1 carta.' },
+    { t: 'fala', foco: () => '#encerrar', txt: 'Corrente fechada, carta nova na mão. Gaste o que sobrou, se quiser, e depois <b>encerre o turno</b>. Agora é ele quem bate. Não diga que eu não avisei.', bt: 'Entendi' },
+    { t: 'livre', ate: () => !!U.invasao },
+    { t: 'resumo', txt: 'Aí está: ele atacou a <b>CIDADE</b> e atacou <b>VOCÊ</b>. Todo turno, sem falta. Bairro que cai tira Vida sua, e se todos caírem, acabou. <b>Toque no resumo</b> para continuar.' },
+    { t: 'faz', fase: 4 },
+    { t: 'fala', txt: 'Tome um gole do meu cantil: <b>Vida cheia</b>. Prova final, sem a minha asa: <b>derrube a Sombra sozinho</b>. Dica de corvo velho: do barato para o caro, ícone puxando ícone. Bolsa (0), Golpe (1), Investida (2).', bt: 'Deixa comigo' },
+    { t: 'livre', ate: () => false },
+  ];
+  function treinoComecar(depois) {
+    P = M.treino(); DR = null; J = null; DU = { tela: null };
+    U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] };
+    TR = { i: 0, depois: depois || 'titulo', n0: 0, visto: -1 };
+    document.body.classList.add('treino'); Som.toca('encerrar'); render();
+    clearInterval(TR.rel); TR.rel = setInterval(treinoTick, 180); treinoTick();
+  }
+  function treinoSair(feito) {
+    if (TR) clearInterval(TR.rel);
+    document.querySelectorAll('.tr-bal, .tr-veu, .tr-foco, #tr-css').forEach(e => e.remove()); document.body.classList.remove('treino');
+    const depois = TR ? TR.depois : 'titulo'; TR = null; P = null; U.folha = null; U.invasao = null; U.toast = null; U.mira = null; clearTimeout(timerToast); clearTimeout(timerFim);
+    try { localStorage.setItem('arc_treino', '1'); localStorage.setItem('arc_tutorial', '1'); } catch (e) {}
+    if (feito === 'descida' || (feito == null && depois === 'descida')) return novaDescida();
+    render();
+  }
+  const trLivre = () => !U.ocupado && !U.toast && !U.invasao && !U.folha && !document.querySelector('.rolagem, .golpe-chefe, .pop-combo, .voando');
+  function treinoTick() {
+    if (!TR || !P) return;
+    if (P.fim) return;                                  // a tela final é desenhada pelo render()
+    const s = TR_PASSOS[TR.i]; if (!s) return;
+    // passos automáticos
+    if (s.t === 'faz') {
+      if (!trLivre()) return treinoTrava(null);
+      M.treinoFase(P, s.fase); U.mira = null; if (s.fase === 3) { Som.toca('reiEntra'); tremer(true); } TR.i++; TR.visto = -1; render(); return treinoTick();
+    }
+    const pronto = s.t === 'resumo' ? !!U.invasao : trLivre();
+    if (TR.visto !== TR.i) {                            // o passo ainda não apareceu: espera a tela ficar livre
+      if (!pronto) { treinoBalao(null); return treinoTrava(null); }
+      TR.visto = TR.i; TR.n0 = P.tentativas; TR.r0 = P.rodada;
+      if (s.t === 'fala' || s.t === 'joga') Som.toca('sel');
+    }
+    // terminou?
+    let fim = false;
+    if (s.t === 'joga') fim = P.tentativas > TR.n0 && trLivre();
+    else if (s.t === 'fim') fim = !!U.invasao || P.rodada > TR.r0;
+    else if (s.t === 'resumo') fim = !U.invasao;
+    else if (s.t === 'livre') fim = s.ate();
+    if (fim) { TR.i++; TR.visto = -1; treinoBalao(null); treinoTrava(null); return treinoTick(); }
+    // desenha
+    if (s.t === 'fala') { treinoTrava('nada'); treinoBalao(s, s.foco ? s.foco() : null, true); }
+    else if (s.t === 'joga') {
+      const ocup = !trLivre() || P.tentativas > TR.n0;
+      const sel = U.mira && U.mira.uid === trUid(s.carta) ? trVc(s.alvo) : trCm(s.carta);
+      if (ocup) { treinoTrava('nada'); treinoBalao(null); } else { treinoTrava(sel + ', #sel-jogar'); treinoBalao(s, sel, false); }
+    }
+    else if (s.t === 'fim') { treinoTrava('#encerrar'); treinoBalao(s, '#encerrar', false); }
+    else if (s.t === 'resumo') { treinoTrava('#invasao'); treinoBalao(s, null, false, 'baixo'); }
+    else if (s.t === 'livre') { treinoTrava(null, true); treinoBalao(null); }
+  }
+  // trava de toque: durante o treino só o que o passo pede responde ao dedo
+  function treinoTrava(sel, livre) {
+    let st = document.getElementById('tr-css'); if (!st) { st = document.createElement('style'); st.id = 'tr-css'; document.head.appendChild(st); }
+    const tudo = 'body.treino .mao .cm, body.treino .mesa .vc, body.treino .mesa .dt, body.treino .reimini, body.treino #encerrar, body.treino #ver-log, body.treino #ver-tut, body.treino #ver-elo, body.treino #sel-jogar, body.treino #sel-ver, body.treino #mira-x, body.treino .brinq';
+    const css = livre ? 'body.treino #ver-tut { display: none; }' : `${tudo} { pointer-events: none !important; } body.treino #ver-tut { display: none; }` + (sel && sel !== 'nada' ? sel.split(',').map(x => 'body.treino ' + x.trim()).join(', ') + ' { pointer-events: auto !important; }' : '');
+    if (st.textContent !== css) st.textContent = css;
+  }
+  function treinoBalao(s, focoSel, veu, lado) {
+    let bal = document.querySelector('.tr-bal'), foco = document.querySelector('.tr-foco'), v = document.querySelector('.tr-veu');
+    if (!s) { bal && bal.remove(); foco && foco.remove(); v && v.remove(); return; }
+    const el = focoSel ? document.querySelector(focoSel) : null;
+    if (el && TR.rolou !== TR.i + ':' + focoSel) { TR.rolou = TR.i + ':' + focoSel; el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' }); }
+    let r = el ? el.getBoundingClientRect() : null; const H = innerHeight;
+    // carta da mão meio coberta pela vizinha: o anel abraça só a parte que aparece
+    if (r && el.classList.contains('cm') && el.nextElementSibling && !el.classList.contains('mirando')) { const nx = el.nextElementSibling.getBoundingClientRect(); if (nx.left > r.left + 20 && nx.left < r.right) r = { left: r.left, top: r.top, right: nx.left, bottom: r.bottom, width: nx.left - r.left, height: r.height }; }
+    if (veu && !v) { v = document.createElement('div'); v.className = 'tr-veu'; document.body.appendChild(v); } else if (!veu && v) v.remove();
+    if (r) {
+      if (!foco) { foco = document.createElement('div'); document.body.appendChild(foco); }
+      foco.className = 'tr-foco ' + (veu ? 'escuro' : 'anel'); const m = 5;
+      foco.style.cssText = `left:${r.left - m}px;top:${r.top - m}px;width:${r.width + 2 * m}px;height:${r.height + 2 * m}px`;
+    } else if (foco) foco.remove();
+    const chave = TR.i + '|' + (U.mira ? 1 : 0);
+    if (!bal) { bal = document.createElement('div'); bal.className = 'tr-bal'; document.body.appendChild(bal); }
+    if (bal.dataset.k !== chave) {
+      bal.dataset.k = chave; const n = P.treino ? P.treino.fase : 1, pct = Math.round(100 * TR.i / (TR_PASSOS.length - 1));
+      bal.innerHTML = `<span class="tr-corvo" aria-hidden="true"></span><div class="tr-cx"><small>${TR_LICAO[n]}<i><u style="width:${pct}%"></u></i></small><p>${s.t === 'joga' && U.mira ? `Isso. Agora toque no alvo que está brilhando.` : s.txt}</p>
+        <div class="tr-bts"><button class="tr-pular">Pular o treino</button>${s.t === 'fala' ? `<button class="tr-prox">${s.bt || 'Próximo'}</button>` : `<span class="tr-vez">${s.t === 'resumo' ? 'toque no resumo' : 'sua vez'}</span>`}</div></div>`;
+      bal.querySelector('.tr-pular').onclick = () => { if (bal.querySelector('.tr-pular').dataset.c) return treinoSair(); const b = bal.querySelector('.tr-pular'); b.dataset.c = 1; b.textContent = 'Pular mesmo?'; };
+      const px = bal.querySelector('.tr-prox'); if (px) px.onclick = () => { Som.toca('clique'); TR.i++; TR.visto = -1; treinoBalao(null); treinoTick(); };
+    }
+    // o balão fica do lado oposto ao foco (em cima ou embaixo), sem cobrir o que o dedo precisa tocar
+    const emCima = lado === 'baixo' ? false : lado === 'topo' ? true : r ? r.top + r.height / 2 > H / 2 : false;
+    bal.classList.toggle('topo', emCima); bal.classList.toggle('baixo', !emCima);
+    if (r && !lado) { const bh = bal.offsetHeight; if (emCima && r.top < bh + 16) { bal.classList.remove('topo'); bal.classList.add('baixo'); } else if (!emCima && r.bottom > H - bh - 16) { bal.classList.remove('baixo'); bal.classList.add('topo'); } }
+  }
+  // tela final do treino: o diploma, o que falta saber (mapa, melhorias, Mascate, Acampamento) e o presente
+  const TR_FIM = [
+    ['Diploma de Arauto', () => `<p class="tr-d-sub">O Corvo assina embaixo, com a pata. Você já sabe:</p><ul class="tr-lista">
+      <li><b>Energia:</b> 3 por turno; cada carta gasta o número do canto.</li>
+      <li><b>Espada:</b> a carta soma dano e cada dado de 1 a 7 dá +1. Zere a Vida.</li>
+      <li><b>Palavra:</b> encha Urgência, Confiança e Valor. O Valor só conta com a Urgência cheia. Convencido vira Aliado.</li>
+      <li><b>Elo</b> <i class="tr-verde">(verde)</i>: mesmo ícone da carta anterior, custa 1 a menos. Três Elos fecham a Corrente: +1 carta.</li>
+      <li><b>Escada</b> <i class="tr-branco">(branco)</i>: custo maior que a anterior, +1 por degrau. Custo igual mantém; menor recomeça.</li>
+      <li><b>Combo e Embalo:</b> cada carta dá +1 às próximas (até +2); 2 Vultos vencidos no turno dão +1 de energia.</li>
+      <li><b>Revide:</b> Vulto ferido bate no fim do turno. Chefe revida na hora e bate em você e na cidade todo turno.</li></ul>`],
+    ['O mapa da Descida', () => `<p>De cada sala saem <b>2 ou 3 caminhos</b>, sempre para baixo. Não dá para voltar: pense no caminho inteiro.</p>
+      <p><b>A lanterna (${IC('oleo')} Óleo):</b> cada passo gasta 1 e mostra as salas logo abaixo. Sem Óleo você anda no escuro e as lutas ficam mais difíceis. <b>Clarear</b> (2 de Óleo) mostra 2 andares e é o único jeito de achar uma Fenda.</p>
+      <div class="aj-leg">${LEG_SALAS.map(([k, t]) => `<div>${icSala(k)}<span><b>${DS.NO[k].nome}</b>${t}</span></div>`).join('')}</div>
+      <p><b>A sua Vida passa de uma luta para a outra.</b> Cure no Santuário ou no Mascate.</p>`],
+    ['Melhorias e o Mascate', () => `<p>Baús, Santuários, Elites e chefes dão <b>Melhorias</b>: poderes que valem até o fim da Descida. Elas vêm em níveis:</p>
+      <div class="tr-niveis"><span class="nv1">Bronze</span><span class="nv2">Prata</span><span class="nv3">Ouro</span><span class="nvr">Rara</span></div>
+      <p>Pegar a mesma Melhoria de novo <b>sobe o nível</b>. As Raras mudam o jeito de jogar (por exemplo: a Escada vale o dobro).</p>
+      <p>O <b>Crédito</b> que você ganha nas lutas se gasta no <b>Mascate</b>: cartas novas, Melhorias, cura, Óleo e tirar carta ruim do baralho. Chegue lá com dinheiro.</p>
+      <p>Chefes também conversam: encha a Palavra deles e começa a <b>Audiência</b>, em que os seus Aliados votam por você.</p>`],
+    ['O Acampamento', () => `<p><b>Cair faz parte.</b> Cada Descida, vencida ou não, deixa recursos no Acampamento, e você volta mais forte:</p>
+      <ul class="tr-lista"><li><b>Memórias:</b> de tudo o que você fez. Compram talentos na Fogueira.</li>
+      <li><b>Pedras da Névoa:</b> de lutas, baús, Elites e Fendas. Erguem as Obras.</li>
+      <li><b>Chaves de Ferro:</b> de Elites e chefes. Abrem fileiras, alternativas e Lembranças.</li>
+      <li><b>Cinza Fria:</b> de chefes convencidos e do fundo da Névoa. Desperta os Aspectos.</li></ul>
+      <p>${TR_PREMIO ? `Presente do Corvo por terminar o treino: <b>+${TR_PREMIO} Memórias</b> já estão no seu Acampamento.` : 'O presente do Corvo você já levou da outra vez. Corvo não dá duas.'}</p>`],
+  ];
+  let TR_PG = 0, TR_PREMIO = 0;
+  function treinoFimTela() {
+    document.querySelectorAll('.pop-combo, .golpe-chefe, .rolagem, .flut').forEach(e => e.remove());
+    if (TR && !TR.acabou) {
+      TR.acabou = true; clearInterval(TR.rel); document.querySelectorAll('.tr-bal, .tr-veu, .tr-foco').forEach(e => e.remove()); document.body.classList.remove('treino'); TR_PG = 0; TR_PREMIO = 0;
+      clearTimeout(timerToast); clearTimeout(timerFim); U.toast = null; U.invasao = null;
+      if (P.fim === 'vitoria') { Som.toca('vitoria'); let ja = false; try { ja = !!localStorage.getItem('arc_treino_premio'); localStorage.setItem('arc_treino_premio', '1'); localStorage.setItem('arc_treino', '1'); localStorage.setItem('arc_tutorial', '1'); } catch (e) { ja = true; }
+        if (!ja) { const L = LG.carregar(); L.memorias += 10; LG.salvar(L); TR_PREMIO = 10; } } else Som.toca('derrota');
+    }
+    if (P.fim !== 'vitoria') {
+      $.innerHTML = `<div class="titulo tr-fim"><span class="tr-corvo grande" aria-hidden="true"></span><h2>Caiu no treino</h2><p>Crá. Acontece com os melhores, e com você também. A Sombra de Treino não guarda rancor. Tente de novo: do barato para o caro, ícone puxando ícone.</p>
+        <button class="btn grande" id="tr-denovo">Tentar de novo</button><button class="btn sec grande" id="tr-sair">Sair do treino</button></div>`;
+      $.querySelector('#tr-denovo').onclick = () => { const d = TR.depois; TR = null; treinoComecar(d); }; $.querySelector('#tr-sair').onclick = () => treinoSair('titulo'); return;
+    }
+    const [tit, corpo] = TR_FIM[TR_PG], ult = TR_PG === TR_FIM.length - 1;
+    $.innerHTML = `<div class="titulo tr-fim"><span class="tr-corvo grande" aria-hidden="true"></span><h2>${tit}</h2>
+      <div class="tr-pts">${TR_FIM.map((_, k) => `<i class="${k === TR_PG ? 'on' : ''}"></i>`).join('')}</div><div class="tr-pag">${corpo()}</div>
+      <div class="tr-nav"><button class="btn sec" id="tr-volta" ${TR_PG ? '' : 'disabled'}>Voltar</button><button class="btn" id="tr-vai">${ult ? 'Começar a Descida' : 'Próximo'}</button></div>
+      ${ult ? '<button class="btn sec" id="tr-tit">Voltar ao início</button>' : ''}</div>`;
+    $.querySelector('.tr-fim').scrollTop = 0;
+    $.querySelector('#tr-volta').onclick = () => { TR_PG = Math.max(0, TR_PG - 1); Som.toca('clique'); treinoFimTela(); };
+    $.querySelector('#tr-vai').onclick = () => { Som.toca('clique'); if (ult) return treinoSair('descida'); TR_PG++; treinoFimTela(); };
+    $.querySelector('#tr-tit')?.addEventListener('click', () => treinoSair('titulo'));
   }
   // o combo aparece na tela: "ELO −1", "ESCADA +2", "CORRENTE!"
   function popCombo(passos) {
@@ -938,7 +1150,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (pas.some(p => p.t === 'cai') || P.fim) { setTimeout(() => { Som.toca('boom'); tremer(true); }, 500); }
     render();
     // fecha sozinha em 2,5 s (pedido do editor, 04/12/2026); tocar na tela fecha antes
-    clearTimeout(timerToast); timerToast = setTimeout(fecharInvasao, 5000);
+    clearTimeout(timerToast); if (!P.treino) timerToast = setTimeout(fecharInvasao, 5000);
   }
   function fecharInvasao() {
     clearTimeout(timerToast); if (!U.invasao) return;
@@ -1239,7 +1451,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const mk = marcas.filter(Boolean);
     return `<div class="verso chefep"><div class="cp-nome">${esc(P.rei.nome)}</div><div class="cp-arte"><span>${esc(P.rei.nome.split(' ').slice(-1)[0])}</span></div>
       <div class="cp-num"><b>${IC('vida')}${vida}</b><b>${IC('ataque')}${atk}</b></div><div class="cp-txt">${esc(P.rei.habil)}</div>
-      <div class="cp-pal">Rendição: ${['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.pal[k]}`).join(' ')}</div>${mk.length ? `<div class="cp-mk">${mk.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div>`;
+      <div class="cp-pal">${P.rei.pal ? `Rendição: ${['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.pal[k]}`).join(' ')}` : 'Só Espada'}</div>${mk.length ? `<div class="cp-mk">${mk.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div>`;
   }
   function vultoFolhaHTML() {
     const x = M.vultosNaMesa(P).find(y => y.v.uid === U.verV); if (!x) return '<div class="acoesf fixa"><button class="btn" id="ok">Voltar</button></div>';
@@ -1431,6 +1643,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.innerHTML = `<div class="titulo"><h1>ARCVALION</h1><p>Toda noite, Vultos sobem das masmorras sob Valderren. Alguém precisa descer e desvendar a Névoa.</p>
       <button class="btn grande" id="descida">Começar a Descida</button>
       <button class="btn sec grande" id="acampamento">Acampamento · ${LG.carregar().memorias} Memórias</button>
+      <button class="btn sec grande" id="treino">Treino com o Corvo</button>
       <button class="btn sec grande" id="jogar">Partida rápida</button>
       <small style="color:var(--creme2);max-width:30em">A Descida: desça às masmorras sob Valderren, escolha o caminho, junte cartas e enfrente os guardiões da Névoa.</small>
       <small class="versao">Versão ${esc((location.pathname.match(/\/r\/([0-9-]+)\//) || [])[1] || 'local')}</small>
@@ -1444,7 +1657,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       </details></div>`;
     $.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { OPT.estilo = b.dataset.est; titulo(); $.querySelector('.opcoes').open = true; });
     $.querySelectorAll('[data-di]').forEach(b => b.onclick = () => { OPT.distrito = +b.dataset.di; titulo(); $.querySelector('.opcoes').open = true; });
-    $.querySelector('#descida').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} novaDescida(); };
+    $.querySelector('#descida').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} let ja = true; try { ja = !!(localStorage.getItem('arc_treino') || localStorage.getItem('arc_tutorial')); } catch (e) {} if (!ja) return treinoComecar('descida'); novaDescida(); };
+    $.querySelector('#treino').onclick = () => treinoComecar('titulo');
     $.querySelector('#acampamento').onclick = () => { DU = { tela: 'acampamento' }; Som.toca('clique'); render(); };
     $.querySelector('#jogar').onclick = () => { try { localStorage.setItem('arc_mesa_opt', JSON.stringify(OPT)); } catch (e) {} P = M.novaPartida({ ...OPT, ritmo: true, nivel: 'normal' }); M.comecarTurnoDireto(P); U.folha = null; render(); };
   }

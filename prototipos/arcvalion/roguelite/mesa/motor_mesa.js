@@ -385,7 +385,7 @@
     }
     const rol = [];
     if (P.estilo === 'firme') { const h = Math.floor(nd / 2); for (let k = 0; k < h; k++) rol.push({ n: null, f: cam === 'E' ? 'E' : 'X' }); pas.push({ t: 'firme', txt: `Firme: ${h} acerto(s) sem rolar.` }); }
-    else for (let k = 0; k < nd; k++) { const n = d20(P.r); rol.push({ n, f: face(n) }); }
+    else for (let k = 0; k < nd; k++) { const n = P.dadosFixos && P.dadosFixos.length ? P.dadosFixos.shift() : d20(P.r); rol.push({ n, f: face(n) }); }
     pas.push({ t: 'dados', rol, cam });
     if (rol.some(x => x.f === 'X') && !P.rodadaF.estrela && P.brumas.length) { P.rodadaF.estrela = true; pas.push({ t: 'estrela', txt: `Estrela da Manhã: o próximo Vulto das Brumas é ${CARTA[P.brumas[0].id].vulto.nome}.` }); }
     // aplica o progresso
@@ -1083,7 +1083,7 @@
     if (P.vida <= 0) m = 'O mercador caiu (Vida 0).';
     else if (P.encontro) {
       if (P.dist.every(d => d.caido)) m = 'Todos os Distritos caíram.';
-      else if (!P.encontro.chefe && P.ondasRest <= 0 && !vultosNaMesa(P).length) { P.fim = 'vitoria'; P.motivo = 'O caminho está livre: nenhum Vulto restou.'; registrar(P, P.motivo, 'fim'); return true; }
+      else if (!P.encontro.chefe && !P.treino && P.ondasRest <= 0 && !vultosNaMesa(P).length) { P.fim = 'vitoria'; P.motivo = 'O caminho está livre: nenhum Vulto restou.'; registrar(P, P.motivo, 'fim'); return true; }
     }
     else if (P.dist.filter(d => d.caido).length >= 3) m = '3 Distritos caíram.';
     else if (!P.encontro && P.cinza >= REGRAS.reservaCinza) m = 'A reserva de Cinza acabou.';
@@ -1091,6 +1091,40 @@
     return !!P.fim;
   }
   // Todas as cartas do jogador, onde estiverem (mão, Brumas, descarte, jogadas e as que ainda são Vultos na mesa)
+  // ---------- O TREINO (tutorial jogável, 04/12/2026): uma luta de verdade, com a mesa, a mão e os dados combinados ----------
+  // Usa as regras normais do motor. Só três coisas mudam: os dados saem de uma fila (P.dadosFixos), a luta não acaba sozinha
+  // antes do chefe de treino (P.treino) e cada lição monta a estrada e a mão (treinoFase).
+  const TREINO = {
+    1: { mao: ['golpe_de_guarda', 'carrocas_em_barricada', 'investida'], dados: [3, 5, 12, 15, 4, 16],
+         estrada: { portao: ['golpe_de_guarda_2'], muralha: ['palavra_mansa'] } },
+    2: { mao: ['o_espelho_do_amanha', 'proposta_selada', 'golpe_de_guarda', 'carrocas_em_barricada', 'palavra_mansa'], dados: [9, 3, 5, 2],
+         estrada: { muralha: ['bolsa_de_viagem'] } },
+    3: { mao: ['bolsa_de_viagem', 'golpe_de_guarda', 'carrocas_em_barricada', 'investida', 'golpe_de_guarda_2'], dados: [3, 6, 4, 18, 10, 11, 9, 12, 15, 16, 17, 18, 19, 20], chefe: true,
+         estrada: { muralha: [['tregua_armada', 3]] } },
+    4: { mao: ['bolsa_de_viagem', 'golpe_de_guarda', 'investida', 'carrocas_em_barricada', 'golpe_de_guarda_2'], dados: [] },
+  };
+  const CHEFE_TREINO = { id: 'treino', img: null, nome: 'Sombra de Treino', vida: 30, atk: 3, pal: null, efeito: null, habil: 'Um eco da Névoa, só para treinar. Revida na hora e bate todo turno, como todo chefe.' };
+  function treinoFase(P, n) {
+    const T = TREINO[n]; if (!T) return;
+    P.treino = { fase: n }; P.vigilia = 0; if (n === 4) P.vida = P.vidaMax;  // a prova final começa de Vida cheia
+    P.esperancaPilha = []; P.baus = [];
+    P.mao = T.mao.map(novaCarta); P.descarte = []; P.brumas = []; P.jogadas = []; P.dadosFixos = T.dados.slice();
+    if (T.estrada) {
+      const ci = D.invasao.find(c => c.distrito === P.dist[P.merc].nome) || D.invasao[0], di = Math.max(0, P.dist.findIndex(d => d.nome === ci.distrito));
+      for (const esp of ['campo', 'muralha', 'portao']) {
+        const ids = T.estrada[esp];
+        P.estrada[esp] = ids ? { carta: ci, dist: di, vultos: ids.map(x => { const v = vultoDaCarta(novaCarta(Array.isArray(x) ? x[0] : x)); if (Array.isArray(x)) v.vidaBase = x[1]; return v; }) } : null;
+      }
+    }
+    if (T.chefe) {
+      P.encontro = { ondas: 0, treino: true, ira: 99, chefe: { ...CHEFE_TREINO } }; P.ondasRest = 0;
+      novaRodada(P); comecarTurnoDireto(P); const pas = []; entraChefe(P, pas); pas.forEach(p => registrar(P, p.txt, 'tempo'));
+    }
+  }
+  function treino() {
+    const P = novaPartida({ ritmo: true, seed: 7, estilo: 'dados', vida: 20, vidaMax: 20, encontro: { ondas: 0, treino: true }, distrito: 1 });
+    treinoFase(P, 1); comecarTurnoDireto(P); return P;
+  }
   function baralhoDe(P) {
     const insts = [...P.mao, ...P.brumas, ...P.descarte, ...P.jogadas, ...(P.esgotadas || []), ...((P.rei && P.rei.barco) || []), ...vultosNaMesa(P).map(x => x.v.carta).filter(Boolean)];
     return insts.map(c => ({ id: c.id, mel: { ...c.mel }, ref: c.ref ?? null, cresce: c.cresce || 0 }));
@@ -1098,7 +1132,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

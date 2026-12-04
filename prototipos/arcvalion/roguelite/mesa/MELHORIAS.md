@@ -67,6 +67,8 @@ As 18 melhorias antigas de encaixe (Espólios e Preceitos) saíram das ofertas d
 - **A Vida pisca** em vermelho quando cai.
 
 ## Tutorial guiado
+
+Atualização (04/12/2026): o tutorial principal agora é o Treino com o Corvo, uma luta jogável. Veja `TREINO.md`. O foco de luz descrito abaixo ficou como a "Ajuda" rápida da luta.
 - Na 1ª luta, um foco de luz passa por 6 ou 7 partes da tela, com uma frase curta em cada: energia, mão, Vultos, Espada ou Palavra, combos, chefe (se houver) e encerrar o turno.
 - Tem "Pular", e o botão "Ajuda" no topo da luta repete o tutorial.
 - O mapa já tinha a explicação própria ("? Como funciona").
