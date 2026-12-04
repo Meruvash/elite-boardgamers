@@ -788,10 +788,11 @@
     P.avisoCao = `O Cão Branco de Arawn ${v.prog.E >= vidaV(v) ? `derrubou ${v.nome}` : `mordeu ${v.nome}: ${g} de dano`}.`;
   }
   // o golpe do chefe no mercador (04/12/2026, pedido do autor: o chefe SEMPRE machuca): a Guarda segura no máximo a metade
-  function golpearChefe(P, dano, nome, pas) {
+  function golpearChefe(P, dano, nome, pas, revide) {
+    dano = Math.max(1, dano);  // golpe de chefe nunca é 0
     const g = Math.min(P.rodadaF.guarda || 0, Math.floor(dano / 2)); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
-    P.vida -= resto; P.rodadaF.chefeBateu = true;
-    pas.push({ t: 'chefe', nome, dano: resto, guarda: g, txt: `${nome} ataca você: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
+    P.vida -= resto; if (revide) P.rodadaF.chefeRevidou = true; else P.rodadaF.chefeBateu = true;
+    pas.push({ t: revide ? 'revide' : 'chefe', nome, dano: resto, guarda: g, txt: `${nome} ${revide ? 'revida' : 'ataca você'}: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
   }
   function golpearMercador(P, dano, nome, pas, tipo = 'revide') {
     const g = Math.min(P.rodadaF.guarda || 0, dano); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
@@ -804,7 +805,7 @@
     if (P.rei && P.rei.efeito === 'bafo_negro') { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: 'Bafo negro: −2 de Vida (a Defesa não segura).' }); }
     // 0. o revide: cada Vulto que você atacou neste turno e ainda está de pé bate em você
     if (P.ritmo && REGRAS.ritmo.revide && P.rodadaF.feridos) vultosNaMesa(P).forEach(x => { if (P.rodadaF.feridos.has(x.v.uid)) golpearMercador(P, revideDe(P, x.v), x.v.nome, pas); });
-    if (P.rei && P.rodadaF.reiFerido) golpearMercador(P, revideRei(P), P.rei.nome, pas);
+    if (P.rei && P.rodadaF.reiFerido) golpearChefe(P, revideRei(P), P.rei.nome, pas, true);  // o revide do chefe: a Guarda segura no máximo a metade
     if (P.rei && P.rei.efeito === 'tarefa' && P.rei.fase2 && !P.rodadaF.jogou.palavra && P.rei.prog.E > 0) { const c = Math.min(2, P.rei.prog.E); P.rei.prog.E -= c; pas.push({ t: 'efeito', txt: `O caldeirão: sem Palavra neste turno, ${P.rei.nome} recupera ${c} de Vida.` }); }
     const ondas = ['campo', 'muralha', 'portao'].map(e => P.estrada[e]).filter(Boolean);
     // 1. as torres disparam
@@ -888,6 +889,8 @@
       // Afoga (Vodianói): se você não ganhou Defesa neste turno, −2 de Vida a mais
       if (P.rei.efeito === 'afoga' && !P.rodadaF.ganhouDefesa) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Afoga: você não ganhou Defesa neste turno: −2 de Vida a mais.` }); }
     }
+    // TRAVA do revide: se você acertou o chefe neste turno, ele ficou de pé e o revide não aconteceu, acontece agora.
+    if (P.rei && !P.fim && P.rodadaF.reiFerido && !P.rodadaF.chefeRevidou) golpearChefe(P, revideRei(P), P.rei.nome, pas, true);
     // TRAVA (prova de falha): na Descida, se o chefe está na mesa e não bateu em você neste turno, ele bate agora.
     // Só o Twrch fugindo (Elite, fora da mesa) escapa, e a tela avisa.
     if (P.rei && P.encontro && P.encontro.chefe && !P.fim && !(P.rei.fora === P.rodada + 1) && !P.rodadaF.chefeBateu) {

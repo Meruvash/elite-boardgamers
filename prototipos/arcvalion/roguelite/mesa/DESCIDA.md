@@ -186,3 +186,27 @@ O autor chegou várias vezes à Carpideira e a outros chefes, e eles não batiam
 - Baba Yaga: 40 → 31 → 21 → 11.
 - Senhora do Meio-Dia: 40 → 35 → 29 → 12.
 - Em todos os turnos, a tela de fim de turno mostra "atacou a cidade" e "atacou você".
+
+
+## O chefe não batia nem revidava: segunda investigação (04/12/2026)
+O autor voltou a relatar o chefe parado e sem revidar, mesmo depois da correção anterior. Desta vez o teste JOGA cartas no chefe, em vez de só passar turnos. Foram duas causas:
+1. **O revide do chefe saía com 0 de dano para quem tinha Guarda.** O revide usava a regra dos Vultos, em que a Guarda segura tudo. Com o Escudo Velho do Acampamento, o chefe "revidava" 0.
+2. **O celular continuava rodando uma versão antiga.** O jogo só conferia se havia versão nova ao carregar a página, e o Safari do iPhone mantém a aba viva por dias. Quem deixou a aba aberta seguiu jogando o código antigo, sem as correções.
+
+**O que mudou:**
+- **Revide do chefe:** sempre que você acerta o chefe (Espada ou Palavra) e ele fica de pé, ele revida no fim do turno com o Ataque inteiro. A Guarda segura no máximo a metade, e o golpe nunca é 0.
+- **Trava do revide no motor:** se o chefe foi acertado e, por qualquer motivo, o revide não aconteceu, o motor força o revide.
+- **Audiência recusada:** o chefe bate na hora (já era assim; agora o teste confere).
+- **Na carta do chefe:** aparece "REVIDA −N" assim que você acerta. A faixa dele diz "bate em você e na cidade todo turno".
+- **Versão:** o jogo confere a versão ao carregar, toda vez que a aba volta a aparecer e a cada 3 minutos.
+  - Fora de uma Descida, ele pula sozinho para a versão nova.
+  - No meio de uma Descida, mostra uma faixa verde: "Saiu uma versão nova do jogo. Toque aqui para atualizar".
+
+**Teste novo (`node teste_chefes_jogando.js`):** 25 sementes × 12 chefes e Elites × 2 Legados (sem nada e com o Escudo Velho no máximo), com o robô jogando cartas no chefe. Confere 2.992 fins de turno:
+- o chefe bateu no mercador e a Vida caiu;
+- se foi acertado e ficou de pé, revidou e o revide tirou Vida;
+- se recusou a Audiência, bateu.
+
+Antes da correção, o teste achava 503 falhas; agora, nenhuma. A publicação roda os dois testes e é cancelada se qualquer um falhar.
+
+**No navegador, jogando cartas** (Carpideira, Barqueiro e Koschei em 844 px; Carpideira em 600 px): em todos os turnos a tela de fim de turno mostrou "atacou você" e "atacou a cidade", e "revidou" em todo turno em que o chefe foi acertado.

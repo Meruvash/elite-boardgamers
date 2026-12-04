@@ -13,9 +13,10 @@ ORIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesa')
 # Trava (pedido do autor, 04/12/2026): só publica se TODO chefe e Elite bater na cidade e no mercador em todo turno.
 import subprocess
 _aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesa')
-_t = subprocess.run(['node', 'teste_chefes.js'], cwd=_aqui, capture_output=True, text=True)
-if _t.returncode != 0:
-    sys.exit('PUBLICAÇÃO CANCELADA: o teste dos chefes falhou.\n' + _t.stdout[-3000:] + _t.stderr[-1000:])
+for _nome in ('teste_chefes.js', 'teste_chefes_jogando.js'):
+    _t = subprocess.run(['node', _nome], cwd=_aqui, capture_output=True, text=True)
+    if _t.returncode != 0:
+        sys.exit('PUBLICAÇÃO CANCELADA: ' + _nome + ' falhou.\n' + _t.stdout[-3000:] + _t.stderr[-1000:])
 DEST = sys.argv[1]
 URL = sys.argv[2].rstrip('/') + '/'
 FORA = ('.md', '.py')
@@ -62,8 +63,18 @@ VIEW = '<meta name="viewport" content="width=device-width, initial-scale=1, view
 miolo = open(os.path.join(ORIG, 'index.html'), encoding='utf-8').read()
 corpo = miolo.replace('<meta charset="utf-8">\n', '', 1).replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '').replace('<title>Arcvalion Teste 1</title>', '<title>Arcvalion: desça na Névoa</title>')
 # se uma versão mais nova foi publicada, o jogo velho pula para ela (antes de começar a partida)
-pula = ('<script>(function(){var v="' + VER + '";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""})'
-        '.then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>\n')
+# Confere a versão ao carregar, toda vez que a aba volta a aparecer (o Safari do iPhone mantém a aba viva por dias) e a cada 3 minutos.
+# Fora de uma Descida, pula sozinho para a versão nova. No meio de uma Descida, mostra uma faixa para o jogador atualizar quando quiser.
+pula = ('<script>(function(){var v="' + VER + '",avisou=false;'
+        'function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}'
+        'function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";'
+        'd.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";'
+        'd.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";'
+        'd.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}'
+        'function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""})'
+        '.then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}'
+        'confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});'
+        'window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>\n')
 i = corpo.index('<link rel="stylesheet"')
 fim_style = corpo.index('</style>') + 8
 pagina = ('<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n' + VIEW + ROBOTS + PREVIA + pula
