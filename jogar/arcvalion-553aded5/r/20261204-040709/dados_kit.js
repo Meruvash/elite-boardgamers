@@ -2428,6 +2428,121 @@
   "M": "+1 Valor",
   "U": "+1 Urgência"
  },
- "regra_encaixe": "Preceito no verso de uma Criatura (que não negocia) vale +1 Vida."
+ "regra_encaixe": "Preceito no verso de uma Criatura (que não negocia) vale +1 Vida.",
+ "chefes": [
+  {
+   "id": "carpideira",
+   "nome": "A Carpideira da Névoa",
+   "dificuldade": 1,
+   "vida": 13,
+   "atk": 3,
+   "pal": {
+    "C": 2,
+    "V": 2,
+    "U": 3
+   },
+   "sala": "sala_chefe_criptas",
+   "regras": [
+    "<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno."
+   ],
+   "fala": "Choro por todos que a Névoa levou. Logo chorarei por você."
+  },
+  {
+   "id": "senhora_meio_dia",
+   "nome": "A Senhora do Meio-Dia",
+   "dificuldade": 1,
+   "vida": 12,
+   "atk": 3,
+   "pal": {
+    "C": 2,
+    "V": 1,
+    "U": 3
+   },
+   "sala": "sala_chefe_meio_dia",
+   "origem": "Eslava (Południca)",
+   "regras": [
+    "<b>Pergunta do meio-dia:</b> se você encerrar o turno com ação sobrando, perde 2 de Vida."
+   ],
+   "fala": "Responda antes que o sol se mova. Quem hesita, eu ceifo.",
+   "vitoria": "A sombra volta ao chão. O sol de pedra se apaga e a escada aparece."
+  },
+  {
+   "id": "barqueiro",
+   "nome": "O Barqueiro sem Rosto",
+   "dificuldade": 2,
+   "vida": 17,
+   "atk": 4,
+   "pal": {
+    "C": 3,
+    "V": 3,
+    "U": 3
+   },
+   "sala": "sala_chefe_rio",
+   "regras": [
+    "<b>Pedágio:</b> a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida."
+   ],
+   "fala": "Toda travessia tem preço. O seu já foi pago por outros."
+  },
+  {
+   "id": "vodianoi",
+   "nome": "O Vodianói",
+   "dificuldade": 2,
+   "vida": 18,
+   "atk": 4,
+   "pal": null,
+   "sala": "sala_chefe_vodianoi",
+   "origem": "Eslava (Vodyanoy)",
+   "regras": [
+    "<b>Afoga:</b> quando ele ataca, se você não ganhou Defesa neste turno, perde 2 de Vida a mais."
+   ],
+   "fala": "A água guarda tudo o que cai nela. Você também vai ficar.",
+   "vitoria": "O açude baixa. No fundo, entre as lanternas afogadas, uma passagem seca."
+  },
+  {
+   "id": "twrch_trwyth",
+   "nome": "Twrch Trwyth, o Javali-Rei",
+   "dificuldade": 3,
+   "vida": 22,
+   "atk": 5,
+   "pal": null,
+   "sala": "sala_chefe_twrch",
+   "origem": "Galesa (Culhwch e Olwen)",
+   "regras": [
+    "<b>Fuga pelas terras:</b> na primeira vez que cair à metade da Vida, sai da mesa por 1 turno e deixa 2 Javalis (Vultos de nível 1) na estrada."
+   ],
+   "fala": "(Um bramido que faz a pedra tremer. Entre as orelhas, o pente e a tesoura brilham.)",
+   "vitoria": "O Javali-Rei tomba. O pente e a tesoura rolam até os seus pés."
+  },
+  {
+   "id": "zmei",
+   "nome": "O Zmei de Três Cabeças",
+   "dificuldade": 3,
+   "vida": 21,
+   "atk": 2,
+   "pal": null,
+   "sala": "sala_chefe_zmei",
+   "origem": "Eslava (Zmei)",
+   "regras": [
+    "<b>Três cabeças:</b> ataca 3 vezes por turno. A cada 7 de dano que sofre, perde uma cabeça (um ataque)."
+   ],
+   "fala": "Uma cabeça pergunta, outra ri, a terceira já tem fome.",
+   "vitoria": "A última cabeça se cala. O ouro do covil é seu."
+  },
+  {
+   "id": "nuckelavee",
+   "nome": "O Nuckelavee",
+   "dificuldade": 3,
+   "vida": 20,
+   "atk": 4,
+   "pal": null,
+   "sala": "sala_chefe_nuckelavee",
+   "origem": "Órcadas, Escócia",
+   "regras": [
+    "<b>Bafo negro:</b> no fim de cada turno, você perde 2 de Vida, e a Defesa não segura."
+   ],
+   "fala": "(O bafo negro murcha tudo o que toca. O único olho se fixa em você.)",
+   "vitoria": "A fumaça se desfaz no mar escuro. O ar volta a ser respirável."
+  }
+ ]
 };
   if (typeof module !== 'undefined') module.exports = G.KIT_DADOS; })(typeof globalThis !== 'undefined' ? globalThis : this);

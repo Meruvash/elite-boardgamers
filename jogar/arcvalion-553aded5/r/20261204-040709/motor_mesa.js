@@ -24,7 +24,7 @@
     limiteMao: [4, 5, 6],              // pacote das 4, regra 2
     // RITMO ROGUELITE (PROPOSTA do editor, 03/12/2026: "tem que ter carta disponível o tempo todo", combos estilo Slay the Spire).
     // Não está no SISTEMA_DO_JOGO.md. Com ritmo desligado, o jogo é o Teste 1 do kit sem mudança.
-    ritmo: { venceAcao: 0, embaloCada: 2, embaloMax: 99, brasaChance: 0.04, brasaAcao: 1, acoesMax: 12, maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true, bauCredito: 3, reiAtk: 4, reiCada: 2, integridade: 4, etapa: 3, precoCarta: 4, precoRemover: 3, guardaSoEstrada: true, danoQueda: 3, descartaMao: true, ganhoSemPena: 3 },
+    ritmo: { revide: true, revideMenos: 1, venceAcao: 0, embaloCada: 2, embaloMax: 99, brasaChance: 0.04, brasaAcao: 1, acoesMax: 12, maoInicial: 5, compra: [5, 5, 5], comboMax: 2, fonte: 'descarte', compraVence: false, ondasIniciais: 2, recompensa: 3, acoes: 3, faseLivre: true, alcanceLivre: true, bauCredito: 3, reiAtk: 4, reiCada: 2, integridade: 4, etapa: 3, precoCarta: 4, precoRemover: 3, guardaSoEstrada: true, danoQueda: 3, descartaMao: true, ganhoSemPena: 3 },
     recrutar: [null, 3, 4],            // Crédito por degrau (Sentinela não recruta: os Ofícios são do Guardião e do Vigia-Mor)
     torres: { balestra: { nome: 'Balestra', custo: 3 }, muralha: { nome: 'Muralha Reforçada', custo: 2 }, tenda: { nome: 'Tenda de Parlamento', custo: 3 } },
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
@@ -98,7 +98,7 @@
   // O Vulto no verso, com as faces de trás das melhorias encaixadas.
   // Vulto de Brasa (pedido do editor, 04/12/2026): uma parte dos Vultos carrega uma brasa visível; vencê-lo dá energia extra
   // e a carta volta pronta (custo 0 neste turno). Embalo: cada vitória pode devolver energia (REGRAS.ritmo.venceAcao).
-  function marcarBrasa(P, v) { if (P.ritmo && P.r() < (REGRAS.ritmo.brasaChance || 0)) v.brasa = true; return v; }
+  function marcarBrasa(P, v) { if (P.ritmo && P.r() < (REGRAS.ritmo.brasaChance || 0) + ((P.leg && P.leg.brasaBonus) || 0)) v.brasa = true; if (P.leg && P.leg.atkExtra) v.atkBase += P.leg.atkExtra; if (P.leg && P.leg.fortExtra) v.fort += P.leg.fortExtra; return v; }
   function vultoDaCarta(inst) {
     const b = CARTA[inst.id].vulto, criatura = !b.pal;
     let vida = b.vida, atk = b.atk; const pal = b.pal ? { C: b.pal.C || 0, V: b.pal.V || 0, U: b.pal.U || 0 } : null;
@@ -143,7 +143,7 @@
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
       r, seed: opt.seed ?? 1, estilo: opt.estilo || 'dados', rodada: 0, fase: 'inicio', acoes: 0,
-      nivel: opt.nivel || null, vida: opt.vida ?? REGRAS.vida, vidaMax: opt.vidaMax || REGRAS.vida, encontro: opt.encontro || null, ondasRest: opt.encontro ? opt.encontro.ondas : 0, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: opt.aliados || 0, poderes: opt.poderes || [],
+      nivel: opt.nivel || null, vida: opt.vida ?? REGRAS.vida, vidaMax: opt.vidaMax || REGRAS.vida, encontro: opt.encontro || null, ondasRest: opt.encontro ? opt.encontro.ondas : 0, credito: opt.credito || 0, prestigio: 0, esperanca: 0, esperancaTotal: 0, suspeita: 0, vigilia: opt.vigilia || 0, aliados: opt.aliados || 0, poderes: opt.poderes || [], leg: { guardaTurno: opt.guardaTurno || 0, faisca: opt.faisca || 0, brasaBonus: opt.brasaBonus || 0, atkExtra: opt.atkExtra || 0, revideExtra: opt.revideExtra || 0, fortExtra: opt.fortExtra || 0, lanterna: !!opt.lanterna },
       ritmo: !!opt.ritmo, combo: 0, baus: [], bauAberto: null, etapa: { vencidos: 0, n: 1 }, loja: null,
       mao: ini.slice(0, opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), brumas: ini.slice(opt.ritmo ? REGRAS.ritmo.maoInicial : REGRAS.maoInicial), descarte: [], jogadas: [],
       dist, merc: opt.distrito ?? 1,
@@ -178,6 +178,8 @@
   function novaRodada(P) {
     P.rodada++; P.acoes = P.ritmo ? REGRAS.ritmo.acoes : REGRAS.acoes; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set(), jogou: { espada: 0, palavra: 0, mercador: 0, total: 0 }, proxima: null, moedaCred: 0, desconto: null, semTeto: false };
     if (P.estrada) vultosNaMesa(P).forEach(x => { x.v.atkMenos = 0; });
+    // Legado: Guarda de todo turno e a Primeira Faísca (+energia no 1º turno da luta)
+    if (P.leg) { if (P.leg.guardaTurno) P.rodadaF.guarda = P.leg.guardaTurno; if (P.leg.faisca && P.rodada === 1) P.acoes += P.leg.faisca; }
     P.dist.forEach(d => { d.defTemp = 0; });
     registrar(P, `Rodada ${P.rodada}. Relógio ${P.relogio}/${REGRAS.relogio}.`, 'rodada');
   }
@@ -252,7 +254,7 @@
     const ef = EF[inst.id]; if (!ef || !ef.cam && ef.efeito !== 'trocaCaminho') return [];
     const out = vultosNaMesa(P).filter(x => (P.ritmo && REGRAS.ritmo.alcanceLivre || noAlcance(P, inst, x.dist)) && !(ef.soPortao && !['portao', 'acamp'].includes(x.esp))
       && (ef.efeito === 'trocaCaminho' ? x.v.caminho && temPalavra(x.v) : ef.cam === 'E' || ef.cam === 'EP' || temPalavra(x.v)));
-    if (P.rei && guardaAberta(P) && ef.cam) out.push({ v: P.rei, esp: 'rei', dist: null });
+    if (P.rei && guardaAberta(P) && ef.cam && !(ef.cam === 'P' && !P.rei.pal) && !(P.rei.fora >= P.rodada)) out.push({ v: P.rei, esp: 'rei', dist: null });
     return out;
   }
   // Guarda: nada na estrada nem Acampado. No Ritmo com guardaSoEstrada, os Acampados não seguram a Guarda.
@@ -297,7 +299,8 @@
     if (ef.move && al.dist != null && al.dist !== P.merc) { P.merc = al.dist; pas.push({ t: 'move', txt: `Mercador vai para o ${P.dist[P.merc].nome}.` }); }
     if (inst.mel.sup === 'cinto_de_fivela_de_bronze') { P.credito++; pas.push({ t: 'cred', txt: '+1 Crédito (Cinto de Fivela de Bronze).' }); }
     if (ef.credJogar) { P.credito += ef.credJogar; pas.push({ t: 'cred', txt: `+${ef.credJogar} Crédito (${c.nome}).` }); }
-    if (ef.defBonus) { const d = P.dist[P.merc]; d.defTemp += ef.defBonus; pas.push({ t: 'efeito', txt: `${d.nome} +${ef.defBonus} Defesa neste turno.` }); }
+    if (ef.defBonus) { const d = P.dist[P.merc]; d.defTemp += ef.defBonus; P.rodadaF.ganhouDefesa = true; pas.push({ t: 'efeito', txt: `${d.nome} +${ef.defBonus} Defesa neste turno.` });
+      if (P.ritmo && REGRAS.ritmo.revide) { P.rodadaF.guarda = (P.rodadaF.guarda || 0) + ef.defBonus; pas.push({ t: 'efeito', txt: `+${ef.defBonus} Guarda: segura o revide dos Vultos neste turno.` }); } }
     if (ef.cura) { const antes = P.vida; P.vida = Math.min(P.vidaMax || REGRAS.vida, P.vida + ef.cura); if (P.vida > antes) pas.push({ t: 'efeito', txt: `+${P.vida - antes} Vida.` }); }
     olharMel(P, inst, pas);
     // reforços (até 2, da mão, sem ação)
@@ -369,6 +372,9 @@
     }
     if (venceu) vencer(P, v, al, cam, ef, inst, pas);
     else falhar(P, v, cam, rei, inst, defRef, semPena, pas);
+    // Revide: o Vulto que você atacou e continua de pé bate em você no fim do turno
+    if (rei && !venceu && P.rei) chefeReage(P, pas);
+    if (!venceu && !rei && P.ritmo && REGRAS.ritmo.revide) { (P.rodadaF.feridos = P.rodadaF.feridos || new Set()).add(v.uid); }
     if (P.ritmo) P.combo = comboAntes + (ef.combo_conta || 1);
     efeitosDepois(P, inst, ef, v, al, venceu, cam, primeira, pas);
     jog[molde]++; jog.total++;
@@ -518,25 +524,25 @@
       pas.push({ t: 'vitoria', txt: P.motivo }); registrar(P, P.motivo, 'fim'); return;
     }
     tirarDaMesa(P, v);
-    P.mao.push(v.carta); P.vultosVencidos++;
+    if (v.carta) P.mao.push(v.carta); P.vultosVencidos++;
     if (P.ritmo) {
       // Embalo: a cada N vitórias no mesmo turno, +1 de energia (a 2ª, a 4ª...)
       P.rodadaF.vitorias = (P.rodadaF.vitorias || 0) + 1;
       const embalo = REGRAS.ritmo.embaloCada && P.rodadaF.vitorias % REGRAS.ritmo.embaloCada === 0 && P.rodadaF.vitorias / REGRAS.ritmo.embaloCada <= (REGRAS.ritmo.embaloMax ?? 99) ? 1 : 0;
       const ganho = (REGRAS.ritmo.venceAcao || 0) + embalo + (v.brasa ? REGRAS.ritmo.brasaAcao || 0 : 0);
-      if (v.brasa) v.carta.pronta = P.rodada;
+      if (v.brasa && v.carta) v.carta.pronta = P.rodada;
       if (ganho) { P.acoes = Math.min(REGRAS.ritmo.acoesMax || 99, P.acoes + ganho); pas.push({ t: 'energia', n: ganho, brasa: !!v.brasa, txt: v.brasa ? `Brasa! ${v.nome} vencido: +${ganho} de energia, e ${CARTA[v.carta.id].nome} volta pronta (custo 0 neste turno).` : `Embalo: ${P.rodadaF.vitorias} vitórias neste turno, +${ganho} de energia.` }); }
     }
     if (P.ritmo && REGRAS.ritmo.compraVence) { const n = tirarDasBrumas(P, pas); if (n) { P.mao.push(n); pas.push({ t: 'compra', txt: `Ritmo: vencer compra 1 carta (${CARTA[n.id].nome}).` }); } }
     P.prestigio += 1; const esp = cam === 'P' ? 2 : 1; ganharEsperanca(P, esp, pas);
-    const txt = [`${v.nome} vencido pela ${cam === 'E' ? 'Espada' : 'Palavra'}: a carta ${CARTA[v.carta.id].nome} vai para a mão. +1 Prestígio, +${esp} Esperança.`];
+    const txt = [v.carta ? `${v.nome} vencido pela ${cam === 'E' ? 'Espada' : 'Palavra'}: a carta ${CARTA[v.carta.id].nome} vai para a mão. +1 Prestígio, +${esp} Esperança.` : `${v.nome} vencido. +1 Prestígio, +${esp} Esperança.`];
     // Recompensa da Espada: Crédito do nível (e Espólio da criatura); da Palavra: o ganho social e 1 Aliado.
     const recE = v.esp || '';
     if (cam === 'E' || v.caido) {
       const n = +((recE.match(/\+(\d) Crédito/) || [0, 0])[1]); if (n) { P.credito += n; txt.push(`+${n} Crédito.`); }
       if (/Espólio/.test(recE)) {
         // Regras v0.3: o Espólio vira baú (modelo Vampire Crawlers); abre depois da luta. Vulto de nível 3 dá baú raro.
-        const raro = /^3/.test(CARTA[v.carta.id].vulto.nv || ''); P.baus.push({ raro });
+        const raro = v.carta ? /^3/.test(CARTA[v.carta.id].vulto.nv || '') : false; P.baus.push({ raro });
         txt.push(raro ? 'Ganha um baú raro de Espólio (abre depois da luta).' : 'Ganha um baú de Espólio (abre depois da luta).');
       }
       if (/\+1 Esperança/.test(recE)) ganharEsperanca(P, 1, pas);
@@ -601,7 +607,7 @@
     const b = P.baus[0], pool = D.melhorias.filter(m => m.tipo === 'Espólio' && (!b.raro || m.custo >= 3)).map(m => m.id);
     P.bauAberto = { raro: b.raro, ofertas: embaralhar(pool.slice(), P.r).slice(0, 3) }; return P.bauAberto;
   }
-  function todasCartas(P) { return [...P.mao, ...P.brumas, ...P.descarte, ...P.jogadas, ...(P.esgotadas || []), ...vultosNaMesa(P).map(x => x.v.carta)]; }
+  function todasCartas(P) { return [...P.mao, ...P.brumas, ...P.descarte, ...P.jogadas, ...(P.esgotadas || []), ...vultosNaMesa(P).map(x => x.v.carta).filter(Boolean)]; }
   function encaixarBau(P, melId, uid) {
     const b = P.bauAberto; if (!b || !b.ofertas.includes(melId)) return false;
     const inst = todasCartas(P).find(c => c.uid === uid), m = MEL[melId]; if (!inst || inst.mel[m.enc]) return false;
@@ -688,8 +694,33 @@
   }
 
   // ---------- Invasão (fase 3) ----------
+  // ---------- chefes sorteados da Descida (kit/cartas.py, CHEFES; DESCIDA.md) ----------
+  const JAVALI = () => ({ uid: UID++, carta: null, token: true, nome: 'Javali', fam: 'criatura', nv: '1f', vidaBase: 4, atkBase: 2, palBase: null, fort: 0, caido: false, caminho: null, prog: { E: 0, C: 0, V: 0, U: 0 }, avancos: 0, habil: 'Cria do Javali-Rei. Só Espada.', esp: '+1 Crédito', social: '', caidoNome: null });
+  function chefeReage(P, pas) {
+    const R0 = P.rei;
+    if (R0.efeito === 'tres_cabecas') { const cab = Math.max(1, 3 - Math.floor(R0.prog.E / 7)); if (cab < R0.cabecas) { R0.cabecas = cab; pas.push({ t: 'efeito', txt: `Uma cabeça do ${R0.nome} cai: agora ataca ${cab} ${cab === 1 ? 'vez' : 'vezes'} por turno.` }); } }
+    if (R0.efeito === 'fuga' && !R0.fugiu && R0.prog.E >= R0.vida / 2) {
+      R0.fugiu = true; R0.fora = P.rodada + 1;
+      const vs = [JAVALI(), JAVALI()]; vs.forEach(v => { if (P.leg && P.leg.atkExtra) v.atkBase += P.leg.atkExtra; });
+      const lane = ['portao', 'muralha', 'campo'].find(k => P.estrada[k]);
+      if (lane) P.estrada[lane].vultos.push(...vs);
+      else { const ci = P.invasao.shift() || { id: 'escadas_na_muralha', nome: 'Fuga pelas terras', distrito: P.dist[P.merc].nome }; const di = P.dist.findIndex(d => d.nome === ci.distrito); P.estrada.portao = { carta: ci, vultos: vs, dist: di >= 0 ? di : P.merc }; }
+      pas.push({ t: 'rei', txt: `${R0.nome} foge pelas terras: sai da mesa por 1 turno e deixa 2 Javalis na estrada.` });
+    }
+  }
+  // quanto cada Vulto ferido vai revidar (para a tela mostrar antes)
+  function revideDe(P, v) { return Math.max(1, atkV(v) - (REGRAS.ritmo.revideMenos || 0)) + ((P.leg && P.leg.revideExtra) || 0); }
+  function golpearMercador(P, dano, nome, pas, tipo = 'revide') {
+    const g = Math.min(P.rodadaF.guarda || 0, dano); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
+    P.vida -= resto; pas.push({ t: tipo, nome, dano: resto, guarda: g, txt: `${nome} ${tipo === 'revide' ? 'revida' : 'ataca você'}: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
+  }
   function invasao(P) {
     const pas = [];
+    // chefes: Pergunta do meio-dia (ação sobrando) e Bafo negro (sempre, sem Defesa)
+    if (P.rei && P.rei.efeito === 'meio_dia' && P.acoes > 0) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Pergunta do meio-dia: você hesitou com ${P.acoes} ${P.acoes === 1 ? 'ação sobrando' : 'ações sobrando'}: −2 de Vida.` }); }
+    if (P.rei && P.rei.efeito === 'bafo_negro') { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: 'Bafo negro: −2 de Vida (a Defesa não segura).' }); }
+    // 0. o revide: cada Vulto que você atacou neste turno e ainda está de pé bate em você
+    if (P.ritmo && REGRAS.ritmo.revide && P.rodadaF.feridos) vultosNaMesa(P).forEach(x => { if (P.rodadaF.feridos.has(x.v.uid)) golpearMercador(P, revideDe(P, x.v), x.v.nome, pas); });
     const ondas = ['campo', 'muralha', 'portao'].map(e => P.estrada[e]).filter(Boolean);
     // 1. as torres disparam
     P.dist.forEach((d, di) => {
@@ -753,9 +784,17 @@
     // o Rei-Cinza age depois de cada Invasão
     if (P.rei && P.rei.efeito === 'lamento' && vultosNaMesa(P).length && P.rei.prog.E > 0) { const c = Math.min(2, P.rei.prog.E); P.rei.prog.E -= c; pas.push({ t: 'efeito', txt: `Lamento: ${P.rei.nome} se alimenta dos Vultos que restam e recupera ${c} de Vida.` }); }
     if (P.rei && P.rei.efeito === 'pedagio') { if (P.credito > 0) { P.credito--; pas.push({ t: 'efeito', txt: `Pedágio: ${P.rei.nome} cobra 1 Crédito.` }); } else { P.vida--; pas.push({ t: 'efeito', txt: `Pedágio: sem Crédito, ${P.rei.nome} cobra 1 de Vida.` }); } }
-    if (P.rei && !(P.ritmo && P.rodada % REGRAS.ritmo.reiCada !== 0)) {
+    if (P.rei && P.rei.fora === P.rodada + 1) pas.push({ t: 'efeito', txt: `${P.rei.nome} está longe, fugindo pelas terras: não ataca neste turno.` });
+    else if (P.rei && !(P.ritmo && P.rodada % REGRAS.ritmo.reiCada !== 0)) {
       const vivos = P.dist.map((d, i) => i).filter(i => !P.dist[i].caido);
-      if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, P.rei.atk, pas, 0, `O Rei-Cinza devasta o ${P.dist[di].nome}`); }
+      // com a guarda aberta, o chefe bate no mercador; com a guarda fechada, devasta o bairro mais forte
+      const golpes = P.rei.cabecas || 1;  // o Zmei ataca uma vez por cabeça
+      for (let g = 0; g < golpes; g++) {
+        if (P.ritmo && REGRAS.ritmo.revide && guardaAberta(P)) golpearMercador(P, P.rei.atk, P.rei.nome, pas, 'chefe');
+        else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, P.rei.atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
+      }
+      // Afoga (Vodianói): se você não ganhou Defesa neste turno, −2 de Vida a mais
+      if (P.rei.efeito === 'afoga' && !P.rodadaF.ganhouDefesa) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Afoga: você não ganhou Defesa neste turno: −2 de Vida a mais.` }); }
     }
     pas.forEach(p => registrar(P, p.txt, 'invasao'));
     checar(P);
@@ -855,7 +894,7 @@
   // A Descida: o chefe da Profundeza entra quando as ondas do encontro acabam. Usa as regras do Rei-Cinza (Guarda, devastar), com nome, números e um efeito próprio.
   function entraChefe(P, pas) {
     const c = P.encontro.chefe;
-    P.rei = { nome: c.nome, id: c.id, img: c.img || null, vida: c.vida + 2 * P.cinza, atk: c.atk + P.cinza, pal: { ...c.pal }, prog: { E: 0, C: 0, V: 0, U: 0 }, caminho: null, avancos: 0, fort: 0, habil: c.habil || '', efeito: c.efeito || null };
+    P.rei = { nome: c.nome, id: c.id, img: c.img || null, vida: c.vida + 2 * P.cinza, atk: c.atk + P.cinza, pal: c.pal ? { ...c.pal } : null, cabecas: c.efeito === 'tres_cabecas' ? 3 : 0, prog: { E: 0, C: 0, V: 0, U: 0 }, caminho: null, avancos: 0, fort: 0, habil: c.habil || '', efeito: c.efeito || null };
     pas.push({ t: 'rei', txt: `${c.nome} surge da Névoa: Vida ${P.rei.vida}, Ataque ${P.rei.atk}. ${c.habil || ''} Guarda: só pode ser atacado sem Vultos na estrada.` });
   }
   function entraRei(P, pas) {
@@ -911,6 +950,8 @@
   function checar(P) {
     if (P.fim) return true;
     let m = null;
+    // Legado: a Última Lanterna levanta o mercador uma vez por Descida
+    if (P.vida <= 0 && P.leg && P.leg.lanterna && !P.lanternaUsada) { P.lanternaUsada = true; P.vida = Math.ceil(P.vidaMax / 2); registrar(P, `A Última Lanterna acende: você levanta com ${P.vida} de Vida.`, 'fim'); }
     if (P.vida <= 0) m = 'O mercador caiu (Vida 0).';
     else if (P.encontro) {
       if (P.dist.every(d => d.caido)) m = 'Todos os Distritos caíram.';
@@ -923,13 +964,13 @@
   }
   // Todas as cartas do jogador, onde estiverem (mão, Brumas, descarte, jogadas e as que ainda são Vultos na mesa)
   function baralhoDe(P) {
-    const insts = [...P.mao, ...P.brumas, ...P.descarte, ...P.jogadas, ...(P.esgotadas || []), ...vultosNaMesa(P).map(x => x.v.carta)];
+    const insts = [...P.mao, ...P.brumas, ...P.descarte, ...P.jogadas, ...(P.esgotadas || []), ...vultosNaMesa(P).map(x => x.v.carta).filter(Boolean)];
     return insts.map(c => ({ id: c.id, mel: { ...c.mel }, ref: c.ref ?? null, cresce: c.cresce || 0 }));
   }
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { revideDe, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
