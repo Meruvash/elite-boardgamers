@@ -254,7 +254,7 @@ CHEFES=[
   regras=['<b>Tarefa impossível:</b> no turno em que você joga pelo menos 1 carta de Palavra, ela ataca 2 a menos; no turno em que não joga, ataca 2 a mais.'],
   fala='Veio por vontade própria ou foi mandado? Responda direito, que a cerca ainda tem estaca vazia.',vitoria='A cabana dobra as pernas e se deita. A velha aponta a escada e some no mato.'),
  dict(id='cavaleiro_verde',nome='O Cavaleiro Verde',dificuldade=3,vida=22,atk=4,pal=dict(C=4,V=3,U=4),sala='sala_chefe_cavaleiro',origem='Inglesa (Sir Gawain e o Cavaleiro Verde, séc. XIV)',
-  regras=['<b>Golpe por golpe:</b> no turno seguinte a cada turno em que você tirou 6 ou mais de Vida dele, ele ataca com 3 a mais.'],
+  regras=['<b>Golpe por golpe:</b> depois de um turno em que você tirou 6 ou mais de Vida dele, o próximo ataque dele vem com 3 a mais.'],
   fala='Um golpe seu agora. Um golpe meu depois. Esse é o trato.',vitoria='O gigante verde recolhe o machado e faz uma reverência. O trato está cumprido.'),
  dict(id='koschei',nome='Koschei, o Imortal',dificuldade=3,vida=20,atk=4,pal=dict(C=3,V=4,U=4),sala='sala_chefe_koschei',origem='Eslava (A morte de Koschei, o Imortal)',
   regras=['<b>A morte no ovo:</b> pela Espada, a Vida dele não cai abaixo de 1 até você completar uma trilha de Palavra (qualquer cor). Depois disso, ele cai como qualquer um.'],

@@ -2516,7 +2516,7 @@
    "sala": "sala_chefe_cavaleiro",
    "origem": "Inglesa (Sir Gawain e o Cavaleiro Verde, séc. XIV)",
    "regras": [
-    "<b>Golpe por golpe:</b> no turno seguinte a cada turno em que você tirou 6 ou mais de Vida dele, ele ataca com 3 a mais."
+    "<b>Golpe por golpe:</b> depois de um turno em que você tirou 6 ou mais de Vida dele, o próximo ataque dele vem com 3 a mais."
    ],
    "fala": "Um golpe seu agora. Um golpe meu depois. Esse é o trato.",
    "vitoria": "O gigante verde recolhe o machado e faz uma reverência. O trato está cumprido."
