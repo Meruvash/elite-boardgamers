@@ -234,11 +234,26 @@
   // a luta da sala atual
   // A Névoa engrossa: chefes e Elites ganham Vida a cada Profundeza abaixo da primeira (meta do autor: tudo no máximo, perto de 40%)
   const VIDA_PROF = 0;
+  // Vida dos chefes em dobro e das Elites +50% (pedido do autor, 04/12/2026: "ele morre como um monstro normal"); a Palavra sobe 50%
+  const VIDA_CHEFE = 1.5, VIDA_ELITE = 1.25, PAL_CHEFE = 1.5;
+  const forte = (c, m) => ({ ...c, vida: Math.round(c.vida * m), pal: c.pal ? { C: Math.ceil(c.pal.C * PAL_CHEFE), V: Math.ceil(c.pal.V * PAL_CHEFE), U: Math.ceil(c.pal.U * PAL_CHEFE) } : null, habil: habilDigital(c, Math.round(c.vida * m)) });
+  // o texto da regra com os números do jogo digital (a carta impressa traz os números da mesa física)
+  function habilDigital(c, vida) {
+    const t = {
+      carpideira: `Lamento: com Vulto na estrada, recupera 2 de Vida por turno. Pranto: na metade da Vida, recupera ${Math.ceil(vida * 0.3)} e chama 2 Vultos.`,
+      baba_yaga: `Tarefa impossível: turno com carta de Palavra, ela ataca −2; sem, ataca +2. O caldeirão: na metade da Vida, recupera ${Math.ceil(vida * 0.3)}; depois, +2 a cada turno sem Palavra.`,
+      cavaleiro_verde: `Golpe por golpe: depois de um turno em que você tirou ${Math.ceil(vida * 0.25)} ou mais de Vida dele, o próximo ataque vem com +3. A cabeça volta: na primeira vez que cai, se levanta com metade da Vida.`,
+      koschei: `A morte no ovo: pela Espada, não cai abaixo de 1 de Vida até você completar uma trilha de Palavra. Imortal: não perde mais de ${Math.ceil(vida * 0.3)} de Vida por turno.`,
+      zmei: `Três cabeças: ataca 3 vezes por turno. A cada ${Math.ceil(vida / 3)} de dano que sofre, perde uma cabeça (um ataque).`,
+      rei_cinza: `Três fases. Ao cair pela primeira vez, renasce com ${vida - Math.floor(vida * 0.2)} de Vida e +1 de Ataque. Na metade dessa Vida, arde: cada carta que você joga custa 1 de Vida, e ele não perde mais de ${Math.ceil(vida * 0.25)} por turno.`,
+    }[c.id];
+    return (t || c.habil) + ' Revida na hora: cada carta que o acerta e não o derruba leva um golpe de volta.';
+  }
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
-    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ira: 2, ondas: (R.prof === PROF.length - 1 ? 2 : 3) + esc, chefe: { ...ch, vida: ch.vida + VIDA_PROF * R.prof + ((R.densidade || 0) >= 2 ? 5 : 0) }, nivel: P0.nivel, audiencia: !!ch.pal }; }
-    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 3 + esc, chefe: { ...el, vida: el.vida + VIDA_PROF * R.prof }, eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
+    if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ira: 3, ondas: 1 + esc, chefe: (c => ({ ...c, vida: c.vida + VIDA_PROF * R.prof + ((R.densidade || 0) >= 2 ? 5 : 0) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
+    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 1 + esc, chefe: forte(el, VIDA_ELITE), eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
   function iniciarLuta(R, extra = {}) {
@@ -324,6 +339,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
