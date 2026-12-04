@@ -119,3 +119,40 @@ Falta o render pelo `kit_web`, igual ao das cartas iniciais:
 - as caixas de Vida, Ataque e marcas de cada verso no `manifesto.json`.
 
 Quando chegarem, a mesa copia os arquivos para `mesa/cartas/` e tira a carta da lista sem arte (`COM_IMG` no `index.html`).
+
+## Descida pela Névoa: o mapa novo (pedido de 04/12/2026)
+
+O plano está em `mesa/DESCIDA_NEVOA.md`. O mapa vira uma grade de lajes cobertas de Névoa, com 4 colunas e 7 andares, que a lanterna revela.
+
+O estilo é o mesmo das cartas e das aberturas da Descida. Nenhuma peça leva texto. Fica fora: cruz, pentagrama, hexagrama, altar e qualquer símbolo religioso.
+
+1. **Laje de Névoa:** a sala ainda escondida.
+   - Quadrada, 512×512.
+   - Pedra escura de cima, coberta por névoa cinza-violeta densa.
+   - Três variações, para o mapa não ficar repetido.
+2. **Salas reveladas:** quadradas, 512×512, vistas de cima em leve perspectiva, com chão de pedra.
+   - corredor vazio;
+   - luta: rastros e sombras de Vultos;
+   - luta difícil: ossos e marcas de garras fundas;
+   - baú de ferro;
+   - mascate: banca num nicho;
+   - santuário: fogueira e lanternas penduradas, **sem altar**;
+   - mistério: porta entreaberta com luz estranha;
+   - Fenda secreta: rachadura na parede com brilho dourado;
+   - escada que desce;
+   - câmara do chefe, uma por profundeza: Criptas (Carpideira), Rio de Cinza (Barqueiro), Coração da Névoa (Rei-Cinza).
+3. **Rastros:** ícones de pista, 256×256, fundo transparente, no mesmo traço dos ícones `ic_*`.
+   - pegadas com garras;
+   - marcas fundas;
+   - brilho de metal;
+   - moedas;
+   - brasa;
+   - eco (ondas de som).
+4. **Peão do jogador:** o mercador visto de cima, segurando a lanterna acesa. 256×256, fundo transparente.
+5. **Brilho do chefe:** olhos ou silhueta vistos através da névoa, para a laje do fundo. 512×512, fundo transparente.
+6. **Névoa em camada:** textura de névoa transparente que se repete sem emenda, 1024×1024. É usada na animação da névoa se abrindo.
+7. **Ícone de Óleo:** frasco de óleo de lanterna, no traço dos ícones `ic_*`. 256×256, fundo transparente.
+8. **Corte da masmorra:** um fundo por profundeza, em pé, 1170×2532, onde a grade de lajes fica por cima. Pode partir das aberturas que já existem.
+9. **Sons (CC0, como os outros):** névoa se abrindo (um sopro), passo na pedra, lanterna acendendo e lanterna falhando.
+
+Formato e nomes: tudo em `kit_web/descida/` com um `manifesto_nevoa.json`. Nomes sugeridos: `laje_nevoa_1..3`, `sala_corredor`, `sala_luta`, `sala_elite`, `sala_bau`, `sala_mascate`, `sala_santuario`, `sala_misterio`, `sala_fenda`, `sala_escada`, `sala_chefe_criptas`, `sala_chefe_rio`, `sala_chefe_coracao`, `rastro_*`, `peao_lanterna`, `chefe_brilho`, `nevoa_camada`, `ic_oleo`, `corte_criptas`, `corte_rio`, `corte_coracao`.
