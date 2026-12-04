@@ -2463,7 +2463,7 @@
    "origem": "Eslava (Południca)",
    "regras": [
     "<b>Pergunta do meio-dia:</b> encerrou o turno com ação sobrando, perde 2 de Vida.",
-    "<b>Sol a pino:</b> a cada 3 turnos, ataca em dobro; no turno seguinte, descansa."
+    "<b>Sol a pino:</b> a cada 3 turnos, ataca em dobro."
    ],
    "fala": "Responda antes que o sol se mova. Quem hesita, eu ceifo.",
    "vitoria": "A sombra volta ao chão. O sol de pedra se apaga e a escada aparece."
