@@ -37,3 +37,13 @@ O chefe "Sombra de Treino" só existe no treino. Não é carta do jogo físico.
 ## Arte
 
 O retrato do Corvo usa por enquanto o brinquedo da mesa (`img/playmat/brinquedo_corvo_pousado.webp`). O retrato próprio foi pedido à sessão das artes em 04/12/2026 (`img/tutorial/corvo.webp`).
+
+## Atualização de 04/12/2026: lição de misturar e letra grande
+
+Pedido do autor: "como a gente colocou regras novas no jogo, a gente precisa dessa explicação no tutorial. A tela fica muito pequena no celular e ninguém está conseguindo ler nada. A fonte tem que ser grande o suficiente para até uma pessoa idosa conseguir ler no celular. Você tem que garantir que a fonte continue bonita."
+
+- **Lição nova, "Misturar" (3 de 4):** entra depois da Palavra e antes do chefe (`TREINO[5]` em `motor_mesa.js`). Um Saqueador que já tem 4 de dano: Palavra Mansa o deixa CONFUSO +2 e o Golpe de Guarda o derruba com o bônus. Um Desertor que já estava ouvindo (Confiança cheia): a Carroças o AMEAÇA, enche a Urgência e tira 1 de Confiança. O Diploma ganhou a linha "Misturar".
+- **Letra:** o texto do Corvo passou de 15,5 px para 20 px (18 px em telas com menos de 700 px de altura), na mesma fonte (Source Serif 4). Rótulo da lição: 12 para 15 px. Botões: 15 para 18 px, com 48 px de altura. Diploma e páginas finais: 15,5 para 19 px; legenda das salas: 13 para 17 px, em uma coluna. As dicas antigas (mapa): 16 para 19 px.
+- Referências de tamanho (em `LEGIBILIDADE.md`): 17 pt é o padrão do iOS; 18 px é o mínimo das diretrizes de acessibilidade do Xbox para celular.
+- **Uma ideia por balão:** com a letra maior, as falas longas foram partidas em duas. O balão agora usa a largura toda (o Corvo foi para a linha do título).
+- Conferido pelo robô em 844, 660 e 600 de altura: 58 a 69 passos, nenhum balão cobre o que precisa ser tocado, nenhum passa de 45% da tela.

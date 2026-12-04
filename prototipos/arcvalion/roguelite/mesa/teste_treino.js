@@ -18,6 +18,12 @@ M.fimDoTurno(P); ok(P.rodada === 2 && !P.fim, 'turno 2');
 M.treinoFase(P, 2); ok(tem('Arauto do Rei-Cinza') && P.acoes === 3, 'chega o Arauto');
 j = joga('o_espelho_do_amanha', 'Arauto do Rei-Cinza'); const a = M.vultosNaMesa(P)[0].v; ok(a.prog.U === 2 && a.prog.C === 1 && a.prog.V === 0 && !j.r.venceu, 'Espelho: Urgência cheia, 1 de Confiança do dado');
 j = joga('proposta_selada', 'Arauto do Rei-Cinza'); ok(j.custo === 2 && j.deg === 1 && j.r.venceu && P.aliados === 1, 'Proposta: Escada na Palavra, convence, +1 Aliado');
+// Lição de misturar: Confundir e Ameaçar
+M.treinoFase(P, 5); ok(P.acoes === 3 && tem('Saqueador de Celeiro') && tem('Desertor Assustado'), 'misturar: um ferido e um que já ouvia');
+const vS = M.vultosNaMesa(P).find(x => x.v.nome === 'Saqueador de Celeiro').v, vD = M.vultosNaMesa(P).find(x => x.v.nome === 'Desertor Assustado').v;
+j = joga('palavra_mansa', 'Saqueador de Celeiro'); ok(j.r.modo === 'confunde' && vS.confuso === 2 && vS.prog.E === 4, 'Palavra Mansa confunde: Confuso +2 e o dano fica');
+j = joga('golpe_de_guarda', 'Saqueador de Celeiro'); ok(j.r.venceu && !tem('Saqueador de Celeiro'), 'Golpe com o bônus do Confuso derruba o Saqueador');
+j = joga('carrocas_em_barricada', 'Desertor Assustado'); ok(j.custo === 0 && j.r.modo === 'ameaca' && vD.prog.U === 2 && vD.prog.C === 1 && vD.prog.E === 0, 'Carroças ameaça: Urgência cheia, −1 Confiança, sem dano');
 // Lição 3: o chefe
 M.treinoFase(P, 3); ok(P.rei && P.rei.vida === 30 && !M.guardaAberta(P) && P.acoes === 3, 'o chefe entra com a guarda fechada');
 j = joga('bolsa_de_viagem', 'Sentinela de Cinza'); ok(j.custo === 0 && j.r.venceu && M.guardaAberta(P), 'Bolsa abre a guarda');
