@@ -2906,7 +2906,7 @@
    "cor": "S",
    "texto": "Ao jogar esta carta, ganhe 2 de Guarda.",
    "vu": "V",
-   "texto_fisico": "Ao falhar na Espada, +2 Defesa contra o golpe do Vulto.",
+   "texto_fisico": "Ao jogar esta carta, ganhe 2 de Guarda.",
    "id": "escudo_de_carvalho",
    "arte": true
   },
@@ -2928,7 +2928,7 @@
    "cor": "S",
    "texto": "+1 Espada e, ao jogar, 1 de Guarda. Raro.",
    "vu": "A",
-   "texto_fisico": "+1 Espada e, ao falhar, +1 Defesa. Raro.",
+   "texto_fisico": "+1 Espada e, ao jogar, 1 de Guarda. Raro.",
    "id": "escudo_de_ferro_batido",
    "arte": true
   },
@@ -2960,14 +2960,14 @@
      "E"
     ],
     [
-     "",
-     "O"
+     "+1",
+     "N"
     ]
    ],
    "cor": "D",
    "texto": "+1 Espada. Na primeira vez em cada turno que jogar esta carta, compre 1 carta. Raro.",
    "vu": "A",
-   "texto_fisico": "+1 Espada. Ao jogar, olhe a próxima carta de Invasão. Raro.",
+   "texto_fisico": "+1 Espada. Na primeira vez em cada turno que jogar esta carta, compre 1 carta. Raro.",
    "id": "elmo_de_vigia",
    "arte": true
   },
@@ -2985,7 +2985,7 @@
    "cor": "S",
    "texto": "Ao jogar esta carta, ganhe 3 de Guarda.",
    "vu": "V",
-   "texto_fisico": "Ao falhar na Espada, +3 Defesa contra o golpe do Vulto.",
+   "texto_fisico": "Ao jogar esta carta, ganhe 3 de Guarda.",
    "id": "couraca_amassada",
    "arte": true
   },
@@ -2997,13 +2997,13 @@
    "fr": [
     [
      "+1",
-     "R"
+     "P"
     ]
    ],
-   "cor": "R",
+   "cor": "U",
    "texto": "Esta carta sempre sobe 1 degrau da Escada, seja qual for o custo.",
    "vu": "A",
-   "texto_fisico": "O Alcance sobe um passo: Aqui, Vizinho, Qualquer.",
+   "texto_fisico": "Esta carta sempre sobe 1 degrau da Escada, seja qual for o custo.",
    "id": "botas_de_estrada",
    "arte": true
   },
@@ -3015,14 +3015,13 @@
    "fr": [
     [
      "+1",
-     "F"
+     "Z"
     ]
    ],
-   "cor": "F",
+   "cor": "T",
    "texto": "Quando esta carta vencer um Vulto, ganhe 1 de energia.",
    "vu": "V",
-   "rot": "reforço",
-   "texto_fisico": "Quando esta carta for Reforço, soma 1 a mais.",
+   "texto_fisico": "Quando esta carta vencer um Vulto, ganhe 1 de energia.",
    "id": "cinto_de_couro_cru",
    "arte": true
   },
@@ -3061,7 +3060,7 @@
    "cor": "C",
    "texto": "+1 Confiança. Se esta for a primeira carta neste alvo, role 1 dado a mais.",
    "vu": "C",
-   "texto_fisico": "+1 Confiança. Ao jogar, olhe a próxima carta das suas Brumas. (Guia, Lei 8)",
+   "texto_fisico": "+1 Confiança. Se esta for a primeira carta neste alvo, role 1 dado a mais. (Guia, Lei 8)",
    "id": "a_porta_aberta",
    "arte": true
   },
@@ -3083,7 +3082,7 @@
    "cor": "C",
    "texto": "+1 Confiança e +1 dado de Palavra. Ao convencer com esta carta, compre 1 carta.",
    "vu": "C",
-   "texto_fisico": "+1 Confiança e +1 dado nas tentativas de Palavra. (Guia, Lei 9)",
+   "texto_fisico": "+1 Confiança e +1 dado de Palavra. Ao convencer com esta carta, compre 1 carta. (Guia, Lei 9)",
    "id": "o_fio_de_ariadne",
    "arte": true
   },
@@ -3105,7 +3104,7 @@
    "cor": "U",
    "texto": "+1 Urgência e +1 dado de Palavra. Ameaçar com esta carta não tira Confiança.",
    "vu": "U",
-   "texto_fisico": "+1 Urgência e +1 dado nas tentativas de Palavra. (Guia, Lei 12)",
+   "texto_fisico": "+1 Urgência e +1 dado de Palavra. Ameaçar com esta carta não tira Confiança. (Guia, Lei 12)",
    "id": "o_peso_do_silencio",
    "arte": true
   },
@@ -3123,7 +3122,7 @@
    "cor": "T",
    "texto": "+1 ícone à escolha. Esta carta passa pelo cadeado: o Valor conta mesmo sem a Urgência cheia.",
    "vu": "U",
-   "texto_fisico": "+1 ícone da Palavra, do tipo que você escolher. (Guia, Lei 13)",
+   "texto_fisico": "+1 ícone à escolha. Esta carta passa pelo cadeado: o Valor conta mesmo sem a Urgência cheia. (Guia, Lei 13)",
    "id": "o_sinal_verde",
    "arte": true
   },
@@ -3141,7 +3140,7 @@
    "cor": "U",
    "texto": "+2 Urgência. A Urgência que sobrar desta carta vira Valor.",
    "vu": "U",
-   "texto_fisico": "+2 Urgência. (Guia, Lei 19)",
+   "texto_fisico": "+2 Urgência. A Urgência que sobrar desta carta vira Valor. (Guia, Lei 19)",
    "id": "a_sombra_do_vizinho",
    "arte": true
   },
@@ -3163,7 +3162,7 @@
    "cor": "M",
    "texto": "+1 Valor e +1 Urgência. Se a Confiança do alvo já está cheia, +2 ícones à escolha.",
    "vu": "M",
-   "texto_fisico": "+1 Valor e +1 Urgência. (Guia, Lei 20)",
+   "texto_fisico": "+1 Valor e +1 Urgência. Se a Confiança do alvo já está cheia, +2 ícones à escolha. (Guia, Lei 20)",
    "id": "o_caminho_desenhado",
    "arte": true
   },
@@ -3181,7 +3180,7 @@
    "cor": "M",
    "texto": "+2 Valor. Ao convencer com esta carta, recupere 2 de Vida.",
    "vu": "M",
-   "texto_fisico": "+2 Valor. O Valor só conta com a Urgência cheia. (Guia, Lei 21)",
+   "texto_fisico": "+2 Valor. Ao convencer com esta carta, recupere 2 de Vida. (Guia, Lei 21)",
    "id": "o_alivio_vendido",
    "arte": true
   },
@@ -3199,7 +3198,7 @@
    "cor": "C",
    "texto": "+2 Confiança. Ao Confundir com esta carta, +2 de Confuso.",
    "vu": "C",
-   "texto_fisico": "+2 Confiança. (Guia, Lei 23)",
+   "texto_fisico": "+2 Confiança. Ao Confundir com esta carta, +2 de Confuso. (Guia, Lei 23)",
    "id": "a_acusacao_honesta",
    "arte": true
   },
