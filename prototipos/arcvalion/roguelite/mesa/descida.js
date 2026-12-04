@@ -29,7 +29,7 @@
       chefe: null },
     { nome: 'O Coração da Névoa', nivel: 'pesadelo',
       intro: 'Aqui a Névoa nasce. Cada passo pesa. No fundo, um trono de cinza espera quem o mereça.',
-      chefe: { id: 'rei_cinza', nome: 'O Rei-Cinza', vida: 20, atk: 4, pal: { C: 3, V: 4, U: 4 }, efeito: 'rei_fases', img: 'rei_cinza',
+      chefe: { id: 'rei_cinza', nome: 'O Rei-Cinza', vida: 20, atk: 4, pal: { C: 3, V: 4, U: 4 }, efeito: 'rei_fases', img: 'rei_cinza_descida',
         habil: 'Três fases. Ao cair pela primeira vez, renasce com 4 de Vida a menos e +1 de Ataque. Na metade da segunda vida, arde: cada carta que você joga custa 1 de Vida, e ele não perde mais de 8 por turno.',
         fala: '“Valderren já é minha. Você só chegou tarde.”',
         vitoria: 'O Rei-Cinza se desfaz em cinza fria. A Névoa recua, e pela primeira vez em anos amanhece sobre Valderren.' } },
@@ -40,15 +40,7 @@
   // depois do guardião da Profundeza 3. O sorteio usa a semente da partida (a mesma semente dá os mesmos chefes).
   const EFEITO = { carpideira: 'lamento', barqueiro: 'pedagio', senhora_meio_dia: 'meio_dia', vodianoi: 'afoga', twrch_trwyth: 'fuga', zmei: 'tres_cabecas', nuckelavee: 'bafo_negro', baba_yaga: 'tarefa', cavaleiro_verde: 'golpe_por_golpe', koschei: 'ovo', arawn: 'matilha' };
   // as regras que deixaram os chefes mais fortes (04/12/2026; DESCIDA.md). Todo chefe também ataca todo turno e revida.
-  const FORTE = {
-    carpideira: 'Pranto: na metade da Vida, recupera 4 e chama 2 Vultos.',
-    senhora_meio_dia: 'Sol a pino: a cada 3 turnos ataca em dobro; no turno seguinte, descansa.',
-    barqueiro: 'Moeda na boca: todo turno leva 1 carta da sua mão para o barco; todas voltam quando ele cai.',
-    baba_yaga: 'O caldeirão: na metade da Vida, recupera 6; depois, recupera 2 a cada turno sem Palavra.',
-    cavaleiro_verde: 'A cabeça volta: na primeira vez que cai, se levanta com metade da Vida.',
-    koschei: 'Imortal: não perde mais de 8 de Vida por turno.',
-    arawn: 'A caçada: os Cães Brancos na estrada ganham +1 de Ataque a cada turno.',
-  };
+  const FORTE = {};  // as mecânicas novas já estão no texto das cartas (kit/cartas.py, commit f8a3f46)
   const VITORIA_ANTIGA = { carpideira: 'Os choros cessam. Atrás do véu de lágrimas, uma escada desce para o Rio de Cinza.', barqueiro: 'O barco encalha. Na outra margem, a Névoa pulsa como um coração.' };
   const semTag = t => String(t || '').replace(/<[^>]+>/g, '');
   // só entram no sorteio chefes com Palavra (humanoides de lenda): o autor recusou os chefes-criatura (04/12/2026)

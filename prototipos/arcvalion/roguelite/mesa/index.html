@@ -329,8 +329,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mesa.playmat.masmorra { background: radial-gradient(120% 60% at 50% 100%, rgba(255,150,60,.12), transparent 60%), linear-gradient(rgba(10,7,12,.25), rgba(10,7,12,.45)), url(img/descida/fundo_masmorra.webp) center / cover; background-attachment: local, local, local; }
 .jt.descida.prof0 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_criptas.webp) center top / cover; }
 .jt.descida.prof1 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_rio.webp) center top / cover; }
-.jt.descida.prof2 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_rio.webp) center top / cover; }
-.jt.descida.prof3 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_criptas.webp) center top / cover; }
+.jt.descida.prof2 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_saloes.webp) center top / cover; }
+.jt.descida.prof3 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_floresta.webp) center top / cover; }
 .jt.descida.prof4 { background: linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.55) 45%, rgba(10,7,12,.93) 75%), url(img/descida/abertura_coracao.webp) center top / cover; }
 .jt.descida.prof0 .prof-cap, .jt.descida.prof1 .prof-cap, .jt.descida.prof2 .prof-cap, .jt.descida.prof3 .prof-cap, .jt.descida.prof4 .prof-cap { margin-top: 34vh; }
 .jt.descida.fundo { background: linear-gradient(rgba(10,7,12,.55), rgba(10,7,12,.88) 55%), url(img/descida/fundo_masmorra.webp) center top / cover; }
@@ -426,7 +426,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // arte da Descida pela Névoa (kit_web/descida, sessão das cartas): salas reveladas, rastros e câmaras dos chefes
   const SALA_IMG = { luta: 'sala_luta', elite: 'sala_elite', bau: 'sala_bau', mascate: 'sala_mascate', santuario: 'sala_santuario', evento: 'sala_misterio', fenda: 'sala_fenda', corredor: 'sala_corredor', entrada: 'sala_escada' };
   const RASTRO_IMG = { luta: 'rastro_garras', elite: 'rastro_marcas', bau: 'rastro_metal', mascate: 'rastro_moedas', santuario: 'rastro_brasa', evento: 'rastro_eco' };
-  const CHEFE_SALA = ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_rio', 'sala_chefe_criptas', 'sala_chefe_coracao'], CORTE = ['corte_criptas', 'corte_rio', 'corte_rio', 'corte_criptas', 'corte_coracao'];
+  const CHEFE_SALA = ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_rio', 'sala_chefe_criptas', 'sala_chefe_coracao'], CORTE = ['corte_criptas', 'corte_rio', 'corte_saloes', 'corte_floresta', 'corte_coracao'];
   const ICP = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia' };
   // cartas renderizadas pela sessão das cartas (kit_web, de kit/cartas.py): frentes, versos de Vulto, Rei-Cinza e melhorias
   // as cartas de oferta ainda não têm arte renderizada: usam a carta em texto (frente) e um painel (verso) até chegarem

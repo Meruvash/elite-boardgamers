@@ -268,6 +268,20 @@
     1170,
     2532
    ]
+  },
+  "corte_saloes": {
+   "arquivo": "descida/corte_saloes.webp",
+   "tamanho": [
+    1170,
+    2532
+   ]
+  },
+  "corte_floresta": {
+   "arquivo": "descida/corte_floresta.webp",
+   "tamanho": [
+    1170,
+    2532
+   ]
   }
  },
  "textura": {

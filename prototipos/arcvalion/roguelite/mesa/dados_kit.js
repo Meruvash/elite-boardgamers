@@ -2443,7 +2443,8 @@
    },
    "sala": "sala_chefe_criptas",
    "regras": [
-    "<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno."
+    "<b>Lamento:</b> enquanto houver Vulto na estrada, ela recupera 2 de Vida por turno.",
+    "<b>Pranto:</b> na metade da Vida, recupera 4 e chama 2 Vultos."
    ],
    "fala": "Choro por todos que a Névoa levou. Logo chorarei por você."
   },
@@ -2461,7 +2462,8 @@
    "sala": "sala_chefe_meio_dia",
    "origem": "Eslava (Południca)",
    "regras": [
-    "<b>Pergunta do meio-dia:</b> se você encerrar o turno com ação sobrando, perde 2 de Vida."
+    "<b>Pergunta do meio-dia:</b> encerrou o turno com ação sobrando, perde 2 de Vida.",
+    "<b>Sol a pino:</b> a cada 3 turnos, ataca em dobro; no turno seguinte, descansa."
    ],
    "fala": "Responda antes que o sol se mova. Quem hesita, eu ceifo.",
    "vitoria": "A sombra volta ao chão. O sol de pedra se apaga e a escada aparece."
@@ -2479,7 +2481,8 @@
    },
    "sala": "sala_chefe_rio",
    "regras": [
-    "<b>Pedágio:</b> a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida."
+    "<b>Pedágio:</b> a cada turno, cobra 1 Crédito; sem Crédito, cobra 1 de Vida.",
+    "<b>Moeda na boca:</b> todo turno leva 1 carta da sua mão; todas voltam quando ele cai."
    ],
    "fala": "Toda travessia tem preço. O seu já foi pago por outros."
   },
@@ -2497,9 +2500,10 @@
    "sala": "sala_chefe_baba_yaga",
    "origem": "Eslava (Baba Yaga)",
    "regras": [
-    "<b>Tarefa impossível:</b> no turno em que você joga pelo menos 1 carta de Palavra, ela ataca 2 a menos; no turno em que não joga, ataca 2 a mais."
+    "<b>Tarefa impossível:</b> turno com carta de Palavra, ela ataca −2; sem, ataca +2.",
+    "<b>O caldeirão:</b> na metade da Vida, recupera 6; depois, +2 a cada turno sem Palavra."
    ],
-   "fala": "Veio por vontade própria ou foi mandado? Responda direito, que a cerca ainda tem estaca vazia.",
+   "fala": "Veio por vontade própria ou foi mandado? Responda direito.",
    "vitoria": "A cabana dobra as pernas e se deita. A velha aponta a escada e some no mato."
   },
   {
@@ -2516,7 +2520,8 @@
    "sala": "sala_chefe_cavaleiro",
    "origem": "Inglesa (Sir Gawain e o Cavaleiro Verde, séc. XIV)",
    "regras": [
-    "<b>Golpe por golpe:</b> depois de um turno em que você tirou 6 ou mais de Vida dele, o próximo ataque dele vem com 3 a mais."
+    "<b>Golpe por golpe:</b> depois de um turno em que você tirou 6+ de Vida dele, o próximo ataque vem com +3.",
+    "<b>A cabeça volta:</b> na primeira vez que cai, se levanta com metade da Vida."
    ],
    "fala": "Um golpe seu agora. Um golpe meu depois. Esse é o trato.",
    "vitoria": "O gigante verde recolhe o machado e faz uma reverência. O trato está cumprido."
@@ -2535,7 +2540,8 @@
    "sala": "sala_chefe_koschei",
    "origem": "Eslava (A morte de Koschei, o Imortal)",
    "regras": [
-    "<b>A morte no ovo:</b> pela Espada, a Vida dele não cai abaixo de 1 até você completar uma trilha de Palavra (qualquer cor). Depois disso, ele cai como qualquer um."
+    "<b>A morte no ovo:</b> pela Espada, não cai abaixo de 1 de Vida até você completar uma trilha de Palavra.",
+    "<b>Imortal:</b> não perde mais de 8 de Vida por turno."
    ],
    "fala": "Pode me cortar quanto quiser. Minha morte não está aqui.",
    "vitoria": "O ovo racha, a agulha quebra. O velho rei vira pó dentro da coroa."
@@ -2554,7 +2560,8 @@
    "sala": "sala_chefe_arawn",
    "origem": "Galesa (Pwyll, Primeiro Ramo do Mabinogi)",
    "regras": [
-    "<b>A matilha:</b> no início de cada turno, se não houver Cão Branco na estrada, solta 1 (Vulto de nível 1: 3 de Vida, 2 de ataque, só cai pela Espada)."
+    "<b>A matilha:</b> no início do turno, se não houver Cão Branco (3/2, só Espada) na estrada, solta 1.",
+    "<b>A caçada:</b> os Cães Brancos na estrada ganham +1 de Ataque a cada turno."
    ],
    "fala": "Você caçou na minha terra. Ou paga com sangue, ou fazemos um acordo.",
    "vitoria": "O rei sopra a trompa e a matilha recua para a névoa. O acordo está feito."
