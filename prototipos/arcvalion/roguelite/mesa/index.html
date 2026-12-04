@@ -192,7 +192,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .lg-m > div { flex: 1; min-width: 0; } .lg-m b { display: block; font: 800 15px var(--f-ui); color: #ffe6a6; } .lg-m small { display: block; font: 500 13px/1.3 var(--f-ui); color: var(--creme2); }
 .lg-m .btn { flex: none; min-width: 64px; padding: 8px 10px; font: 800 15px var(--f-ui); text-transform: none; }
 .lg-pips { display: flex; gap: 3px; margin-top: 4px; } .lg-pips i { width: 14px; height: 6px; border-radius: 3px; background: #2a2030; box-shadow: inset 0 0 0 1px #6b5530; } .lg-pips i.on { background: var(--ouro); }
-.lg-max { font: 800 12px var(--f-ui); color: #8fffd6; }
+.lg-max { font: 800 12px var(--f-ui); color: #8fffd6; } .titulo .versao { font: 600 11px var(--f-ui); color: #8d7f70; }
 .lg-moedas { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin: 6px 0 8px; } .lg-moeda { display: grid; justify-items: center; padding: 6px 2px; border-radius: 10px; background: rgba(20,14,24,.85); box-shadow: inset 0 0 0 1px #4a3a2a; } .lg-moeda b { font: 900 18px var(--f-num); color: var(--ouro); } .lg-moeda small { font: 600 11px var(--f-ui); color: var(--creme2); } .lg-moeda .ic { width: 1.3em; height: 1.3em; }
 .mo { display: inline-block; width: 18px; height: 18px; border-radius: 50%; } .mo.chave { background: radial-gradient(circle at 35% 35%, #d9d9d9, #6b6b6b); box-shadow: inset 0 0 0 2px #3a3a3a; } .mo.pedra { background: radial-gradient(circle at 35% 35%, #c9b8ff, #5a3a9a); border-radius: 4px; transform: rotate(45deg) scale(.8); } .mo.cinza { background: radial-gradient(circle at 35% 35%, #e8f4ff, #7a8a9a); box-shadow: 0 0 6px #bcdcff; }
 .lg-abas { display: flex; gap: 4px; overflow-x: auto; margin: 0 0 8px; padding-bottom: 2px; } .lg-abas button { flex: none; padding: 7px 10px; border-radius: 999px; border: 0; background: rgba(20,14,24,.85); box-shadow: inset 0 0 0 1px #4a3a2a; color: var(--creme2); font: 700 13px var(--f-ui); cursor: pointer; } .lg-abas button.on { background: #6b4a1a; color: #ffe6a6; box-shadow: inset 0 0 0 1px var(--ouro); }
@@ -618,7 +618,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function resumoInvasao(pas) {
     const out = [];
     pas.forEach(p => {
-      if (p.t === 'devastar') { const d = P.dist[p.di]; out.push(linhaIv('verm', distImg(d.nome), `Os Vultos atacaram ${oA(d.nome)}`, p.dano > 0 ? `Ataque ${p.ataque} contra Defesa ${p.def}: ${oAm(d.nome)} perdeu ${p.dano} de vida do bairro (sobra ${Math.max(0, d.integ)} de ${d.integMax}).` : `Ataque ${p.ataque} contra Defesa ${p.def}: a defesa segurou, ninguém perdeu nada.`)); }
+      if (p.t === 'devastar') { const d = P.dist[p.di], ch = / ataca a cidade /.test(p.txt) ? p.txt.split(' ataca a cidade ')[0] : null; out.push(linhaIv(ch ? 'verm forte' : 'verm', distImg(d.nome), ch ? `${esc(ch)} atacou a cidade: ${oA(d.nome)}` : `Os Vultos atacaram ${oA(d.nome)}`, p.dano > 0 ? `Ataque ${p.ataque} contra Defesa ${p.def}: ${oAm(d.nome)} perdeu ${p.dano} de vida do bairro (sobra ${Math.max(0, d.integ)} de ${d.integMax}).` : `Ataque ${p.ataque} contra Defesa ${p.def}: a defesa segurou, ninguém perdeu nada.`)); }
       else if (p.t === 'cai') { const d = P.dist[p.di]; out.push(linhaIv('verm forte', distImg(d.nome), `${OA(d.nome)} CAIU`, 'O bairro perdeu o bônus e as torres.')); }
       else if (p.t === 'revide' || p.t === 'chefe') out.push(linhaIv('verm forte', `<img class="iv-d ic" src="img/ic_ataque.png" alt="">`, `${esc(p.nome)} ${p.t === 'revide' ? 'revidou' : 'atacou você'}: −${p.dano} de Vida`, p.guarda ? `A Guarda segurou ${p.guarda}.` : p.t === 'revide' ? 'Você atacou e ele ficou de pé.' : 'O chefe bate em você todo turno.'));
       else if (p.t === 'dano') out.push(linhaIv('verm', `<img class="iv-d ic" src="img/ic_vida.png" alt="">`, 'Você se feriu', esc(p.txt)));
@@ -658,7 +658,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (P.rei.efeito === 'ovo') out.push(linhaIv('amar', rimg, 'Imortal', `Ele não perde mais de 8 de Vida por turno. Neste turno: ${P.rodadaF.danoRei || 0}.`));
       if (P.rei.efeito === 'matilha') out.push(linhaIv('amar', rimg, 'A matilha', 'No começo de cada turno, se não houver Cão Branco na estrada, entra um, e os Cães na estrada ganham +1 de Ataque. Com um Cão na estrada, Arawn tem Guarda.'));
       if (P.rei.fora >= P.rodada) out.push(linhaIv('amar', rimg, `${esc(P.rei.nome)} está fugindo`, 'Fora da mesa neste turno: não pode ser atacado. Volta no próximo.'));
-      else if (ataca && (M.guardaAberta(P) || (P.encontro && P.encontro.chefe))) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `O chefe bate em você todo turno.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
+      else if (P.encontro && P.encontro.chefe) {
+        const di = P.dist.map((d, i) => i).filter(i => !P.dist[i].caido).sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0], d = di != null ? P.dist[di] : null;
+        if (d) { const def = d.defesa + d.defTemp + d.defPerm + d.torres.filter(t => t === 'muralha').length * 2, dn = Math.max(0, atkP - def); out.push(linhaIv('verm forte', distImg(d.nome), `${esc(P.rei.nome)} vai atacar a cidade: ${oA(d.nome)}`, `Ataque ${atkP} contra Defesa ${def}: ${dn > 0 ? `${oAm(d.nome)} perde ${dn} de vida do bairro${dn >= d.integ ? ' e VAI CAIR' : ''}` : 'a defesa segura'}.`)); }
+        const gm = Math.min(P.rodadaF.guarda || 0, Math.floor(atkP / 2));
+        out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP - gm}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `Todo turno o chefe bate na cidade e em você. A Guarda segura no máximo a metade do golpe dele${gm ? ` (agora segura ${gm})` : ''}.`));
+      }
+      else if (ataca && M.guardaAberta(P)) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `O chefe bate em você todo turno.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
     }
     if (it.rei && P.rei && !M.guardaAberta(P) && !(P.encontro && P.encontro.chefe) && !(P.rei.fora >= P.rodada)) out.push(linhaIv('amar forte', distImg(it.rei.distNome), `O chefe vai atacar ${oA(it.rei.distNome)}`, `Ataque ${it.rei.ataque} contra Defesa ${it.rei.defesa}: ${it.rei.dano > 0 ? `${oAm(it.rei.distNome)} perde ${it.rei.dano} de vida do bairro` : 'a defesa segura'}.`));
     const fer = P.rodadaF && P.rodadaF.feridos ? M.vultosNaMesa(P).filter(x => P.rodadaF.feridos.has(x.v.uid)) : [];
@@ -1309,6 +1315,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <button class="btn sec grande" id="acampamento">Acampamento · ${LG.carregar().memorias} Memórias</button>
       <button class="btn sec grande" id="jogar">Partida rápida</button>
       <small style="color:var(--creme2);max-width:30em">A Descida: desça às masmorras sob Valderren, escolha o caminho, junte cartas e enfrente os guardiões da Névoa.</small>
+      <small class="versao">Versão ${esc((location.pathname.match(/\/r\/([0-9-]+)\//) || [])[1] || 'local')}</small>
       <details class="opcoes"><summary>Opções</summary>
         <div class="rot"><span>Tentativa</span></div>
         <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.estilo === 'dados' ? 'on' : ''}" data-est="dados"><b>Dados</b><small>Rola os d20.</small></button>

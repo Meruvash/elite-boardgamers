@@ -263,6 +263,8 @@
     return passos;
   }
   // começa a partida já no turno de jogar cartas
+  // na Descida o chefe (ou a Elite) já está na mesa desde o 1º turno; as ondas de Vultos vêm junto
+  function entrarChefeJa(P) { if (P.encontro && P.encontro.chefe && !P.rei) { const pas = []; entraChefe(P, pas); pas.forEach(p => registrar(P, p.txt, 'tempo')); } }
   function comecarTurnoDireto(P) { if (P.fase === 'crescimento') { P.rodadaF.cresceu = true; P.fase = 'rapidas'; } }
 
   // ---------- alvos e alcance ----------
@@ -785,6 +787,12 @@
     else registrar(P, `O Cão Branco de Arawn morde ${v.nome}: ${g} de dano.`, 'invasao');
     P.avisoCao = `O Cão Branco de Arawn ${v.prog.E >= vidaV(v) ? `derrubou ${v.nome}` : `mordeu ${v.nome}: ${g} de dano`}.`;
   }
+  // o golpe do chefe no mercador (04/12/2026, pedido do autor: o chefe SEMPRE machuca): a Guarda segura no máximo a metade
+  function golpearChefe(P, dano, nome, pas) {
+    const g = Math.min(P.rodadaF.guarda || 0, Math.floor(dano / 2)); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
+    P.vida -= resto; P.rodadaF.chefeBateu = true;
+    pas.push({ t: 'chefe', nome, dano: resto, guarda: g, txt: `${nome} ataca você: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
+  }
   function golpearMercador(P, dano, nome, pas, tipo = 'revide') {
     const g = Math.min(P.rodadaF.guarda || 0, dano); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
     P.vida -= resto; pas.push({ t: tipo, nome, dano: resto, guarda: g, txt: `${nome} ${tipo === 'revide' ? 'revida' : 'ataca você'}: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
@@ -869,12 +877,22 @@
       const golpes = P.rei.cabecas || 1;  // o Zmei ataca uma vez por cabeça
       const mod = atkReiMod(P); if (mod.txt) pas.push({ t: 'efeito', txt: mod.txt });
       const atk = Math.max(0, P.rei.atk + mod.n); if (P.rei.efeito === 'golpe_por_golpe') P.rei.ira = false;
-      for (let g = 0; g < golpes; g++) {
-        if (P.ritmo && REGRAS.ritmo.revide && (guardaAberta(P) || (P.encontro && P.encontro.chefe))) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
+      if (P.encontro && P.encontro.chefe) {
+        // Descida: todo turno o chefe ataca a CIDADE (o bairro mais forte) e ataca VOCÊ (uma vez por cabeça)
+        if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} ataca a cidade (${P.dist[di].nome})`); P.rodadaF.chefeCidade = true; }
+        for (let g = 0; g < golpes; g++) golpearChefe(P, atk, P.rei.nome, pas);
+      } else for (let g = 0; g < golpes; g++) {
+        if (P.ritmo && REGRAS.ritmo.revide && guardaAberta(P)) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
         else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
       }
       // Afoga (Vodianói): se você não ganhou Defesa neste turno, −2 de Vida a mais
       if (P.rei.efeito === 'afoga' && !P.rodadaF.ganhouDefesa) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Afoga: você não ganhou Defesa neste turno: −2 de Vida a mais.` }); }
+    }
+    // TRAVA (prova de falha): na Descida, se o chefe está na mesa e não bateu em você neste turno, ele bate agora.
+    // Só o Twrch fugindo (Elite, fora da mesa) escapa, e a tela avisa.
+    if (P.rei && P.encontro && P.encontro.chefe && !P.fim && !(P.rei.fora === P.rodada + 1) && !P.rodadaF.chefeBateu) {
+      golpearChefe(P, Math.max(1, P.rei.atk), P.rei.nome, pas);
+      if (typeof console !== 'undefined') console.warn('Arcvalion: a trava do chefe precisou agir (o golpe normal não aconteceu).');
     }
     // Golpe por golpe (Cavaleiro Verde): 6 ou mais de dano nele neste turno = o próximo ataque dele tem +3
     if (P.rei && P.rei.efeito === 'golpe_por_golpe' && (P.rodadaF.danoRei || 0) >= 6) { P.rei.ira = true; pas.push({ t: 'efeito', txt: `Golpe por golpe: você tirou ${P.rodadaF.danoRei} de Vida do ${P.rei.nome}; o próximo ataque dele tem +3.` }); }
@@ -888,7 +906,6 @@
     if (r.efeito === 'tarefa') return P.rodadaF.jogou.palavra > 0 ? { n: -2, txt: `Tarefa cumprida: você jogou Palavra neste turno; ${r.nome} ataca com −2.` } : { n: 2, txt: `Tarefa esquecida: nenhuma Palavra neste turno; ${r.nome} ataca com +2.` };
     if (r.efeito === 'golpe_por_golpe' && r.ira) return { n: 3, txt: `Golpe por golpe: ${r.nome} devolve o golpe com +3.` };
     if (r.efeito === 'meio_dia' && P.rodada % 3 === 0) return { n: r.atk, txt: `Sol a pino: ${r.nome} ataca em dobro.` };
-    if (r.efeito === 'meio_dia' && P.rodada % 3 === 1 && P.rodada > 1) return { n: 0, pula: true };
     return { n: 0 };
   }
   function devastar(P, di, ataque, pas, extra, titulo) {
@@ -1064,7 +1081,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -236,6 +236,7 @@
       guardaTurno: (R.leg && R.leg.guarda) || 0, faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: (R.leg && R.leg.peleGrossa) || 0, cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: (R.leg && R.leg.maoExtra) || 0, eloExtra: (R.leg && R.leg.eloExtra) || 0, aspecto: (R.fx && R.fx.aspecto) || null, brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
     if (R.ovoGuardado) { P.ovoAte = 2; R.ovoGuardado = false; }
     if (R.poderes.includes('cao_branco')) M.caoDeArawn(P);
+    M.entrarChefeJa(P);
     M.comecarTurnoDireto(P); return P;
   }
   // depois da luta: guarda o baralho, a Vida e o Crédito; prepara o prêmio

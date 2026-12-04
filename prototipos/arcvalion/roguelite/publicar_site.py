@@ -10,6 +10,12 @@
 import os, shutil, sys, time
 
 ORIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesa')
+# Trava (pedido do autor, 04/12/2026): só publica se TODO chefe e Elite bater na cidade e no mercador em todo turno.
+import subprocess
+_aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesa')
+_t = subprocess.run(['node', 'teste_chefes.js'], cwd=_aqui, capture_output=True, text=True)
+if _t.returncode != 0:
+    sys.exit('PUBLICAÇÃO CANCELADA: o teste dos chefes falhou.\n' + _t.stdout[-3000:] + _t.stderr[-1000:])
 DEST = sys.argv[1]
 URL = sys.argv[2].rstrip('/') + '/'
 FORA = ('.md', '.py')

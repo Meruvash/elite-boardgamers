@@ -159,3 +159,30 @@ Onde o robô com o Legado completo mais cai: chefe da Profundeza 4 e o Rei-Cinza
 - **O Elo:** a carta com elo só brilha em verde na mão, sem texto (pedido do autor).
 
 **Medição (600 Descidas, Legado completo):** 36%. Com metade do Legado, cerca de 4%; sem Legado, cerca de 0%.
+
+## O chefe SEMPRE bate: a prova de falha (04/12/2026)
+O autor chegou várias vezes à Carpideira e a outros chefes, e eles não batiam. A investigação achou três causas no código:
+1. **O chefe só entrava na mesa quando as ondas de Vultos acabavam.** Até lá, ele não existia na luta.
+2. **A Guarda absorvia o golpe inteiro.** O Escudo Velho mais as cartas de Defesa zeravam o ataque 3 da Carpideira.
+3. **O chefe batia no bairro OU no mercador, nunca nos dois.** E a tela de fim de turno juntava o golpe do chefe na cidade com o dos Vultos.
+
+**As regras agora (chefes e Elites da Descida):**
+- O chefe (ou a Elite) está na mesa **desde o 1º turno**. As ondas de Vultos vêm junto.
+- O chefe continua com Guarda: só pode ser atacado sem Vultos na estrada.
+- **Todo turno**, no fim do turno, ele ataca a **cidade** (o bairro mais forte, contra a Defesa do bairro) **e ataca você**. O Zmei bate em você uma vez por cabeça.
+- **A Guarda segura no máximo a metade** do golpe do chefe. Contra o revide dos Vultos, ela continua segurando tudo.
+- A Senhora do Meio-Dia **não descansa** mais depois do sol a pino.
+- **A única exceção** é o Twrch Trwyth no turno em que foge pelas terras (é Elite, e a tela avisa).
+
+**As travas:**
+- **No motor:** se, no fim do turno, o chefe estiver na mesa e não tiver batido em você, ele bate de qualquer jeito.
+- **Teste automático (`node teste_chefes.js`):** os 8 chefes, sem Legado e com o Escudo Velho no máximo, mais as 4 Elites, passam 4 turnos. O teste confere que o chefe está na mesa no 1º turno, bate em você em todo turno (pelo menos metade do Ataque), ataca a cidade e que a sua Vida cai.
+  - A versão anterior do jogo **falha nos 20 casos**; a atual passa em todos.
+- **Na publicação:** o `publicar_site.py` roda esse teste antes e **cancela a publicação** se algum chefe deixar de bater.
+- **Versão na tela inicial:** o número da versão aparece embaixo dos botões, para conferir que o celular não guardou uma versão antiga.
+
+**Teste no navegador** (mapa → sala do chefe → Lutar → passar o turno sem jogar), com 40 de Vida, nos 7 chefes sorteáveis:
+- Carpideira: 40 → 37 → 33 → 25.
+- Baba Yaga: 40 → 31 → 21 → 11.
+- Senhora do Meio-Dia: 40 → 35 → 29 → 12.
+- Em todos os turnos, a tela de fim de turno mostra "atacou a cidade" e "atacou você".
