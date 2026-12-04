@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261204-040947";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var v="20261204-043609";try{fetch("../../versao.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==v&&!window.DESCIDA_DEBUG?.()&&!window.MESA_DEBUG?.()?.rodada)location.replace("../"+t+"/")}).catch(function(){})}catch(e){}})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -371,7 +371,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .dl.revelada.t-fenda { box-shadow: inset 0 0 0 2px #ffcf5a, 0 0 12px rgba(255,200,80,.5); }
 .dl img { position: relative; width: 56%; height: auto; } .dl img.rs { filter: drop-shadow(0 0 8px rgba(255,210,120,.8)); }
 .dl small { position: relative; padding: 1px 5px; border-radius: 5px; background: rgba(10,6,12,.62); font: 700 10.5px/1.1 var(--f-ui); color: var(--creme); text-shadow: 0 1px 2px #000; }
-.dl.rastro small { color: #ffe6a6; }
+.dl.rastro small { color: #ffe6a6; } .dl.visto { filter: saturate(.5) brightness(.7); } .dl.visto .nv { opacity: .65; } .dl.visto small { color: var(--creme2); }
 .dl.visitada::after { content: ''; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 2px rgba(143,255,214,.55); pointer-events: none; }
 .dl.pode { cursor: pointer; box-shadow: inset 0 0 0 2px var(--ouro), 0 0 14px rgba(255,200,80,.55); animation: pulsaLaje 1.1s ease-in-out infinite alternate; }
 @keyframes pulsaLaje { to { box-shadow: inset 0 0 0 2px #fff2c0, 0 0 22px rgba(255,200,80,.85); } }
@@ -395,7 +395,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .dm-sala.chefe img { width: 58px; height: 58px; background: radial-gradient(circle at 50% 35%, #7a1a10, #2a0805); box-shadow: inset 0 0 0 2px #ff7a4a; }
 .dm-sala.elite img { background: radial-gradient(circle at 50% 35%, #5a2a50, #1a0818); }
 @keyframes pulsaSala { to { transform: translate(-50%, -50%) scale(1.08); } }
-.dm-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 600 11.5px var(--f-ui); color: var(--creme2); margin-bottom: 70px; } .dm-leg img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
+.dm-leg { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px 10px; margin: 8px 0 70px; font: 500 12px/1.25 var(--f-ui); color: var(--creme2); } .dm-leg span { display: flex; gap: 5px; align-items: flex-start; min-width: 0; } .dm-leg img { flex: none; width: 20px; height: 20px; } .dm-leg b { color: var(--creme); margin-right: 2px; }
+.dl-dica { margin: 2px 0 6px; font: 500 13px/1.35 var(--f-ui); color: var(--creme2); } .dl-dica b { color: #ffe6a6; } .dl-dica svg.ic { width: 1em; height: 1em; vertical-align: -2px; }
+.dl-ajuda { margin-left: 4px; padding: 2px 8px; border-radius: 99px; border: 1px solid #8a6a3a; background: rgba(224,178,90,.12); color: var(--ouro); font: 700 12px var(--f-ui); cursor: pointer; }
+.veu.ajuda { position: fixed; } .ic-sala { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; color: #ffe6a6; } .ic-sala svg { width: 100%; height: 100%; } .dl .ic-sala { width: 46%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 0 8px rgba(255,210,120,.8)); position: relative; } .aj-leg .ic-sala { width: 30px; height: 30px; } .aj-leg { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin: 6px 0 12px; } .aj-leg div { display: flex; gap: 8px; align-items: flex-start; font: 500 13px/1.3 var(--f-ui); color: #d9cbb0; } .aj-leg img { flex: none; width: 30px; height: 30px; } .aj-leg b { display: block; color: var(--creme); }
 .lcarta { display: grid; gap: 3px; } .rar { font: 800 11px var(--f-ui); text-align: center; border-radius: 6px; padding: 1px 0; } .rar.comum { background: #3a3440; color: #d8d0e0; } .rar.incomum { background: #1f4a6a; color: #cfe8ff; } .rar.rara { background: #6a4a10; color: #ffe6a6; }
 .btn-topo span { display: inline-block; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .btn-topo { position: sticky; top: 0; z-index: 5; float: right; margin: 0 0 6px 8px; padding: 6px 12px; border-radius: 999px; font: 800 13px var(--f-ui); color: #fff2d0; background: radial-gradient(120% 150% at 50% 125%, #ff9040 0%, #c0381e 45%, #5e110a); box-shadow: inset 0 0 0 1px var(--latao), 0 4px 10px rgba(0,0,0,.5); }
@@ -483,7 +486,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   addEventListener('resize', () => { if (P && !U.folha) render(); });
   function marcasDe(v) { const pal = M.palV(v);
     return [v.caminho === 'P' && pal ? ['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${v.prog[k]}/${pal[k]}`).join(' ') : '', v.fort ? `+${v.fort} Fort.` : '', v.caido ? 'Caído' : '']; }
-  function javaliHTML(v, resta) { return `<div class="verso chefep vultop"><div class="cp-nome">${esc(v.nome)}</div><div class="cp-arte" style="background:url(cartas/jogo/twrch_trwyth.webp) 50% 22% / 160% auto"><span></span></div><div class="cp-num"><b>${IC('vida')}${resta}</b><b>${IC('ataque')}${M.atkV(v)}</b></div><div class="cp-txt">${esc(v.habil)}</div><div></div></div>`; }
+  function javaliHTML(v, resta) { return `<div class="verso chefep vultop"><div class="cp-nome">${esc(v.nome)}</div><div class="cp-arte" style="background:url(cartas/jogo/${v.arte || 'twrch_trwyth'}.webp) ${v.pos || '50% 22%'} / ${v.tam || '160%'} auto"><span></span></div><div class="cp-num"><b>${IC('vida')}${resta}</b><b>${IC('ataque')}${M.atkV(v)}</b></div><div class="cp-txt">${esc(v.habil)}</div><div></div></div>`; }
   function vultoCarta(v, frente) {
     const alvo = U.mira && U.mira.alvos.has(v.uid), vida = M.vidaV(v), resta = v.caminho === 'E' ? vida - v.prog.E : vida;
     return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
@@ -492,7 +495,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function previaBadge(uid, alvo) {
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
     const pct = Math.round(pv.chance * 100);
-    if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b> de ${pv.resta}<small>${pct >= 100 ? 'vence!' : `vence ${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
+    if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b> de ${pv.resta}<small>${pv.ovo ? 'não cai: ache o ovo' : pct >= 100 ? 'vence!' : `vence ${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}</small></span>`;
     const g = ['C', 'V', 'U'].filter(k => pv.base[k]).map(k => `${IC(ICP[k])}+${pv.base[k]}`).join(' ');
     return `<span class="prev p"><b>${g || 'só dados'}</b>${pv.qualquer ? ` +${pv.qualquer}★` : ''}<small>${pct >= 100 ? 'vence!' : pct ? `vence ${pct}%` : `+${pv.dados} dados`}${pv.zera ? ' · zera a Espada' : ''}</small></span>`;
   }
@@ -526,7 +529,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const guarda = P.rei && M.guardaAberta(P);
     const reiMini = P.rei && !guarda ? `<button class="reimini" data-v="rei" aria-label="${esc(P.rei.nome)}: guarda ativa">${P.rei.img ? `<img src="cartas/mao/${P.rei.img}.webp" alt="">` : ''}
       <span><b>${esc(P.rei.nome)}</b><small>${IC('vida')}${P.rei.vida - P.rei.prog.E} ${IC('ataque')}${P.rei.atk} · guarda ativa: vença os Vultos da estrada primeiro</small></span></button>` : '';
-    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
+    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [P.rei.efeito === 'ovo' ? (P.rei.ovo ? 'Ovo achado' : 'Ovo escondido') : '', ['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span></button>
       <small>${M.guardaAberta(P) ? `Guarda aberta: ataque ${esc(P.rei.nome)}!` : 'Guarda ativa: vença os Vultos da estrada primeiro.'}</small></div>` : '';
     const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
@@ -632,8 +635,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       const rimg = P.rei.img ? `<img class="iv-d" src="cartas/mao/${P.rei.img}.webp" alt="">` : '', golpes = P.rei.cabecas || 1, ataca = !(P.ritmo && P.rodada % M.REGRAS.ritmo.reiCada !== 0);
       if (P.rei.efeito === 'bafo_negro') out.push(linhaIv('verm forte', rimg, 'Bafo negro: você vai perder 2 de Vida', 'No fim de todo turno, e a Defesa não segura.'));
       if (P.rei.efeito === 'meio_dia') out.push(linhaIv('amar forte', rimg, 'Pergunta do meio-dia', 'Se você encerrar o turno com ação sobrando, perde 2 de Vida.'));
+      const md = M.atkReiMod(P), atkP = Math.max(0, P.rei.atk + md.n);
+      if (P.rei.efeito === 'tarefa') out.push(linhaIv(md.n < 0 ? 'verde' : 'amar forte', rimg, md.n < 0 ? 'Tarefa cumprida: o ataque dela cai 2' : 'Tarefa: jogue uma carta de Palavra', md.n < 0 ? 'Você jogou Palavra neste turno.' : 'Sem nenhuma carta de Palavra neste turno, ela ataca com +2. Com uma, ataca com −2.'));
+      if (P.rei.efeito === 'golpe_por_golpe') out.push(linhaIv(md.n > 0 ? 'verm forte' : 'amar', rimg, md.n > 0 ? 'Golpe por golpe: o próximo ataque dele tem +3' : 'Golpe por golpe', md.n > 0 ? 'Você tirou 6 ou mais de Vida dele no turno passado.' : `Se você tirar 6 ou mais de Vida dele num turno, o próximo ataque dele tem +3. Neste turno: ${P.rodadaF.danoRei || 0}.`));
+      if (P.rei.efeito === 'ovo' && !P.rei.ovo) out.push(linhaIv('amar', rimg, 'A morte no ovo', 'A Espada não derruba Koschei: a Vida dele para em 1. Complete uma trilha de Palavra nele (Confiança, Valor ou Urgência) para achar o ovo.'));
+      if (P.rei.efeito === 'matilha') out.push(linhaIv('amar', rimg, 'A matilha', 'No começo de cada turno, se não houver Cão Branco na estrada, entra um. Com ele na estrada, Arawn tem Guarda.'));
       if (P.rei.fora >= P.rodada) out.push(linhaIv('amar', rimg, `${esc(P.rei.nome)} está fugindo`, 'Fora da mesa neste turno: não pode ser atacado. Volta no próximo.'));
-      else if (ataca && M.guardaAberta(P)) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${P.rei.atk}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `Com a guarda aberta, o chefe bate em você.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
+      else if (ataca && M.guardaAberta(P)) out.push(linhaIv('verm forte', rimg, `${esc(P.rei.nome)} vai atacar você: −${atkP}${golpes > 1 ? ` × ${golpes}` : ''} de Vida`, `Com a guarda aberta, o chefe bate em você.${P.rei.efeito === 'afoga' ? ' Sem ganhar Defesa neste turno, −2 a mais (Afoga).' : ''} Cartas de Defesa dão Guarda.`));
     }
     if (it.rei && P.rei && !M.guardaAberta(P) && !(P.rei.fora >= P.rodada)) out.push(linhaIv('amar forte', distImg(it.rei.distNome), `O chefe vai atacar ${oA(it.rei.distNome)}`, `Ataque ${it.rei.ataque} contra Defesa ${it.rei.defesa}: ${it.rei.dano > 0 ? `${oAm(it.rei.distNome)} perde ${it.rei.dano} de vida do bairro` : 'a defesa segura'}.`));
     const fer = P.rodadaF && P.rodadaF.feridos ? M.vultosNaMesa(P).filter(x => P.rodadaF.feridos.has(x.v.uid)) : [];
@@ -1238,7 +1246,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (t === 'prof') {
       const pf = DS.PROF[DR.prof];
       h = `<div class="prof-cap">Profundeza ${DR.prof + 1} de ${DS.PROF.length}${DR.densidade ? ` · ${esc(LG.DENSIDADE[DR.densidade].nome)}` : ''}</div>${DR.prof === 0 && DR.herdada ? `<p class="sub" style="color:#8fffd6">Carta herdada: <b>${esc(C[DR.herdada].nome)}</b> já está no seu baralho.</p>` : ''}<h1>${esc(pf.nome)}</h1><p class="sub lore">${esc(pf.intro)}</p>
-        <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(DS.chefeDe(DR).nome)}<small>${esc(DS.chefeDe(DR).habil)}${DS.chefeDe(DR).pal ? '' : ' Só cai pela Espada: não ouve, não negocia.'}${DR.prof === DS.PROF.length - 1 && DR.chefes && DR.chefes[DR.prof] ? ' E, depois dele, o Rei-Cinza.' : ''}</small></div>${dBarra()}
+        <div class="chefe-teaser"><b>No fundo, à sua espera:</b> ${esc(DS.chefeDe(DR).nome)}<small>${esc(DS.chefeDe(DR).habil)}${DS.chefeDe(DR).pal ? '' : ' Só cai pela Espada: não ouve, não negocia.'}${DR.prof === DS.PROF.length - 1 && DR.chefes && DR.chefes[DR.prof] ? ' E, depois dele, o Rei-Cinza.' : ''}</small>${DS.eliteDe(DR) ? `<small><b>Nas salas de elite:</b> ${esc(DS.eliteDe(DR).nome)}. ${esc(DS.eliteDe(DR).habil)}</small>` : ''}</div>${dBarra()}
         <div class="acoesf fixa"><button class="btn" id="d-descer">Descer</button></div>`;
     } else if (t === 'mapa') h = mapaHTML();
     else if (t === 'no') h = noHTML();
@@ -1269,7 +1277,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       if (v === 'rocha') return `<div class="dl rocha"></div>`;
       let miolo = '', rot = '', fundo = `img/nevoa/laje_nevoa_${(a * 3 + i) % 3 + 1}.webp`;
       if (v === 'revelada') { rot = DS.NO[s.tipo].nome; fundo = `img/nevoa/${SALA_IMG[s.tipo] || 'sala_corredor'}.webp`; }
-      else if (v === 'rastro') { const T = DS.RASTRO[s.tipo]; miolo = RASTRO_IMG[s.tipo] ? `<img class="rs" src="img/nevoa/${RASTRO_IMG[s.tipo]}.webp" alt="">` : ''; rot = T.nome; }
+      else if (v === 'rastro' || v === 'visto') { const tp = s.tipo === 'fenda' ? 'corredor' : s.tipo; miolo = icSala(tp, 'rs'); rot = DS.NO[tp].nome; }
       return `<button class="dl ${v} t-${v === 'revelada' ? s.tipo : 'x'} ${s.visitada ? 'visitada' : ''} ${aqui ? 'aqui' : ''} ${ok ? 'pode' : ''}" data-sala="${k}" ${ok ? '' : 'disabled'} aria-label="${esc(rot || 'Névoa')}" style="background-image:url(${fundo})">
         ${v === 'revelada' ? '' : '<span class="nv"></span>'}${miolo}${rot ? `<small>${esc(rot)}</small>` : ''}${aqui ? '<img class="peao" src="img/nevoa/peao_lanterna.webp" alt="">' : ''}</button>`;
     };
@@ -1281,9 +1289,25 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="dl-top"><span>Desvendado <b>${pct}%</b>${pct >= O.desvendar * 100 ? ' · prêmio extra no fundo' : ` · ${Math.round(O.desvendar * 100)}% dá prêmio extra`}</span>
         <button class="btn sec" id="d-clarear" ${DR.oleo < O.clarear ? 'disabled' : ''}>Clarear (${O.clarear} ${IC('oleo')})</button></div>
       ${DU.msg ? `<p class="dl-msg">${esc(DU.msg)}</p>` : ''}
-      <p class="sub" style="margin:2px 0 6px;font-size:13px">${DR.oleo ? 'Toque numa laje vizinha para andar (1 de Óleo). A lanterna mostra o rastro do que está ao lado.' : 'Sem Óleo: você anda no escuro, sem ver rastros, e cada luta traz 1 onda a mais.'}</p>
+      <p class="dl-dica">${DR.oleo ? `Escolha um dos <b>${pode.size} caminhos</b> que brilham abaixo de você. Cada passo gasta 1 ${IC('oleo')}. Não dá para voltar.` : 'Sem Óleo: você anda no escuro, sem ver o que tem nas salas, e cada luta traz 1 onda a mais.'} <button class="dl-ajuda" id="d-ajuda" aria-label="Como funciona o mapa">? Como funciona</button></p>
       <div class="dgrade ${DR.oleo ? '' : 'escuro'}" style="--lx:${DR.pos.i};--ly:${DR.pos.a}">${linhas}${chefe}</div>
-      <div class="dm-leg">${['luta', 'elite', 'bau', 'mascate', 'santuario', 'evento'].map(k => `<span><img src="img/nevoa/${RASTRO_IMG[k]}.webp" alt="">${DS.RASTRO[k].nome}: ${DS.NO[k].nome}</span>`).join('')}</div>`;
+      <div class="dm-leg">${LEG_SALAS.map(([k, t]) => `<span>${icSala(k)}<b>${DS.NO[k].nome}</b> ${t}</span>`).join('')}</div>${DU.ajuda ? ajudaMapaHTML() : ''}`;
+  }
+  // o que cada sala dá, em poucas palavras (legenda sempre visível embaixo do mapa)
+  const icSala = (k, cls = '') => RASTRO_IMG[k] ? `<img class="${cls}" src="img/nevoa/${RASTRO_IMG[k]}.webp" alt="">` : `<span class="ic-sala ${cls}">${IC('oleo')}</span>`;
+  const LEG_SALAS = [['luta', 'Vultos. Ganha carta e Crédito.'], ['elite', 'Inimigo forte. Prêmio maior.'], ['bau', 'Melhoria grátis e Óleo.'], ['mascate', 'Loja: cartas, melhorias, Óleo.'], ['santuario', 'Cura ou melhoria.'], ['evento', 'Uma escolha com história.'], ['corredor', 'Sem luta: +2 de Óleo.']];
+  function ajudaMapaHTML() {
+    return `<div class="veu ajuda"><div class="folha" role="dialog" aria-label="Como funciona a Descida">
+      <h2>Como funciona a Descida</h2>
+      <p><b>O objetivo:</b> descer até o fundo da Profundeza e vencer o chefe que espera lá. São 3 Profundezas.</p>
+      <p><b>Andar:</b> de cada sala saem 2 ou 3 caminhos, sempre para baixo (em frente ou na diagonal). As lajes que brilham são as que você pode escolher. Não dá para voltar nem andar de lado: pense no caminho inteiro.</p>
+      <p><b>A lanterna (${IC('oleo')} Óleo):</b> cada passo gasta 1. Com Óleo, a luz mostra o que tem nas salas logo abaixo. Sem Óleo, você anda no escuro, sem ver as salas, e as lutas ficam mais difíceis (1 onda a mais). Lutas, Baús, Santuários, Passagens e o Mascate devolvem Óleo.</p>
+      <p><b>Clarear (2 de Óleo):</b> a luz alcança 2 andares abaixo. Serve para planejar o caminho e é o único jeito de achar uma <b>Fenda</b>, um esconderijo dourado com carta rara.</p>
+      <p><b>Desvendar:</b> cada sala que a lanterna já iluminou conta. Chegando ao chefe com ${Math.round(DS.OLEO.desvendar * 100)}% ou mais desvendado, você ganha 3 cartas raras à escolha e +6 de Crédito.</p>
+      <div class="aj-leg">${LEG_SALAS.map(([k, t]) => `<div>${icSala(k)}<span><b>${DS.NO[k].nome}</b>${t}</span></div>`).join('')}
+        <div><img src="img/nevoa/chefe_brilho.webp" alt=""><span><b>Chefe</b>No fundo. Vença pela Espada ou convença pela Palavra.</span></div></div>
+      <p><b>A sua Vida passa de uma luta para a outra.</b> Cure no Santuário. Se cair, as Memórias da Descida ficam com você no Acampamento.</p>
+      <div class="acoesf fixa"><button class="btn" id="d-ajuda-ok">Entendi</button></div></div></div>`;
   }
   function noHTML() {
     const n = DR.no, tipo = n.tipo, NO = DS.NO[tipo];
@@ -1291,6 +1315,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (tipo === 'luta' || tipo === 'elite' || tipo === 'chefe') {
       const e = DS.encontroDe(DR), pf = DS.PROF[DR.prof];
       if (tipo === 'chefe') h += `${DS.chefeDe(DR).img ? `<img class="chefe-img" src="cartas/jogo/${DS.chefeDe(DR).img}.webp" alt="${esc(DS.chefeDe(DR).nome)}">` : ''}${DS.chefeDe(DR).img ? `<p class="sub" style="text-align:center">Vida ${DS.chefeDe(DR).vida}, Ataque ${DS.chefeDe(DR).atk}. Entra depois de ${e.ondas} ondas de Vultos.</p>` : `<div class="chefe-card"><b>${esc(DS.chefeDe(DR).nome)}</b><p class="lore">${esc(DS.chefeDe(DR).fala)}</p><small>${esc(DS.chefeDe(DR).habil)} Vida ${DS.chefeDe(DR).vida}, Ataque ${DS.chefeDe(DR).atk}. Entra depois de ${e.ondas} ondas de Vultos.</small></div>`}`;
+      else if (e.chefe) h += `<img class="chefe-img" src="cartas/jogo/${e.chefe.img}.webp" alt="${esc(e.chefe.nome)}"><p class="sub lore" style="text-align:center">${esc(e.chefe.fala)}</p><p class="sub" style="text-align:center">Elite: só cai pela Espada. Vida ${e.chefe.vida}, Ataque ${e.chefe.atk}. Entra depois de ${e.ondas} ondas de Vultos. Prêmio: carta melhor, um baú e 6 de Crédito.</p>`;
       else h += `<p class="sub">${tipo === 'elite' ? `Vultos fortificados (+1 Fortificação cada). ${e.ondas} ondas. Prêmio: carta melhor, um baú e 6 de Crédito.` : `${e.ondas} ondas de Vultos sobem pelo corredor rumo a Valderren. Vença todos. Prêmio: carta nova e 3 de Crédito.`}</p>`;
       if (tipo === 'chefe') h += `<p class="sub" style="text-align:center">Você desvendou <b>${n.desvendou}%</b> da profundeza${n.desvendou >= DS.OLEO.desvendar * 100 ? ': vencendo, ganha 3 cartas raras à escolha e +6 de Crédito.' : `. Com ${Math.round(DS.OLEO.desvendar * 100)}% haveria prêmio extra.`}</p>`;
       if (n.escuro) h += `<p class="sub" style="color:#ffb08a">Você chegou no escuro, sem Óleo: a Névoa aperta e vem 1 onda a mais.</p>`;
@@ -1353,15 +1378,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function DS_bau(raro) { const pool = M.D.melhorias.filter(m => m.tipo === 'Espólio' && (!raro || m.custo >= 3)).map(m => m.id); const out = []; while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); return out; }
   function ligarDescida() {
     const q = s => $.querySelector(s), qa = s => $.querySelectorAll(s), n = DR.no;
-    q('#d-descer')?.addEventListener('click', () => { DU = { tela: 'mapa' }; render(); });
+    q('#d-descer')?.addEventListener('click', () => { let viu = false; try { viu = !!localStorage.getItem('arc_ajuda_mapa'); } catch (e) {} DU = { tela: 'mapa', ajuda: !viu }; render(); });
     q('#d-baralho')?.addEventListener('click', () => { DU.volta = DU.tela; DU.tela = 'baralho'; render(); });
     q('#d-voltar')?.addEventListener('click', () => { DU.tela = DU.volta || 'mapa'; render(); });
     q('#d-nova')?.addEventListener('click', () => { DR = null; novaDescida(); });
     q('#d-acamp')?.addEventListener('click', () => { DR = null; DU = { tela: 'acampamento' }; render(); });
     qa('[data-sala]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.sala.split(':').map(Number); const novaLaje = !DR.mapa[a][i].revelada, oleoAntes = DR.oleo;
       const n = DS.entrar(DR, a, i); if (!n) return; Som.toca('passo'); if (novaLaje) setTimeout(() => Som.toca('nevoa'), 120); if (oleoAntes > 0 && DR.oleo === 0) setTimeout(() => Som.toca('lanternaFalha'), 300);
-      if (n.vazia) { DU = { tela: 'mapa', msg: n.tipo === 'corredor' ? 'Corredor vazio. Só pedra fria e silêncio.' : '' }; return render(); }
+      if (n.vazia) { DU = { tela: 'mapa', msg: n.tipo === 'corredor' ? `Passagem tranquila: a lanterna descansa${n.oleo ? ` (+${n.oleo} de Óleo)` : ''}.` : '' }; return render(); }
       DU = { tela: 'no' }; render(); });
+    q('#d-ajuda')?.addEventListener('click', () => { DU.ajuda = true; render(); });
+    q('#d-ajuda-ok')?.addEventListener('click', () => { DU.ajuda = false; try { localStorage.setItem('arc_ajuda_mapa', '1'); } catch (e) {} render(); });
     q('#d-clarear')?.addEventListener('click', () => { const n = DS.clarear(DR); if (!n) return; Som.toca('lanterna'); setTimeout(() => Som.toca('nevoa'), 250); DU = { tela: 'mapa', msg: n.some(x => x.tipo === 'fenda') ? 'A luz encontrou uma Fenda escondida!' : n.length ? `A luz revelou ${n.length} ${n.length === 1 ? 'sala' : 'salas'}.` : 'Nada novo à vista.' }; render(); });
     q('#d-reabastecer')?.addEventListener('click', () => { DS.reabastecer(DR); n.pend = {}; Som.toca('lanterna'); render(); });
     q('#d-loleo')?.addEventListener('click', () => { if (DS.comprarOleo(DR)) Som.toca('credito'); render(); });

@@ -32,12 +32,18 @@
   // Chefes sorteados por dificuldade (kit/cartas.py, CHEFES; pedido de 04/12/2026): a Profundeza 1 tira um chefe de
   // dificuldade 1, a 2 um de dificuldade 2, a 3 um de dificuldade 3. O Rei-Cinza fica fora do sorteio: é sempre a luta final,
   // depois do guardião da Profundeza 3. O sorteio usa a semente da partida (a mesma semente dá os mesmos chefes).
-  const EFEITO = { carpideira: 'lamento', barqueiro: 'pedagio', senhora_meio_dia: 'meio_dia', vodianoi: 'afoga', twrch_trwyth: 'fuga', zmei: 'tres_cabecas', nuckelavee: 'bafo_negro' };
+  const EFEITO = { carpideira: 'lamento', barqueiro: 'pedagio', senhora_meio_dia: 'meio_dia', vodianoi: 'afoga', twrch_trwyth: 'fuga', zmei: 'tres_cabecas', nuckelavee: 'bafo_negro', baba_yaga: 'tarefa', cavaleiro_verde: 'golpe_por_golpe', koschei: 'ovo', arawn: 'matilha' };
   const VITORIA_ANTIGA = { carpideira: 'Os choros cessam. Atrás do véu de lágrimas, uma escada desce para o Rio de Cinza.', barqueiro: 'O barco encalha. Na outra margem, a Névoa pulsa como um coração.' };
   const semTag = t => String(t || '').replace(/<[^>]+>/g, '');
   // só entram no sorteio chefes com Palavra (humanoides de lenda): o autor recusou os chefes-criatura (04/12/2026)
   const CHEFES = (D.chefes || []).filter(c => c.pal).map(c => ({ id: c.id, img: c.id, nome: c.nome, dificuldade: c.dificuldade, vida: c.vida, atk: c.atk, pal: c.pal || null, efeito: EFEITO[c.id] || null,
     habil: semTag((c.regras || []).join(' ')), fala: `“${c.fala}”`.replace(/^“\(/, '(').replace(/\)”$/, ')'), vitoria: c.vitoria || VITORIA_ANTIGA[c.id] || 'O guardião cai. A escada para baixo se abre.', sala: c.sala || 'sala_chefe_criptas' }));
+  // Elites: as criaturas de lenda (sem Palavra, só Espada) guardam as salas de elite das Profundezas 2 e 3
+  const SALA_ELITE = { twrch_trwyth: 'sala_chefe_twrch' };
+  const ELITES = (D.elites || []).map(c => ({ id: c.id, img: c.id, nome: c.nome, dificuldade: c.dificuldade, vida: c.vida, atk: c.atk, pal: null, efeito: EFEITO[c.id] || null, elite: true,
+    habil: semTag((c.regras || []).join(' ')), fala: `“${c.fala}”`, vitoria: c.vitoria || 'A criatura cai. O caminho se abre.', sala: c.sala || SALA_ELITE[c.id] || 'sala_chefe_criptas' }));
+  function sortearElites(R) { return [1, 2, 3].map(dif => { const pool = ELITES.filter(c => c.dificuldade === dif); return pool.length ? pool[Math.floor(R.r() * pool.length)] : null; }); }
+  function eliteDe(R, prof = R.prof) { return (R.elites && R.elites[prof]) || null; }
   function sortearChefes(R) { return [1, 2, 3].map(dif => { const pool = CHEFES.filter(c => c.dificuldade === dif); return pool.length ? pool[Math.floor(R.r() * pool.length)] : null; }); }
   // o chefe que espera no fundo da Profundeza atual (ou o Rei-Cinza, na luta final)
   // sem guardião sorteado para a Profundeza 3 (ainda não há chefe de dificuldade 3 com Palavra), o Rei-Cinza é o chefe dela
@@ -50,7 +56,7 @@
     bau: { nome: 'Baú', texto: 'Um Espólio para encaixar numa carta.', icone: 'facanha' },
     evento: { nome: 'Mistério', texto: 'Algo aconteceu aqui.', icone: 'olhar' },
     chefe: { nome: 'Chefe', texto: 'O guardião desta Profundeza.', icone: 'reves' },
-    corredor: { nome: 'Corredor', texto: 'Pedra fria e silêncio.', icone: 'alcance' },
+    corredor: { nome: 'Passagem', texto: 'Sem luta: você descansa a lanterna e recupera 2 de Óleo.', icone: 'alcance' },
     fenda: { nome: 'Fenda', texto: 'Uma rachadura com brilho dourado: um esconderijo antigo.', icone: 'estrela_da_manha' },
     entrada: { nome: 'Entrada', texto: 'A escada por onde você desceu.', icone: 'vigilia' },
   };
@@ -59,9 +65,9 @@
     luta: { nome: 'Garras na pedra', icone: 'ataque' }, elite: { nome: 'Marcas fundas', icone: 'fortificacao' },
     bau: { nome: 'Brilho de metal', icone: 'facanha' }, mascate: { nome: 'Tilintar de moedas', icone: 'credito' },
     santuario: { nome: 'Calor de brasa', icone: 'esperanca' }, evento: { nome: 'Um eco', icone: 'olhar' },
-    corredor: { nome: 'Silêncio', icone: null }, fenda: { nome: 'Silêncio', icone: null },
+    corredor: { nome: 'Silêncio', icone: null }, fenda: { nome: 'Silêncio', icone: null },  // a Fenda se esconde numa Passagem
   };
-  const OLEO = { inicial: 10, max: 15, passo: 1, clarear: 2, luta: 1, elite: 2, bau: 2, santuario: 5, mascatePreco: 2, mascateQtd: 3, desvendar: 0.6 };
+  const OLEO = { corredor: 2, inicial: 10, max: 15, passo: 1, clarear: 2, luta: 1, elite: 2, bau: 2, santuario: 5, mascatePreco: 2, mascateQtd: 3, desvendar: 0.7 };
   const COLS = 4;
 
   // Eventos com história e uma escolha. Cada escolha tem efeito claro.
@@ -96,20 +102,18 @@
     const R = { seed, r, estilo, densidade, leg: { guarda: n('guarda'), faisca: n('faisca'), brasa: 0.02 * n('brasa'), lanterna: n('lanterna') > 0 },
       vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
       prof: 0, vida: vmax, vidaMax: vmax, credito: 4 * n('bolsa'), aliados: n('aliados'), poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + 2 * n('oleo') - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + 2 * n('oleo'), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
-    R.chefes = sortearChefes(R);
+    R.chefes = sortearChefes(R); R.elites = sortearElites(R);
     if (n('heranca')) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
     novoMapa(R); return R;
   }
   function sortear(R, arr, n) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
-  function pesoTipo(R, andar) {
-    const x = R.r();
-    if (andar >= 2 && x < 0.10) return 'elite';
-    if (x < 0.22) return 'evento';
-    if (x < 0.29) return 'bau';
-    if (x < 0.36) return 'santuario';
-    if (x < 0.42) return 'mascate';
-    if (x < 0.62) return 'corredor';
-    return 'luta';
+  // pesos das salas (o caminho imita o Slay the Spire: de cada sala saem 2 ou 3 caminhos para baixo, todos diferentes)
+  const PESOS = { luta: 36, evento: 18, corredor: 10, bau: 9, santuario: 8, mascate: 8, elite: 11 };
+  function pesoTipo(R, andar, fora = []) {
+    const ok = Object.keys(PESOS).filter(t => !fora.includes(t) && !(t === 'elite' && andar < 2) && !(t === 'mascate' && andar < 2));
+    const tot = ok.reduce((a, t) => a + PESOS[t], 0); let x = R.r() * tot;
+    for (const t of ok) { x -= PESOS[t]; if (x < 0) return t; }
+    return ok[ok.length - 1];
   }
   // Mapa: grade de ANDARES × COLS lajes. Andar 0: a entrada (uma coluna) e rocha; 1..5: salas; 6: a câmara do chefe (todas as colunas levam a ela).
   function gerarMapa(R) {
@@ -118,26 +122,27 @@
     for (let a = 0; a < ANDARES; a++) {
       const linha = [];
       for (let c = 0; c < COLS; c++) {
-        let tipo = a === 0 ? (c === ent ? 'entrada' : 'rocha') : a === ANDARES - 1 ? 'chefe' : pesoTipo(R, a);
-        if (a === 1 && (tipo === 'elite' || tipo === 'mascate')) tipo = 'luta';
+        // 3 lajes vizinhas na mesma linha nunca repetem o tipo: assim os 2 ou 3 caminhos de cada passo são escolhas diferentes
+        const tipo = a === 0 ? (c === ent ? 'entrada' : 'rocha') : a === ANDARES - 1 ? 'chefe' : pesoTipo(R, a, linha.slice(-2).map(x => x.tipo));
         linha.push({ a, c, tipo, revelada: false, visitada: false });
       }
       g.push(linha);
     }
     // garantias: um santuário no andar 4 ou 5, no máximo 2 mascates, 1 ou 2 Fendas escondidas em corredores
     const meio = g.slice(1, ANDARES - 1).flat();
-    if (!meio.some(x => x.tipo === 'santuario' && x.a >= 4)) { const k = g[4 + Math.floor(R.r() * 2)][Math.floor(R.r() * COLS)]; k.tipo = 'santuario'; }
-    meio.filter(x => x.tipo === 'mascate').slice(2).forEach(x => { x.tipo = 'luta'; });
+    const perto = (x, t) => g[x.a].some(y => y !== x && Math.abs(y.c - x.c) <= 2 && y.tipo === t);
+    if (!meio.some(x => x.tipo === 'santuario' && x.a >= 4)) { const k = sortear(R, meio.filter(x => x.a >= 4 && !perto(x, 'santuario')), 1)[0]; if (k) k.tipo = 'santuario'; }
+    meio.filter(x => x.tipo === 'mascate').slice(2).forEach(x => { x.tipo = ['luta', 'evento', 'bau'].find(t => !perto(x, t)) || 'luta'; });
     const corr = sortear(R, meio.filter(x => x.tipo === 'corredor' && x.a >= 2), 1 + (R.r() < 0.5 ? 1 : 0));
     corr.forEach(x => { x.tipo = 'fenda'; });
     g[0][ent].revelada = g[0][ent].visitada = true;
     return g;
   }
-  function novoMapa(R) { R.mapa = gerarMapa(R); const e = R.mapa[0].find(x => x.tipo === 'entrada'); R.pos = { a: 0, i: e.c }; R.no = null; }
-  // vizinhas para onde se pode andar: esquerda, direita e embaixo (não se sobe de volta); a rocha do andar 0 não é caminho
+  function novoMapa(R) { R.mapa = gerarMapa(R); const e = R.mapa[0].find(x => x.tipo === 'entrada'); R.pos = { a: 0, i: e.c }; R.no = null; iluminar(R); }
+  // para onde se pode andar: as 3 lajes de baixo (diagonal esquerda, reto, diagonal direita); nas bordas, 2. Não se volta nem se anda de lado.
   function vizinhas(R) {
     const { a, i } = R.pos, out = [];
-    [[a, i - 1], [a, i + 1], [a + 1, i]].forEach(([y, x]) => { if (y < ANDARES && x >= 0 && x < COLS && R.mapa[y][x].tipo !== 'rocha') out.push({ a: y, i: x }); });
+    [[a + 1, i - 1], [a + 1, i], [a + 1, i + 1]].forEach(([y, x]) => { if (y < ANDARES && x >= 0 && x < COLS && R.mapa[y][x].tipo !== 'rocha') out.push({ a: y, i: x }); });
     return out;
   }
   function opcoesDoMapa(R) { return vizinhas(R); }
@@ -147,17 +152,20 @@
     if (s.tipo === 'rocha') return 'rocha';
     if (s.revelada) return 'revelada';
     if (s.tipo === 'chefe') return 'chefe';
-    if (R.oleo > 0 && vizinhas(R).some(v => v.a === a && v.i === i)) return 'rastro';
+    if (R.oleo > 0 && vizinhas(R).some(v => v.a === a && v.i === i)) { s.visto = true; return 'rastro'; }
+    if (s.visto) return 'visto';  // a lanterna já mostrou: fica lembrado, apagado
     return 'nevoa';
   }
-  // Clarear: a luz cresce e revela as salas até 2 lajes de distância (é o único jeito de ver uma Fenda)
+  // Clarear: a luz cresce e revela as salas dos 2 andares de baixo que você pode alcançar (é o único jeito de ver uma Fenda)
   function clarear(R) {
     if (R.oleo < OLEO.clarear) return false;
     R.oleo -= OLEO.clarear; const n = [];
-    R.mapa.forEach(l => l.forEach(s => { if (!s.revelada && s.tipo !== 'rocha' && s.tipo !== 'chefe' && Math.abs(s.a - R.pos.a) + Math.abs(s.c - R.pos.i) <= 2 && s.a >= R.pos.a) { s.revelada = true; n.push(s); } }));
+    R.mapa.forEach(l => l.forEach(s => { if (!s.revelada && s.tipo !== 'rocha' && s.tipo !== 'chefe' && s.a > R.pos.a && s.a - R.pos.a <= 2 && Math.abs(s.c - R.pos.i) <= s.a - R.pos.a) { s.revelada = true; n.push(s); } }));
     return n;
   }
-  function desvendado(R) { const m = R.mapa.slice(1, ANDARES - 1).flat(); return m.filter(s => s.revelada).length / m.length; }
+  // desvendado: salas reveladas ou que a lanterna já iluminou (o rastro)
+  function iluminar(R) { if (R.oleo > 0) vizinhas(R).forEach(o => { R.mapa[o.a][o.i].visto = true; }); }
+  function desvendado(R) { const m = R.mapa.slice(1, ANDARES - 1).flat(); return m.filter(s => s.revelada || s.visto).length / m.length; }
   // entrar numa sala
   function entrar(R, a, i) {
     if (!opcoesDoMapa(R).some(o => o.a === a && o.i === i)) return null;
@@ -167,6 +175,8 @@
     s.revelada = s.visitada = true;
     if (s.tipo === 'chefe') R.mapa[a].forEach(x => { x.revelada = true; });
     // sala já resolvida ou sem nada: volta direto ao mapa
+    iluminar(R);
+    if (s.tipo === 'corredor' && !jaFeita) { const ganho = Math.min(OLEO.corredor, R.oleoMax - R.oleo); R.oleo += ganho; iluminar(R); R.no = null; return { tipo: s.tipo, vazia: true, oleo: ganho }; }
     if (jaFeita || s.tipo === 'corredor' || s.tipo === 'entrada') { R.no = null; return { tipo: s.tipo, vazia: true }; }
     R.no = { tipo: s.tipo, feito: false, escuro };
     if (s.tipo === 'chefe') { R.no.desvendou = Math.round(desvendado(R) * 100); R.desvendouPts += Math.round(R.no.desvendou / 10); }
@@ -183,7 +193,7 @@
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
     if (s.tipo === 'chefe') { const ch = chefeDe(R); return { ondas: R.reiFinal ? 2 + esc : 3 + esc, chefe: (R.densidade || 0) >= 2 ? { ...ch, vida: ch.vida + 5 } : ch, nivel: P0.nivel, audiencia: !!ch.pal }; }
-    if (s.tipo === 'elite') return { ondas: 4 + esc, elite: true, nivel: P0.nivel };
+    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 2 + esc, chefe: el, eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
   function iniciarLuta(R, extra = {}) {
@@ -210,7 +220,7 @@
     if (s.tipo === 'chefe') { R.vida = R.vidaMax; pr.cura = true; }
     // chefe convencido na Audiência: vira Aliado e dá o seu poder para o resto da Descida
     if (P.convertido) { const A = G.AUDIENCIA || (typeof require !== 'undefined' ? require('./audiencia.js') : null); const pd = A && A.ROTEIRO[P.convertido] && A.ROTEIRO[P.convertido].poder;
-      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; if (pd.id === 'sombra_do_meio_dia') { R.vidaMax += 2; R.vida += 2; } } }
+      pr.convertido = P.convertido; if (pd) { R.poderes.push(pd.id); pr.poder = pd.texto; if (pd.id === 'travessia_paga') R.passosGratis = 3; if (pd.id === 'sombra_do_meio_dia') { R.vidaMax += 2; R.vida += 2; } if (pd.id === 'lanterna_da_cerca') { R.oleoMax += 3; R.oleo = R.oleoMax; } if (pd.id === 'cinta_verde') R.leg.guarda = (R.leg.guarda || 0) + 1; if (pd.id === 'agulha') R.leg.faisca = (R.leg.faisca || 0) + 1; if (pd.id === 'caes_de_annwn') R.aliados += 2; } }
     R.no = { tipo: s.tipo, premio: pr, feito: false };
     return R;
   }
@@ -261,6 +271,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { chefeDe, CHEFES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
