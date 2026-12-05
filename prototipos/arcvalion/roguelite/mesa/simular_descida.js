@@ -27,7 +27,7 @@ function escolheCarta(R, ops) {
   const alvo = [0.2, 0.45, 0.25, 0.1], tot = R.baralho.length + 1;
   return ops.map(id => { const c = Math.min(3, M.CARTA[id].custo); return { id, nota: alvo[c] - n[c] / tot }; }).sort((a, b) => b.nota - a.nota)[0].id;
 }
-function pegaMel0(R, ops) { const o = ops[0]; if (o.esp) { const ks = R.baralho.map((c, k) => k).filter(k => !R.baralho[k].mel[M.MEL[o.esp].enc]); if (ks.length) DS.encaixar(R, o.esp, ks[0]); } else DS.pegarMel(R, o); }
+function pegaMel0(R, ops) { const o = ops && ops[0]; if (!o) return; if (o.esp) { const ks = R.baralho.map((c, k) => k).filter(k => !R.baralho[k].mel[M.MEL[o.esp].enc]); if (ks.length) DS.encaixar(R, o.esp, ks[0]); } else DS.pegarMel(R, o); }
 function run(seed) {
   const R = DS.nova(seed, 'dados', globalThis.LEG_SIM || null, globalThis.DENS_SIM || 0);
   for (let passo = 0; passo < 200 && !R.fim; passo++) {

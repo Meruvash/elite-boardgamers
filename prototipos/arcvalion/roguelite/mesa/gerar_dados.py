@@ -37,6 +37,12 @@ try:
 except ImportError:
     pass
 try:
+    import cartas_custo_alto as KCA  # custos 4 a 7 (kit/cartas_custo_alto.py; energia que cresce por turno, 05/12/2026); só entram com a arte
+    _jaA = {slug(f['nome']) for f, v in EXP}
+    EXP = EXP + [(dict(f, expansao=True, etapa3=True, alto=True), v) for f, v in KCA.CUSTO_ALTO if slug(f['nome']) not in _jaA]
+except ImportError:
+    pass
+try:
     import cartas_exclusivas as KXC  # cartas dadas por conquista (kit/cartas_exclusivas.py); nunca entram em oferta
     EXC = [(dict(f, exclusiva=True), v) for f, v in KXC.EXCLUSIVAS]
 except ImportError:

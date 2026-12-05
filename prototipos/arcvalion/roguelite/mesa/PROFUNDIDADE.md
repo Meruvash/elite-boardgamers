@@ -348,3 +348,37 @@ Conferido no kit: havia 8 cartas de custo 0 e só 2 eram de Palavra (Troco Miúd
 Curva das 83 cartas com o conjunto inteiro: custo 0, 13 (5 de Palavra); custo 1, 44; custo 2, 22; custo 3, 4.
 
 **Custos 4 a 7 (para depois).** Hoje o turno tem 3 de energia, e o que passa disso vem do Embalo, da Brasa e de melhorias. Uma carta de custo 4 ou mais só é jogável com energia acumulada ou com descontos (Elo, Leve, Bainha Oleada). Antes de criar essas cartas é preciso decidir de onde vem a energia para elas: energia que cresce ao longo da luta, energia guardada de um turno para o outro, ou cartas que ficam mais baratas a cada turno na mão.
+
+## 12. Energia que cresce e cartas de custo 4 a 7 (05/12/2026)
+
+Decisão do autor: "Energias pros custos mais elevados aumenta a cada turno."
+
+- **A regra.** No 1º turno de cada luta, 3 de energia. A cada turno seguinte, +1, até 7 (`RAMPA` e `energiaDoTurno` em `motor_mesa.js`). Energia que sobra não passa de um turno para o outro. No treino a energia fica em 3, porque as lições contam com esse número. O resumo do turno avisa quando a energia sobe.
+- **As cartas.** Antes não havia carta de ação acima de custo 3. Entram 8, duas de cada custo de 4 a 7, em `kit/cartas_custo_alto.py`: Brado da Muralha e Assembleia no Mercado (4), Malho do Mestre-Ferreiro e Promessa Diante de Todos (5), Carga dos Lanceiros e Palavra do Conselho (6), Golpe Decisivo e O Grande Acordo (7). Todas usam efeitos que o motor já tinha (Espada em todos os Vultos, ícones à escolha, compra, dados a mais, Confuso em dobro, Guarda, Crédito ao convencer). Só entram nas ofertas depois que a arte chegar (pedido enviado à sessão de arte em 05/12).
+- **Medição (robô, 300 Descidas, tudo no máximo; pouco confiável):** sem a energia crescente, 26%; com ela, 30%. O ganho é pequeno porque a maioria das lutas acaba em 1 ou 2 turnos e, contra chefe, cada carta a mais leva revide.
+
+## 13. O Favor das Casas (05/12/2026)
+
+Decisão do autor: "quero o favor das casas" (resposta à proposta da Oficina permanente, seção 9 do relatório de 05/12).
+
+**A regra.** Toda matéria-prima **ganha** numa Descida, gasta ou não, soma no Favor da Casa dela, para sempre. O câmbio do Mascate não conta. O Favor sobe sozinho, por degraus; não se compra nada. Fica na aba **Casas** do Acampamento, com o retrato e o brasão de cada líder aprovado, e o fim da Descida avisa os degraus novos (`CASAS_FAVOR`, `FAVOR_PONTOS`, `favorNivel` em `legado.js`; `fav` em `descida.js`).
+
+| Degrau | Todas as Casas |
+|---|---|
+| 1. Conhecido | No Mascate, 1 da matéria-prima da Casa custa 2 de Crédito em vez de 3 |
+| 2. Freguês | As obras dessa matéria-prima na Oficina custam 1 a menos (mínimo 1) |
+
+| Casa | 3. Regra da Casa | 4. Selo da Casa |
+|---|---|---|
+| Therion (Ferro) | Têmpera: a forja Afiada dá +2 de Espada | Começa com o Golpe de Guarda já forjado Afiado |
+| Lenmark (Pergaminho) | Letra firme: a redação Clara dá +2 ícones | Começa com a Palavra Mansa já redigida Clara |
+| Druvar (Madeira) | Escorar pode ser feito 3 vezes | A Muralha tem +1 de Integridade |
+| Vhalden (Grão) | Banquete cura 9 e dá +3 de Vida máxima | Toda luta vencida cura 1 de Vida |
+| Corwen (Sal) | Salga: obra nova, 2 de Sal viram 1 de Grão (regra do documento original) | O Rastro de sal vale 2 lutas |
+| Sevrin (Cera) | Vigília pode ser feita 3 vezes | +4% de Vultos de Brasa |
+
+**Pontos por degrau.** Uma Descida rende de 3 a 6 de Sal e de Grão, de 6 a 13 de Ferro, de 8 a 15 de Madeira e de Pergaminho, de 5 a 9 de Cera (robô, 200 Descidas sem Legado e 200 com tudo no máximo). Os degraus foram postos para o 1º chegar por volta da 3ª Descida e o Selo por volta da 60ª, em toda Casa: Ferro 25/100/250/500; Pergaminho 35/140/350/700; Madeira 35/130/330/650; Grão e Sal 15/60/150/300; Cera 20/80/200/400.
+
+**Calibragem (robô, 800 Descidas por medida, tudo no máximo).** A primeira versão passava da meta: 39% a 41%. Medindo por partes, o Selo de Druvar (então +1 de Integridade em **todos** os bairros) valia sozinho cerca de 9 pontos, e o de Vhalden (então cura 2 por luta) cerca de 5. O de Druvar ficou só na Muralha, o bairro da Casa, e o de Vhalden caiu para 1. Também saiu o "começa a Descida com 1 de cada matéria-prima" do degrau 1, trocado pelo desconto no câmbio, que amplia opção sem dar poder de saída. Resultado final: sem Favor, 26% a 30%; com o Favor inteiro, 36%. O robô sorteia por conta própria além da semente (a mesma configuração já deu 28% e 34%), então diferenças de 3 pontos não querem dizer nada.
+
+**Fontes da ideia de gênero** (consultadas em 04 e 05/12/2026; as mesmas do relatório de 05/12): Hades na [Wikipedia](https://en.wikipedia.org/wiki/Hades_(video_game)) e a fala de Greg Kasavin na [Game Developer](https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death), 13/02/2020; Dead Cells na [Wikipedia](https://en.wikipedia.org/wiki/Dead_Cells) e a fala de Sébastien Bénard no [PlayStation Blog](https://blog.playstation.com/archive/2018/01/25/gorgeous-rogue-lite-action-platformer-dead-cells-is-battling-onto-ps4-this-year/), 25/01/2018.

@@ -30,6 +30,15 @@
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
     vigilia: ['Sentinela', 'Guardião', 'Vigia-Mor'],
   };
+  // ENERGIA QUE CRESCE (decisão do autor, 05/12/2026: "Energias pros custos mais elevados aumenta a cada turno").
+  // 1º turno da luta: 3; cada turno seguinte, +1; teto 7 (o custo mais alto planejado). Ideia de gênero dos jogos de cartas
+  // com recurso crescente por turno. Fica fora do modo antigo (ritmo desligado = o Teste 1 do kit, sem mudança).
+  const RAMPA = { cada: 1, teto: 7 };
+  function energiaDoTurno(P) {
+    if (!P.ritmo) return REGRAS.acoes;
+    if (globalThis.SEM_RAMPA || P.treino) return REGRAS.ritmo.acoes;   // no treino as lições contam com 3
+    return Math.min(RAMPA.teto, REGRAS.ritmo.acoes + RAMPA.cada * Math.max(0, (P.rodada || 1) - 1));
+  }
   const PAL = ['C', 'V', 'U'];
   const NIVEIS = { aprendiz: { nome: 'Aprendiz', de: 3 }, normal: { nome: 'Normal', de: 2 }, pesadelo: { nome: 'Pesadelo', de: 1 } };
   const NOME_IC = { E: 'Espada', C: 'Confiança', V: 'Valor', U: 'Urgência', X: 'Estrela da Manhã' };
@@ -185,7 +194,7 @@
     const tem = new Set(base.map(b => b.id));
     const dist = REGRAS.distritosTeste.map(id => {
       const d = D.distritos.find(x => x.id === id);
-      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, integMax: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
+      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: (opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade) + (id === 'muralha' ? opt.integExtra || 0 : 0), integMax: (opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade) + (id === 'muralha' ? opt.integExtra || 0 : 0) /* integExtra: Selo de Druvar, só na Muralha */, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
     });
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
@@ -223,7 +232,7 @@
   // ---------- rodada ----------
   const FASES = ['crescimento', 'rapidas', 'invasao', 'lentas', 'mercado', 'tempo'];
   function novaRodada(P) {
-    P.rodada++; P.acoes = P.ritmo ? REGRAS.ritmo.acoes : REGRAS.acoes; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set(), jogou: { espada: 0, palavra: 0, mercador: 0, total: 0 }, proxima: null, moedaCred: 0, desconto: null, semTeto: false };
+    P.rodada++; P.acoesTurno = energiaDoTurno(P); P.acoes = P.acoesTurno; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set(), jogou: { espada: 0, palavra: 0, mercador: 0, total: 0 }, proxima: null, moedaCred: 0, desconto: null, semTeto: false };
     if (P.estrada) vultosNaMesa(P).forEach(x => { x.v.atkMenos = 0; });
     // Legado: Guarda de todo turno e a Primeira Faísca (+energia no 1º turno da luta)
     if (P.leg) { if (P.leg.guardaTurno) P.rodadaF.guarda = P.leg.guardaTurno; if (P.leg.faisca && P.rodada === 1) P.acoes += P.leg.faisca; if (P.leg.mel && P.leg.mel.folego && P.rodada <= P.leg.mel.folego) P.acoes++; }
@@ -617,7 +626,7 @@
     }
   }
   function melSoma(inst, k) {
-    let s = 0; const fj = inst.mel && inst.mel.forja; if ((fj === 'afiada' && k === 'E') || (fj === 'clara' && k === 'T')) s++;
+    let s = 0; const fj = inst.mel && inst.mel.forja; if ((fj === 'afiada' && k === 'E') || (fj === 'clara' && k === 'T')) s += 1 + (inst.mel.forjaMais || 0);   // forjaMais: Favor de Therion/Lenmark, degrau 3
     for (const lado of ['sup', 'inf']) { const m = inst.mel[lado] && MEL[inst.mel[lado]]; if (!m) continue; for (const [n, i] of m.fr) { if (!n) continue; if ((IC_MEL[i] || i) === k || i === k) s += +n; } }
     return s;
   }
@@ -1260,7 +1269,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

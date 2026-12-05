@@ -3507,6 +3507,396 @@
    "leitura": true
   },
   {
+   "nome": "Brado da Muralha",
+   "custo": 4,
+   "vel": "L",
+   "elem": "EEE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "linha": "alto",
+   "ef": "<b>Espada +6</b> contra 1 Vulto e <b>Espada +3</b> em todos os outros Vultos na estrada.",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 6,
+    "todos": 3
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "brado_da_muralha",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Torre de Fuligem",
+    "nv": "3f",
+    "vida": 11,
+    "atk": 4,
+    "pal": null,
+    "habil": "",
+    "esp": "+3 Crédito e 1 Espólio raro"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Assembleia no Mercado",
+   "custo": 4,
+   "vel": "L",
+   "elem": "CMU",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "linha": "alto",
+   "ef": "<b>Palavra: +4 ícones à escolha</b> em 1 Vulto. Compre 1 carta.",
+   "ap": [
+    2,
+    "+2 ícones à escolha"
+   ],
+   "ar": [
+    2,
+    "−2 ícones"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "T": 4
+    },
+    "compra": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "assembleia_no_mercado",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Pregoeira dos Lenmark",
+    "nv": "3f",
+    "vida": 12,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 3,
+     "U": 3
+    },
+    "obj": "Quem fala mais alto vende primeiro.",
+    "tipo": "Autoridade",
+    "social": "+3 Crédito e 1 Aliado",
+    "esp": "+3 Crédito",
+    "caido": "Pregoeira de Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Malho do Mestre-Ferreiro",
+   "custo": 5,
+   "vel": "L",
+   "elem": "EEE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "linha": "alto",
+   "ef": "<b>Espada +9</b> contra 1 Vulto. Nesta carta, cada degrau da Escada vale <b>+2</b>.",
+   "ap": [
+    2,
+    "+2 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 9,
+    "E_por_degrau": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "malho_do_mestre_ferreiro",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Bigorna Viva",
+    "nv": "3f",
+    "vida": 11,
+    "atk": 4,
+    "pal": null,
+    "habil": "",
+    "esp": "+3 Crédito e 1 Espólio raro"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Promessa Diante de Todos",
+   "custo": 5,
+   "vel": "L",
+   "elem": "CMU",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "linha": "alto",
+   "ef": "<b>Palavra: +3 Urgência, +2 Confiança e +2 Valor</b> em 1 Vulto. Ao convencer com esta carta, compre 1 carta.",
+   "ap": [
+    2,
+    "+2 ícones à escolha"
+   ],
+   "ar": [
+    2,
+    "−2 ícones"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 3,
+     "C": 2,
+     "V": 2
+    },
+    "vit_compra": 1
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "promessa_diante_de_todos",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Juíza dos Druvar",
+    "nv": "3f",
+    "vida": 12,
+    "atk": 3,
+    "pal": {
+     "C": 3,
+     "V": 3,
+     "U": 3
+    },
+    "obj": "Jure na frente de todos. Desdizer custa caro.",
+    "tipo": "Autoridade",
+    "social": "+1 Esperança e 1 Aliado",
+    "esp": "+3 Crédito",
+    "caido": "Juíza de Cinza",
+    "caido_atk": 4,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Carga dos Lanceiros",
+   "custo": 6,
+   "vel": "L",
+   "elem": "EEE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "linha": "alto",
+   "ef": "<b>Espada +8</b> contra 1 Vulto e <b>Espada +4</b> em todos os outros Vultos na estrada. Ganhe <b>3 de Guarda</b>.",
+   "ap": [
+    3,
+    "+3 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 8,
+    "todos": 4,
+    "def_": 3
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "carga_dos_lanceiros",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Capitão das Lanças",
+    "nv": "3F",
+    "vida": 13,
+    "atk": 4,
+    "pal": {
+     "C": 4,
+     "V": 2,
+     "U": 4
+    },
+    "obj": "A Muralha não pede licença.",
+    "tipo": "Confiança",
+    "social": "+1 Prestígio e 1 Aliado",
+    "esp": "+3 Crédito, +1 Prestígio",
+    "caido": "Capitão de Cinza",
+    "caido_atk": 5,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Palavra do Conselho",
+   "custo": 6,
+   "vel": "L",
+   "elem": "CMU",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "linha": "alto",
+   "ef": "<b>Palavra: +3 Urgência, +3 Confiança e +3 Valor</b> em 1 Vulto. Role <b>2 dados a mais</b>.",
+   "ap": [
+    3,
+    "+3 ícones à escolha"
+   ],
+   "ar": [
+    2,
+    "−2 ícones"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 3,
+     "C": 3,
+     "V": 3
+    },
+    "dadoExtra": 2
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "palavra_do_conselho",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Conselheira dos Vhalden",
+    "nv": "3F",
+    "vida": 13,
+    "atk": 4,
+    "pal": {
+     "C": 4,
+     "V": 2,
+     "U": 4
+    },
+    "obj": "O Conselho ouve. Decidir já é outra conversa.",
+    "tipo": "Prazo",
+    "social": "+1 Prestígio e 1 Aliado",
+    "esp": "+3 Crédito, +1 Prestígio",
+    "caido": "Conselheira de Cinza",
+    "caido_atk": 5,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "Golpe Decisivo",
+   "custo": 7,
+   "vel": "L",
+   "elem": "EEE",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "espada",
+   "linha": "alto",
+   "ef": "<b>Espada +12</b> contra 1 Vulto. Se ele está <b>Confuso</b>, o Confuso vale <b>em dobro</b>. Ganhe <b>4 de Guarda</b>.",
+   "ap": [
+    3,
+    "+3 Espada"
+   ],
+   "ar": [
+    2,
+    "−2 Espada"
+   ],
+   "efx": {
+    "cam": "E",
+    "E": 12,
+    "confusoDobro": true,
+    "def_": 4
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "golpe_decisivo",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Criatura da Cinza",
+    "nome": "Colosso de Cinza",
+    "nv": "3F",
+    "vida": 12,
+    "atk": 5,
+    "pal": null,
+    "habil": "",
+    "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
+   "nome": "O Grande Acordo",
+   "custo": 7,
+   "vel": "L",
+   "elem": "CMU",
+   "alc": "Aqui",
+   "rar": "rara",
+   "molde": "palavra",
+   "linha": "alto",
+   "ef": "<b>Palavra: +4 Urgência, +4 Confiança e +4 Valor</b> em 1 Vulto. Ao convencer com esta carta, ganhe <b>5 Crédito</b> e compre 2 cartas.",
+   "ap": [
+    3,
+    "+3 ícones à escolha"
+   ],
+   "ar": [
+    2,
+    "Desvio: leva o Crédito"
+   ],
+   "efx": {
+    "cam": "P",
+    "ic": {
+     "U": 4,
+     "C": 4,
+     "V": 4
+    },
+    "vit_credito": 5,
+    "vit_compra": 2
+   },
+   "expansao": true,
+   "etapa3": true,
+   "alto": true,
+   "id": "o_grande_acordo",
+   "origem": "oferta",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Tesoureiro da Guilda",
+    "nv": "3F",
+    "vida": 13,
+    "atk": 4,
+    "pal": {
+     "C": 4,
+     "V": 2,
+     "U": 4
+    },
+    "obj": "A Guilda compra de todos. E cobra de todos.",
+    "tipo": "Preço",
+    "social": "+1 Prestígio e 1 Aliado",
+    "esp": "+3 Crédito, +1 Prestígio",
+    "caido": "Tesoureiro de Cinza",
+    "caido_atk": 5,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
+  },
+  {
    "nome": "O Monge Estudioso",
    "custo": 0,
    "vel": "R",
