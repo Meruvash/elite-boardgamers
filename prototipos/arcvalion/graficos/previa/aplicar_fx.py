@@ -164,7 +164,10 @@ TROCAS_BELEZA = [
 def aplicar(txt):
     """Aplica cada troca uma vez. Se o jogo já tem a troca (a versão já integrou aquela etapa), pula."""
     falhas, ja = [], 0
-    for nome, velho, novo in TROCAS + TROCAS_BELEZA:
+    base = TROCAS
+    if 'function fxDepois()' in txt:   # a versão já integrou as Etapas 1 e 2 (e pode ter ajustado o código depois)
+        ja, base = len(TROCAS), []
+    for nome, velho, novo in base + TROCAS_BELEZA:
         if novo in txt:
             ja += 1
             continue
