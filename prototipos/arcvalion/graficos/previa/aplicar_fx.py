@@ -195,7 +195,7 @@ TROCAS_BELEZA = [
      "  function encerrarTurno() {\n    if (!P || P.fim) return;",
      """  function encerrarTurno() {
     if (!P || P.fim) return;
-    if (window.FX && P.ritmo && !U.fxDescartando && !U.ocupado) { const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
+    if (window.FX && P.ritmo && !P.treino && !U.fxDescartando && !U.ocupado) {   /* no treino, não: o roteiro do Corvo espera o resumo na hora (achado da sessão do jogo) */ const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
       if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true;
         if (U.toast) { U.toast = null; clearTimeout(timerToast); const tt = $.querySelector('#toast'); if (tt) tt.remove(); }
         FX.descartar(cs, pd).then(() => { U.ocupado = false; U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length }; encerrarTurno(); U.fxDescartando = false; }); return; } }"""),
