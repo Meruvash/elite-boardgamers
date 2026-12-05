@@ -64,14 +64,6 @@
 .tab-cena .rot.n { background: linear-gradient(#4b2f86, #2a1a52); box-shadow: 0 0 0 1px #b79cff, 0 0 14px #8a5cff99; }
 .tab-cena .bruma { position: absolute; width: 150px; height: 90px; margin: -45px 0 0 -75px; border-radius: 50%; background: radial-gradient(closest-side, #a07cffaa, #6a3fd655 55%, transparent); filter: blur(6px); animation: tabBruma 4s ease-in-out infinite; }
 @keyframes tabBruma { 50% { scale: 1.18 .9; opacity: .7; } }
-/* marcos de cada profundeza no hexágono da Névoa (arte exclusiva da sessão de arte, 05/12/2026): o pé da arte fica a 85% da altura */
-.tab-cena .mnevoa { width: 128px; height: 128px; pointer-events: none; }
-.tab-cena .mnevoa img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 3px rgba(190,160,255,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
-.tab-cena .mnevoa::before { content: ''; position: absolute; left: 4%; right: 4%; top: 62%; bottom: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(120,80,200,.55), rgba(120,80,200,0)); }   /* névoa rente ao chão, sob o pé */
-.tab-cena .mnevoa.floresta img { filter: drop-shadow(0 0 2px #f3e6c4) drop-shadow(0 0 8px rgba(255,220,150,.6)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); }   /* raízes marrons sobre chão marrom: um contorno claro para a silhueta ler */
-.tab-cena .mnevoa .pulsa { transform-origin: 50% 43%; animation: tabPulsa 3.4s ease-in-out infinite; }
-@keyframes tabPulsa { 50% { scale: 1.07; filter: brightness(1.25) drop-shadow(0 0 10px rgba(200,150,255,.8)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); } }
-@media (prefers-reduced-motion: reduce) { .tab-cena .mnevoa .pulsa { animation: none; } }
 .tab-cena .bairro { position: absolute; width: 58px; height: 66px; margin: -33px 0 0 -29px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background-size: 210% auto; background-position: 50% 42%; }
 .tab-cena .bairro.caido { filter: grayscale(1) brightness(.5); }
 .tab-cena .bplaca { text-align: center; }
@@ -157,11 +149,7 @@
     g += `<path class="trilha" d="M${CAMINHO.map(h => { const q = centro(...h); return q.x + ' ' + q.y; }).join(' L')}"/>${HEX_B.map(h => { const q = centro(...h); return `<path class="trilha" d="M${pt.x} ${pt.y} Q${(pt.x + q.x) / 2} ${pt.y + 4} ${q.x} ${q.y}"/>`; }).join('')}<g class="setas"></g>`;
     svg.innerHTML = g;
     const add = (cls, x, y, html) => { const e = document.createElement('div'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = html; pecas.appendChild(e); return e; };
-    const n = centro(...NEVOA), MK = foto.marco, mdir = global.TAB_MARCOS || `${TAB.base}img/marcos/`;
-    if (MK) add('empe mnevoa ' + MK, n.x, n.y + 19, MK === 'coracao'
-      ? `<img src="${mdir}marco_coracao_base.webp" alt="" draggable="false"><img class="pulsa" src="${mdir}marco_coracao.webp" alt="" draggable="false">`
-      : `<img src="${mdir}marco_${MK}.webp" alt="" draggable="false">`);
-    add('bruma', n.x, n.y, ''); add('empe rot n', MK ? n.x - 104 : n.x, MK ? n.y - 4 : n.y - 26, 'Névoa');
+    const n = centro(...NEVOA); add('bruma', n.x, n.y, ''); add('empe rot n', n.x, n.y - 26, 'Névoa');
     ORDEM.forEach(z => { const q = centro(...ZONAS[z]), lado = z === 'campo' ? -1 : 1; add('empe rot', q.x + lado * 84, q.y - 8, NOME[z]); });
     const B = foto.bairros.slice(0, 4).map((b, i) => { const q = centro(...HEX_B[i]);
       const bx = add('bairro' + (b.caido ? ' caido' : ''), q.x, q.y, ''); bx.style.backgroundImage = `url("${TAB.base}img/mesa/distrito_${b.id}.webp")`;
@@ -506,10 +494,6 @@
 
   /* Ganchos do jogo (window.ARC_GANCHOS, desde a 20261205-070458): a foto do estado e as cenas se penduram aqui,
    * sem trocas de texto no jogo. Enquanto o jogo ainda tiver as trocas antigas (window.fxFoto), os ganchos não fazem nada. */
-  // o marco da profundeza em que a luta acontece (só na Descida; luta avulsa e treino ficam sem marco)
-  const MARCOS = ['criptas', 'rio', 'saloes', 'floresta', 'coracao'];
-  const marcoDe = P => { try { const R = global.DESCIDA_DEBUG && global.DESCIDA_DEBUG();
-    return P.encontro && !P.encontro.treino && !P.treino && R && R.prof != null ? MARCOS[Math.min(MARCOS.length - 1, R.prof)] : null; } catch (e) { return null; } };
   TAB.foto = ({ P, M }) => {
     const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
       vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
@@ -519,7 +503,7 @@
       fora: R.fora != null && R.fora >= P.rodada, alvo: INT.rei ? INT.rei.dist : -1,
       vencido: P.fim === 'vitoria' || !!P.audiencia, palavra: R.caminho === 'P' || !!R.rendeu || !!P.audiencia } : null;
     return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
-      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei, marco: marcoDe(P) };
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei };
   };
   const H = global.ARC_GANCHOS = global.ARC_GANCHOS || {};
   const pendura = (nome, f) => (H[nome] = H[nome] || []).push(f);
