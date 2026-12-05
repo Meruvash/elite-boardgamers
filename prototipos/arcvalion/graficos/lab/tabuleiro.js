@@ -9,8 +9,10 @@
  * Uso (o jogo monta as fotos com o próprio estado, ver aplicar_fx.py):
  *   foto = { ondas: { campo: { dist, vultos: [{ uid, arte, vida, atk }] } | null, muralha: ..., portao: ... },
  *            acamp: [[uid...], [], [], []], bairros: [{ id, nome, integ, max, caido }], alvo: índice do bairro ameaçado | -1 }
- *   await TAB.invasao(antes, depois)        // ataque ao bairro, estrada andando, grupo novo descendo da Névoa
- *   await TAB.vitoria(antes, uid, aliado, atraso) // a peça sai da estrada: desfaz-se (Espada) ou vira aliada e vai para a cidade (Palavra)
+ *   await TAB.invasao(antes, depois, { passos, energia, som })  // fim do turno: substitui o resumo; revide e chefe em você, ataque ao bairro,
+ *                                                               // estrada andando, grupo novo, próximo alvo e energia
+ *   await TAB.mudou(antes, depois, { aliado, atraso, som })     // no meio do turno, só se TAB.relevante(antes, depois)
+ *   (foto também traz vida e merc, e cada Vulto traz nome e fort)
  * Tocar na cena pula. Com "Reduzir movimento", as cenas não rodam (devolvem na hora).
  * Camada 49: acima da mesa e dos efeitos (45), abaixo da faixa de resultado (50), do resumo do turno (55) e das folhas (60).
  */
@@ -77,6 +79,12 @@
 .tab-cena .faixa { position: absolute; z-index: 2; left: 50%; top: max(14px, env(safe-area-inset-top)); translate: -50% 0; padding: 7px 18px; border-radius: 10px; white-space: nowrap;
   font: 800 18px var(--f-tit, Georgia, serif); color: #3b2a17; background: linear-gradient(170deg, #f7eed6, #e4cf9f); box-shadow: 0 0 0 1.5px #8a6a32, 0 0 0 4px rgba(40,24,8,.55), 0 10px 22px #000a; }
 .tab-cena .pula { position: absolute; z-index: 2; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); font: 700 14px var(--f-txt, system-ui); color: #e8dcff; opacity: .8; }
+.tab-cena .voce { display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 99px; white-space: nowrap; font: 800 13px var(--f-tit, Georgia, serif); color: #2a1a08;
+  background: linear-gradient(#f2d48a, #c8902a); box-shadow: 0 0 0 1.5px #5a3a10, 0 0 14px #ffd36a99, 0 4px 8px #000a; }
+.tab-cena .voce span { color: #7a1a10; }
+.tab-cena .cura { font: 900 20px var(--f-tit, Georgia, serif); color: #fff; background: #2f8a5a; padding: 0 8px; border-radius: 7px; box-shadow: 0 0 0 2px #b9ffd0, 0 0 14px #3aff8a; }
+.tab-cena .vt .escudo { position: absolute; right: -10px; top: -8px; font: 900 13px var(--f-tit, Georgia, serif); color: #fff; padding: 1px 6px; border-radius: 8px 8px 12px 12px;
+  background: linear-gradient(#c8902a, #7a4a10); box-shadow: 0 0 0 1.5px #ffe0a0, 0 0 10px #ffb84a; }
 .tab-cena svg .seta { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 10 8; animation: tabCorre .9s linear infinite; }
 .tab-cena svg .seta.ataca { stroke: #ff5a4a; stroke-width: 5.5; } .tab-cena svg .seta.anda { stroke: #ffe08a; }
 @keyframes tabCorre { to { stroke-dashoffset: -36; } }`;
@@ -122,7 +130,16 @@
         linha(CAMINHO.slice(idx(ZONAS[z]), idx(ZONAS[ORDEM[zi + 1]]) + 1).map(h2 => centro(...h2)), 'anda'); });
       sg.innerHTML = h; B.forEach((b, i) => b.bx.classList.toggle('ameaca', i === f.alvo)); };
     setas(foto);
-    return { el, tab, pecas, B, P, pips, figura, setas, add };
+    // você: marcador dourado no bairro onde está, com a sua Vida
+    let voce = null;
+    if (foto.merc != null && B[foto.merc]) { const q = B[foto.merc].q; let vida = foto.vida;
+      const e = add('empe voce', q.x - 30, q.y + 2, `<b>Você</b><span>♥${vida}</span>`);
+      voce = { x: q.x - 30, y: q.y - 10, e, vida }; }
+    const ferir = n => { if (!voce) return; voce.vida -= n; voce.e.querySelector('span').textContent = '♥' + Math.max(0, voce.vida);
+      voce.e.animate([{ translate: '0 0', filter: 'none' }, { translate: '-4px 0', filter: 'brightness(2) saturate(2)' }, { translate: '4px 0' }, { translate: '0 0', filter: 'none' }], { duration: D(380) });
+      const d = add('empe', voce.x, voce.y - 18, `<span class="dano">−${n}</span>`);
+      d.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 -10px', offset: .3 }, { opacity: 0, translate: '0 -30px' }], { duration: D(1100), fill: 'forwards' }); };
+    return { el, tab, pecas, B, P, pips, figura, setas, add, voce, ferir };
   }
 
   // anda uma peça até (x, y), passando pelos centros do caminho entre dois hexágonos, com pulinhos
@@ -158,87 +175,132 @@
   }
   const lugarDe = foto => { const m = new Map(); ORDEM.forEach(z => { const o = foto.ondas[z]; if (o) o.vultos.forEach((v, i) => m.set(v.uid, { z, i, n: o.vultos.length, v })); });
     (foto.acamp || []).forEach((l, d) => (l || []).forEach(v => m.set(v.uid, { acamp: d, v }))); return m; };
+  const lugarIgual = (a, b) => a && b && a.z === b.z && a.acamp === b.acamp;
 
-  /* Fim do turno: o grupo do Portão ataca, a estrada anda, a Névoa solta o grupo novo. */
-  TAB.invasao = (antes, depois) => {
-    if (reduz() || !antes || !depois) return Promise.resolve();
-    return naFila(() => cenaInvasao(antes, depois));
+  /* Houve mudança relevante no tabuleiro? (pedido do autor, 05/12/2026: "a animação deve aparecer sempre que houver uma
+   * mudança relevante"). Conta: Vulto que entra, sai, anda, acampa ou fica mais forte; bairro que perde, ganha ou cai.
+   * Não conta: Vida e trilhas de um Vulto que continua no lugar (isso já aparece na carta dele). */
+  TAB.relevante = (antes, depois) => {
+    if (!antes || !depois) return false;
+    const A = lugarDe(antes), B = lugarDe(depois);
+    if (A.size !== B.size) return true;
+    for (const [u, l] of A) { const d = B.get(u); if (!lugarIgual(l, d) || (d.v.fort || 0) > (l.v.fort || 0)) return true; }
+    return antes.bairros.some((b, i) => !depois.bairros[i] || b.integ !== depois.bairros[i].integ || !!b.caido !== !!depois.bairros[i].caido);
   };
-  function cenaInvasao(antes, depois) {
-    const cena = montar(antes, 'Os Vultos avançam');
-    const A = lugarDe(antes), B2 = lugarDe(depois);
+
+  // uma frase por vez na faixa de cima, com um respiro para ler
+  const diz = async (cena, txt, ms = 900) => { const f = cena.el.querySelector('.faixa'); f.textContent = txt;
+    f.animate([{ opacity: .3, scale: '.96' }, { opacity: 1, scale: '1' }], { duration: D(200) }); await espera(ms); };
+
+  /* A cena única: mostra, em ordem, tudo o que mudou entre as duas fotos.
+   * opts: { titulo, passos (os do motor, no fim do turno), aliado (o Vulto vencido virou aliado), energia (sobe para N), fim (é o fim do turno), som(nome) } */
+  function cenaMudanca(antes, depois, o = {}) {
+    const cena = montar(antes, o.titulo || 'No tabuleiro');
+    const A = lugarDe(antes), B2 = lugarDe(depois), som = n => { try { o.som && o.som(n); } catch (e) {} };
+    const pas = o.passos || [];
     return rodar(cena, async () => {
-      await espera(500);
-      // 1) quem estava no Portão e saiu da estrada: avança sobre o bairro; acampa nele ou se desfaz
-      const doPortao = [...A].filter(([u, l]) => l.z === 'portao' && !(B2.get(u) && B2.get(u).z));
-      const feridos = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ < b.integ ? i : -1).filter(i => i >= 0);
-      const alvo = feridos[0] ?? antes.alvo;
+      await espera(450);
+      // 1) golpes em você: revide dos Vultos feridos e ataque do chefe
+      for (const g of pas.filter(x => (x.t === 'revide' || x.t === 'chefe') && x.dano > 0)) {
+        const alvo = cena.voce; if (!alvo) break;
+        const quem = [...A].find(([, l]) => l.v.nome === g.nome), p = quem && cena.P.get(quem[0]);
+        if (p) await p.e.animate([{ translate: '0 0' }, { translate: `${(alvo.x - p.x) * .55}px ${(alvo.y - p.y) * .55 - 12}px`, offset: .45 }, { translate: '0 0' }], { duration: D(520), easing: 'cubic-bezier(.5,0,.3,1)' }).finished;
+        cena.ferir(g.dano); som('boom');
+        await diz(cena, g.t === 'revide' ? `${g.nome} revida: −${g.dano} de Vida` : `${g.nome} ataca você: −${g.dano} de Vida`, 700);
+      }
+      // 2) quem estava no Portão e saiu da estrada avança sobre o bairro; acampa nele ou se desfaz
+      const doPortao = o.fim ? [...A].filter(([u, l]) => l.z === 'portao' && !(B2.get(u) && B2.get(u).z)) : [];
+      const perdeu = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ < b.integ ? i : -1).filter(i => i >= 0);
+      const alvo = perdeu[0] ?? antes.alvo;
       if (doPortao.length && cena.B[alvo]) {
-        cena.el.querySelector('.faixa').textContent = `Atacam o ${cena.B[alvo].b.nome}!`;
+        diz(cena, `Atacam o ${cena.B[alvo].b.nome}!`, 0);
         const q = cena.B[alvo].q;
         await Promise.all(doPortao.map(([u], i) => { const p = cena.P.get(u); return p && p.e.animate([{ translate: '0 0' }, { translate: `${(q.x - p.x) * .75}px ${(q.y - p.y) * .75 - 10}px`, offset: .45 }, { translate: '0 0' }],
           { duration: D(560), delay: D(i * 90), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; }));
       }
-      feridos.forEach(i => { const b = cena.B[i], dano = antes.bairros[i].integ - depois.bairros[i].integ;
+      if (perdeu.length) som('devastar');
+      perdeu.forEach(i => { const b = cena.B[i], dano = antes.bairros[i].integ - depois.bairros[i].integ;
         b.bx.animate([{ filter: 'none', translate: '0 0' }, { filter: 'brightness(2.2) saturate(2) hue-rotate(-20deg)', translate: '-5px 0' }, { translate: '5px 0' }, { filter: 'none', translate: '0 0' }], { duration: D(460) });
         const d = cena.add('empe', b.q.x + 24, b.q.y - 14, `<span class="dano">−${dano}</span>`);
         d.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0', offset: .3 }, { opacity: 1 }], { duration: D(900), fill: 'forwards' });
-        b.b.integ = depois.bairros[i].integ; cena.pips(i); if (depois.bairros[i].caido) b.bx.classList.add('caido'); });
-      if (feridos.length) cena.tab.animate([{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: D(280), composite: 'add' });
+        b.b.integ = depois.bairros[i].integ; cena.pips(i); });
+      if (perdeu.length) { cena.tab.animate([{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: D(280), composite: 'add' }); await espera(500); }
+      const caiu = depois.bairros.map((b, i) => b.caido && !antes.bairros[i].caido ? i : -1).filter(i => i >= 0 && cena.B[i]);
+      for (const i of caiu) { const b = cena.B[i]; b.bx.classList.add('caido'); som('boom');
+        cena.add('empe', b.q.x, b.q.y + 4, '<span class="dano">CAIU</span>'); await diz(cena, `O ${b.b.nome} caiu`, 800); }
       await Promise.all(doPortao.map(async ([u]) => { const p = cena.P.get(u), d = B2.get(u); if (!p) return;
         if (d && d.acamp != null && cena.B[d.acamp]) { const q = cena.B[d.acamp].q; await anda(p, [{ x: q.x, y: q.y + 6 }]); p.e.animate([{ scale: '1' }, { scale: '.7' }], { duration: D(200), fill: 'forwards' }); }
         else { await p.e.animate([{ opacity: 1 }, { opacity: 0, filter: 'blur(5px)' }], { duration: D(420), fill: 'forwards' }).finished; p.s.remove(); } }));
-      if (doPortao.length || feridos.length) await espera(350);
-      // 2) a estrada anda: do mais perto ao mais longe, para os grupos não se cruzarem
-      cena.el.querySelector('.faixa').textContent = 'A estrada anda';
+      if (doPortao.some(([u]) => B2.get(u) && B2.get(u).acamp != null)) await diz(cena, 'Eles acampam no bairro', 700);
+      // 3) Vultos que saíram da estrada por outro motivo (vencidos por carta, evento): aliado vai para a cidade; o resto se desfaz
+      const sairam = [...A].filter(([u]) => !B2.has(u) && !doPortao.some(([x]) => x === u));
+      if (sairam.length) {
+        await Promise.all(sairam.map(async ([u, l]) => { const p = cena.P.get(u); if (!p) return;
+          if (o.aliado) { p.e.classList.add('aliado'); p.e.animate([{ filter: 'none' }, { filter: 'brightness(1.8) drop-shadow(0 0 12px #ffd36a)' }, { filter: 'brightness(1.1)' }], { duration: D(600), fill: 'forwards' });
+            await espera(450); const pts = l.z ? CAMINHO.slice(idx(ZONAS[l.z]) + 1, idx(ZONAS[l.z]) + 5).map(h => centro(...h)) : [];
+            if (pts.length) await anda(p, pts); await p.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(300), fill: 'forwards' }).finished; p.s.remove(); }
+          else { p.e.animate([{ translate: '0 0' }, { translate: '-5px 0', filter: 'brightness(2.4)' }, { translate: '5px 0' }, { translate: '0 0' }], { duration: D(240) }); await espera(260);
+            p.s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(500), fill: 'forwards' });
+            await p.e.animate([{ opacity: 1, filter: 'none' }, { opacity: 0, filter: 'blur(7px) brightness(2)', translate: '0 -26px' }], { duration: D(620), fill: 'forwards' }).finished; } }));
+        await diz(cena, o.aliado ? (sairam.length > 1 ? 'Agora são seus aliados' : 'Agora é seu aliado') : 'A estrada fica mais livre', 600);
+      }
+      // 4) bairros que recuperaram Integridade
+      const ganhou = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ > b.integ && cena.B[i] ? i : -1).filter(i => i >= 0);
+      if (ganhou.length) { ganhou.forEach(i => { const b = cena.B[i]; b.bx.animate([{ filter: 'none' }, { filter: 'brightness(1.6) drop-shadow(0 0 10px #7dffa0)' }, { filter: 'none' }], { duration: D(700) });
+          cena.add('empe', b.q.x + 24, b.q.y - 14, `<span class="cura">+${depois.bairros[i].integ - antes.bairros[i].integ}</span>`); b.b.integ = depois.bairros[i].integ; cena.pips(i); });
+        await diz(cena, ganhou.length > 1 ? 'Os bairros se recuperam' : `O ${cena.B[ganhou[0]].b.nome} se recupera`, 800); }
+      // 5) quem ficou mais forte (Fortificação)
+      const fortes = [...A].filter(([u, l]) => B2.get(u) && (B2.get(u).v.fort || 0) > (l.v.fort || 0));
+      if (fortes.length) { fortes.forEach(([u]) => { const p = cena.P.get(u); if (!p) return; const b = document.createElement('span'); b.className = 'escudo'; b.textContent = '+1';
+          p.e.appendChild(b); b.animate([{ scale: '0', opacity: 0 }, { scale: '1.3', opacity: 1, offset: .6 }, { scale: '1', opacity: 1 }], { duration: D(420), fill: 'forwards' });
+          p.e.querySelector('.fig').animate([{ filter: 'none' }, { filter: 'brightness(1.5) saturate(1.4)' }, { filter: 'none' }], { duration: D(600) });
+          const st = p.e.querySelector('.st'), nv = B2.get(u).v; if (st) st.innerHTML = `<span class="v">♥${nv.vida}</span><span class="a">⚔${nv.atk}</span>`; });
+        await diz(cena, fortes.length > 1 ? 'Eles ficam mais fortes: mais Vida e mais Ataque' : `${fortes[0][1].v.nome} fica mais forte`, 900); }
+      // 6) a estrada anda: do mais perto ao mais longe, para os grupos não se cruzarem
+      let andou = false;
       for (const z of ['muralha', 'campo']) {
         const vao = [...A].filter(([u, l]) => l.z === z && B2.get(u) && B2.get(u).z && B2.get(u).z !== z);
+        if (vao.length && !andou) { andou = true; diz(cena, 'A estrada anda', 0); }
         await Promise.all(vao.map(([u], i) => { const p = cena.P.get(u), d = B2.get(u); if (!p) return null;
           const fim = posNoHex(ZONAS[d.z], d.i, d.n), pts = trecho(ZONAS[z], ZONAS[d.z]); pts[pts.length - 1] = fim; return anda(p, pts, i * 70); }));
       }
-      // 3) a Névoa solta quem é novo na estrada
+      // 7) a Névoa solta quem é novo na estrada
       const novos = [...B2].filter(([u, l]) => l.z && !A.has(u));
       if (novos.length) {
-        cena.el.querySelector('.faixa').textContent = 'Da Névoa desce um grupo novo';
+        som('chega'); diz(cena, novos.length > 1 ? 'Da Névoa descem Vultos novos' : `Da Névoa desce: ${novos[0][1].v.nome}`, 0);
         const n0 = centro(...NEVOA);
         await Promise.all(novos.map(([u, l], i) => { const p = cena.figura(l.v, n0.x, n0.y); p.e.animate([{ opacity: 0, filter: 'brightness(.2) blur(4px)' }, { opacity: 1, filter: 'none' }], { duration: D(380), fill: 'backwards', delay: D(i * 120) });
           const fim = posNoHex(ZONAS[l.z], l.i, l.n), pts = trecho(NEVOA, ZONAS[l.z]); pts[pts.length - 1] = fim; return anda(p, pts, 200 + i * 120); }));
+        await espera(300);
       }
+      // 8) o que vem: setas do próximo movimento, próximo alvo e a energia do turno novo
       cena.setas(depois);
-      cena.el.querySelector('.faixa').textContent = depois.alvo >= 0 && cena.B[depois.alvo] ? `Próximo alvo: ${cena.B[depois.alvo].b.nome}` : 'A estrada está livre';
-      await espera(700);
+      if (o.fim) {
+        if (pas.some(x => x.t === 'rei')) { som('reiEntra'); await diz(cena, 'O chefe chegou', 900); }
+        if (o.energia) await diz(cena, `Turno novo: energia sobe para ${o.energia}`, 900);
+        await diz(cena, depois.alvo >= 0 && cena.B[depois.alvo] ? `Próximo alvo: ${cena.B[depois.alvo].b.nome}` : 'Nenhum bairro ameaçado agora', 900);
+      }
     });
   }
 
-  /* Um Vulto vencido sai da estrada: Espada, ele se desfaz; Palavra, vira aliado e caminha até a cidade. */
-  TAB.vitoria = (antes, uid, aliado, atraso = 0) => {   // atraso: espera a animação da carta acabar, já dentro da fila
-    if (reduz() || !antes) return Promise.resolve();
-    const A = lugarDe(antes), l = A.get(uid); if (!l) return Promise.resolve();
-    return naFila(() => espera(atraso).then(() => cenaVitoria(antes, uid, aliado, l)));
+  /* Fim do turno: a cena substitui o resumo (pedido do autor, 05/12/2026). */
+  TAB.invasao = (antes, depois, opts = {}) => {
+    if (reduz() || !antes || !depois) return Promise.resolve(false);
+    return naFila(() => cenaMudanca(antes, depois, { titulo: 'Fim do turno', fim: true, ...opts }).then(() => true));
   };
-  function cenaVitoria(antes, uid, aliado, l) {
-    const cena = montar(antes, aliado ? 'Agora é seu aliado' : 'A estrada fica mais livre');
-    const p = cena.P.get(uid);
-    return rodar(cena, async () => {
-      // aproxima a câmera do Vulto vencido
-      const ox = (LARG / 2 - p.x) * .5, oy = (ALT / 2 - p.y) * .5;
-      cena.tab.animate([{ translate: '0 0', scale: '1' }, { translate: `${ox}px ${oy}px`, scale: '1.35' }], { duration: D(520), easing: 'cubic-bezier(.3,.8,.2,1)', fill: 'forwards', composite: 'add' });
-      await espera(560);
-      if (aliado) {
-        p.e.classList.add('aliado');
-        p.e.animate([{ filter: 'none' }, { filter: 'brightness(1.8) drop-shadow(0 0 12px #ffd36a)' }, { filter: 'brightness(1.1)' }], { duration: D(600), fill: 'forwards' });
-        await espera(450);
-        const pts = CAMINHO.slice(idx(ZONAS[l.z]) + 1).map(h => centro(...h)); pts.push({ x: centro(...PORTA).x, y: centro(...PORTA).y + 30 });
-        await anda(p, pts.slice(0, 4));
-        await p.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(300), fill: 'forwards' }).finished;
-      } else {
-        p.e.animate([{ translate: '0 0' }, { translate: '-5px 0', filter: 'brightness(2.4)' }, { translate: '5px 0' }, { translate: '0 0' }], { duration: D(240) });
-        await espera(260);
-        p.s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(500), fill: 'forwards' });
-        await p.e.animate([{ opacity: 1, filter: 'none' }, { opacity: 0, filter: 'blur(7px) brightness(2)', translate: '0 -26px' }], { duration: D(620), fill: 'forwards' }).finished;
-      }
-    });
-  }
+  /* No meio do turno: só quando algo relevante mudou no tabuleiro. atraso: espera a animação da carta acabar. */
+  TAB.mudou = (antes, depois, opts = {}) => {
+    if (reduz() || !TAB.relevante(antes, depois)) return Promise.resolve(false);
+    const A = lugarDe(antes), B = lugarDe(depois), saiu = [...A.keys()].some(u => !B.has(u)), chegou = [...B.keys()].some(u => !A.has(u));
+    const titulo = opts.titulo || (saiu ? (opts.aliado ? 'Convenceu!' : 'Vulto vencido') : chegou ? 'Chegam Vultos' : 'No tabuleiro');
+    return naFila(() => espera(opts.atraso || 0).then(() => cenaMudanca(antes, depois, { ...opts, titulo })).then(() => true));
+  };
+  /* compatibilidade com a primeira versão */
+  TAB.vitoria = (antes, uid, aliado, atraso = 0) => {
+    if (!antes) return Promise.resolve(false);
+    const depois = JSON.parse(JSON.stringify(antes)); ORDEM.forEach(z => { const o = depois.ondas[z]; if (o) o.vultos = o.vultos.filter(v => v.uid !== uid); });
+    return TAB.mudou(antes, depois, { aliado, atraso });
+  };
 
   global.TAB = TAB;
 })(window);
