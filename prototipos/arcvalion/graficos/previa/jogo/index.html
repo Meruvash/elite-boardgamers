@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<base href="/jogar/arcvalion-553aded5/r/20261205-051537/">
-<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-051537 do jogo publicado -->
+<base href="/jogar/arcvalion-553aded5/r/20261205-053640/">
+<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-053640 do jogo publicado -->
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-051537",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-053640",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -372,6 +372,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
+/* imagens de fim largas (1600x900, sessão de arte, 05/12/2026): o rosto do Arauto cabe no recorte central */
+img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[src$="derrota_larga.webp"] { object-position: 50% 50%; }
 /* clareza: intenção, frente, prévia, seleção, 3D */
 .int { display: block; margin: 0 0 5px; padding: 4px 7px 4px; border-radius: 7px; font: 900 15px/1.1 var(--f-tit); letter-spacing: .01em; } .int .ic { width: 1.15em; height: 1.15em; vertical-align: -3px; margin-right: 3px; }
 .int small { display: block; font: 600 14px/1.2 var(--f-txt); color: var(--tinta); letter-spacing: 0; }
@@ -1881,7 +1883,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     setTimeout(() => $.querySelectorAll('.mesa .vc[data-v] .hp > i:not(.fx-fantasma)').forEach(i => { const a = hpA.get(i.closest('.vc').dataset.v), b = parseFloat(i.style.width) || 0;
       if (a > b + .5) { const g = document.createElement('i'); g.className = 'fx-fantasma'; g.style.width = a + '%'; i.parentNode.insertBefore(g, i);
         let t = 0; const escorre = () => { if (document.querySelector('.rolagem') && t++ < 60) return setTimeout(escorre, 100);
-          g.animate([{ width: a + '%' }, { width: a + '%', offset: .4 }, { width: b + '%' }], { duration: 1000 / (FX.velocidade || 1), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); }; escorre(); } }), 0);
+          try { g.animate([{ width: a + '%' }, { width: a + '%', offset: .4 }, { width: b + '%' }], { duration: 1000 / (FX.velocidade || 1), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); } catch (e) {} }; escorre(); } }), 0);
     const vA = U.fxVBase || new Set([...$.querySelectorAll('.mesa .vc[data-v]')].map(e => e.dataset.v));
     const r = renderBase();
     try { f1({ entrada: true }); f2({ entrada: false }); f3();
@@ -2734,11 +2736,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.appendChild(fant); cardEl.style.visibility = 'hidden';
     let dx = 0, dy = -r0.height * .9;
     if (alvoEl) { const r1 = alvoEl.getBoundingClientRect(); dx = r1.left + r1.width / 2 - (r0.left + r0.width / 2); dy = r1.top + r1.height / 2 - (r0.top + r0.height / 2); }
-    const a = fant.animate([
+    let a; try { a = fant.animate([
       { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
       { transform: `translate(${dx * .35}px, ${dy * .5 - 40}px) scale(1.15) rotate(-6deg)`, opacity: 1, offset: .45 },
       { transform: `translate(${dx}px, ${dy}px) scale(${alvoEl ? .55 : .8}) rotate(4deg)`, opacity: .2 }
-    ], { duration: 360, easing: 'cubic-bezier(.3,.7,.3,1)' });
+    ], { duration: 360, easing: 'cubic-bezier(.3,.7,.3,1)' }); } catch (e) { fant.remove(); cardEl.style.visibility = ''; return Promise.resolve(); }
     return a.finished.then(() => fant.remove(), () => fant.remove());
   }
   function tremer(forte) { if (window.FX) return FX.trauma(forte ? .9 : .4); if (SEM_MOV) return; $.classList.remove('treme'); void $.offsetWidth; $.classList.add(forte ? 'treme' : 'treme'); setTimeout(() => $.classList.remove('treme'), 450); }
@@ -3214,10 +3216,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   function fimHTML() {
     const v = P.fim === 'vitoria';
-    if (DR) return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Vitória' : 'A Névoa venceu'}</h2><p>${esc(P.motivo)}</p>
+    if (DR) return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Vitória' : 'A Névoa venceu'}</h2><p>${esc(P.motivo)}</p>
       <div class="mini-stats"><div>Turnos: ${P.rodada}</div><div>Vida: ${Math.max(0, P.vida)}/${P.vidaMax}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Crédito: ${P.credito}</div></div>
       <div class="acoesf fixa"><button class="btn" id="dseguir">${v ? 'Pegar os prêmios' : 'Fim da Descida'}</button></div>`;
-    return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
+    return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
       <div class="mini-stats"><div>Rodadas: ${P.rodada}</div><div>Placar: ${M.placar(P)}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Tentativas: ${P.tentativas}</div>
       <div>Vigília: ${M.REGRAS.vigilia[P.vigilia]}</div><div>Suspeita: ${P.suspeita}</div></div>
       <p style="font-size:16px;color:var(--creme2)">Placar = Prestígio ${P.prestigio} + Crédito ÷ 2 (${Math.floor(P.credito / 2)}) − Suspeita acima de 2.</p>
@@ -3384,8 +3386,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     else if (t === 'baralho') h = `<h1>Seu baralho</h1>${dBarra()}<p class="sub">${DR.baralho.length} cartas. Elas ficam com você a Descida inteira; o Mascate e alguns eventos deixam tirar uma.</p>${minhasMelsHTML()}${escolherCartaDoBaralho('data-dver')}<div class="acoesf fixa"><button class="btn" id="d-voltar">Voltar</button></div>`;
     else if (t === 'final') {
       const v = DR.fim === 'vitoria';
-      h = `<img class="fimimg" style="margin:0 0 10px;width:100%;border-radius:12px" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Névoa recua' : 'A Névoa venceu'}</h1>
-        <p class="sub lore">${v ? esc(DS.PROF[DS.PROF.length - 1].chefe.vitoria) : `Você caiu em ${esc(DS.PROF[DR.prof].nome)}. Outro mercador terá de descer.`}</p>
+      h = `<img class="fimimg" style="margin:0 0 10px;width:100%;border-radius:12px" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Névoa recua' : 'A Névoa venceu'}</h1>
+        <p class="sub lore">${v ? esc(DS.PROF[DS.PROF.length - 1].chefe.vitoria) : `Você caiu ${esc(DS.PROF[DR.prof].nome.replace(/^(Os|As|O|A) /, (m, a) => ({ O: 'no ', A: 'na ', Os: 'nos ', As: 'nas ' })[a]).replace(/^(?!no |na |nos |nas )/, 'em '))}. Outro mercador terá de descer.`}</p>
         <div class="hist">${DR.historico.map(x => `<div>${esc(DS.PROF[x.prof].nome)} · andar ${x.andar + 1} · ${esc(DS.NO[x.tipo].nome)}: ${x.resultado === 'vitoria' ? 'vitória' : 'derrota'} em ${x.turnos} turnos</div>`).join('')}</div>
         <div class="mini-stats" style="margin-top:8px"><div>Lutas vencidas: ${DR.lutas}</div><div>Cartas no baralho: ${DR.baralho.length}</div></div>
         ${(() => { const L = LG.carregar(), m = LG.entregar(L, DR), p = m.por, nomes = { tentativa: 'Por descer', vultos: 'Vultos vencidos', lutas: 'Lutas', elites: 'Elites', chefes: 'Chefes', fendas: 'Fendas', desvendar: 'Névoa desvendada', fim: 'Descida completa' };
