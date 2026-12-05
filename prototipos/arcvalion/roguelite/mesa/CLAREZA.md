@@ -11,13 +11,13 @@ Ao escolher uma carta, cada monstro que pode ser alvo mostra o que acontece se v
 
 | Antes | Agora |
 |---|---|
-| `−2~4 0%` | **tira 2 a 4** · ainda não vence · se não cair, bate de volta: −1 |
+| `−2~4 0%` | **tira 2 a 4** · ainda não vence · bate de volta −1 |
 | `vence!` | **tira 5** · VENCE! |
 | `+2 dados` (Palavra) | **conversa** · enche as barras marcadas · ainda não convence (ou "40% de convencer") |
 | `Confunde · próxima Espada +2 · sem revide` | **Confunde** · a próxima Espada nele tira +2 · ele não vai bater de volta |
 | `Ameaça · +1 Urgência · −1 Confiança · 4% de render` | **Ameaça** · +1 de Urgência, −1 de Confiança · 20% de chance de ele se render |
 | `troca 2/4` | troca de modo: 2 de 4 |
-| no chefe: só o dano | também "ele bate de volta: −1 de Vida" |
+| no chefe: só o dano | também "bate de volta −1" |
 
 ### 2. Modo "O que é?"
 O antigo "Ajuda" do topo da luta virou **"O que é?"**, e o botão também aparece na Descida e no Acampamento. Tocando nele e depois em qualquer coisa, aparece uma bolha com o nome e o que aquilo faz, em frases curtas. Nada é jogado enquanto o modo está ligado. São 60 explicações: cada número do topo, energia, Guarda, Combo, Embalo, as pilhas, o monstro, as barras da conversa, o cadeado, Confuso, revide, Batalha e Audiência, as intenções ("vai atacar", "vai andar", "fica mais forte"), o bairro e as partes dele, cada tipo de sala do mapa, Clarear, as matérias-primas, as moedas do Acampamento, o Favor. O passeio guiado antigo abre de dentro do modo.
@@ -43,6 +43,7 @@ Lista completa de cerca de 90 símbolos enviada em 05/12, com a regra de desenho
 ## O que ainda falta
 - Trocar os ícones quando a arte chegar, e usar os símbolos novos nas intenções, nas pilhas e no modo "O que é?".
 - Na tela de 600 px de altura, os bairros ficam atrás da mão; só aparecem rolando.
+- Na tela de 600 px, a carta ampliada ainda cobre a última linha do aviso do monstro que fica mais embaixo na estrada.
 - A carta impressa (texto pequeno no celular) continua sendo lida pela versão de leitura ampliada.
 
 ## Conferido
