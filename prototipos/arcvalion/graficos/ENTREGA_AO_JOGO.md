@@ -104,7 +104,14 @@ Gravado no jogo publicado: a Palavra sobe as trilhas e mostra "Convencido!" (10 
 ### WebKit (pedido da sessão do jogo, 05/12/2026)
 Jogo no ar (050730) aberto no WebKit do Playwright emulando iPhone 13: `window.FX` existe, rodapé "efeitos gráficos: ligados", leque e ambiente aplicados, nenhum erro no console. O fx.js não usa sintaxe que Safari antigo recuse; `composite: 'add'` e `translate`/`scale`/`rotate` separados só simplificam o efeito onde não há suporte.
 
-## 3. Só no laboratório (ainda não ligado)
+### 2e. Rede de proteção no fx.js e âncora do miolo (pedido da sessão do jogo, 05/12/2026; falta trocar o fx.js no jogo)
+
+| O quê | Como |
+|---|---|
+| Cada efeito em try/catch | No fim do `lab/fx.js`, toda função de `FX` é embrulhada. Se um aparelho recusar algum recurso, só aquele efeito some, com um aviso por efeito no console ("FX.voar falhou neste aparelho"). No erro, a função devolve `NADA`, um valor que aceita ser chamado, lido (`s.mover`, `s.fim`) e esperado (`await`, `.then`): o `voar(...).then(resolver)` do jogo segue. Promessas rejeitadas resolvem vazias |
+| Teste | Simulei um aparelho que recusa `Element.animate` no meio da luta. Na 051537 sem a rede, a jogada trava (a carta não sai da mão). Com a rede, a carta é jogada, o turno encerra e o resumo abre. Sobra 1 erro que vem de um `animate` direto do index.html, fora do fx.js; ele não trava o jogo. Jogo normal sem mudança: encerramento, Palavra e WebKit conferidos |
+| Âncora do miolo | O `aplicar_fx.py` aceita o fonte `roguelite/mesa/index.html`, que não tem `</head>`: os blocos de estilo entram logo depois do primeiro `</style>`. Correções que já entraram noutra ordem de linhas são reconhecidas e não duplicam. Sobre a 051537 e sobre o miolo: tudo já presente, nenhuma troca |
+ (ainda não ligado)
 
 | Melhoria | Função | Observação |
 |---|---|---|
