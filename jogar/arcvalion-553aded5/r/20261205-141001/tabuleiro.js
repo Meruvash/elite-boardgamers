@@ -13,6 +13,9 @@
  *                                                               // estrada andando, grupo novo, próximo alvo e energia
  *   await TAB.mudou(antes, depois, { aliado, atraso, som })     // no meio do turno, só se TAB.relevante(antes, depois)
  *   (foto também traz vida e merc; cada bairro pode trazer prot, a proteção do turno, em quadradinhos dourados; cada Vulto traz nome e fort)
+ *   foto.rei = { nome, arte, vida (restante), max, atk, fora, alvo (bairro que ele ataca no fim do turno), vencido, palavra } | null:
+ *   o chefe (também Elite e subchefe) é uma peça GRANDE à frente da cidade, com coroa, Vida e Ataque (pedido do autor, 05/12/2026:
+ *   "quando o boss está invadindo a cidade e enfrentando a gente, ... era para ser um ícone maior do boss").
  * Tocar na cena pula. Com "Reduzir movimento", as cenas não rodam (devolvem na hora).
  * Camada 49: acima da mesa e dos efeitos (45), abaixo da faixa de resultado (50), do resumo do turno (55) e das folhas (60).
  */
@@ -30,7 +33,8 @@
   const CAMINHO = [[3, 0], [3, 1], [3, 2], [2, 3], [2, 4], [2, 5], [3, 6], [3, 7], [3, 8], [3, 9]];
   const ZONAS = { campo: [2, 3], muralha: [3, 6], portao: [3, 8] };
   const ORDEM = ['campo', 'muralha', 'portao'], NOME = { campo: 'Campo', muralha: 'Muralha', portao: 'Portão' };
-  const HEX_B = [[0, 10], [2, 11], [4, 11], [6, 10]];   // os 4 bairros, na ordem de P.dist, abertos em leque a partir da porta da cidade
+  const HEX_B = [[0, 10], [2, 11], [4, 11], [6, 10]];
+  const CHEFE_H = [1, 8];   // onde o chefe fica: à frente da cidade, ao lado do Portão   // os 4 bairros, na ordem de P.dist, abertos em leque a partir da porta da cidade
   const idx = h => CAMINHO.findIndex(p => p[0] === h[0] && p[1] === h[1]);
   const posNoHex = (h, i, n) => { const q = centro(...h), d = n > 1 ? (i - (n - 1) / 2) * Math.min(30, 84 / n) : 0; return { x: q.x + d, y: q.y + 12 - Math.abs(d) * .15 }; };
   const espera = ms => new Promise(r => setTimeout(r, D(ms)));
@@ -60,6 +64,14 @@
 .tab-cena .rot.n { background: linear-gradient(#4b2f86, #2a1a52); box-shadow: 0 0 0 1px #b79cff, 0 0 14px #8a5cff99; }
 .tab-cena .bruma { position: absolute; width: 150px; height: 90px; margin: -45px 0 0 -75px; border-radius: 50%; background: radial-gradient(closest-side, #a07cffaa, #6a3fd655 55%, transparent); filter: blur(6px); animation: tabBruma 4s ease-in-out infinite; }
 @keyframes tabBruma { 50% { scale: 1.18 .9; opacity: .7; } }
+/* marcos de cada profundeza no hexágono da Névoa (arte exclusiva da sessão de arte, 05/12/2026): o pé da arte fica a 85% da altura */
+.tab-cena .mnevoa { width: 128px; height: 128px; pointer-events: none; }
+.tab-cena .mnevoa img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 3px rgba(190,160,255,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+.tab-cena .mnevoa::before { content: ''; position: absolute; left: 4%; right: 4%; top: 62%; bottom: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(120,80,200,.55), rgba(120,80,200,0)); }   /* névoa rente ao chão, sob o pé */
+.tab-cena .mnevoa.floresta img { filter: drop-shadow(0 0 2px #f3e6c4) drop-shadow(0 0 8px rgba(255,220,150,.6)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); }   /* raízes marrons sobre chão marrom: um contorno claro para a silhueta ler */
+.tab-cena .mnevoa .pulsa { transform-origin: 50% 43%; animation: tabPulsa 3.4s ease-in-out infinite; }
+@keyframes tabPulsa { 50% { scale: 1.07; filter: brightness(1.25) drop-shadow(0 0 10px rgba(200,150,255,.8)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); } }
+@media (prefers-reduced-motion: reduce) { .tab-cena .mnevoa .pulsa { animation: none; } }
 .tab-cena .bairro { position: absolute; width: 58px; height: 66px; margin: -33px 0 0 -29px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background-size: 210% auto; background-position: 50% 42%; }
 .tab-cena .bairro.caido { filter: grayscale(1) brightness(.5); }
 .tab-cena .bplaca { text-align: center; }
@@ -79,7 +91,7 @@
 .tab-cena .vt.aliado .fig { box-shadow: 0 0 0 2px #2a1c0a, 0 0 0 3.5px #ffd36a, 0 0 22px #ffd36acc; }
 .tab-cena .sombra { position: absolute; width: 44px; height: 16px; margin: -8px 0 0 -22px; border-radius: 50%; background: radial-gradient(#000c, transparent 70%); }
 .tab-cena .dano { font: 900 20px var(--f-tit, Georgia, serif); color: #fff; background: #b3241a; padding: 0 8px; border-radius: 7px; box-shadow: 0 0 0 2px #ffcf9a, 0 0 14px #ff3a2a; }
-.tab-cena .faixa { position: absolute; z-index: 2; left: 50%; top: max(14px, env(safe-area-inset-top)); translate: -50% 0; padding: 7px 18px; border-radius: 10px; white-space: nowrap;
+.tab-cena .faixa { position: absolute; z-index: 2; left: 50%; top: max(14px, env(safe-area-inset-top)); translate: -50% 0; padding: 7px 18px; border-radius: 10px; width: max-content; max-width: calc(100vw - 24px); text-align: center; line-height: 1.15;   /* nomes longos de chefe quebram em 2 linhas em vez de sair da tela */
   font: 800 18px var(--f-tit, Georgia, serif); color: #3b2a17; background: linear-gradient(170deg, #f7eed6, #e4cf9f); box-shadow: 0 0 0 1.5px #8a6a32, 0 0 0 4px rgba(40,24,8,.55), 0 10px 22px #000a; }
 .tab-cena.meio .pula { right: auto; left: 50%; bottom: auto; top: calc(max(14px, env(safe-area-inset-top)) + 44px); translate: -50% 0; white-space: nowrap; text-shadow: 0 1px 3px #000; }
 .tab-cena.meio .empe, .tab-cena.meio .vt .st { scale: var(--comp, 1); } .tab-cena.meio .vt .st { transform-origin: 50% 100%; }
@@ -93,7 +105,25 @@
   background: linear-gradient(#c8902a, #7a4a10); box-shadow: 0 0 0 1.5px #ffe0a0, 0 0 10px #ffb84a; }
 .tab-cena svg .seta { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 10 8; animation: tabCorre .9s linear infinite; }
 .tab-cena svg .seta.ataca { stroke: #ff5a4a; stroke-width: 5.5; } .tab-cena svg .seta.anda { stroke: #ffe08a; }
-@keyframes tabCorre { to { stroke-dashoffset: -36; } }`;
+@keyframes tabCorre { to { stroke-dashoffset: -36; } }
+/* o chefe: peça grande, moldura de ouro e brasa, coroa, aura que pulsa */
+.tab-cena .vt.chefe { width: 84px; height: 112px; z-index: 1; }
+.tab-cena .vt.chefe .fig { border-radius: 34px 34px 8px 8px; background-size: 170% auto; background-position: 50% 17%;
+  box-shadow: 0 0 0 2.5px #2a0a06, 0 0 0 5px #e9c46a, 0 0 0 6.5px #5a1a0a, 0 0 26px rgba(255,90,40,.6), 0 12px 20px #000d; }
+.tab-cena .vt.chefe .base { width: 78px; height: 20px; margin-left: -39px; bottom: -9px; box-shadow: 0 0 0 2.5px #e9c46a, 0 0 16px rgba(255,90,40,.6), 0 5px 10px #000; }
+.tab-cena .vt.chefe .coroa { position: absolute; left: 50%; top: -24px; width: 40px; height: 26px; margin-left: -20px; filter: drop-shadow(0 2px 3px #000) drop-shadow(0 0 6px rgba(255,200,90,.8)); }
+.tab-cena .vt.chefe .st { left: -10px; right: -10px; bottom: 8px; }
+.tab-cena .vt.chefe .st span { font-size: 20px; padding: 0 6px; }
+.tab-cena .vt.chefe .hpb { position: absolute; left: 6px; right: 6px; bottom: -1px; height: 6px; border-radius: 3px; background: #2a0a0a; box-shadow: 0 0 0 1.5px #000; overflow: hidden; }
+.tab-cena .vt.chefe .hpb i { display: block; width: 100%; height: 100%; background: linear-gradient(#ff8a6a, #b3241a); transform-origin: 0 50%; }
+.tab-cena .cnome { font: 800 15px var(--f-tit, Georgia, serif); color: #ffe6a6; padding: 1px 8px; border-radius: 6px; white-space: nowrap; background: linear-gradient(#5a1a10, #2a0a06);
+  box-shadow: 0 0 0 1px #e9c46a, 0 3px 6px #000a; }
+.tab-cena .aura { position: absolute; width: 120px; height: 46px; margin: -23px 0 0 -60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,80,40,.55), rgba(160,30,60,.25) 60%, transparent);
+  filter: blur(4px); animation: tabAura 1.6s ease-in-out infinite; }
+@keyframes tabAura { 50% { scale: 1.2 1.1; opacity: .65; } }
+.tab-cena .vt.chefe.fora { opacity: .45; filter: grayscale(.7); }
+.tab-cena .vt.chefe .tfora { position: absolute; left: 50%; top: 40%; translate: -50% 0; font: 800 14px var(--f-ui, system-ui); color: #fff; background: #000c; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+.tab-cena .dano.grande { font-size: 26px; padding: 0 10px; }`;
     document.head.appendChild(s);
   }
 
@@ -127,7 +157,11 @@
     g += `<path class="trilha" d="M${CAMINHO.map(h => { const q = centro(...h); return q.x + ' ' + q.y; }).join(' L')}"/>${HEX_B.map(h => { const q = centro(...h); return `<path class="trilha" d="M${pt.x} ${pt.y} Q${(pt.x + q.x) / 2} ${pt.y + 4} ${q.x} ${q.y}"/>`; }).join('')}<g class="setas"></g>`;
     svg.innerHTML = g;
     const add = (cls, x, y, html) => { const e = document.createElement('div'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = html; pecas.appendChild(e); return e; };
-    const n = centro(...NEVOA); add('bruma', n.x, n.y, ''); add('empe rot n', n.x, n.y - 26, 'Névoa');
+    const n = centro(...NEVOA), MK = foto.marco, mdir = global.TAB_MARCOS || `${TAB.base}img/marcos/`;
+    if (MK) add('empe mnevoa ' + MK, n.x, n.y + 19, MK === 'coracao'
+      ? `<img src="${mdir}marco_coracao_base.webp" alt="" draggable="false"><img class="pulsa" src="${mdir}marco_coracao.webp" alt="" draggable="false">`
+      : `<img src="${mdir}marco_${MK}.webp" alt="" draggable="false">`);
+    add('bruma', n.x, n.y, ''); add('empe rot n', MK ? n.x - 104 : n.x, MK ? n.y - 4 : n.y - 26, 'Névoa');
     ORDEM.forEach(z => { const q = centro(...ZONAS[z]), lado = z === 'campo' ? -1 : 1; add('empe rot', q.x + lado * 84, q.y - 8, NOME[z]); });
     const B = foto.bairros.slice(0, 4).map((b, i) => { const q = centro(...HEX_B[i]);
       const bx = add('bairro' + (b.caido ? ' caido' : ''), q.x, q.y, ''); bx.style.backgroundImage = `url("${TAB.base}img/mesa/distrito_${b.id}.webp")`;
@@ -140,12 +174,27 @@
       const p = { e, s, x, y }; P.set(v.uid, p); return p; };
     ORDEM.forEach(z => { const o = foto.ondas[z]; if (o) o.vultos.forEach((v, i) => { const q = posNoHex(ZONAS[z], i, o.vultos.length); figura(v, q.x, q.y); }); });
     (foto.acamp || []).forEach((l, d) => (l || []).forEach((v, i) => { if (!B[d]) return; const q = { x: B[d].q.x - 14 + i * 14, y: B[d].q.y + 6 }; const p = figura(v, q.x, q.y); p.e.style.scale = '.7'; }));
+    // o chefe: peça grande à frente da cidade, à esquerda do Portão (fora da estrada, para não cobrir os Vultos)
+    const COROA = '<svg class="coroa" viewBox="0 0 40 26"><path d="M3 24 L1 6 L11 14 L20 2 L29 14 L39 6 L37 24 Z" fill="#e9c46a" stroke="#5a3a10" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="15" r="3" fill="#b3241a"/><circle cx="9" cy="19" r="2" fill="#5b93ff"/><circle cx="31" cy="19" r="2" fill="#5b93ff"/></svg>';
+    const chefePeca = (r, x, y) => {
+      const a = add('aura', x, y, ''), s = add('sombra', x, y, ''); s.style.scale = '1.7';
+      const e = add('vt chefe' + (r.fora ? ' fora' : ''), x, y, `<span class="base"></span><span class="fig" style='background-image:url("${TAB.base}${r.arte}")'></span>${COROA}<span class="hpb"><i></i></span><span class="st"><span class="v">♥${r.vida}</span><span class="a">⚔${r.atk}</span></span>${r.fora ? '<span class="tfora">fora da mesa</span>' : ''}`);
+      const nm = add('empe cnome', x, y + 36, r.nome);
+      const c = { e, s, a, nm, x, y, r: { ...r }, pecas: [e, s, a, nm] };
+      c.mostra = (vida, atk) => { c.r.vida = vida; if (atk != null) c.r.atk = atk; e.querySelector('.st').innerHTML = `<span class="v">♥${Math.max(0, c.r.vida)}</span><span class="a">⚔${c.r.atk}</span>`;
+        const hp = e.querySelector('.hpb i'); hp.style.transition = `transform ${Math.round(D(500))}ms ease-out`;   // escala, não largura: sem refazer o layout a cada quadro
+        hp.style.transform = `scaleX(${Math.max(0, Math.min(1, c.r.vida / (c.r.max || c.r.vida || 1))).toFixed(3)})`; };
+      c.mostra(r.vida, r.atk); return c; };
+    const CH = (() => { const q = centro(...CHEFE_H); return { x: q.x, y: q.y + 14 }; })();
+    let chefe = foto.rei ? chefePeca(foto.rei, CH.x, CH.y) : null;
     const setas = f => { const sg = svg.querySelector('.setas'); let h = '';
       const linha = (pts, cls) => h += `<path class="seta ${cls}" d="M${pts.map(q => q.x + ' ' + q.y).join(' L')}"/>`;
       ORDEM.forEach((z, zi) => { const o = f.ondas[z]; if (!o || !o.vultos.length) return;
         if (z === 'portao') { if (f.alvo >= 0 && B[f.alvo]) linha([centro(...ZONAS.portao), centro(...PORTA), B[f.alvo].q], 'ataca'); return; }
         linha(CAMINHO.slice(idx(ZONAS[z]), idx(ZONAS[ORDEM[zi + 1]]) + 1).map(h2 => centro(...h2)), 'anda'); });
-      sg.innerHTML = h; B.forEach((b, i) => b.bx.classList.toggle('ameaca', i === f.alvo)); };
+      const rA = f.rei && !f.rei.fora && !f.rei.vencido && f.rei.alvo >= 0 && B[f.rei.alvo] ? f.rei.alvo : -1;
+      if (rA >= 0) linha([CH, B[rA].q], 'ataca');   // o chefe também mostra quem vai atacar
+      sg.innerHTML = h; B.forEach((b, i) => b.bx.classList.toggle('ameaca', i === f.alvo || i === rA)); };
     setas(foto);
     // você: marcador dourado no bairro onde está, com a sua Vida
     let voce = null;
@@ -156,7 +205,11 @@
       voce.e.animate([{ translate: '0 0', filter: 'none' }, { translate: '-4px 0', filter: 'brightness(2) saturate(2)' }, { translate: '4px 0' }, { translate: '0 0', filter: 'none' }], { duration: D(380) });
       const d = add('empe', voce.x, voce.y - 18, `<span class="dano">−${n}</span>`);
       d.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 -10px', offset: .3 }, { opacity: 0, translate: '0 -30px' }], { duration: D(1100), fill: 'forwards' }); };
-    return { el, tab, pecas, B, P, pips, figura, setas, add, voce, ferir };
+    // tremor da mesa inteira (o do chefe é maior) e, se o jogo tiver o fx.js, o tremor da tela (que também vibra no Android)
+    const treme = (f = 1) => { cena.tab.animate([{ translate: '0 0' }, { translate: `${-6 * f}px ${5 * f}px` }, { translate: `${5 * f}px ${-4 * f}px` }, { translate: `${-3 * f}px ${2 * f}px` }, { translate: '0 0' }], { duration: D(380), composite: 'add' });
+      try { if (f > 1 && global.FX && global.FX.trauma) global.FX.trauma(.35 * f); } catch (e) {} };
+    const cena = { el, tab, pecas, B, P, pips, figura, setas, add, voce, ferir, chefePeca, CH, treme, get chefe() { return chefe; }, set chefe(c) { chefe = c; } };
+    return cena;
   }
 
   // anda uma peça até (x, y), passando pelos centros do caminho entre dois hexágonos, com pulinhos
@@ -192,9 +245,18 @@
         addEventListener('pointerup', up => { const alvo = document.elementFromPoint(up.clientX, up.clientY), b = alvo && alvo.closest('button, [data-v], [role="button"]');
           if (b && !b.closest('.tab-cena')) b.click(); }, { once: true, capture: true });
       }, { capture: true });
-      cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
-      cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
-      Promise.resolve().then(roteiro).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
+      // FLUIDEZ (05/12/2026): as imagens da cena são decodificadas antes de ela aparecer (no máximo 250 ms de espera),
+      // para os primeiros quadros da entrada não travarem montando e decodificando tudo junto
+      cena.el.style.opacity = '0';
+      const urls = new Set(); cena.el.querySelectorAll('[style*="url("]').forEach(e => { const m = e.getAttribute('style').match(/url\(["']?([^"')]+)/); if (m) urls.add(m[1]); });
+      const decodif = [...cena.el.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : 0)
+        .concat([...urls].map(u => { const i = new Image(); i.src = u; return i.decode ? i.decode().catch(() => {}) : 0; }));
+      Promise.race([Promise.all(decodif), new Promise(r => setTimeout(r, 250))]).then(() => new Promise(r => requestAnimationFrame(r))).then(() => {
+        cena.el.style.opacity = '';
+        cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
+        cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
+        return roteiro();
+      }).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
     });
   }
   const lugarDe = foto => { const m = new Map(); ORDEM.forEach(z => { const o = foto.ondas[z]; if (o) o.vultos.forEach((v, i) => m.set(v.uid, { z, i, n: o.vultos.length, v })); });
@@ -206,6 +268,8 @@
    * Não conta: Vida e trilhas de um Vulto que continua no lugar (isso já aparece na carta dele). */
   TAB.relevante = (antes, depois) => {
     if (!antes || !depois) return false;
+    const ra = antes.rei, rd = depois.rei;   // o chefe: entrou, saiu, levou golpe, sarou, ficou mais forte, saiu da mesa, caiu ou se rendeu
+    if (!!ra !== !!rd || (ra && rd && (ra.vida !== rd.vida || ra.atk !== rd.atk || !!ra.fora !== !!rd.fora || !!rd.vencido !== !!ra.vencido))) return true;
     const A = lugarDe(antes), B = lugarDe(depois);
     if (A.size !== B.size) return true;
     for (const [u, l] of A) { const d = B.get(u); if (!lugarIgual(l, d) || (d.v.fort || 0) > (l.v.fort || 0)) return true; }
@@ -227,11 +291,33 @@
     const cena = montar(antes, o.titulo || 'No tabuleiro', livre);
     const A = lugarDe(antes), B2 = lugarDe(depois), som = n => { try { o.som && o.som(n); } catch (e) {} };
     const pas = o.passos || [];
+    const RA = antes.rei || null, RD = depois.rei || null;
+    // passo do chefe: com a marca nova do motor (deChefe) ou, nas versões antigas, pelo nome dele no texto
+    const doChefe = g => !!RA && (g.deChefe || g.t === 'chefe' || (g.nome && g.nome.indexOf(RA.nome) >= 0) || (g.t === 'devastar' && g.txt && g.txt.indexOf(RA.nome) === 0));
+    // a investida do chefe: recua, cresce e cai sobre o alvo; mais lenta e mais pesada que a de um Vulto
+    const investida = (c, q, f = .78) => c.e.animate([{ translate: '0 0', scale: '1' }, { translate: `${-(q.x - c.x) * .08}px ${-(q.y - c.y) * .08 + 4}px`, scale: '1.06', offset: .32 },
+      { translate: `${(q.x - c.x) * f}px ${(q.y - c.y) * f - 16}px`, scale: '1.14', offset: .64 }, { translate: '0 0', scale: '1' }], { duration: D(980), easing: 'cubic-bezier(.5,0,.3,1)' }).finished;
+    const numero = (x, y, html, ms = 1100) => { const d = cena.add('empe', x, y, html); d.animate([{ opacity: 0, translate: '0 10px', scale: '.6' }, { opacity: 1, translate: '0 -6px', scale: '1.15', offset: .25 }, { opacity: 1, translate: '0 -12px', scale: '1', offset: .7 }, { opacity: 0, translate: '0 -30px' }], { duration: D(ms), fill: 'forwards' }); };
+    const jaC = {};   // dano que o chefe já mostrou em cada bairro (para o resumo dos bairros não contar de novo)
     return rodar(cena, async () => {
       await espera(450);
+      // 0) o chefe ataca a cidade (o bairro mais forte)
+      if (o.fim && cena.chefe) for (const g of pas.filter(x => x.t === 'devastar' && doChefe(x))) {
+        const b = cena.B[g.di]; if (!b) continue;
+        diz(cena, `${RA.nome} ataca ${oA(b.b.nome)}!`, 0); await espera(600);
+        await investida(cena.chefe, b.q); som('boom'); cena.treme(2);
+        b.bx.animate([{ filter: 'none', translate: '0 0' }, { filter: 'brightness(2.6) saturate(2) hue-rotate(-20deg)', translate: '-7px 0' }, { translate: '7px 0' }, { translate: '-4px 0' }, { filter: 'none', translate: '0 0' }], { duration: D(560) });
+        if (g.dano > 0) { numero(b.q.x + 26, b.q.y - 16, `<span class="dano grande">−${g.dano}</span>`, 1300); jaC[g.di] = (jaC[g.di] || 0) + g.dano; b.b.integ = Math.max(0, b.b.integ - g.dano); cena.pips(g.di); }
+        else numero(b.q.x + 26, b.q.y - 16, '<span class="cura">aguentou</span>', 1300);
+        await espera(900);
+      }
       // 1) golpes em você: revide dos Vultos feridos e ataque do chefe
       for (const g of pas.filter(x => (x.t === 'revide' || x.t === 'chefe') && x.dano > 0)) {
         const alvo = cena.voce; if (!alvo) break;
+        if (doChefe(g) && cena.chefe) {   // o chefe: investida pesada, tremor grande, número grande
+          await investida(cena.chefe, alvo, .7); cena.ferir(g.dano); som('boom'); cena.treme(2.2);
+          await diz(cena, g.t === 'revide' ? `${g.nome} revida: −${g.dano} de Vida` : `${g.nome} ataca você: −${g.dano} de Vida`, 900); continue;
+        }
         const quem = [...A].find(([, l]) => l.v.nome === g.nome), p = quem && cena.P.get(quem[0]);
         if (p) await p.e.animate([{ translate: '0 0' }, { translate: `${(alvo.x - p.x) * .55}px ${(alvo.y - p.y) * .55 - 12}px`, offset: .45 }, { translate: '0 0' }], { duration: D(520), easing: 'cubic-bezier(.5,0,.3,1)' }).finished;
         cena.ferir(g.dano); som('boom');
@@ -239,7 +325,7 @@
       }
       // 2) quem estava no Portão e saiu da estrada avança sobre o bairro; acampa nele ou se desfaz
       const doPortao = o.fim ? [...A].filter(([u, l]) => l.z === 'portao' && !(B2.get(u) && B2.get(u).z)) : [];
-      const perdeu = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ < b.integ ? i : -1).filter(i => i >= 0);
+      const perdeu = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ < b.integ - (jaC[i] || 0) ? i : -1).filter(i => i >= 0);   // fora o que o chefe já mostrou
       const alvo = perdeu[0] ?? antes.alvo;
       const portaoEmVoce = doPortao.length > 0 && !!(antes.bairros[alvo] && antes.bairros[alvo].caido);
       if (doPortao.length && cena.B[alvo] && !portaoEmVoce) {
@@ -255,7 +341,7 @@
         await Promise.all(antes.acamp[i].map((v, k) => { const p = cena.P.get(v.uid); return p && p.e.animate([{ translate: '0 0' }, { translate: `${(q.x - p.x) * .8}px ${(q.y - p.y) * .8 - 8}px`, offset: .45 }, { translate: '0 0' }],
           { duration: D(480), delay: D(k * 80), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; })); }
       if (perdeu.length) som('devastar');
-      perdeu.forEach(i => { const b = cena.B[i], dano = antes.bairros[i].integ - depois.bairros[i].integ;
+      perdeu.forEach(i => { const b = cena.B[i], dano = antes.bairros[i].integ - depois.bairros[i].integ - (jaC[i] || 0);
         b.bx.animate([{ filter: 'none', translate: '0 0' }, { filter: 'brightness(2.2) saturate(2) hue-rotate(-20deg)', translate: '-5px 0' }, { translate: '5px 0' }, { filter: 'none', translate: '0 0' }], { duration: D(460) });
         const d = cena.add('empe', b.q.x + 24, b.q.y - 14, `<span class="dano">−${dano}</span>`);
         d.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0', offset: .3 }, { opacity: 1 }], { duration: D(900), fill: 'forwards' });
@@ -288,6 +374,57 @@
             await p.e.animate([{ opacity: 1, filter: 'none' }, { opacity: 0, filter: 'blur(7px) brightness(2)', translate: '0 -26px' }], { duration: D(620), fill: 'forwards' }).finished; } }));
         await diz(cena, o.aliado ? (sairam.length > 1 ? 'Agora são seus aliados' : 'Agora é seu aliado') : 'A estrada fica mais livre', 600);
       }
+      // 3b) o chefe: golpe que você deu, cura, mais Ataque, fora da mesa, queda ou rendição
+      if (RA && cena.chefe) {
+        const c = cena.chefe, fig = c.e.querySelector('.fig'), venc = !RD || RD.vencido;
+        if (venc) {
+          cena.setas(depois);   // a seta vermelha do chefe some
+          const pal = (RD && RD.palavra) || o.aliado;
+          if (RD && RD.vida < c.r.vida) c.mostra(RD.vida);
+          if (pal) {   // rendição: a peça se curva, a aura vira ouro
+            c.a.animate([{ filter: 'blur(4px) hue-rotate(0deg)' }, { filter: 'blur(6px) hue-rotate(50deg) brightness(1.6)' }], { duration: D(800), fill: 'forwards' });
+            fig.animate([{ filter: 'none' }, { filter: 'brightness(1.7) drop-shadow(0 0 16px #ffd36a)' }, { filter: 'brightness(1.15) sepia(.3)' }], { duration: D(1100), fill: 'forwards' });
+            c.e.animate([{ scale: '1' }, { scale: '.86' }], { duration: D(900), easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });   // encolhe sobre a própria base: o nome continua à vista
+            som('vitoria'); await diz(cena, `${RA.nome} baixa a arma`, 1100);
+          } else {   // pela Espada: clarão, a coroa salta, a peça tomba e se desfaz
+            som('boom'); cena.treme(2.6);
+            fig.animate([{ filter: 'none' }, { filter: 'brightness(3) saturate(0)' }, { filter: 'brightness(1.2)' }], { duration: D(420), fill: 'forwards' });
+            const cr = c.e.querySelector('.coroa'); if (cr) cr.animate([{ translate: '0 0', rotate: '0deg', opacity: 1 }, { translate: '14px -40px', rotate: '35deg', opacity: 1, offset: .45 }, { translate: '30px 30px', rotate: '120deg', opacity: 0 }], { duration: D(1200), easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'forwards' });
+            await espera(350);
+            c.a.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(700), fill: 'forwards' }); c.nm.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(700), fill: 'forwards' });
+            c.s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(900), fill: 'forwards' });
+            c.e.animate([{ rotate: '0deg', translate: '0 0', opacity: 1, filter: 'none' }, { rotate: '-12deg', translate: '-4px 4px', opacity: 1, offset: .3 }, { rotate: '-80deg', translate: '-26px 22px', opacity: 0, filter: 'grayscale(1) blur(4px)' }], { duration: D(1100), easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
+            await diz(cena, `${RA.nome} caiu!`, 1100);
+          }
+        } else if (RD) {
+          const dv = c.r.vida - RD.vida;
+          if (dv > 0) {   // o golpe que você deu: a peça treme, pisca, e a Vida cai na barra
+            c.e.animate([{ translate: '0 0' }, { translate: '-6px 0' }, { translate: '6px 0' }, { translate: '-3px 0' }, { translate: '0 0' }], { duration: D(360) });
+            fig.animate([{ filter: 'none' }, { filter: 'brightness(2.4)' }, { filter: 'none' }], { duration: D(380) });
+            numero(c.x + 30, c.y - 96, `<span class="dano grande">−${dv}</span>`, 1300); c.mostra(RD.vida); som('boom');
+            await diz(cena, `${RA.nome}: −${dv} de Vida (resta ${Math.max(0, RD.vida)})`, 800);
+          } else if (dv < 0) {
+            fig.animate([{ filter: 'none' }, { filter: 'brightness(1.6) drop-shadow(0 0 10px #7dffa0)' }, { filter: 'none' }], { duration: D(700) });
+            numero(c.x + 30, c.y - 96, `<span class="cura">+${-dv}</span>`, 1200); c.mostra(RD.vida);
+            await diz(cena, `${RA.nome} recupera ${-dv} de Vida`, 800);
+          }
+          if (RD.max !== c.r.max) { c.r.max = RD.max; c.mostra(RD.vida); }
+          if (RD.atk > c.r.atk) {
+            const b = document.createElement('span'); b.className = 'escudo'; b.textContent = `+${RD.atk - c.r.atk}⚔`; c.e.appendChild(b);
+            b.animate([{ scale: '0', opacity: 0 }, { scale: '1.3', opacity: 1, offset: .6 }, { scale: '1', opacity: 1 }], { duration: D(420), fill: 'forwards' });
+            c.mostra(RD.vida, RD.atk); await diz(cena, `${RA.nome} fica mais forte: Ataque ${RD.atk}`, 800);
+          } else if (RD.atk < c.r.atk) c.mostra(RD.vida, RD.atk);
+          if (!!RD.fora !== !!RA.fora) {
+            c.e.classList.toggle('fora', !!RD.fora); const t = c.e.querySelector('.tfora');
+            if (RD.fora && !t) c.e.insertAdjacentHTML('beforeend', '<span class="tfora">fora da mesa</span>'); else if (!RD.fora && t) t.remove();
+            await diz(cena, RD.fora ? `${RA.nome} sai da mesa por 1 turno` : `${RA.nome} volta à mesa`, 800);
+          }
+          // outras viradas do chefe (fases, cabeça que volta): um brilho e a primeira parte do texto do motor
+          if (o.fim) for (const g of pas.filter(x => x.t === 'rei' && x.txt)) { const t = g.txt.split(/[:.]/)[0];
+            fig.animate([{ filter: 'none' }, { filter: 'brightness(1.8) saturate(1.5) drop-shadow(0 0 14px #ff6a3a)' }, { filter: 'none' }], { duration: D(800) }); cena.treme(1.4);
+            if (t.length < 46) await diz(cena, t, 900); }
+        }
+      }
       // 4) bairros que recuperaram Integridade
       const ganhou = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ > b.integ && cena.B[i] ? i : -1).filter(i => i >= 0);
       if (ganhou.length) { ganhou.forEach(i => { const b = cena.B[i]; b.bx.animate([{ filter: 'none' }, { filter: 'brightness(1.6) drop-shadow(0 0 10px #7dffa0)' }, { filter: 'none' }], { duration: D(700) });
@@ -317,13 +454,29 @@
           const fim = posNoHex(ZONAS[l.z], l.i, l.n), pts = trecho(NEVOA, ZONAS[l.z]); pts[pts.length - 1] = fim; return anda(p, pts, 200 + i * 120); }));
         await espera(300);
       }
+      // 7b) o chefe surge da Névoa: cresce no alto, desce a estrada a passos largos e pousa à frente da cidade
+      if (!RA && RD) {
+        som('reiEntra'); diz(cena, `Da Névoa surge ${RD.nome}`, 0);
+        const n0 = centro(...NEVOA), c = cena.chefePeca(RD, n0.x, n0.y); cena.chefe = c;
+        c.a.style.opacity = c.nm.style.opacity = '0';
+        c.e.animate([{ opacity: 0, scale: '.3', filter: 'brightness(.2) blur(6px) drop-shadow(0 0 20px #8a5cff)' }, { opacity: 1, scale: '1.15', filter: 'brightness(1.4) drop-shadow(0 0 24px #b79cff)', offset: .7 }, { opacity: 1, scale: '1', filter: 'none' }], { duration: D(1100) });
+        cena.treme(1.5); await espera(1200);
+        const pts = CAMINHO.slice(1, idx(ZONAS.portao) + 1).filter((_, i, a) => i % 2 === 1 || i === a.length - 1).map(h => centro(...h)); pts.push({ x: cena.CH.x, y: cena.CH.y });
+        await anda(c, pts);
+        c.a.style.left = c.nm.style.left = c.x + 'px'; c.a.style.top = c.y + 'px'; c.nm.style.top = (c.y + 36) + 'px';
+        c.a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(500), fill: 'forwards' }); c.nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(500), fill: 'forwards' });
+        som('boom'); cena.treme(2.4); c.e.animate([{ scale: '1.12 .9' }, { scale: '1' }], { duration: D(320), easing: 'cubic-bezier(.2,.8,.3,1.3)' });
+        await diz(cena, `${RD.nome}: Vida ${RD.vida}, Ataque ${RD.atk}`, 1200);
+      }
       // 8) o que vem: setas do próximo movimento, próximo alvo e a energia do turno novo
       cena.setas(depois);
       if (o.fim) {
-        if (pas.some(x => x.t === 'rei')) { som('reiEntra'); await diz(cena, 'O chefe chegou', 900); }
+        if (pas.some(x => x.t === 'rei') && !RD && !RA) { som('reiEntra'); await diz(cena, 'O chefe chegou', 900); }
         if (o.energia) await diz(cena, `Turno novo: energia sobe para ${o.energia}`, 900);
         const bA = depois.alvo >= 0 && cena.B[depois.alvo] ? depois.bairros[depois.alvo] : null;
-        await diz(cena, bA ? (bA.caido ? 'Próximo alvo: você' : `Próximo alvo: ${cena.B[depois.alvo].b.nome}`) : 'Nenhum bairro ameaçado agora', 900);
+        const chefeMira = RD && !RD.vencido && !RD.fora && RD.alvo >= 0 && cena.B[RD.alvo];
+        if (bA || !chefeMira) await diz(cena, bA ? (bA.caido ? 'Próximo alvo: você' : `Próximo alvo: ${cena.B[depois.alvo].b.nome}`) : 'Nenhum bairro ameaçado agora', 900);
+        if (chefeMira) await diz(cena, `${RD.nome} vai atacar ${oA(cena.B[RD.alvo].b.nome)} e você`, 1000);
       }
     });
   }
@@ -337,7 +490,8 @@
   TAB.mudou = (antes, depois, opts = {}) => {
     if (reduz() || !TAB.relevante(antes, depois)) return Promise.resolve(false);
     const A = lugarDe(antes), B = lugarDe(depois), saiu = [...A.keys()].some(u => !B.has(u)), chegou = [...B.keys()].some(u => !A.has(u));
-    const titulo = opts.titulo || (saiu ? (opts.aliado ? 'Convenceu!' : 'Vulto vencido') : chegou ? 'Chegam Vultos' : 'No tabuleiro');
+    const ra = antes.rei, rd = depois.rei, chefeCai = ra && (!rd || (rd.vencido && !ra.vencido));
+    const titulo = opts.titulo || (chefeCai ? ((rd && rd.palavra) || opts.aliado ? 'O chefe se rende!' : 'Chefe vencido!') : !ra && rd ? 'O chefe chegou' : saiu ? (opts.aliado ? 'Convenceu!' : 'Vulto vencido') : chegou ? 'Chegam Vultos' : ra && rd && rd.vida < ra.vida ? 'Golpe no chefe' : 'No tabuleiro');
     return naFila(() => espera(opts.atraso || 0).then(() => {
       if (document.querySelector('#mao .cm.mirando')) return false;   // quem joga rápido já escolheu a próxima carta: a cena não se põe na frente
       return cenaMudanca(antes, depois, { ...opts, titulo }).then(() => true);
@@ -352,12 +506,20 @@
 
   /* Ganchos do jogo (window.ARC_GANCHOS, desde a 20261205-070458): a foto do estado e as cenas se penduram aqui,
    * sem trocas de texto no jogo. Enquanto o jogo ainda tiver as trocas antigas (window.fxFoto), os ganchos não fazem nada. */
+  // o marco da profundeza em que a luta acontece (só na Descida; luta avulsa e treino ficam sem marco)
+  const MARCOS = ['criptas', 'rio', 'saloes', 'floresta', 'coracao'];
+  const marcoDe = P => { try { const R = global.DESCIDA_DEBUG && global.DESCIDA_DEBUG();
+    return P.encontro && !P.encontro.treino && !P.treino && R && R.prof != null ? MARCOS[Math.min(MARCOS.length - 1, R.prof)] : null; } catch (e) { return null; } };
   TAB.foto = ({ P, M }) => {
     const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
       vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
     ORDEM.forEach(e => { const o = P.estrada[e]; ondas[e] = o && o.vultos.length ? { dist: o.dist, vultos: o.vultos.map(vt) } : null; });
+    // o chefe (e a Elite e o subchefe da Descida): Vida que resta = vida − prog.E; arte da carta pequena (340x512), a ilustração no alto
+    const R = P.rei, rei = R ? { nome: R.nome, arte: `cartas/mao/${R.img || R.id}.webp`, vida: Math.max(0, R.vida - ((R.prog && R.prog.E) || 0)), max: R.vida, atk: R.atk,
+      fora: R.fora != null && R.fora >= P.rodada, alvo: INT.rei ? INT.rei.dist : -1,
+      vencido: P.fim === 'vitoria' || !!P.audiencia, palavra: R.caminho === 'P' || !!R.rendeu || !!P.audiencia } : null;
     return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
-      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc };
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei, marco: marcoDe(P) };
   };
   const H = global.ARC_GANCHOS = global.ARC_GANCHOS || {};
   const pendura = (nome, f) => (H[nome] = H[nome] || []).push(f);
