@@ -372,6 +372,13 @@ Pedido do autor: "usar a palavra precisa servir pra algo quando o inimigo já ti
 - Da 2ª Ameaça em diante, a Urgência que sobra vira Valor (o portão de fase já está aberto).
 - Na 3ª Ameaça, o Vulto fica **Apavorado**: não ataca, não anda e não revida neste turno. Contra chefe, você ganha 2 de Guarda.
 
+**Rendição pelo medo** (decisão do autor, 05/12/2026: "a ameaça no jogo tem que ter uma possibilidade de convencer o inimigo [...] A chance tem que ser pequena, mas tem que existir"). Toda Ameaça que não fecha o acordo pode fazer o Vulto se render: role 1d20 logo depois dela.
+
+- 1ª Ameaça do turno nesse alvo: rende com **1**. Da 2ª Ameaça seguida no mesmo alvo em diante: rende com **1 ou 2**.
+- Rendido, conta como convencido pela Palavra: as barras se completam, o Vulto vira Aliado e deixa a carta, com a recompensa social de uma conversa bem-sucedida.
+- **Chefe na Audiência:** rende só com **1**, e só a partir da 3ª Ameaça seguida. **O Rei-Cinza e Koschei nunca se rendem.**
+- No digital a chance é a mesma ideia em porcentagem (3% na 1ª Ameaça, +3% a cada Ameaça seguida, até 12%; +2% com a Urgência já cheia; chefe com um terço, até 4%). O d20 da mesa arredonda para 5% e 10%.
+
 **O que não muda.** Nenhuma das duas pune por "não vencer". O Vulto atingido e de pé revida no fim do turno, como sempre (salvo Desnorteado ou Apavorado). Vulto sem progresso nenhum: a carta só define o caminho. Trégua Armada e Duas Línguas continuam convertendo o progresso.
 
 **Chefes: BATALHA ou AUDIÊNCIA** (decisão do autor, 05/12/2026). Pedido do autor: "caso alguém queira mudar a opção inicial, que era usar a espada contra o chefe e lutar, e passar a usar a palavra para ter uma audiência, essa pessoa precisa gastar 4 cartas consecutivas. Aí ninguém faz isso sem querer."
