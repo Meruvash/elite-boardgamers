@@ -18,8 +18,9 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   const LUGARES = ['criptas', 'rio', 'saloes', 'floresta', 'coracao'];
   // arte exclusiva da sessão de arte (05/12/2026, acampamento.webp 1600x900): chamas pintadas em x 49,5% e y 64%, toras perto de 71%.
-  // fx/fy: o pé das chamas animadas; px/py: a posição do recorte (igual ao object-position do cenas.css). No jogo, o caminho vira img/...
-  const ARTE_FOGO = { src: '/prototipos/arcvalion/graficos/lab/img/acampamento.webp', w: 1600, h: 900, fx: .494, fy: .70, px: .5, py: .55, k: 3 };   // k: tamanho das chamas em relação à pintura
+  // fx/fy: o pé das chamas animadas; px/py: a posição do recorte (igual ao object-position do cenas.css). 
+  const ARTE_FOGO = { src: global.CENAS_ARTE_FOGO || 'img/acampamento/acampamento.webp',   // no jogo: img/acampamento/; a prévia aponta para o laboratório
+    w: 1600, h: 900, fx: .494, fy: .70, px: .5, py: .55, k: 3 };   // k: tamanho das chamas em relação à pintura
 
   /* ---------- carimbos (desenhados uma vez) ---------- */
   const car = {};
