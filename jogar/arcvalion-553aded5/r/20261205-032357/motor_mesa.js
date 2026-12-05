@@ -30,6 +30,15 @@
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
     vigilia: ['Sentinela', 'Guardião', 'Vigia-Mor'],
   };
+  // ENERGIA QUE CRESCE (decisão do autor, 05/12/2026: "Energias pros custos mais elevados aumenta a cada turno").
+  // 1º turno da luta: 3; cada turno seguinte, +1; teto 7 (o custo mais alto planejado). Ideia de gênero dos jogos de cartas
+  // com recurso crescente por turno. Fica fora do modo antigo (ritmo desligado = o Teste 1 do kit, sem mudança).
+  const RAMPA = { cada: 1, teto: 7 };
+  function energiaDoTurno(P) {
+    if (!P.ritmo) return REGRAS.acoes;
+    if (globalThis.SEM_RAMPA || P.treino) return REGRAS.ritmo.acoes;   // no treino as lições contam com 3
+    return Math.min(RAMPA.teto, REGRAS.ritmo.acoes + RAMPA.cada * Math.max(0, (P.rodada || 1) - 1));
+  }
   const PAL = ['C', 'V', 'U'];
   const NIVEIS = { aprendiz: { nome: 'Aprendiz', de: 3 }, normal: { nome: 'Normal', de: 2 }, pesadelo: { nome: 'Pesadelo', de: 1 } };
   const NOME_IC = { E: 'Espada', C: 'Confiança', V: 'Valor', U: 'Urgência', X: 'Estrela da Manhã' };
@@ -185,7 +194,7 @@
     const tem = new Set(base.map(b => b.id));
     const dist = REGRAS.distritosTeste.map(id => {
       const d = D.distritos.find(x => x.id === id);
-      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, integMax: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
+      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: (opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade) + (id === 'muralha' ? opt.integExtra || 0 : 0), integMax: (opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade) + (id === 'muralha' ? opt.integExtra || 0 : 0) /* integExtra: Selo de Druvar, só na Muralha */, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
     });
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
@@ -223,7 +232,7 @@
   // ---------- rodada ----------
   const FASES = ['crescimento', 'rapidas', 'invasao', 'lentas', 'mercado', 'tempo'];
   function novaRodada(P) {
-    P.rodada++; P.acoes = P.ritmo ? REGRAS.ritmo.acoes : REGRAS.acoes; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set(), jogou: { espada: 0, palavra: 0, mercador: 0, total: 0 }, proxima: null, moedaCred: 0, desconto: null, semTeto: false };
+    P.rodada++; P.acoesTurno = energiaDoTurno(P); P.acoes = P.acoesTurno; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set(), jogou: { espada: 0, palavra: 0, mercador: 0, total: 0 }, proxima: null, moedaCred: 0, desconto: null, semTeto: false };
     if (P.estrada) vultosNaMesa(P).forEach(x => { x.v.atkMenos = 0; });
     // Legado: Guarda de todo turno e a Primeira Faísca (+energia no 1º turno da luta)
     if (P.leg) { if (P.leg.guardaTurno) P.rodadaF.guarda = P.leg.guardaTurno; if (P.leg.faisca && P.rodada === 1) P.acoes += P.leg.faisca; if (P.leg.mel && P.leg.mel.folego && P.rodada <= P.leg.mel.folego) P.acoes++; }
@@ -426,9 +435,12 @@
       confundir(P, v, ic.C + ic.V + ic.U + qualquer + rol.filter(x => x.f !== 'E').length, pas, false, inst);
     } else if (modo === 'ameaca') {
       const need = rei ? REI_PAL(P) : palV(v), antes = { ...v.prog };
+      const chRend = chanceRendicao(P, v, need, (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1, rei);
       ameacar(P, v, E + rol.filter(x => x.f === 'E').length, need, pas, false, inst);
-      pas.push({ t: 'progresso', cam: 'P', antes, prog: { ...v.prog }, precisa: need });
       venceu = PAL.every(k => v.prog[k] >= need[k]);
+      if (!venceu && chRend > 0 && !(P.treino && P.rendFixo == null)) { const sorte = P.rendFixo != null ? P.rendFixo : Math.floor(P.r() * 100);
+        if (sorte < chRend) { PAL.forEach(k => { v.prog[k] = need[k]; }); venceu = true; v.rendeu = true; pas.push({ t: 'efeito', rend: true, txt: `Rendição pelo medo! ${rei ? P.rei.nome : v.nome} baixa a guarda e aceita o acordo (chance de ${chRend}%).` }); } }
+      pas.push({ t: 'progresso', cam: 'P', antes, prog: { ...v.prog }, precisa: need });
     } else if (cam === 'E') {
       const ganho = E + rol.filter(x => x.f === 'E').length; P._ganho = ganho;
       v.prog.E += ganho;
@@ -503,7 +515,7 @@
       const forja = P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja ? 1 : 0;
       E += degrauDe(P, inst) * degMult(P) + (P.leg && P.leg.mel && P.leg.mel.lamina && !P.rodadaF.laminaUsada ? P.leg.mel.lamina : 0) + (P.leg && P.leg.aspecto && P.leg.aspecto.id === 'espadachim' && !P.rodadaF.aspUsado ? (P.leg.aspecto.bonus || 1) : 0) + melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0) + bonusEspada(P, inst, ef, v, MOLDE(inst.id), null, true);
       if (!mist && v.confuso) E += v.confuso * (ef.confusoDobro ? 2 : 1);
-      if (mist === 'ameaca') { const need = rei ? REI_PAL(P) : palV(v), u = x => Math.max(1, Math.ceil(x / MISTURA.danoPorUrgencia)), n = (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1; return { troca: rei ? [(v.troca || 0) + 1, MISTURA.trocaChefe] : null, cam: 'E', mist, dados: nd, uMin: u(E), uMax: u(E + (firme ? Math.floor(nd / 2) : nd)), perdeC: n === 1 ? Math.min(v.prog.C, MISTURA.perdeConfianca) : 0, seq: n, viraValor: n >= MISTURA.sobraViraValor, apavora: n === MISTURA.apavorado, chance: 0, min: 0, max: 0 }; }
+      if (mist === 'ameaca') { const need = rei ? REI_PAL(P) : palV(v), u = x => Math.max(1, Math.ceil(x / MISTURA.danoPorUrgencia)), n = (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1; return { troca: rei ? [(v.troca || 0) + 1, MISTURA.trocaChefe] : null, cam: 'E', mist, dados: nd, uMin: u(E), uMax: u(E + (firme ? Math.floor(nd / 2) : nd)), perdeC: n === 1 ? Math.min(v.prog.C, MISTURA.perdeConfianca) : 0, seq: n, viraValor: n >= MISTURA.sobraViraValor, apavora: n === MISTURA.apavorado, rend: chanceRendicao(P, v, need, n, rei), chance: 0, min: 0, max: 0 }; }
       const total = rei ? P.rei.vida : vidaV(v), feito = mesmo || junto ? v.prog.E : 0, resta = total - feito;
       let chance;
       if (firme) chance = E + Math.floor(nd / 2) >= resta ? 1 : 0;
@@ -617,7 +629,7 @@
     }
   }
   function melSoma(inst, k) {
-    let s = 0; const fj = inst.mel && inst.mel.forja; if ((fj === 'afiada' && k === 'E') || (fj === 'clara' && k === 'T')) s++;
+    let s = 0; const fj = inst.mel && inst.mel.forja; if ((fj === 'afiada' && k === 'E') || (fj === 'clara' && k === 'T')) s += 1 + (inst.mel.forjaMais || 0);   // forjaMais: Favor de Therion/Lenmark, degrau 3
     for (const lado of ['sup', 'inf']) { const m = inst.mel[lado] && MEL[inst.mel[lado]]; if (!m) continue; for (const [n, i] of m.fr) { if (!n) continue; if ((IC_MEL[i] || i) === k || i === k) s += +n; } }
     return s;
   }
@@ -804,6 +816,18 @@
     if (extra) pas.push({ t: 'efeito', txt: `Esta carta soma +${extra} ao Confuso.` });
     mt.conf++; v.confuso = (v.confuso || 0) + n + seq;
     pas.push({ t: 'efeito', txt: `Confundir${seq ? ` (${seq + 1}ª seguida, +${seq})` : ''}: ${chefe ? `${v.nome} já estava ferido: a conversa também o confunde` : `${v.nome} já estava ferido e não escuta, mas hesita`}. A próxima Espada nele ganha +${v.confuso}.${v.confuso >= MISTURA.atordoado ? ' Atordoado: ela também dá +1 de energia.' : v.confuso >= MISTURA.desnorteado ? ' Desnorteado: ele não vai revidar.' : ''}` });
+  }
+  // RENDIÇÃO PELO MEDO (pedido do autor, 05/12/2026: "a ameaça precisa ter uma possibilidade de convencer o inimigo, uma vitória
+  // pelas cartas de palavra usando as cartas vermelhas de ameaça. A chance tem que ser pequena, mas tem que existir").
+  // Toda Ameaça que não fecha o acordo rola a chance: 3% na 1ª do turno nesse alvo, 6% na 2ª, 9% na 3ª, até 12%;
+  // +2% se a Urgência já estava cheia antes do golpe. Chefe na Audiência: um terço disso, até 4%. O Rei-Cinza e Koschei não se rendem.
+  // Rendeu: conta como convencido pela Palavra (vira Aliado e deixa a carta).
+  const RENDICAO = { porAmeaca: 3, teto: 12, urgenciaCheia: 2, chefeDiv: 3, chefeTeto: 4 };
+  function chanceRendicao(P, v, need, seq, rei) {
+    if (rei && (!P.rei || P.rei.efeito === 'rei_fases' || P.rei.efeito === 'ovo')) return 0;
+    let c = Math.min(RENDICAO.teto, RENDICAO.porAmeaca * seq) + (v.prog.U >= need.U ? RENDICAO.urgenciaCheia : 0);
+    if (rei) c = Math.min(RENDICAO.chefeTeto, Math.round(c / RENDICAO.chefeDiv));
+    return c;
   }
   function ameacar(P, v, dano, need, pas, chefe, inst) {
     const efi = (inst && EF[inst.id]) || {};
@@ -1260,7 +1284,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { RENDICAO, chanceRendicao, RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
