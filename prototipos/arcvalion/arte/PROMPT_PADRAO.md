@@ -47,6 +47,16 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | Nuckelavee (bestiário) | verde-mar doentio e preto, veias amarelas |
 | Vitória larga (tela de fim) | rosa e ouro de aurora, sombra turquesa |
 | Derrota larga (tela de fim) | azul-ardósia frio e cinza-verde de geada, brasa morta |
+| O Coveiro de Cinza (subchefe) | cinza de cinza e verde-líquen, lanterna amarela |
+| A Sineira das Criptas (subchefe) | ameixa e bronze azinhavrado, vela laranja |
+| A Pescadora de Rostos (subchefe) | azul-ardósia turvo e ferrugem, branco-osso |
+| O Faroleiro Afogado (subchefe) | verde-mar profundo e âmbar de farol |
+| O Mordomo dos Salões (subchefe) | bordô desbotado e ouro gasto, marfim |
+| A Escultora de Ecos (subchefe) | branco-giz e ultramar, terracota |
+| O Lenhador sem Sombra (subchefe) | verde de mata escura e aço, ouro de seiva |
+| A Pastora de Raízes (subchefe) | oliva-musgo e violeta de crepúsculo |
+| O Arauto do Trono (subchefe) | preto de cinza e vermelhão, pergaminho |
+| A Guardiã do Véu (subchefe) | cinza-pérola e verde-petróleo, prata |
 
 ## Colorização rica (pedido do autor, 03/12/2026)
 
