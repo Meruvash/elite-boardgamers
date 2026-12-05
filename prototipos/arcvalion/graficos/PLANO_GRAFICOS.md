@@ -84,11 +84,14 @@ Cada etapa tem duas entregas: (a) o **laboratório** (`lab/`), onde você compar
 
 **Para aprovar:** abra o laboratório no celular, jogue cartas nos Vultos, aperte "Antes (como está)" e compare.
 
-### Etapa 2: continuidade e leitura (integração no motor)
+### Etapa 2: continuidade e leitura (pronta no laboratório, `lab/etapa2.html`; guia em `INTEGRACAO_ETAPA2.md`)
 - `FX.flipAntes()` envolvendo cada `render()` da mesa e da mão: nenhuma carta teleporta.
 - Intenção do Vulto (ataca, fortifica) entra com pop e pulsa no turno dele.
 - Pilhas de compra e descarte com contagem animada; embaralhar o descarte de volta com cartas voando.
 - Energia: as bolinhas acendem uma a uma; gastar faz a bolinha voar até a carta.
+- Raras com brilho que segue o dedo; Exclusiva com medalhão aceso e faíscas douradas.
+- Custo 4 a 7: golpe de clímax (vinheta, onda de choque, hit-stop longo).
+- Segurar a carta: cresce até a versão de leitura, com as duas artes se cruzando.
 
 ### Etapa 3: turno do inimigo e chefes (GSAP timelines)
 - Fila de ações com durações fixas (0,25 / 0,5 / 1,0 s, como no StS), legível e pulável com um toque.

@@ -356,5 +356,223 @@
     await imp;
   };
 
+
+  /* =====================================================================
+   * ETAPA 2: continuidade e leitura
+   * ===================================================================== */
+
+  /* ---------- 15. Números que mudaram pulsam (energia, pilhas, Vida, Vigília) ----------
+   * const fim = FX.numerosAntes(raiz, ['.orbe b', '.pilhas b']); render(); fim();
+   * Compara o texto de cada seletor antes e depois do redesenho (por posição) e faz pulsar
+   * o que mudou: sobe = brilho claro e cresce; desce = encolhe e escurece (Slay the Spire faz isso
+   * com energia e pilhas; Balatro com fichas e dinheiro). Não exige mudar o HTML do jogo. */
+  FX.numerosAntes = (raiz = document, seletores = []) => {
+    const antes = seletores.map(s => [...raiz.querySelectorAll(s)].map(e => parseFloat(e.textContent)));
+    return () => {
+      if (reduz()) return;
+      seletores.forEach((s, i) => [...raiz.querySelectorAll(s)].forEach((el, j) => {
+        const a = antes[i][j], b = parseFloat(el.textContent);
+        if (isNaN(a) || isNaN(b) || a === b) return;
+        const sobe = b > a; el.style.display = el.style.display || 'inline-block';
+        el.animate(sobe
+          ? [{ scale: '1.6', filter: 'brightness(1.8)', color: '#fff6c8' }, { scale: '1', filter: 'none' }]
+          : [{ scale: '.7', filter: 'brightness(.6)' }, { scale: '1.08' , offset: .6 }, { scale: '1', filter: 'none' }],
+          { duration: D(sobe ? 420 : 360), easing: sobe ? EASE.salta : EASE.sai });
+      }));
+    };
+  };
+
+  /* ---------- 16. Energia: gastar e ganhar ----------
+   * FX.gastarEnergia(orbe, carta, n): n bolinhas saem do orbe e voam até o canto de custo da carta
+   * (o jogador vê de onde veio o custo — Hearthstone faz isso com os cristais de mana).
+   * FX.ganharEnergia(orbe, pips): as bolinhas novas acendem uma a uma com faísca. */
+  FX.gastarEnergia = (orbe, carta, n = 1) => {
+    if (!orbe || !orbe.isConnected || reduz() || n <= 0) return Promise.resolve();
+    const o = centro(orbe), alvo = carta && carta.isConnected ? (() => { const r = carta.getBoundingClientRect(); return { x: r.left + r.width * .12, y: r.top + r.height * .08 }; })() : { x: o.x, y: o.y - 120 };
+    orbe.animate([{ scale: '1' }, { scale: '.86' }, { scale: '1' }], { duration: D(260), easing: EASE.sai, composite: 'add' });
+    const vs = [];
+    for (let i = 0; i < Math.min(n, 7); i++) {
+      const b = document.createElement('i');
+      b.style.cssText = `position:fixed;left:${o.x}px;top:${o.y}px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;z-index:9002;pointer-events:none;background:radial-gradient(circle,#fffbe0 0 30%,#ffcf5a 60%,rgba(255,180,60,0) 72%);box-shadow:0 0 12px #ffcf5a`;
+      document.body.appendChild(b);
+      const dx = alvo.x - o.x, dy = alvo.y - o.y, cxp = dx * .3 + rnd(-30, 30), cyp = Math.min(dy, 0) - 70 - i * 8;
+      const q = []; for (let k = 0; k <= 8; k++) { const t = k / 8, u = 1 - t; q.push({ transform: `translate(${2 * u * t * cxp + t * t * dx}px,${2 * u * t * cyp + t * t * dy}px) scale(${1 - t * .4})` }); }
+      vs.push(b.animate(q, { duration: D(320), delay: D(i * 40), easing: EASE.suave, fill: 'backwards' }).finished.then(() => b.remove(), () => b.remove()));
+    }
+    return Promise.all(vs).then(() => { if (carta && carta.isConnected) FX.juice(carta, .15); });
+  };
+  FX.ganharEnergia = async (orbe, pips = []) => {
+    if (!orbe || reduz()) return;
+    orbe.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.7)' }, { filter: 'brightness(1)' }], { duration: D(500) });
+    for (const p of pips) {
+      if (!p.isConnected) continue;
+      p.animate([{ scale: '0', filter: 'brightness(3)' }, { scale: '1.8', filter: 'brightness(2)', offset: .5 }, { scale: '1', filter: 'none' }], { duration: D(320), easing: EASE.salta });
+      FX.particulas(p, 'brasa', { qtd: 5 });
+      await espera(110);
+    }
+  };
+
+  /* ---------- 17. Intenção do Vulto ----------
+   * FX.intencao(el): o rótulo novo entra com pop (no começo do turno, quando a intenção muda).
+   * FX.anunciar(el): no turno do Vulto, logo antes de agir, o rótulo cresce, brilha e treme — o
+   * jogador lê o que vai acontecer antes de acontecer (Slay the Spire, Monster Train). */
+  FX.intencao = (el, atraso = 0) => {
+    if (!el || reduz()) return;
+    el.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.6)' }, { opacity: 1, transform: 'translateY(0) scale(1.12)', offset: .6 }, { opacity: 1, transform: 'none' }],
+      { duration: D(380), delay: D(atraso), easing: EASE.sai, fill: 'backwards' });
+  };
+  FX.anunciar = (el) => {
+    if (!el || !el.isConnected || reduz()) return espera(250);
+    return el.animate([
+      { transform: 'none', filter: 'none' },
+      { transform: 'scale(1.22)', filter: 'brightness(1.6) drop-shadow(0 0 8px rgba(255,90,50,.9))', offset: .3 },
+      { transform: 'scale(1.22) rotate(-3deg)', offset: .45 }, { transform: 'scale(1.22) rotate(3deg)', offset: .6 },
+      { transform: 'scale(1.18)', filter: 'brightness(1.4) drop-shadow(0 0 6px rgba(255,90,50,.7))', offset: .8 },
+      { transform: 'none', filter: 'none' }
+    ], { duration: D(600), easing: 'ease-out' }).finished.catch(() => {});
+  };
+
+  /* ---------- 18. Pilhas: comprar, descartar e embaralhar ----------
+   * FX.comprar(monte, cartas): as cartas novas já desenhadas na mão saem do monte, uma a uma, girando
+   * e assentando (Slay the Spire ~ 0,1 s entre cartas).
+   * FX.descartar(cartas, pilha): a mão inteira voa para o descarte em sequência.
+   * FX.embaralhar(descarte, monte, n): versos voam do descarte para o monte; o monte balança. */
+  FX.comprar = async (monte, cartas, { intervalo = 90 } = {}) => {
+    if (!monte || reduz()) return;
+    const m = monte.getBoundingClientRect();
+    for (const c of cartas) {
+      if (!c.isConnected) continue;
+      const r = c.getBoundingClientRect();
+      const base = getComputedStyle(c).transform; const fim = base && base !== 'none' ? base : 'none';
+      c.animate([{ transform: `translate(${m.left + m.width / 2 - (r.left + r.width / 2)}px,${m.top + m.height / 2 - (r.top + r.height / 2)}px) rotate(-35deg) scale(${m.width / r.width})`, opacity: .3 },
+        { transform: fim, opacity: 1 }], { duration: D(360), easing: EASE.sai });
+      monte.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: D(160) });
+      await espera(intervalo);
+    }
+  };
+  FX.descartar = async (cartas, pilha, { intervalo = 45 } = {}) => {
+    const vs = [];
+    for (const c of cartas) { vs.push(FX.voar(c, pilha, { ms: 340, escalaFim: .45, altura: .12, giro: 14 })); await espera(intervalo); }
+    await Promise.all(vs);
+    if (pilha && !reduz()) pilha.animate([{ scale: '1.12' }, { scale: '1' }], { duration: D(220), easing: EASE.salta, composite: 'add' });
+  };
+  FX.embaralhar = async (descarte, monte, n = 6, { verso } = {}) => {
+    if (!descarte || !monte || reduz()) return;
+    const a = descarte.getBoundingClientRect(), b = monte.getBoundingClientRect(), vs = [];
+    for (let i = 0; i < Math.min(n, 12); i++) {
+      const f = document.createElement('div');
+      f.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${b.width}px;height:${b.height}px;border-radius:5px;z-index:8998;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.7);background:${verso ? `url(${verso}) center/cover` : '#3a2a40'}`;
+      document.body.appendChild(f);
+      const dx = b.left - a.left, dy = b.top - a.top, alto = -90 - rnd(0, 50);
+      vs.push(f.animate([{ transform: 'rotate(0)' }, { transform: `translate(${dx / 2}px,${dy / 2 + alto}px) rotate(${rnd(-200, -160)}deg)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(-360deg)` }],
+        { duration: D(480), delay: D(i * 55), easing: EASE.suave, fill: 'backwards' }).finished.then(() => f.remove(), () => f.remove()));
+    }
+    await Promise.all(vs);
+    monte.animate([{ rotate: '0deg' }, { rotate: '-6deg' }, { rotate: '5deg' }, { rotate: '0deg' }], { duration: D(320), composite: 'add' });
+  };
+
+  /* ---------- 19. Ampliar para a versão de leitura (sem corte seco) ----------
+   * FX.ampliar(origemRect, imgGrande, srcPequena): depois que o jogo desenha a folha de inspeção,
+   * a imagem grande cresce a partir da posição da carta na mão, e a imagem pequena se desfaz por cima
+   * dela no meio do caminho (as duas artes se cruzam). Para fechar: FX.reduzir(imgGrande, destinoRect). */
+  FX.ampliar = (origem, img, srcPequena) => {
+    if (!origem || !img || reduz()) return Promise.resolve();
+    const r1 = img.getBoundingClientRect(); if (!r1.width) return Promise.resolve();
+    const dx = origem.left + origem.width / 2 - (r1.left + r1.width / 2), dy = origem.top + origem.height / 2 - (r1.top + r1.height / 2), s = origem.width / r1.width;
+    const de = `translate(${dx}px,${dy}px) scale(${s})`;
+    const a = img.animate([{ transform: de, opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: D(320), easing: EASE.sai });
+    if (srcPequena) {
+      const p = document.createElement('div');
+      p.style.cssText = `position:fixed;left:${r1.left}px;top:${r1.top}px;width:${r1.width}px;height:${r1.height}px;z-index:9003;pointer-events:none;border-radius:inherit;background:url(${srcPequena}) center/cover;transform-origin:50% 50%`;
+      document.body.appendChild(p);
+      p.animate([{ transform: de, opacity: 1 }, { transform: 'none', opacity: 0 }], { duration: D(320), easing: EASE.sai }).finished.then(() => p.remove(), () => p.remove());
+    }
+    return a.finished.catch(() => {});
+  };
+  FX.reduzir = (img, destino) => {
+    if (!img || !destino || reduz()) return Promise.resolve();
+    const r1 = img.getBoundingClientRect();
+    return img.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${destino.left + destino.width / 2 - (r1.left + r1.width / 2)}px,${destino.top + destino.height / 2 - (r1.top + r1.height / 2)}px) scale(${destino.width / r1.width})`, opacity: .4 }],
+      { duration: D(220), easing: EASE.entra, fill: 'forwards' }).finished.catch(() => {});
+  };
+
+  /* ---------- 20. Brilho de rara e de exclusiva ----------
+   * FX.brilho(carta, 'rara' | 'exclusiva', { medalhao: [x, y, raio] }): põe por cima da carta uma
+   * camada de reflexo que acompanha o dedo (gradiente cônico + faixa clara, mix-blend color-dodge) e,
+   * parada, passa sozinha a cada poucos segundos. A exclusiva ganha também um brilho dourado no medalhão.
+   * Escrito do zero (a ideia de "luz que segue o ponteiro" é comum; nada vem do pokemon-cards-css, que é GPL). */
+  let cssBrilho = false;
+  function garanteCssBrilho() {
+    if (cssBrilho) return; cssBrilho = true;
+    const st = document.createElement('style');
+    st.textContent = `
+.fx-brilho{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:2;--fx-x:50%;--fx-y:50%;--fx-o:.28}
+.fx-brilho::before{content:"";position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:var(--fx-o);transition:opacity .25s;
+  background:conic-gradient(from 200deg at var(--fx-x) var(--fx-y),#ff9a9a40,#ffe08a60,#9affc450,#8ac8ff60,#d29aff50,#ff9a9a40)}
+.fx-brilho.rara::before{background:conic-gradient(from 200deg at var(--fx-x) var(--fx-y),#ffcf5a30,#fff3c070,#ffcf5a30,#ffb34760,#ffcf5a30)}
+.fx-brilho .fx-faixa{position:absolute;top:-30%;bottom:-30%;left:-60%;width:60%;mix-blend-mode:overlay;opacity:.9;
+  background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.85) 48%,rgba(255,255,255,.15) 56%,transparent 80%);transform:translateX(0) skewX(-12deg)}
+.fx-brilho .fx-medalha{position:absolute;border-radius:50%;mix-blend-mode:color-dodge;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,200,80,.35) 45%,transparent 70%);opacity:0}`;
+    document.head.appendChild(st);
+  }
+  FX.brilho = (carta, tipo = 'rara', { medalhao } = {}) => {
+    if (!carta || carta.querySelector(':scope > .fx-brilho')) return;
+    garanteCssBrilho();
+    if (getComputedStyle(carta).position === 'static') carta.style.position = 'relative';
+    const c = document.createElement('div'); c.className = 'fx-brilho ' + tipo; c.setAttribute('aria-hidden', 'true');
+    const faixa = document.createElement('i'); faixa.className = 'fx-faixa'; c.appendChild(faixa);
+    let med = null;
+    if (medalhao) {   // [x, y, raio] em fração da LARGURA da carta (x, raio) e da ALTURA (y)
+      const [x, y, r] = medalhao; med = document.createElement('i'); med.className = 'fx-medalha';
+      const posiciona = () => { const w = carta.offsetWidth, h = carta.offsetHeight || 1;
+        Object.assign(med.style, { left: `${(x - r) * 100}%`, width: `${r * 200}%`, height: `${r * 2 * w / h * 100}%`, top: `${(y - r * w / h) * 100}%` }); };
+      posiciona(); c.appendChild(med); requestAnimationFrame(posiciona);
+    }
+    carta.appendChild(c);
+    const mover = e => { const r = carta.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--fx-x', `${x * 100}%`); c.style.setProperty('--fx-y', `${y * 100}%`); c.style.setProperty('--fx-o', '.6');
+      faixa.style.transform = `translateX(${(x * 260).toFixed(1)}%) skewX(-12deg)`; };
+    carta.addEventListener('pointermove', mover);
+    carta.addEventListener('pointerleave', () => { c.style.setProperty('--fx-o', '.28'); faixa.style.transform = ''; });
+    if (reduz()) return;
+    // parada: a faixa clara cruza a carta a cada ~3,5 a 4,5 s; o medalhão acende junto
+    const passa = () => {
+      if (!c.isConnected) return;
+      faixa.animate([{ transform: 'translateX(0) skewX(-12deg)' }, { transform: 'translateX(300%) skewX(-12deg)' }], { duration: tipo === 'exclusiva' ? 1100 : 900, easing: EASE.suave });
+      if (med) med.animate([{ opacity: 0, scale: '.6' }, { opacity: 1, scale: '1.1', offset: .45 }, { opacity: 0, scale: '1.3' }], { duration: 1300, delay: 350, easing: 'ease-out' });
+      if (tipo === 'exclusiva' && med) setTimeout(() => c.isConnected && FX.particulas(med, 'ouro', { qtd: 6, dy: -1, espalha: 1.2 }), 650);
+      setTimeout(passa, 3500 + rnd(0, 1000));
+    };
+    setTimeout(passa, rnd(300, 1800));
+  };
+
+  /* ---------- 21. Golpe de clímax (cartas de custo 4 a 7) ----------
+   * Antes do golpe: a tela escurece em volta (vinheta), a carta segura no ar um instante.
+   * No golpe: hit-stop longo, onda de choque (anel), tremor 0,8, faíscas em dobro; na Palavra, onda azul-safira. */
+  FX.onda = (el, cor = '#ffcf5a') => {
+    if (!el || reduz()) return;
+    const c = centro(el), o = document.createElement('div'), t = Math.max(c.r.width, c.r.height) * 1.1;
+    o.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px;border-radius:50%;z-index:9000;pointer-events:none;border:6px solid ${cor};box-shadow:0 0 24px ${cor}, inset 0 0 24px ${cor}`;
+    document.body.appendChild(o);
+    o.animate([{ transform: 'scale(.2)', opacity: 1, borderWidth: '10px' }, { transform: 'scale(2.6)', opacity: 0, borderWidth: '1px' }], { duration: D(560), easing: EASE.sai }).finished.then(() => o.remove(), () => o.remove());
+  };
+  FX.vinheta = (ms = 700, forca = .55) => {
+    if (reduz()) return;
+    const v = document.createElement('div');
+    v.style.cssText = 'position:fixed;inset:0;z-index:8997;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%)';
+    document.body.appendChild(v);
+    v.animate([{ opacity: 0 }, { opacity: forca, offset: .3 }, { opacity: forca, offset: .7 }, { opacity: 0 }], { duration: D(ms), easing: 'ease-in-out' }).finished.then(() => v.remove(), () => v.remove());
+  };
+  FX.climax = async (alvo, opc = {}) => {
+    const palavra = opc.tipo === 'palavra';
+    FX.vinheta(900);
+    await espera(180);
+    FX.onda(alvo, palavra ? '#5b93ff' : '#ff7a4a');
+    if (palavra) FX.particulas(alvo, 'palavra', { qtd: 50 });
+    FX.particulas(alvo, palavra ? 'ouro' : 'faisca', { qtd: 40 });
+    await FX.golpe(alvo, Object.assign({}, opc, { valor: Math.max(10, opc.valor || 10) }));
+    FX.trauma(palavra ? .3 : .45);
+  };
+
   global.FX = FX;
 })(window);
