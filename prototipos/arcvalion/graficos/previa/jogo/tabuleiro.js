@@ -322,5 +322,37 @@
     return TAB.mudou(antes, depois, { aliado, atraso });
   };
 
+  /* Ganchos do jogo (window.ARC_GANCHOS, desde a 20261205-070458): a foto do estado e as cenas se penduram aqui,
+   * sem trocas de texto no jogo. Enquanto o jogo ainda tiver as trocas antigas (window.fxFoto), os ganchos não fazem nada. */
+  TAB.foto = ({ P, M }) => {
+    const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
+      vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
+    ORDEM.forEach(e => { const o = P.estrada[e]; ondas[e] = o && o.vultos.length ? { dist: o.dist, vultos: o.vultos.map(vt) } : null; });
+    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc };
+  };
+  const H = global.ARC_GANCHOS = global.ARC_GANCHOS || {};
+  const pendura = (nome, f) => (H[nome] = H[nome] || []).push(f);
+  const antigo = () => typeof global.fxFoto === 'function';
+  const toca = ctx => n => { try { ctx.Som && ctx.Som.toca(n); } catch (e) {} };
+  let fotoMeio = null, fotoP = null, fotoFim = null;
+  // meio do turno: a cada redesenho, se algo relevante mudou desde a última foto, a cena mostra
+  pendura('depoisDoRender', ctx => setTimeout(() => {
+    const { P, U } = ctx; if (antigo() || !P || P.treino || !P.estrada || U.invasao || fotoFim || U.ocupado) return;
+    const f = TAB.foto(ctx);
+    if (fotoP !== P || !fotoMeio) { fotoP = P; fotoMeio = f; return; }   // luta nova: só guarda a foto
+    const a = fotoMeio; fotoMeio = f;
+    if (TAB.relevante(a, f)) TAB.mudou(a, f, { aliado: !!U.fxConv, atraso: U.fxConv ? 1900 : 1100, som: toca(ctx) });
+  }, 0));
+  // fim do turno: foto antes do motor; a cena no lugar do resumo (no treino e com "Reduzir movimento", o resumo de sempre)
+  pendura('antesDoFimDoTurno', ctx => { fotoFim = !antigo() && ctx.P && !ctx.P.treino && !reduz() ? TAB.foto(ctx) : null; });
+  pendura('fimDoTurno', (ctx, pas) => {
+    const { P, M } = ctx, a = fotoFim; fotoFim = null;
+    if (antigo() || !a || !P || P.treino || reduz()) return;
+    const en = !P.fim && P.ritmo && P.rodada > 1 && P.acoesTurno > M.energiaDoTurno({ ritmo: true, rodada: P.rodada - 1 }) ? P.acoesTurno : 0;
+    toca(ctx)('sino');
+    return TAB.invasao(a, TAB.foto(ctx), { passos: pas, energia: en, som: toca(ctx) }).then(() => { fotoMeio = TAB.foto(ctx); fotoP = P; });
+  });
+
   global.TAB = TAB;
 })(window);

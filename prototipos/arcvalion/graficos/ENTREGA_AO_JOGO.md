@@ -140,6 +140,20 @@ Ajuste para as regras da 063150 (pedido do construtor): os rótulos da cena pass
 
 Ajuste para a 065501 (os acampados atacam o bairro deles todo fim de turno): a cena mostra "Os acampados atacam o <bairro>" com as peças acampadas avançando sobre o hexágono, mesmo sem onda no Portão. Se o bairro já caiu, as peças avançam sobre "Você ♥N", que perde a Vida ("Os acampados atacam você: −N de Vida"). Se o grupo do Portão chega a um bairro caído, avança sobre você ("Atacam você: −N"), e o recado final diz "Próximo alvo: você" quando o bairro na mira já caiu. Só muda o tabuleiro.js; a fxFoto já tinha `vida`. Testado sobre a 065501 com 8 turnos passando sem jogar e com 3 turnos jogando: nenhum erro no console.
 
+### 2g. As cenas do tabuleiro penduradas nos ganchos (para a 070458 em diante; já aprovado, é só a forma de ligar)
+
+O tabuleiro.js agora traz a foto (`TAB.foto(ctx)`) e se pendura sozinho em `ARC_GANCHOS.depoisDoRender`, `antesDoFimDoTurno` e `fimDoTurno`. O `fimDoTurno` devolve a Promise da cena; não devolve nada no treino, com "Reduzir movimento" ou sem foto, e então o resumo abre como sempre. Enquanto o jogo tiver a `fxFoto()` antiga (`window.fxFoto`), os ganchos não fazem nada, então copiar o arquivo antes de apagar as trocas não duplica cena.
+
+Para o jogo:
+1. copiar `lab/tabuleiro.js`;
+2. apagar as trocas antigas:
+   - em tela_luta.js, `setTimeout(fxVigia, 0);`;
+   - em tela_som.js, as funções `fxFoto()` e `fxVigia()` (com o comentário), a linha `U.fxFotoFim = window.TAB && !P.treino ? fxFoto() : null;` e o bloco `if (window.TAB && U.fxFotoFim && !P.treino) { ... return; }` do abrirResumo.
+
+O `U.fxFotoFim = null` dentro do gancho pode ficar, mas não faz mais nada. A `<script src="tabuleiro.js">` continua. As TROCAS_TABULEIRO do aplicar_fx.py ficam só como histórico.
+
+Testado sobre a 070458 nos dois jeitos, só com os ganchos e com as trocas antigas mais o tabuleiro.js novo: 3 turnos jogando, uma cena por vez, o resumo não abre, nenhum erro. A arte nova dos bairros aparece recortada no hexágono e não colide com os quadradinhos.
+
 ## 3. Só no laboratório (ainda não ligado)
 
 | Melhoria | Função | Observação |
