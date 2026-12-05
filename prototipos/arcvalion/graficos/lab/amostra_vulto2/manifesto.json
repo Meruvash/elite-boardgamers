@@ -1,0 +1,180 @@
+{
+ "cartas": {
+  "golpe_do_cacador_vulto": {
+   "nome": "Cavaleiro Sem Rosto",
+   "lado": "vulto",
+   "molde": "vulto2",
+   "frente": "golpe_do_cacador",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "arte": [
+    0.0588,
+    0.1055,
+    0.936,
+    0.6001
+   ],
+   "vida": [
+    0.0706,
+    0.5205,
+    0.1882,
+    0.6167
+   ],
+   "ataque": [
+    0.7926,
+    0.519,
+    0.9324,
+    0.6118
+   ],
+   "marcas": [
+    0.2132,
+    0.5327,
+    0.7794,
+    0.6108
+   ],
+   "texto": [
+    0.0551,
+    0.667,
+    0.939,
+    0.7891
+   ],
+   "palavra": {}
+  },
+  "hora_da_coragem_vulto": {
+   "nome": "O Vigia dos Mil Olhos",
+   "lado": "vulto",
+   "molde": "vulto2",
+   "frente": "hora_da_coragem",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 5,
+   "familia": "Criatura da Cinza",
+   "arte": [
+    0.0588,
+    0.1055,
+    0.936,
+    0.6001
+   ],
+   "vida": [
+    0.0706,
+    0.5205,
+    0.1882,
+    0.6167
+   ],
+   "ataque": [
+    0.7926,
+    0.519,
+    0.9324,
+    0.6118
+   ],
+   "marcas": [
+    0.2132,
+    0.5327,
+    0.7794,
+    0.6108
+   ],
+   "texto": [
+    0.0551,
+    0.667,
+    0.939,
+    0.7891
+   ],
+   "palavra": {}
+  },
+  "juramento_publico_vulto": {
+   "nome": "Arauto Banido",
+   "lado": "vulto",
+   "molde": "vulto2",
+   "frente": "juramento_publico",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 13,
+   "ataque_base": 4,
+   "familia": "Pessoa",
+   "arte": [
+    0.0588,
+    0.1055,
+    0.936,
+    0.6001
+   ],
+   "vida": [
+    0.0706,
+    0.5205,
+    0.1882,
+    0.6167
+   ],
+   "ataque": [
+    0.7926,
+    0.519,
+    0.9324,
+    0.6118
+   ],
+   "marcas": [
+    0.2132,
+    0.5327,
+    0.7794,
+    0.6108
+   ],
+   "texto": [
+    0.0551,
+    0.667,
+    0.939,
+    0.7891
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8496,
+     0.5787,
+     0.8779
+    ],
+    "V": [
+     0.6132,
+     0.8496,
+     0.6559,
+     0.8779
+    ],
+    "U": [
+     0.689,
+     0.8496,
+     0.7316,
+     0.8779
+    ]
+   }
+  }
+ },
+ "nota": "Amostra do molde vulto2 (05/12/2026): a caixa da frase passou de 401 para 250 px (de 1360x2048) e a janela da arte, com o escudo da Vida, o círculo do Ataque, a faixa de marcas e a faixa do tipo, desceu 151 px. Mesmo formato do manifesto.json (frações [x0, y0, x1, y1]); as caixas de Espada, Palavra e rodapé não mudaram."
+}
