@@ -17,7 +17,9 @@
   const DPR = () => Math.min(1.5, global.devicePixelRatio || 1);
   const rnd = (a, b) => a + Math.random() * (b - a);
   const LUGARES = ['criptas', 'rio', 'saloes', 'floresta', 'coracao'];
-  const ARTE_FOGO = { src: 'img/eventos/fogueira_da_margem.webp', w: 780, h: 520, fx: .465, fy: .76, px: .5, py: .72 };   // onde o fogo está na pintura
+  // arte exclusiva da sessão de arte (05/12/2026, acampamento.webp 1600x900): chamas pintadas em x 49,5% e y 64%, toras perto de 71%.
+  // fx/fy: o pé das chamas animadas; px/py: a posição do recorte (igual ao object-position do cenas.css). No jogo, o caminho vira img/...
+  const ARTE_FOGO = { src: '/prototipos/arcvalion/graficos/lab/img/acampamento.webp', w: 1600, h: 900, fx: .494, fy: .70, px: .5, py: .55, k: 3 };   // k: tamanho das chamas em relação à pintura
 
   /* ---------- carimbos (desenhados uma vez) ---------- */
   const car = {};
@@ -61,10 +63,10 @@
   const FOGO = {
     criar(w, h) {
       const f = pontoFogo(w, h);
-      return { f, brasas: Array.from({ length: 26 }, () => ({ vida: 0, espera: rnd(0, 3) })), linguas: Array.from({ length: 7 }, (_, i) => ({ dx: (i - 3) * 5 * f.s * 2, f: rnd(0, 6.3), v: rnd(5, 8), a: rnd(.4, .65) })) };
+      return { f, brasas: Array.from({ length: 26 }, () => ({ vida: 0, espera: rnd(0, 3) })), linguas: Array.from({ length: 7 }, (_, i) => ({ dx: (i - 3) * 5 * f.s * ARTE_FOGO.k, f: rnd(0, 6.3), v: rnd(5, 8), a: rnd(.4, .65) })) };
     },
     passo(g, e, dt, t, w, h) {
-      const { x, y, s } = e.f, k = s * 2;   // k: 1 quando a pintura aparece com 390 px de largura
+      const { x, y, s } = e.f, k = s * ARTE_FOGO.k;   // chamas e brasas na escala do fogo pintado
       // a tremulação: soma de senos (barata e sem padrão visível)
       const tr = .75 + .12 * Math.sin(t * 7.3) + .08 * Math.sin(t * 13.1 + 1) + .05 * Math.sin(t * 23.7 + 2);
       g.save(); g.globalCompositeOperation = 'lighter';
