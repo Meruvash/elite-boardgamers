@@ -121,6 +121,9 @@
     ((legado && legado.exclusivas) || []).forEach(id => { const c = D.cartas.find(x => x.id === id && x.origem === 'exclusiva'); if (c && c.arte && !R.baralho.some(b => b.id === id)) { R.baralho.push({ id, mel: { sup: null, inf: null } }); R.exclusivas = (R.exclusivas || []).concat(id); } });
     for (let k = 0; k < (fx.heranca || 0); k++) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
     // Baralho Enxuto: tira as cartas iniciais mais fracas
+    // o Favor das Casas: degrau 1 dá 1 da matéria-prima; o Selo de Therion e o de Lenmark já trazem uma carta inicial forjada
+    R.favor = { ...(fx.favor || {}) };
+    [['ferro', 'golpe_de_guarda', 'afiada'], ['pergaminho', 'palavra_mansa', 'clara']].forEach(([k, id, fj]) => { if (fav(R, k) < 4) return; const c = R.baralho.find(b => b.id === id && !b.mel.forja); if (c) { c.mel = { ...c.mel, forja: fj }; if (fav(R, k) >= 3) c.mel.forjaMais = 1; } });
     ['golpe_de_guarda_2', 'ouvir_nas_tavernas'].slice(0, fx.enxuto || 0).forEach(id => { const i = R.baralho.findIndex(c => c.id === id); if (i >= 0) R.baralho.splice(i, 1); });
     // a Lembrança equipada: o poder do chefe convencido desde o começo (Nv2: +1 Aliado; Nv3: +2 de Vida máxima)
     if (fx.lembranca) { const lm = fx.lembranca; if (lm.id === 'rei_cinza') { R.credito += 6; R.aliados += 1; } else aplicarPoder(R, lm.id, true); if (lm.nv >= 2) R.aliados += 1; if (lm.nv >= 3) { R.vidaMax += 2; R.vida += 2; } R.lembranca = lm; }
@@ -1089,7 +1092,9 @@
   const MP_GUARDIAO = { carpideira: 'grao', senhora_meio_dia: 'grao', barqueiro: 'sal', baba_yaga: 'ferro', cavaleiro_verde: 'madeira', koschei: 'cera', arawn: 'pergaminho', rei_cinza: null };
   const MP_GANHO = { ferroVultos: 2, pergaminhoMax: 2, elite: 1, santuario: 2, bau: 1, fenda: 2, dilema: 1, guardiao: 2, cambio: 3 };
   const mpDe = R => (R.mp = R.mp || { grao: 0, sal: 0, ferro: 0, pergaminho: 0, madeira: 0, cera: 0 });
-  function ganharMP(R, ganho) { const m = mpDe(R), out = {}; for (const k in ganho) if (ganho[k] > 0 && MP[k]) { m[k] += ganho[k]; out[k] = ganho[k]; } return out; }
+  function ganharMP(R, ganho) { const m = mpDe(R), out = {}, t = (R.mpGanho = R.mpGanho || {}); for (const k in ganho) if (ganho[k] > 0 && MP[k]) { m[k] += ganho[k]; out[k] = ganho[k]; t[k] = (t[k] || 0) + ganho[k]; } return out; }
+  // o Favor das Casas (legado.js): nível de 0 a 4 de cada Casa nesta Descida, lido no começo dela
+  const fav = (R, k) => (R.favor && R.favor[k]) || 0;
   const mpTxt = g => MP_ORDEM.filter(k => g && g[k]).map(k => `+${g[k]} ${MP[k].nome}`).join(', ');
   // A OFICINA: o que cada matéria-prima compra. Vale até o fim da Descida.
   const ofiDe = R => (R.ofi = R.ofi || { escora: 0, vigilia: 0, banquete: 0 });
@@ -1103,24 +1108,29 @@
     { id: 'banquete', mp: 'grao', custo: 5, nome: 'Banquete', txt: 'Recupere 6 de Vida e ganhe +2 de Vida máxima.' },
     { id: 'provisao', mp: 'sal', custo: 2, nome: 'Provisão', txt: '+3 de Óleo.', pode: R => R.oleo < R.oleoMax },
     { id: 'rastro', mp: 'sal', custo: 3, nome: 'Rastro de sal', txt: 'Na próxima luta, +1 dado em toda tentativa.', pode: R => !R.rastroSal },
+    { id: 'salga', mp: 'sal', custo: 2, nome: 'Salga', txt: '2 de Sal viram 1 de Grão (Favor de Corwen).', pode: R => fav(R, 'sal') >= 3 },
     { id: 'vigilia', mp: 'cera', custo: R => 4 + 2 * ofiDe(R).vigilia, max: 2, nome: 'Vigília', txt: '+1 carta na mão inicial de cada luta.' },
   ];
-  const ofiCusto = (R, o) => typeof o.custo === 'function' ? o.custo(R) : o.custo;
+  const ofiCusto = (R, o) => Math.max(1, (typeof o.custo === 'function' ? o.custo(R) : o.custo) - (fav(R, o.mp) >= 2 ? 1 : 0));
+  const ofiMax = (R, o) => o.max && o.max + ((o.id === 'escora' && fav(R, 'madeira') >= 3) || (o.id === 'vigilia' && fav(R, 'cera') >= 3) ? 1 : 0);
   const ofiCartas = (R, o) => o.carta ? R.baralho.map((c, k) => ({ c, k })).filter(x => o.carta(x.c) && !x.c.mel.forja) : null;
-  function ofiPode(R, o) { if (mpDe(R)[o.mp] < ofiCusto(R, o)) return false; if (o.max && ofiDe(R)[o.id] >= o.max) return false; if (o.pode && !o.pode(R)) return false; if (o.carta && !ofiCartas(R, o).length) return false; return true; }
+  function ofiPode(R, o) { if (mpDe(R)[o.mp] < ofiCusto(R, o)) return false; if (o.max && ofiDe(R)[o.id] >= ofiMax(R, o)) return false; if (o.pode && !o.pode(R)) return false; if (o.carta && !ofiCartas(R, o).length) return false; return true; }
   // faz uma obra da Oficina; para as de carta, k é a posição da carta no baralho
   function oficina(R, id, k) {
     const o = OFICINA.find(x => x.id === id); if (!o || !ofiPode(R, o)) return false;
-    if (o.carta) { const c = R.baralho[k]; if (!c || !o.carta(c) || c.mel.forja) return false; c.mel.forja = id; }
+    if (o.carta) { const c = R.baralho[k]; if (!c || !o.carta(c) || c.mel.forja) return false; c.mel.forja = id; if ((id === 'afiada' && fav(R, 'ferro') >= 3) || (id === 'clara' && fav(R, 'pergaminho') >= 3)) c.mel.forjaMais = 1; }
     const custo = ofiCusto(R, o); mpDe(R)[o.mp] -= custo;
     if (id === 'escora' || id === 'vigilia') ofiDe(R)[id]++;
-    if (id === 'banquete') { ofiDe(R).banquete++; R.vidaMax += 2; R.vida = Math.min(R.vidaMax, R.vida + 6); }
+    if (id === 'banquete') { const farta = fav(R, 'grao') >= 3; ofiDe(R).banquete++; R.vidaMax += farta ? 3 : 2; R.vida = Math.min(R.vidaMax, R.vida + (farta ? 9 : 6)); }
+    if (id === 'salga') mpDe(R).grao++;
     if (id === 'provisao') R.oleo = Math.min(R.oleoMax, R.oleo + 3);
-    if (id === 'rastro') R.rastroSal = true;
+    if (id === 'rastro') R.rastroSal = fav(R, 'sal') >= 4 ? 2 : 1;
     return true;
   }
   // câmbio do Mascate: 3 de Crédito por 1 matéria-prima à escolha ("caro de propósito", como no documento original)
-  function cambio(R, k) { if (!MP[k] || !R.no || !R.no.loja || R.credito < MP_GANHO.cambio) return false; R.credito -= MP_GANHO.cambio; mpDe(R)[k]++; return true; }
+  // Favor da Casa, degrau 1 (Conhecido): a matéria-prima dela sai por 2 de Crédito
+  const cambioPreco = (R, k) => MP_GANHO.cambio - (fav(R, k) >= 1 ? 1 : 0);
+  function cambio(R, k) { const pr = cambioPreco(R, k); if (!MP[k] || !R.no || !R.no.loja || R.credito < pr) return false; R.credito -= pr; mpDe(R)[k]++; return true; }
   const FORJA_NOME = { afiada: 'Afiada', leve: 'Leve', clara: 'Clara', breve: 'Breve' };
 
   const DILEMAS_POR_PROF = 2;
@@ -1190,8 +1200,8 @@
   function iniciarLuta(R, extra = {}) {
     const e = encontroDe(R);
     const P = M.novaPartida({ seed: (R.seed * 131 + R.prof * 977 + R.pos.a * 31 + R.pos.i) >>> 0, estilo: R.estilo, ritmo: true, nivel: e.nivel, encontro: e, baralho: R.baralho, credito: R.credito, vida: R.vida, vidaMax: R.vidaMax, aliados: R.aliados, poderes: R.poderes,
-      guardaTurno: ((R.leg && R.leg.guarda) || 0) + melValor(R, 'escudo') + ((R.ofi && R.ofi.escora) || 0), faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: ((R.leg && R.leg.peleGrossa) || 0) + melValor(R, 'sangue'), cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: ((R.leg && R.leg.maoExtra) || 0) + melValor(R, 'mao') + ((R.ofi && R.ofi.vigilia) || 0), eloExtra: ((R.leg && R.leg.eloExtra) || 0) + melValor(R, 'elo'), aspecto: (R.fx && R.fx.aspecto) || null, mel: melDaLuta(R), brasaBonus: (R.leg && R.leg.brasa) || 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
-    if (R.rastroSal) { P.leg = P.leg || {}; P.leg.mel = { ...(P.leg.mel || {}) }; P.leg.mel.sorte = (P.leg.mel.sorte || 0) + 1; P.rastroSal = true; R.rastroSal = false; }
+      guardaTurno: ((R.leg && R.leg.guarda) || 0) + melValor(R, 'escudo') + ((R.ofi && R.ofi.escora) || 0), faisca: (R.leg && R.leg.faisca) || 0, peleGrossa: ((R.leg && R.leg.peleGrossa) || 0) + melValor(R, 'sangue'), cintoUnico: !!R.cintoUnico, cintoGasto: !!R.cintoGasto, maoExtra: ((R.leg && R.leg.maoExtra) || 0) + melValor(R, 'mao') + ((R.ofi && R.ofi.vigilia) || 0), eloExtra: ((R.leg && R.leg.eloExtra) || 0) + melValor(R, 'elo'), aspecto: (R.fx && R.fx.aspecto) || null, mel: melDaLuta(R), brasaBonus: ((R.leg && R.leg.brasa) || 0) + (fav(R, 'cera') >= 4 ? 0.04 : 0), integExtra: fav(R, 'madeira') >= 4 ? 1 : 0, atkExtra: (R.densidade || 0) >= 1 ? 1 : 0, revideExtra: (R.densidade || 0) >= 2 ? 1 : 0, fortExtra: (R.densidade || 0) >= 3 ? 1 : 0, lanterna: !!(R.leg && R.leg.lanterna && !R.lanternaUsada), ...extra });
+    if (R.rastroSal) { P.leg = P.leg || {}; P.leg.mel = { ...(P.leg.mel || {}) }; P.leg.mel.sorte = (P.leg.mel.sorte || 0) + 1; P.rastroSal = true; R.rastroSal = Math.max(0, (+R.rastroSal || 1) - 1); }
     if (R.ovoGuardado) { P.ovoAte = 2; R.ovoGuardado = false; }
     if (R.poderes.includes('cao_branco')) M.caoDeArawn(P);
     M.entrarChefeJa(P);
@@ -1211,6 +1221,7 @@
     if (melValor(R, 'curandeiro')) R.vida = Math.min(R.vidaMax, R.vida + melValor(R, 'curandeiro'));
     R.credito += cred;
     if (fx.curaLuta) R.vida = Math.min(R.vidaMax, R.vida + fx.curaLuta);
+    if (fav(R, 'grao') >= 4) R.vida = Math.min(R.vidaMax, R.vida + 1);   // Selo de Vhalden
     if (fx.oleoLuta) R.oleo = Math.min(R.oleoMax, R.oleo + fx.oleoLuta);
     if (P.convertido) R.convertidosIds.push(P.convertido);
     const oleo = s.tipo === 'elite' ? OLEO.elite : s.tipo === 'chefe' ? 0 : OLEO.luta;
@@ -1310,6 +1321,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { MP, MP_ORDEM, MP_GUARDIAO, MP_GANHO, mpDe, mpTxt, ganharMP, OFICINA, ofiCusto, ofiCartas, ofiPode, oficina, cambio, FORJA_NOME, ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { cambioPreco, MP, MP_ORDEM, MP_GUARDIAO, MP_GANHO, mpDe, mpTxt, ganharMP, OFICINA, ofiCusto, ofiCartas, ofiPode, oficina, cambio, FORJA_NOME, ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

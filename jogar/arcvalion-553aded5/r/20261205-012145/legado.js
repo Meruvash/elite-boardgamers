@@ -58,6 +58,36 @@
   const LEMB_CHAVES = [35, 90], LEMB_MEM = [210, 560];
   const LEMBRANCA_REI = { id: 'coroa_de_cinza', texto: 'A coroa do Rei-Cinza: começa a Descida com +6 de Crédito e +1 Aliado.' };
 
+  // ---------- o Favor das Casas (decisão do autor, 05/12/2026: "quero o favor das casas") ----------
+  // Toda matéria-prima GANHA numa Descida (gasta ou não; o câmbio do Mascate não conta) soma no Favor da Casa dela, para sempre.
+  // O Favor sobe sozinho por degraus; não se compra nada. Ideia de gênero do Hades e do Dead Cells: a partida rende a moeda
+  // que a conta guarda (fontes em PROFUNDIDADE.md, seção 12). Contar o ganho, e não a sobra, é de propósito: se só a sobra
+  // contasse, o jogador economizaria na Oficina e jogaria pior. Os líderes e brasões são os aprovados pelo autor (04/12/2026).
+  // Pontos acumulados de cada Casa para cada degrau. Calibrados com o ganho medido por Descida (robô, 05/12/2026: de 3 a 6 de Sal
+  // e de Grão, de 6 a 13 de Ferro, de 8 a 15 de Madeira e Pergaminho, de 5 a 9 de Cera): o 1º degrau chega por volta da
+  // 3ª Descida e o Selo por volta da 60ª, em toda Casa. O Acampamento inteiro leva cerca de 200.
+  const FAVOR_PONTOS = { ferro: [25, 100, 250, 500], pergaminho: [35, 140, 350, 700], madeira: [35, 130, 330, 650], grao: [15, 60, 150, 300], sal: [15, 60, 150, 300], cera: [20, 80, 200, 400] };
+  const CASAS_FAVOR = [
+    { mp: 'ferro', casa: 'Therion', lider: 'Mestre Ordan Therion', titulo: 'mestre-ferreiro', fala: 'Ferro bom se paga antes. Você pagou.',
+      d3: 'Têmpera: a forja Afiada dá +2 de Espada em vez de +1.', selo: 'Selo de Therion: começa a Descida com o Golpe de Guarda já forjado Afiado.' },
+    { mp: 'pergaminho', casa: 'Lenmark', lider: 'Dama Isolde Lenmark', titulo: 'a Escrivã-mor', fala: 'Agora está escrito. Agora existe.',
+      d3: 'Letra firme: a redação Clara dá +2 ícones à escolha em vez de +1.', selo: 'Selo de Lenmark: começa a Descida com a Palavra Mansa já redigida Clara.' },
+    { mp: 'madeira', casa: 'Druvar', lider: 'Capitã Harla Druvar', titulo: 'das Lanças', fala: 'Quem segura a Muralha sou eu. Hoje, você também.',
+      d3: 'Escora dupla: na Oficina, Escorar pode ser feito 3 vezes (eram 2).', selo: 'Selo de Druvar: a Muralha tem +1 de Integridade.' },
+    { mp: 'grao', casa: 'Vhalden', lider: 'Lorde Aldric Vhalden', titulo: 'o Celeireiro', fala: 'A colheita não espera. Mas guarda um prato para quem volta.',
+      d3: 'Mesa farta: o Banquete cura 9 de Vida e dá +3 de Vida máxima (eram 6 e +2).', selo: 'Selo de Vhalden: toda luta vencida cura 1 de Vida.' },
+    { mp: 'sal', casa: 'Corwen', lider: 'Mestra Brida Corwen', titulo: 'a Salineira', fala: 'Sal conserva. Agora, a promessa também.',
+      d3: 'Salga: obra nova na Oficina, 2 de Sal viram 1 de Grão.', selo: 'Selo de Corwen: o Rastro de sal vale para as 2 lutas seguintes.' },
+    { mp: 'cera', casa: 'Sevrin', lider: 'Guardiã Maelle Sevrin', titulo: 'a Cereira', fala: 'O fogo é da cidade. Você ajudou a não deixar apagar.',
+      d3: 'Vela longa: na Oficina, a Vigília pode ser feita 3 vezes (eram 2).', selo: 'Selo de Sevrin: +4% de Vultos de Brasa.' },
+  ];
+  const favorDegraus = c => [
+    `Conhecido: no Mascate, 1 de ${({ ferro: 'Ferro', pergaminho: 'Pergaminho', madeira: 'Madeira', grao: 'Grão', sal: 'Sal', cera: 'Cera' })[c.mp]} custa 2 de Crédito em vez de 3.`,
+    `Freguês: as obras de ${({ ferro: 'Ferro', pergaminho: 'Pergaminho', madeira: 'Madeira', grao: 'Grão', sal: 'Sal', cera: 'Cera' })[c.mp]} na Oficina custam 1 a menos.`,
+    c.d3, c.selo];
+  const favorPts = (L, mp) => (L && L.favor && L.favor[mp]) || 0;
+  const favorNivel = (L, mp) => (FAVOR_PONTOS[mp] || []).filter(p => favorPts(L, mp) >= p).length;
+
   // ---------- Densidade da Névoa (o desafio por escolha) ----------
   const DENSIDADE = [
     { nome: 'Névoa rala', texto: 'A Descida normal.', mult: 1 },
@@ -84,13 +114,13 @@
   ];
 
   const VAZIO = () => ({ memorias: 0, total: 0, chaves: 0, pedras: 0, cinza: 0, niveis: {}, alt: {}, altAberta: {}, filas: { 1: true }, obras: {}, aspectos: {}, aspecto: null,
-    lembrancas: {}, lembranca: null, profecias: {}, stats: { elites: 0, fendas: 0, vultos: 0, vitAsp: {}, vitDens: {} }, descidas: 0, vitorias: 0, melhorProf: 0, densidadeMax: 0, densidade: 0 });
+    lembrancas: {}, lembranca: null, profecias: {}, stats: { elites: 0, fendas: 0, vultos: 0, vitAsp: {}, vitDens: {} }, descidas: 0, vitorias: 0, melhorProf: 0, densidadeMax: 0, densidade: 0, favor: {} });
   const CHAVE = 'arc_legado';
 
   function carregar() {
     try { const j = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (!j) return VAZIO(); const v = VAZIO();
       return { ...v, ...j, niveis: { ...(j.niveis || {}) }, alt: { ...(j.alt || {}) }, altAberta: { ...(j.altAberta || {}) }, filas: { 1: true, ...(j.filas || {}) }, obras: { ...(j.obras || {}) }, aspectos: { ...(j.aspectos || {}) },
-        lembrancas: { ...(j.lembrancas || {}) }, profecias: { ...(j.profecias || {}) }, stats: { ...v.stats, ...(j.stats || {}) } };
+        lembrancas: { ...(j.lembrancas || {}) }, favor: { ...(j.favor || {}) }, profecias: { ...(j.profecias || {}) }, stats: { ...v.stats, ...(j.stats || {}) } };
     } catch (e) { return VAZIO(); }
   }
   function salvar(L) { try { localStorage.setItem(CHAVE, JSON.stringify(L)); } catch (e) {} }
@@ -130,6 +160,7 @@
       escolhaExtra: obraNivel(L, 'escolha'), santuarioExtra: 2 * obraNivel(L, 'santuario'), mascateExtra: obraNivel(L, 'mascate'),
       oleoLuta: obraNivel(L, 'oleo'), tocha: obraNivel(L, 'tocha') > 0, fendaExtra: obraNivel(L, 'fenda'),
       lembranca: lemb, aspecto: asp,
+      favor: Object.fromEntries(CASAS_FAVOR.map(c => [c.mp, favorNivel(L, c.mp)])),
     };
   }
 
@@ -168,6 +199,9 @@
     const m = memoriasDa(R), md = moedasDa(R); R.memEntregue = m; m.moedas = md;
     L.memorias += m.total; L.total += m.total; L.descidas++;
     L.chaves += md.chaves; L.pedras += md.pedras; L.cinza += md.cinza;
+    // o Favor das Casas: soma o que a Descida ganhou de cada matéria-prima e anota os degraus novos
+    m.favorNovos = []; m.favorGanho = { ...(R.mpGanho || {}) }; L.favor = L.favor || {};
+    CASAS_FAVOR.forEach(c => { const g = (R.mpGanho || {})[c.mp] || 0; if (!g) return; const n0 = favorNivel(L, c.mp); L.favor[c.mp] = favorPts(L, c.mp) + g; const n1 = favorNivel(L, c.mp); for (let n = n0 + 1; n <= n1; n++) m.favorNovos.push({ mp: c.mp, casa: c.casa, nivel: n, texto: favorDegraus(c)[n - 1] }); });
     L.melhorProf = Math.max(L.melhorProf, R.fim === 'vitoria' ? R.prof + 1 : R.prof);
     const vit = (R.historico || []).filter(x => x.resultado === 'vitoria');
     L.stats.elites += vit.filter(x => x.tipo === 'elite').length; L.stats.fendas += R.fendas || 0; L.stats.vultos += R.vultosVencidos || 0;
@@ -189,7 +223,7 @@
     salvar(L); return m;
   }
 
-  G.LEGADO = { MELHORIAS, FILAS, CUSTO_ALT, CUSTO_REFAZER, OBRAS, ASPECTOS, ASP_CINZA, ASP_MEM, LEMB_CHAVES, LEMB_MEM, LEMBRANCA_REI, DENSIDADE, PROFECIAS, NOMES,
+  G.LEGADO = { FAVOR_PONTOS, CASAS_FAVOR, favorDegraus, favorPts, favorNivel, MELHORIAS, FILAS, CUSTO_ALT, CUSTO_REFAZER, OBRAS, ASPECTOS, ASP_CINZA, ASP_MEM, LEMB_CHAVES, LEMB_MEM, LEMBRANCA_REI, DENSIDADE, PROFECIAS, NOMES,
     carregar, salvar, nivel, custo, comprar, filaAberta, abrirFila, abrirAlt, trocarAlt, refazer, gastoFogueira, obraNivel, custoObra, comprarObra, aspNivel, custoAsp, comprarAsp, custoLemb, subirLemb,
     efeitos, memoriasDa, moedasDa, entregar, VAZIO };
   if (typeof module !== 'undefined') module.exports = G.LEGADO;

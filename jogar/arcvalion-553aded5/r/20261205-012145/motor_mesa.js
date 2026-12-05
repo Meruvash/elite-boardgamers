@@ -30,6 +30,15 @@
     distritosTeste: ['celeiro', 'mercado', 'forja', 'muralha'],
     vigilia: ['Sentinela', 'Guardião', 'Vigia-Mor'],
   };
+  // ENERGIA QUE CRESCE (decisão do autor, 05/12/2026: "Energias pros custos mais elevados aumenta a cada turno").
+  // 1º turno da luta: 3; cada turno seguinte, +1; teto 7 (o custo mais alto planejado). Ideia de gênero dos jogos de cartas
+  // com recurso crescente por turno. Fica fora do modo antigo (ritmo desligado = o Teste 1 do kit, sem mudança).
+  const RAMPA = { cada: 1, teto: 7 };
+  function energiaDoTurno(P) {
+    if (!P.ritmo) return REGRAS.acoes;
+    if (globalThis.SEM_RAMPA || P.treino) return REGRAS.ritmo.acoes;   // no treino as lições contam com 3
+    return Math.min(RAMPA.teto, REGRAS.ritmo.acoes + RAMPA.cada * Math.max(0, (P.rodada || 1) - 1));
+  }
   const PAL = ['C', 'V', 'U'];
   const NIVEIS = { aprendiz: { nome: 'Aprendiz', de: 3 }, normal: { nome: 'Normal', de: 2 }, pesadelo: { nome: 'Pesadelo', de: 1 } };
   const NOME_IC = { E: 'Espada', C: 'Confiança', V: 'Valor', U: 'Urgência', X: 'Estrela da Manhã' };
@@ -185,7 +194,7 @@
     const tem = new Set(base.map(b => b.id));
     const dist = REGRAS.distritosTeste.map(id => {
       const d = D.distritos.find(x => x.id === id);
-      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, integMax: opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
+      return { id, nome: d.nome, bonus: d.bonus, defesa: d.defesa, integ: (opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade) + (id === 'muralha' ? opt.integExtra || 0 : 0), integMax: (opt.ritmo ? REGRAS.ritmo.integridade : REGRAS.integridade) + (id === 'muralha' ? opt.integExtra || 0 : 0) /* integExtra: Selo de Druvar, só na Muralha */, caido: false, torres: [], acamp: [], defTemp: 0, defPerm: 0 };
     });
     // INTERPRETAÇÃO: as 3 cartas da mão inicial ("escolhidas pela Origem") são sorteadas, até a Origem do Arauto ser definida.
     const P = {
@@ -223,7 +232,7 @@
   // ---------- rodada ----------
   const FASES = ['crescimento', 'rapidas', 'invasao', 'lentas', 'mercado', 'tempo'];
   function novaRodada(P) {
-    P.rodada++; P.acoes = P.ritmo ? REGRAS.ritmo.acoes : REGRAS.acoes; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set(), jogou: { espada: 0, palavra: 0, mercador: 0, total: 0 }, proxima: null, moedaCred: 0, desconto: null, semTeto: false };
+    P.rodada++; P.acoesTurno = energiaDoTurno(P); P.acoes = P.acoesTurno; P.fase = 'crescimento'; P.combo = 0; P.rodadaF = { cresceu: false, forja: false, mercadoDesc: false, estrela: false, moeda: 0, naoDevasta: new Set(), semDevastar: new Set(), jogou: { espada: 0, palavra: 0, mercador: 0, total: 0 }, proxima: null, moedaCred: 0, desconto: null, semTeto: false };
     if (P.estrada) vultosNaMesa(P).forEach(x => { x.v.atkMenos = 0; });
     // Legado: Guarda de todo turno e a Primeira Faísca (+energia no 1º turno da luta)
     if (P.leg) { if (P.leg.guardaTurno) P.rodadaF.guarda = P.leg.guardaTurno; if (P.leg.faisca && P.rodada === 1) P.acoes += P.leg.faisca; if (P.leg.mel && P.leg.mel.folego && P.rodada <= P.leg.mel.folego) P.acoes++; }
@@ -340,10 +349,10 @@
     } else if (v.caminho && v.caminho !== cam && ef.troca && cam === 'P' && !rei) {
       const p = palV(v); let n = v.prog.E; v.prog = { E: 0, C: 0, V: 0, U: 0 }; for (const k of ['U', 'C', 'V']) { const q = Math.min(n, p[k]); v.prog[k] = q; n -= q; }
       pas.push({ t: 'efeito', txt: `${CARTA[inst.id].nome}: ${v.nome} passa para a Palavra sem perder o progresso.` });
-    } else if (rei && P.rei.pal) { /* chefe que conversa: Espada e Palavra andam juntas nele, sem zerar */ }
+    } else if (misturaDe(v, cam, rei, P) === 'junto') { /* Koschei: Espada e Palavra andam juntas nele, sem zerar e sem misturar */ }
     else if (misturaDe(v, cam, rei, P)) modo = misturaDe(v, cam, rei, P);
     else if (v.caminho && v.caminho !== cam) { v.prog = { E: 0, C: 0, V: 0, U: 0 }; pas.push({ t: 'zera', txt: 'Trocou de caminho: o progresso zerou.' }); }
-    if (!modo) v.caminho = cam;
+    if (!modo) { v.caminho = cam; if (rei) v.troca = 0; }
     const jog = P.rodadaF.jogou, molde = MOLDE(inst.id), primeira = jog.total === 0;
     const elo = eloDe(P, inst), deg = degrauDe(P, inst); P.acoes -= custoDe(P, inst); if (forjaLeve(inst)) { inst.forjaUsada = true; pas.push({ t: 'efeito', txt: 'Forja: esta carta custou 1 a menos (1ª vez nesta luta).' }); } P.mao.splice(i, 1); P.jogadas.push(inst); P.tentativas++; batida(P, pas); registrarElo(P, inst, elo, pas); registrarEscada(P, inst, deg);
     if (deg) pas.push({ t: 'combo', txt: `Escada, degrau ${deg}: +${deg} ${cam === 'E' ? 'de Espada' : (deg === 1 ? 'ícone que falta' : 'ícones que faltam')}.` });
@@ -422,11 +431,10 @@
     // aplica o progresso
     v.avancos++;
     let venceu = false, camVenceu = null;
-    const reiMisto = rei && !!P.rei.pal && P.rei.efeito !== 'ovo' && !globalThis.SEM_MISTURA;   // no chefe os dois caminhos andam juntos e a mistura entra como bônus (Koschei fica de fora)
     if (modo === 'confunde') {
       confundir(P, v, ic.C + ic.V + ic.U + qualquer + rol.filter(x => x.f !== 'E').length, pas, false, inst);
     } else if (modo === 'ameaca') {
-      const need = palV(v), antes = { ...v.prog };
+      const need = rei ? REI_PAL(P) : palV(v), antes = { ...v.prog };
       ameacar(P, v, E + rol.filter(x => x.f === 'E').length, need, pas, false, inst);
       pas.push({ t: 'progresso', cam: 'P', antes, prog: { ...v.prog }, precisa: need });
       venceu = PAL.every(k => v.prog[k] >= need[k]);
@@ -441,7 +449,6 @@
       if (rei && P.rei.efeito === 'ovo' && !P.rei.ovo && v.prog.E >= P.rei.vida) { v.prog.E = P.rei.vida - 1; pas.push({ t: 'efeito', txt: `A morte no ovo: ${P.rei.nome} não cai pela Espada enquanto você não completar uma trilha de Palavra nele.` }); }
       pas.push({ t: 'progresso', cam, ganho, total: v.prog.E, precisa: rei ? P.rei.vida : vidaV(v) });
       venceu = v.prog.E >= (rei ? P.rei.vida : vidaV(v));
-      if (reiMisto && !venceu && ganho > 0 && PAL.some(k => v.prog[k] > 0)) { ameacar(P, v, ganho, REI_PAL(P), pas, true, inst); if (PAL.every(k => v.prog[k] >= REI_PAL(P)[k])) { venceu = true; camVenceu = 'P'; } }
       if (venceu && rei && P.rei.efeito === 'golpe_por_golpe' && !P.rei.voltou) { venceu = false; P.rei.voltou = true; v.prog.E = Math.floor(P.rei.vida / 2); pas.push({ t: 'rei', txt: `A cabeça volta: ${P.rei.nome} pega a própria cabeça do chão e se levanta com metade da Vida.` }); }
       if (venceu && rei && P.rei.efeito === 'rei_fases' && (P.rei.fase || 1) === 1) { venceu = false; P.rei.fase = 2; v.prog.E = Math.floor(P.rei.vida * 0.2); P.rei.atk++; pas.push({ t: 'rei', txt: `A Cinza se levanta: ${P.rei.nome} renasce com ${P.rei.vida - Math.floor(P.rei.vida * 0.2)} de Vida e +1 de Ataque.` }); }
     } else {
@@ -458,10 +465,12 @@
       else if (ic.V) pas.push({ t: 'portao', txt: `Portão: o Valor (${ic.V}) não conta, a Urgência não está cheia.` });
       pas.push({ t: 'progresso', cam, antes, prog: { ...v.prog }, precisa: need });
       venceu = PAL.every(k => v.prog[k] >= need[k]);
-      if (reiMisto && !venceu && v.prog.E > 0) confundir(P, v, PAL.reduce((t, k) => t + v.prog[k] - antes[k], 0), pas, true, inst);
       if (rei && P.rei.efeito === 'ovo' && !P.rei.ovo && PAL.some(k => v.prog[k] >= need[k])) { P.rei.ovo = true; pas.push({ t: 'efeito', txt: `Você achou o ovo: agora a Espada pode derrubar ${P.rei.nome}.` }); }
       if (ef.naoDevasta && v.prog.U >= need.U && !rei) { P.rodadaF.naoDevasta.add(v.uid); pas.push({ t: 'efeito', txt: `${v.nome} não devasta nesta rodada (Urgência completa).` }); }
     }
+    if (rei && modo && !venceu) { v.troca = (v.troca || 0) + 1;
+      if (v.troca >= MISTURA.trocaChefe) { v.caminho = cam; v.troca = 0; v.confuso = 0; pas.push({ t: 'rei', txt: cam === 'P' ? `${MISTURA.trocaChefe} cartas de Palavra seguidas: ${v.nome} baixa a arma e aceita conversar. Agora a Palavra avança a Audiência, e a Espada só ameaça.` : `${MISTURA.trocaChefe} cartas de Espada seguidas: a conversa acabou. ${v.nome} volta à batalha. Agora a Espada fere, e a Palavra só confunde.` }); }
+      else pas.push({ t: 'efeito', txt: `${v.troca} de ${MISTURA.trocaChefe} cartas seguidas para trocar ${cam === 'P' ? 'a batalha pela Audiência' : 'a Audiência pela batalha'}.` }); }
     if (venceu) vencer(P, v, al, camVenceu || (modo === 'ameaca' ? 'P' : cam), ef, inst, pas);
     else if (!modo) falhar(P, v, cam, rei, inst, defRef, semPena || !!ef.sem_pena, pas);
     // Revide: o Vulto que você atacou e continua de pé bate em você no fim do turno
@@ -496,20 +505,20 @@
     const mesmo = v.caminho === cam, mistB = ef.troca_sem_zerar || (ef.troca && cam === 'P' && !rei) ? null : misturaDe(v, cam, rei, P), mist = mistB === 'junto' ? null : mistB, junto = mistB === 'junto';
     if (mist === 'confunde') {
       const need = rei ? REI_PAL(P) : palV(v), icB = ef.ic || {}; let fixo = (ef.qualquer || 0) + combo + degrauDe(P, inst) * degMult(P) + melSoma(inst, 'T'); for (const k in icB) fixo += icB[k]; for (const k of PAL) fixo += melSoma(inst, k);
-      const ja = (v.confuso || 0) + (v.mist && v.mist.rodada === P.rodada ? v.mist.conf : 0), f = x => ja + Math.max(1, Math.ceil(x / MISTURA.iconesPorConfuso)); return { cam: 'P', mist, dados: nd, min: f(fixo + (firme ? Math.floor(nd / 2) : 0)), max: f(fixo + (firme ? Math.floor(nd / 2) : nd)), chance: 0, need, prog: { C: 0, V: 0, U: 0 }, base: { C: 0, V: 0, U: 0 }, qualquer: 0, combo };
+      const ja = (v.confuso || 0) + (v.mist && v.mist.rodada === P.rodada ? v.mist.conf : 0), f = x => ja + Math.max(1, Math.ceil(x / MISTURA.iconesPorConfuso)); return { troca: rei ? [(v.troca || 0) + 1, MISTURA.trocaChefe] : null, cam: 'P', mist, dados: nd, min: f(fixo + (firme ? Math.floor(nd / 2) : 0)), max: f(fixo + (firme ? Math.floor(nd / 2) : nd)), chance: 0, need, prog: { C: 0, V: 0, U: 0 }, base: { C: 0, V: 0, U: 0 }, qualquer: 0, combo };
     }
     if (cam === 'E') {
       let E = ef.E || 0; if (ef.fortEmVez && v.fort) E = 0;
       const forja = P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja ? 1 : 0;
       E += degrauDe(P, inst) * degMult(P) + (P.leg && P.leg.mel && P.leg.mel.lamina && !P.rodadaF.laminaUsada ? P.leg.mel.lamina : 0) + (P.leg && P.leg.aspecto && P.leg.aspecto.id === 'espadachim' && !P.rodadaF.aspUsado ? (P.leg.aspecto.bonus || 1) : 0) + melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0) + bonusEspada(P, inst, ef, v, MOLDE(inst.id), null, true);
       if (!mist && v.confuso) E += v.confuso * (ef.confusoDobro ? 2 : 1);
-      if (mist === 'ameaca') { const need = rei ? REI_PAL(P) : palV(v), u = x => Math.max(1, Math.ceil(x / MISTURA.danoPorUrgencia)), n = (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1; return { cam: 'E', mist, dados: nd, uMin: u(E), uMax: u(E + (firme ? Math.floor(nd / 2) : nd)), perdeC: n === 1 ? Math.min(v.prog.C, MISTURA.perdeConfianca) : 0, seq: n, viraValor: n >= MISTURA.sobraViraValor, apavora: n === MISTURA.apavorado, chance: 0, min: 0, max: 0 }; }
+      if (mist === 'ameaca') { const need = rei ? REI_PAL(P) : palV(v), u = x => Math.max(1, Math.ceil(x / MISTURA.danoPorUrgencia)), n = (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1; return { troca: rei ? [(v.troca || 0) + 1, MISTURA.trocaChefe] : null, cam: 'E', mist, dados: nd, uMin: u(E), uMax: u(E + (firme ? Math.floor(nd / 2) : nd)), perdeC: n === 1 ? Math.min(v.prog.C, MISTURA.perdeConfianca) : 0, seq: n, viraValor: n >= MISTURA.sobraViraValor, apavora: n === MISTURA.apavorado, chance: 0, min: 0, max: 0 }; }
       const total = rei ? P.rei.vida : vidaV(v), feito = mesmo || junto ? v.prog.E : 0, resta = total - feito;
       let chance;
       if (firme) chance = E + Math.floor(nd / 2) >= resta ? 1 : 0;
       else { const k = Math.max(0, resta - E); chance = 0; for (let j = k; j <= nd; j++) chance += binom(nd, j) * Math.pow(0.35, j) * Math.pow(0.65, nd - j); if (k === 0) chance = 1; }
       const ovo = rei && P.rei.efeito === 'ovo' && !P.rei.ovo; if (ovo) chance = 0;
-      return { tambem: rei && P.rei.pal && P.rei.efeito !== 'ovo' && PAL.some(k => v.prog[k] > 0) ? 'ameaca' : null, cam, fixo: E, combo, forja, dados: nd, min: E, max: E + (firme ? Math.floor(nd / 2) : nd), resta, total, chance: Math.min(1, chance), ovo, zera: v.caminho === 'P' && !junto, fortEmVez: !!(ef.fortEmVez && v.fort) };
+      return { abre: rei && P.rei.pal && !v.caminho && P.rei.efeito !== 'ovo' ? 'batalha' : null, cam, fixo: E, combo, forja, dados: nd, min: E, max: E + (firme ? Math.floor(nd / 2) : nd), resta, total, chance: Math.min(1, chance), ovo, zera: v.caminho === 'P' && !junto, fortEmVez: !!(ef.fortEmVez && v.fort) };
     }
     const need = rei ? REI_PAL(P) : palV(v); if (!need) return null;
     const base = { C: 0, V: 0, U: 0 }; const prog0 = mesmo || junto ? { C: v.prog.C, V: v.prog.V, U: v.prog.U } : (ef.troca && v.caminho === 'E' && !rei ? (() => { let n = v.prog.E; const o = { C: 0, V: 0, U: 0 }; for (const k of ['U', 'C', 'V']) { const q = Math.min(n, need[k]); o[k] = q; n -= q; } return o; })() : { C: 0, V: 0, U: 0 });
@@ -532,7 +541,7 @@
       if (pr.U >= need.U || semCad) { pr.V = Math.min(need.V, pr.V + ic.V); while (q > 0 && pr.V < need.V) { pr.V++; q--; } }
       if (PAL.every(k => pr[k] >= need[k])) ok++;
     }
-    return { tambem: rei && P.rei.efeito !== 'ovo' && v.prog.E > 0 ? 'confunde' : null, cam, base, qualquer: qualq0, combo, dados: nd, need, prog: prog0, chance: ok / N, zera: v.caminho === 'E' && !ef.troca && !junto };
+    return { abre: rei && !v.caminho && P.rei.efeito !== 'ovo' ? 'audiencia' : null, cam, base, qualquer: qualq0, combo, dados: nd, need, prog: prog0, chance: ok / N, zera: v.caminho === 'E' && !ef.troca && !junto };
   }
   // Intenção (só leitura): o que cada onda fará quando o turno acabar, para a tela mostrar como o Slay the Spire mostra a intenção do inimigo.
   function intencao(P) {
@@ -617,7 +626,7 @@
     }
   }
   function melSoma(inst, k) {
-    let s = 0; const fj = inst.mel && inst.mel.forja; if ((fj === 'afiada' && k === 'E') || (fj === 'clara' && k === 'T')) s++;
+    let s = 0; const fj = inst.mel && inst.mel.forja; if ((fj === 'afiada' && k === 'E') || (fj === 'clara' && k === 'T')) s += 1 + (inst.mel.forjaMais || 0);   // forjaMais: Favor de Therion/Lenmark, degrau 3
     for (const lado of ['sup', 'inf']) { const m = inst.mel[lado] && MEL[inst.mel[lado]]; if (!m) continue; for (const [n, i] of m.fr) { if (!n) continue; if ((IC_MEL[i] || i) === k || i === k) s += +n; } }
     return s;
   }
@@ -784,11 +793,14 @@
   //     Da 2ª em diante, a Urgência que sobra vira Valor. Na 3ª: Apavorado (o Vulto não ataca nem anda neste turno; contra chefe, +2 de Guarda).
   //   Vale para Vultos e chefes que têm Palavra. Koschei é a exceção: nele os dois caminhos andam juntos, sem zerar e sem misturar,
   //   porque a regra dele (achar o ovo pela Palavra para poder cair pela Espada) depende disso.
-  const MISTURA = { iconesPorConfuso: 2, danoPorUrgencia: 2, perdeConfianca: 1, desnorteado: 3, atordoado: 5, sobraViraValor: 2, apavorado: 3, guardaApavorado: 2 };
+  const MISTURA = { iconesPorConfuso: 2, danoPorUrgencia: 2, perdeConfianca: 1, desnorteado: 3, atordoado: 5, sobraViraValor: 2, apavorado: 3, guardaApavorado: 2, trocaChefe: 4 };
   function misturaDe(v, cam, rei, P) {
     if (!v.caminho || v.caminho === cam) return null;
     if (globalThis.SEM_MISTURA && !rei) return null;   // gancho de medição: sem Confundir/Ameaçar (trocar de caminho volta a zerar nos Vultos)
-    if (rei) return P && P.rei && P.rei.pal ? 'junto' : null;   // chefe que conversa: os dois caminhos juntos; a mistura entra como bônus em tentar()
+    // CHEFE (pedido do autor, 05/12/2026): ele está em BATALHA (caminho E) ou em AUDIÊNCIA (caminho P), e a primeira carta nele escolhe.
+    // A carta do outro tipo só Confunde (na batalha) ou Ameaça (na audiência). Para trocar de modo é preciso ter certeza:
+    // MISTURA.trocaChefe cartas seguidas do outro tipo nele. Koschei fica de fora: nele os dois caminhos andam juntos.
+    if (rei) { if (!P || !P.rei || !P.rei.pal) return null; if (P.rei.efeito === 'ovo') return 'junto'; return cam === 'P' ? 'confunde' : 'ameaca'; }
     if (cam === 'P' && v.caminho === 'E' && v.prog.E > 0) return 'confunde';
     if (cam === 'E' && v.caminho === 'P' && PAL.some(k => v.prog[k] > 0)) return 'ameaca';
     return null;
@@ -812,7 +824,7 @@
     if (v.prog.U >= need.U || (inst && espDe(inst, 'semCadeado'))) { v.prog.V = Math.min(need.V, v.prog.V + pc.V); while (q > 0 && v.prog.V < need.V) { v.prog.V++; q--; } }
     if ((mt.ame >= MISTURA.sobraViraValor || (inst && espDe(inst, 'sobraValor')) || efi.sobraValor) && sobra && v.prog.U >= need.U) v.prog.V = Math.min(need.V, v.prog.V + sobra);
     pas.push({ t: 'efeito', txt: `Ameaçar${mt.ame > 1 ? ` (${mt.ame}ª seguida)` : ''}: ${v.nome} estava ouvindo você. ${chefe ? 'O golpe fere e assusta' : 'O golpe não fere'}: +${v.prog.U - antes.U} Urgência${v.prog.V > antes.V ? `, +${v.prog.V - antes.V} Valor (a Urgência que sobrou)` : ''}${antes.C > v.prog.C ? `, −${antes.C - v.prog.C} Confiança` : v.prog.C > antes.C ? `, +${v.prog.C - antes.C} Confiança (Preceito)` : mt.ame > 1 || (inst && espDe(inst, 'ameacaLimpa')) || efi.ameacaLimpa ? ', sem perder Confiança' : ''}.` });
-    if (mt.ame === MISTURA.apavorado) { if (chefe) { P.rodadaF.guarda = (P.rodadaF.guarda || 0) + MISTURA.guardaApavorado; pas.push({ t: 'efeito', txt: `Apavorado: ${v.nome} recua. +${MISTURA.guardaApavorado} de Guarda para você.` }); } else { P.rodadaF.naoDevasta.add(v.uid); v.desnorteado = P.rodada; pas.push({ t: 'efeito', txt: `Apavorado: ${v.nome} não ataca, não anda e não revida neste turno.` }); } }
+    if (mt.ame === MISTURA.apavorado) { if (chefe || v === P.rei) { P.rodadaF.guarda = (P.rodadaF.guarda || 0) + MISTURA.guardaApavorado; pas.push({ t: 'efeito', txt: `Apavorado: ${v.nome} recua. +${MISTURA.guardaApavorado} de Guarda para você.` }); } else { P.rodadaF.naoDevasta.add(v.uid); v.desnorteado = P.rodada; pas.push({ t: 'efeito', txt: `Apavorado: ${v.nome} não ataca, não anda e não revida neste turno.` }); } }
   }
   // quantas vezes este alvo já foi confundido / ameaçado neste turno
   function mistTurno(P, v) { if (!v.mist || v.mist.rodada !== P.rodada) v.mist = { rodada: P.rodada, conf: 0, ame: 0 }; return v.mist; }
@@ -1257,7 +1269,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
