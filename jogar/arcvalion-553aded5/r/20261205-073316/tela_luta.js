@@ -20,7 +20,6 @@
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
     gancho('depoisDoRender');
-    setTimeout(fxVigia, 0);
     const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
     if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
     const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
