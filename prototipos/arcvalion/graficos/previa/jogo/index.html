@@ -582,6 +582,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .creditos { font: 500 15px/1.4 var(--f-ui); color: var(--creme2); margin: 4px 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
+<style id="fx-cartas">
+.mao .cm { rotate: var(--leque-r, 0deg); translate: 0 var(--leque-y, 0px); transition: transform .18s ease-out, filter .18s, margin .18s, rotate .22s cubic-bezier(.2,.9,.3,1.2), translate .22s cubic-bezier(.2,.9,.3,1.2); }
+.mao .cm.inclina { rotate: 0deg; translate: 0 -18px; }
+.mao .cm.mirando { rotate: 0deg; translate: 0 0; }
+.hp { position: relative; } .hp .fx-fantasma { position: absolute; left: 0; top: 0; bottom: 0; background: #fff2d6; border-radius: inherit; }
+.hp i:not(.fx-fantasma) { position: relative; z-index: 1; }
+</style>
 <style id="fx-clareza">
 .vc .prev { top: auto; bottom: 4%; font-size: 16px; padding: 5px 9px 5px; animation-duration: .22s; }
 .vc .prev small { font-size: 13px; }
@@ -1415,6 +1422,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function render() {
     if (!window.FX || !P) return renderBase();
     const f1 = FX.flipAntes($, '.mao .cm[data-uid]'), f2 = FX.flipAntes($, '.mesa .vc[data-v]', 'v'), f3 = FX.numerosAntes($, ['.orbe b', '.pilhas b']);
+    const hpA = new Map([...$.querySelectorAll('.mesa .vc[data-v] .hp > i:not(.fx-fantasma)')].map(i => [i.closest('.vc').dataset.v, parseFloat(i.style.width) || 0]));
+    setTimeout(() => $.querySelectorAll('.mesa .vc[data-v] .hp > i:not(.fx-fantasma)').forEach(i => { const a = hpA.get(i.closest('.vc').dataset.v), b = parseFloat(i.style.width) || 0;
+      if (a > b + .5) { const g = document.createElement('i'); g.className = 'fx-fantasma'; g.style.width = a + '%'; i.parentNode.insertBefore(g, i);
+        let t = 0; const escorre = () => { if (document.querySelector('.rolagem') && t++ < 60) return setTimeout(escorre, 100);
+          g.animate([{ width: a + '%' }, { width: a + '%', offset: .4 }, { width: b + '%' }], { duration: 1000 / (FX.velocidade || 1), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); }; escorre(); } }), 0);
     const vA = U.fxVBase || new Set([...$.querySelectorAll('.mesa .vc[data-v]')].map(e => e.dataset.v));
     const r = renderBase();
     try { f1({ entrada: true }); f2({ entrada: false }); f3();
@@ -1424,6 +1436,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
+    if (U.folha === 'recompensa' && P.recompensa) { const ch = P.recompensa.join(); if (U.fxRevelou !== ch) { U.fxRevelou = ch;
+      $.querySelectorAll('[data-rec]').forEach((b, i) => { const r = C[b.dataset.rec] && C[b.dataset.rec].rar; FX.revelar(b, r === 'exclusiva' || r === 'rara' ? 'rara' : r === 'incomum' ? 'incomum' : 'comum', 250 + i * 260); }); } }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha && maoEl) { const pb = $.querySelector('.pilhas span'); if (pb) FX.comprar(pb, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
     const mesa = $.querySelector('.mesa.playmat');
     if (mesa) FX.ambiente(mesa, { luzes: [mesa.querySelector('#braseiro')], fracas: [...mesa.querySelectorAll('.cidade3 .dt')].filter((_, i, a) => i === 0 || i === a.length - 1) });
     $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
@@ -2267,6 +2283,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   })();
   function encerrarTurno() {
     if (!P || P.fim) return;
+    if (window.FX && P.ritmo && !U.fxDescartando && !U.ocupado) { const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
+      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true; FX.descartar(cs, pd).then(() => { U.ocupado = false; encerrarTurno(); U.fxDescartando = false; }); return; } }
     clearTimeout(timerFim); U.mira = null; U.toast = null;
     const reiAntes = P.rei ? { nome: P.rei.nome, img: P.rei.img } : null;
     const pas = M.fimDoTurno(P);

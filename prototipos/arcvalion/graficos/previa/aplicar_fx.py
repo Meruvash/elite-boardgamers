@@ -158,6 +158,41 @@ TROCAS_BELEZA = [
     ('"O que é?": apaga o foco ao sair',
      "function explicaDesligar() { if (!EXP) return;",
      "function explicaDesligar() { if (!EXP) return; if (window.FX) FX.foco(null);"),
+    ('mão em leque: as cartas abrem em arco e sobem ao tocar (Etapa 1 do laboratório que faltou mandar)',
+     '<style id="fx-clareza">',
+     """<style id="fx-cartas">
+.mao .cm { rotate: var(--leque-r, 0deg); translate: 0 var(--leque-y, 0px); transition: transform .18s ease-out, filter .18s, margin .18s, rotate .22s cubic-bezier(.2,.9,.3,1.2), translate .22s cubic-bezier(.2,.9,.3,1.2); }
+.mao .cm.inclina { rotate: 0deg; translate: 0 -18px; }
+.mao .cm.mirando { rotate: 0deg; translate: 0 0; }
+.hp { position: relative; } .hp .fx-fantasma { position: absolute; left: 0; top: 0; bottom: 0; background: #fff2d6; border-radius: inherit; }
+.hp i:not(.fx-fantasma) { position: relative; z-index: 1; }
+</style>
+<style id="fx-clareza">"""),
+
+    ('leque recalculado a cada desenho da mão; recompensa revelada por raridade; compra saindo das Brumas',
+     "    const mesa = $.querySelector('.mesa.playmat');\n",
+     """    const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
+    if (U.folha === 'recompensa' && P.recompensa) { const ch = P.recompensa.join(); if (U.fxRevelou !== ch) { U.fxRevelou = ch;
+      $.querySelectorAll('[data-rec]').forEach((b, i) => { const r = C[b.dataset.rec] && C[b.dataset.rec].rar; FX.revelar(b, r === 'exclusiva' || r === 'rara' ? 'rara' : r === 'incomum' ? 'incomum' : 'comum', 250 + i * 260); }); } }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha && maoEl) { const pb = $.querySelector('.pilhas span'); if (pb) FX.comprar(pb, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
+    const mesa = $.querySelector('.mesa.playmat');
+"""),
+
+    ('barra de vida com fantasma: o pedaço perdido fica claro e escorre depois do golpe',
+     "    const vA = U.fxVBase || ",
+     """    const hpA = new Map([...$.querySelectorAll('.mesa .vc[data-v] .hp > i:not(.fx-fantasma)')].map(i => [i.closest('.vc').dataset.v, parseFloat(i.style.width) || 0]));
+    setTimeout(() => $.querySelectorAll('.mesa .vc[data-v] .hp > i:not(.fx-fantasma)').forEach(i => { const a = hpA.get(i.closest('.vc').dataset.v), b = parseFloat(i.style.width) || 0;
+      if (a > b + .5) { const g = document.createElement('i'); g.className = 'fx-fantasma'; g.style.width = a + '%'; i.parentNode.insertBefore(g, i);
+        let t = 0; const escorre = () => { if (document.querySelector('.rolagem') && t++ < 60) return setTimeout(escorre, 100);
+          g.animate([{ width: a + '%' }, { width: a + '%', offset: .4 }, { width: b + '%' }], { duration: 1000 / (FX.velocidade || 1), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); }; escorre(); } }), 0);
+    const vA = U.fxVBase || """),
+
+    ('encerrar turno: a mão voa para o Descarte antes do resumo (só no modo em que a mão é descartada)',
+     "  function encerrarTurno() {\n    if (!P || P.fim) return;",
+     """  function encerrarTurno() {
+    if (!P || P.fim) return;
+    if (window.FX && P.ritmo && !U.fxDescartando && !U.ocupado) { const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
+      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true; FX.descartar(cs, pd).then(() => { U.ocupado = false; encerrarTurno(); U.fxDescartando = false; }); return; } }"""),
 ]
 
 
