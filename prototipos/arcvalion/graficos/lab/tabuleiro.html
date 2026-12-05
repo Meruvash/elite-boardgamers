@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcvalion: protótipo do tabuleiro hexagonal</title>
+<!--
+  PROTÓTIPO DE LABORATÓRIO (pedido do autor, 05/12/2026): a invasão vista num tabuleiro hexagonal,
+  como em Fate: Defensores de Grimheim e Jornadas na Terra-média, com a câmera baixa sobre a mesa
+  à maneira de Vampire Crawlers. Só a arte do próprio jogo (versão 20261205-051537 publicada).
+  Matemática dos hexágonos própria, seguindo o guia da Red Blob Games (coordenadas "odd-r").
+  Dados de demonstração: não lê o estado do jogo. Serve para o autor ver, testar e aprovar.
+-->
+<style>
+:root { --A: /jogar/arcvalion-553aded5/r/20261205-051537/; --tilt: 32deg; --ouro: #e9c46a; --tinta: #3b2a17;
+  --f-tit: 'Cinzel', Georgia, serif; --f-txt: 'Alegreya Sans', system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #0d0a1a; color: #f3e6c8; font: 15px/1.3 var(--f-txt); overflow: hidden; }
+#app { position: relative; max-width: 430px; height: 100%; margin: 0 auto; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 30%, #2a2148 0%, #120c22 60%, #07050d 100%); }
+
+/* ---------- topo ---------- */
+.topo { position: absolute; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px;
+  background: linear-gradient(#07050dee, #07050d00); }
+.topo b { font: 700 17px var(--f-tit); color: var(--ouro); letter-spacing: .03em; }
+.topo .sp { flex: 1; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; background: #241a3acc; box-shadow: 0 0 0 1px #6b5a9a88; font-weight: 700; font-size: 14px; }
+.chip img { width: 18px; height: 18px; }
+.cam { font: 700 14px var(--f-txt); color: #f3e6c8; background: #2f2450; border: 0; border-radius: 8px; padding: 6px 10px; box-shadow: 0 0 0 1px #8a74c6; }
+
+/* ---------- a mesa inclinada ---------- */
+.palco { position: absolute; left: 0; right: 0; top: 44px; bottom: var(--baixo, 230px); perspective: 900px; perspective-origin: 50% 0%; }
+.tab { position: absolute; left: 50%; top: 0; width: 390px; height: 548px; margin-left: -195px; transform-style: preserve-3d;
+  transform-origin: 50% 0%; transform: scale(var(--esc, 1)) rotateX(var(--tilt)); transition: transform .9s cubic-bezier(.3,.8,.2,1); }
+.tab .chao { position: absolute; inset: -30px -40px; border-radius: 18px;
+  background: url("/jogar/arcvalion-553aded5/r/20261205-051537/img/mesa/mapa_jornada.webp") 50% 58% / cover;
+  box-shadow: 0 0 0 3px #3a2a14, 0 0 0 7px #8a6a32, 0 40px 60px #000c; filter: saturate(.8) brightness(.62); }
+.tab .chao::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(70% 55% at 50% 55%, transparent 40%, #120c22cc 100%), linear-gradient(#2a1d4acc, transparent 22%); }
+svg.grade { position: absolute; left: 0; top: 0; overflow: visible; }
+.hx { fill: rgba(20,14,36,.18); stroke: rgba(255,236,190,.16); stroke-width: 1; }
+.hx.estrada { fill: rgba(244,226,180,.38); stroke: rgba(255,230,160,.65); stroke-width: 1.6; }
+.hx.zona { fill: rgba(244,226,180,.42); stroke: var(--ouro); stroke-width: 2.4; }
+.hx.nevoa { fill: rgba(120,80,200,.35); stroke: #b79cff; stroke-width: 2; }
+.hx.alvo { stroke: #8fd3ff; stroke-width: 3.5; fill: rgba(120,200,255,.25); }
+.trilha { fill: none; stroke: #f6deaa; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .55; stroke-dasharray: 2 9; }
+.seta { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 10 8; animation: corre 0.9s linear infinite; filter: drop-shadow(0 0 3px #000); }
+.seta.anda { stroke: #ffe08a; } .seta.ataca { stroke: #ff5a4a; stroke-width: 5.5; }
+@keyframes corre { to { stroke-dashoffset: -36; } }
+
+/* rótulos e bairros ficam em pé (contra-inclinados) */
+.empe { position: absolute; transform-origin: 50% 100%; transform: translate(-50%, -100%) rotateX(calc(-1 * var(--tilt))); transition: transform .9s cubic-bezier(.3,.8,.2,1); }
+.rot { font: 800 12px var(--f-tit); letter-spacing: .08em; color: #fff3d0; text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
+  background: linear-gradient(#4a3416, #2a1c0a); box-shadow: 0 0 0 1px var(--ouro), 0 3px 6px #000a; white-space: nowrap; pointer-events: none; }
+.rot.n { background: linear-gradient(#4b2f86, #2a1a52); box-shadow: 0 0 0 1px #b79cff, 0 0 14px #8a5cff99; }
+
+.bairro { position: absolute; width: 58px; height: 66px; margin: -33px 0 0 -29px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background-size: 210% auto; background-position: 50% 42%; filter: saturate(1.05); }
+.bairro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, #000a); }
+.bplaca { text-align: center; }
+.bplaca .nome { font: 800 12px var(--f-tit); color: #fff3d0; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
+.pips { display: flex; gap: 2px; justify-content: center; margin-top: 1px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: #3a1410; box-shadow: 0 0 0 1px #000; }
+.pips i.on { background: linear-gradient(#ffd36a, #c8902a); }
+.ameaca .bairro { animation: perigo 1.1s ease-in-out infinite; }
+@keyframes perigo { 50% { filter: saturate(1.3) brightness(1.25) drop-shadow(0 0 6px #f00); } }
+.dano { font: 900 18px var(--f-tit); color: #fff; background: #b3241a; padding: 0 7px; border-radius: 7px; box-shadow: 0 0 0 2px #ffcf9a, 0 0 14px #ff3a2a; }
+
+/* ---------- os Vultos em pé (miniaturas de papelão, como num jogo de tabuleiro) ---------- */
+.vulto { position: absolute; width: 50px; height: 70px; transform-origin: 50% 100%; cursor: pointer;
+  transform: translate(-50%, -100%) rotateX(calc(-1 * var(--tilt))); transition: transform .9s cubic-bezier(.3,.8,.2,1); }
+.vulto .base { position: absolute; left: 50%; bottom: -6px; width: 46px; height: 14px; margin-left: -23px; border-radius: 50%;
+  background: radial-gradient(#1a1208, #000); box-shadow: 0 0 0 2px #8a6a32, 0 4px 8px #000; }
+.vulto .fig { position: absolute; inset: 0 0 4px; border-radius: 24px 24px 6px 6px; background-size: 150% auto; background-position: 50% 16%;
+  box-shadow: 0 0 0 2px #2a1c0a, 0 0 0 3.5px #c9a35a, 0 8px 14px #000c; animation: respira 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.vulto.forte .fig { box-shadow: 0 0 0 2px #2a1c0a, 0 0 0 3.5px #d9534a, 0 0 14px #ff3a2a88, 0 8px 14px #000c; }
+@keyframes respira { 50% { scale: 1.025 1.04; } }
+.vulto .st { position: absolute; left: -6px; right: -6px; bottom: 6px; display: flex; justify-content: space-between; pointer-events: none; }
+.vulto .st span { display: inline-flex; align-items: center; gap: 1px; font: 900 13px var(--f-tit); color: #fff; padding: 0 4px; border-radius: 99px; text-shadow: 0 1px 1px #000; }
+.vulto .st .v { background: #7a1a10; box-shadow: 0 0 0 1.5px #ffb09a; } .vulto .st .a { background: #3a2a6a; box-shadow: 0 0 0 1.5px #b79cff; }
+.vulto.mira .fig { box-shadow: 0 0 0 2px #0c2a3a, 0 0 0 4px #8fd3ff, 0 0 22px #8fd3ffcc; animation: respira 3.2s ease-in-out infinite, quer .8s ease-in-out infinite; }
+@keyframes quer { 50% { translate: 0 -5px; } }
+.sombra { position: absolute; width: 44px; height: 16px; margin: -8px 0 0 -22px; border-radius: 50%; background: radial-gradient(#000c, transparent 70%); pointer-events: none; }
+
+/* névoa que respira no ponto de entrada */
+.bruma { position: absolute; width: 150px; height: 90px; margin: -45px 0 0 -75px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #a07cffaa, #6a3fd655 55%, transparent); filter: blur(6px); animation: bruma 4s ease-in-out infinite; }
+@keyframes bruma { 50% { scale: 1.18 .9; opacity: .7; } }
+
+/* ---------- mão e botões (sempre à vista) ---------- */
+.base-ui { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; padding: 0 10px 10px; background: linear-gradient(#07050d00, #07050df0 30%); }
+.dica { min-height: 38px; margin: 0 4px 4px; padding: 6px 12px; border-radius: 10px; font-size: 15px; line-height: 1.25;
+  background: linear-gradient(170deg, #f7eed6, #e4cf9f); color: var(--tinta); box-shadow: 0 0 0 1.5px #8a6a32, 0 6px 16px #000a; }
+.dica b { color: #7a1a10; }
+.mao { display: flex; justify-content: center; height: 104px; padding-top: 6px; }
+.carta { width: 66px; height: 99px; margin: 0 -9px; border-radius: 7px; background-size: cover; background-position: center; border: 0; padding: 0;
+  box-shadow: 0 6px 12px #000c; transform-origin: 50% 120%; transition: translate .2s, rotate .2s, box-shadow .2s; cursor: pointer; }
+.carta.sel { translate: 0 -26px; box-shadow: 0 0 0 3px #8fd3ff, 0 0 22px #8fd3ff99, 0 10px 18px #000c; }
+.acoes { display: flex; gap: 8px; margin-top: 6px; }
+.acoes button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; font: 800 16px var(--f-tit); color: #2a1a08;
+  background: linear-gradient(#f2d48a, #c8902a); box-shadow: 0 0 0 1.5px #5a3a10, 0 4px 10px #000a; }
+.acoes button.sec { background: linear-gradient(#3a2d60, #241a3a); color: #f3e6c8; box-shadow: 0 0 0 1.5px #8a74c6; }
+.acoes button:disabled { filter: grayscale(.8) brightness(.7); }
+.fx { position: absolute; z-index: 40; pointer-events: none; font: 900 26px var(--f-tit); color: #fff; text-shadow: 0 2px 0 #3a0a04, 0 0 10px #ff3a2a; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topo"><b>Turno <span id="turno">3</span></b><span class="chip"><img src="/jogar/arcvalion-553aded5/r/20261205-051537/img/ic_vida.png" alt="">Vida <span id="vida">9</span></span><span class="sp"></span>
+    <button class="cam" id="cam" aria-label="Trocar a câmera">Câmera: mesa</button></div>
+  <div class="palco"><div class="tab" id="tab"><div class="chao"></div><svg class="grade" id="grade" width="390" height="548"></svg><div id="pecas"></div></div></div>
+  <div class="base-ui">
+    <div class="dica" id="dica">Os Vultos descem da <b>Névoa</b> pela estrada até os bairros. As setas mostram aonde cada grupo vai no fim do turno. Toque numa carta e depois num Vulto.</div>
+    <div class="mao" id="mao"></div>
+    <div class="acoes"><button class="sec" id="reiniciar">Recomeçar</button><button id="encerrar">Encerrar turno</button></div>
+  </div>
+</div>
+<script>
+(() => {
+  const A = '/jogar/arcvalion-553aded5/r/20261205-051537/';
+  const tab = document.getElementById('tab'), svg = document.getElementById('grade'), pecas = document.getElementById('pecas');
+  const NS = 'http://www.w3.org/2000/svg', R = 29, W = Math.sqrt(3) * R, DY = 1.5 * R, OX = 22, OY = 34;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D = ms => reduz ? 1 : ms;
+
+  // --- hexágonos pontudos, linhas ímpares deslocadas meia casa (odd-r, guia da Red Blob Games) ---
+  const centro = (c, r) => ({ x: OX + W * (c + .5 * (r & 1)) + W / 2, y: OY + DY * r + R });
+  const cantos = ({ x, y }) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i - 30); return `${(x + R * Math.cos(a)).toFixed(1)},${(y + R * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const k = (c, r) => c + ',' + r;
+
+  // a estrada: Névoa → Campo → Muralha → Portão → portão da cidade → bairros
+  const NEVOA = [3, 0];
+  const CAMINHO = [[3, 0], [3, 1], [3, 2], [2, 3], [2, 4], [2, 5], [3, 6], [3, 7], [3, 8], [3, 9]];
+  const ZONAS = { campo: [2, 3], muralha: [3, 6], portao: [3, 8] };
+  const PORTA = [3, 9];
+  const BAIRROS = [
+    { id: 'muralha', nome: 'Muralha', hex: [2, 10], integ: 3, max: 3 },
+    { id: 'forja', nome: 'Forja', hex: [3, 10], integ: 2, max: 3 },
+    { id: 'mercado', nome: 'Mercado', hex: [4, 10], integ: 3, max: 3 },
+    { id: 'celeiro', nome: 'Celeiro', hex: [3, 11], integ: 2, max: 2 }];
+  const ORDEM = ['campo', 'muralha', 'portao'], NOME = { campo: 'Campo', muralha: 'Muralha', portao: 'Portão' };
+  const idx = h => CAMINHO.findIndex(p => p[0] === h[0] && p[1] === h[1]);
+
+  // Vultos de demonstração (arte das cartas do jogo)
+  const ARTES = ['a_palavra_do_cacador_vulto', 'acordo_de_ouro_vulto', 'ameaca_velada_vulto', 'carga_ao_portao_vulto', 'cerco_paciente_vulto', 'duas_linguas_vulto', 'furia_crescente_vulto', 'carga_de_cavalaria_vulto', 'brado_da_muralha_vulto'];
+  let uid = 1, artI = 0;
+  const vulto = (vida, atk, forte) => ({ uid: uid++, arte: ARTES[artI++ % ARTES.length], vida, atk, forte });
+  let S;
+  function novo() {
+    uid = 1; artI = 0;
+    S = { turno: 3, vida: 9, sel: null, ocupado: false,
+      ondas: { campo: { vultos: [vulto(4, 2), vulto(3, 1)], alvo: 2 }, muralha: { vultos: [vulto(6, 3, true)], alvo: 1 }, portao: { vultos: [vulto(5, 2), vulto(2, 1)], alvo: 2 } },
+      bairros: BAIRROS.map(b => ({ ...b })) };
+  }
+
+  // --- desenho ---
+  function desenhaGrade() {
+    svg.innerHTML = '';
+    const est = new Set(CAMINHO.map(p => k(...p))), zon = new Set(Object.values(ZONAS).map(p => k(...p)));
+    for (let r = 0; r <= 11; r++) for (let c = 0; c < 7; c++) {
+      if (BAIRROS.some(b => b.hex[0] === c && b.hex[1] === r)) continue;
+      const p = document.createElementNS(NS, 'polygon'); p.setAttribute('points', cantos(centro(c, r)));
+      p.setAttribute('class', 'hx' + (c === NEVOA[0] && r === NEVOA[1] ? ' nevoa' : zon.has(k(c, r)) ? ' zona' : est.has(k(c, r)) ? ' estrada' : ''));
+      p.dataset.h = k(c, r); svg.appendChild(p);
+    }
+    const t = document.createElementNS(NS, 'path');
+    t.setAttribute('d', 'M' + CAMINHO.map(h => { const q = centro(...h); return q.x + ' ' + q.y; }).join(' L')); t.setAttribute('class', 'trilha'); svg.appendChild(t);
+    const g = document.createElementNS(NS, 'g'); g.id = 'setas'; svg.appendChild(g);
+  }
+  const fig = a => `url("${A}cartas/jogo/${a}.webp")`;
+  // onde cada Vulto fica dentro do hexágono da sua zona (até 3, em leque)
+  const posNoHex = (h, i, n) => { const q = centro(...h), d = n > 1 ? (i - (n - 1) / 2) * 30 : 0; return { x: q.x + d, y: q.y + 12 + Math.abs(d) * -.15 }; };
+
+  function desenha() {
+    pecas.innerHTML = '';
+    const add = (cls, x, y, html, extra = '') => { const e = document.createElement('div'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = html; if (extra) e.setAttribute('style', e.getAttribute('style') + extra); pecas.appendChild(e); return e; };
+    const n = centro(...NEVOA); add('bruma', n.x, n.y, '');
+    add('empe rot n', n.x, n.y - 26, 'Névoa');
+    ORDEM.forEach(z => { const q = centro(...ZONAS[z]), lado = z === 'campo' ? -1 : 1; add('empe rot', q.x + lado * 84, q.y - 8, NOME[z]); });
+    const alvoPortao = S.ondas.portao && S.ondas.portao.vultos.length ? S.ondas.portao.alvo : -1;
+    S.bairros.forEach((b, i) => {
+      const q = centro(...b.hex);
+      const w = add('bwrap' + (i === alvoPortao ? ' ameaca' : ''), 0, 0, '');
+      w.style.cssText = 'position:absolute;left:0;top:0';
+      const bx = document.createElement('div'); bx.className = 'bairro'; bx.style.left = q.x + 'px'; bx.style.top = q.y + 'px';
+      bx.style.backgroundImage = `url("${A}img/mesa/distrito_${b.id}.webp")`; bx.dataset.b = i; w.appendChild(bx);
+      const pl = document.createElement('div'); pl.className = 'empe bplaca'; pl.style.left = q.x + 'px'; pl.style.top = (q.y + 30) + 'px';
+      pl.innerHTML = `<div class="nome">${b.nome}</div><div class="pips">${Array.from({ length: b.max }, (_, j) => `<i class="${j < b.integ ? 'on' : ''}"></i>`).join('')}</div>`; w.appendChild(pl);
+    });
+    ORDEM.forEach(z => { const o = S.ondas[z]; if (!o) return; o.vultos.forEach((v, i) => {
+      const p = posNoHex(ZONAS[z], i, o.vultos.length);
+      add('sombra', p.x, p.y, '').dataset.s = v.uid;
+      const e = add('vulto' + (v.forte ? ' forte' : '') + (S.sel != null ? ' mira' : ''), p.x, p.y,
+        `<span class="base"></span><span class="fig" style='background-image:${fig(v.arte)}'></span><span class="st"><span class="v">♥${v.vida}</span><span class="a">⚔${v.atk}</span></span>`);
+      e.dataset.v = v.uid; e.setAttribute('role', 'button'); e.setAttribute('aria-label', `Vulto no ${NOME[z]}: Vida ${v.vida}, Ataque ${v.atk}`);
+    }); });
+    if (alvoPortao >= 0) { const b = S.bairros[alvoPortao], q = centro(...b.hex), dano = S.ondas.portao.vultos.reduce((a, v) => a + v.atk, 0);
+      add('empe', q.x + 26, q.y - 18, `<span class="dano">−${dano}</span>`); }
+    setas();
+    document.getElementById('turno').textContent = S.turno; document.getElementById('vida').textContent = S.vida;
+    document.querySelectorAll('.hx.alvo').forEach(h => h.classList.remove('alvo'));
+    if (S.sel != null) ORDEM.forEach(z => { if (S.ondas[z] && S.ondas[z].vultos.length) svg.querySelector(`[data-h="${k(...ZONAS[z])}"]`).classList.add('alvo'); });
+  }
+  // as intenções: setas que correm pela estrada até a próxima zona; a do Portão, vermelha, até o bairro
+  function setas() {
+    const g = svg.querySelector('#setas'); g.innerHTML = '';
+    const linha = (pts, cls) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + pts.map(q => q.x + ' ' + q.y).join(' L')); p.setAttribute('class', 'seta ' + cls); g.appendChild(p); };
+    ORDEM.forEach((z, zi) => { const o = S.ondas[z]; if (!o || !o.vultos.length) return;
+      if (z === 'portao') { const b = S.bairros[o.alvo]; linha([centro(...ZONAS.portao), centro(...PORTA), centro(...b.hex)], 'ataca'); return; }
+      const de = idx(ZONAS[z]), ate = idx(ZONAS[ORDEM[zi + 1]]);
+      linha(CAMINHO.slice(de, ate + 1).map(h => centro(...h)), 'anda'); });
+  }
+
+  // --- a mão ---
+  const MAO = [['lamina_dentada', 3], ['escudo_de_carvalho', 2], ['a_porta_aberta', 2], ['gancho_de_ferro', 2], ['o_sinal_verde', 1]];
+  function desenhaMao() {
+    const m = document.getElementById('mao'); m.innerHTML = '';
+    MAO.forEach(([id], i) => { const b = document.createElement('button'); b.className = 'carta' + (S.sel === i ? ' sel' : '');
+      b.style.backgroundImage = `url("${A}cartas/mao/${id}_frente.webp")`; b.style.rotate = ((i - 2) * 5) + 'deg'; b.style.translate = `0 ${Math.abs(i - 2) * 5 - (S.sel === i ? 26 : 0)}px`;
+      b.setAttribute('aria-label', 'Carta ' + id.replace(/_/g, ' '));
+      b.onclick = () => { if (S.ocupado) return; S.sel = S.sel === i ? null : i; dica(S.sel == null ? null : 'Agora toque num <b>Vulto</b> que esteja num hexágono aceso.'); desenhaMao(); desenha(); };
+      m.appendChild(b); });
+  }
+  const dica = t => { document.getElementById('dica').innerHTML = t || 'Os Vultos descem da <b>Névoa</b> pela estrada até os bairros. As setas mostram aonde cada grupo vai no fim do turno. Toque numa carta e depois num Vulto.'; };
+
+  // golpe: a carta sobe da mão até o Vulto, que perde Vida; se cair, some
+  pecas.addEventListener('click', async e => {
+    const el = e.target.closest('.vulto'); if (!el || S.sel == null || S.ocupado) return;
+    S.ocupado = true; const v = +el.dataset.v, forca = MAO[S.sel][1];
+    const c = document.querySelectorAll('.carta')[S.sel], cr = c.getBoundingClientRect(), vr = el.getBoundingClientRect(), app = document.getElementById('app').getBoundingClientRect();
+    const voo = c.cloneNode(true); voo.style.cssText += `;position:absolute;z-index:45;left:${cr.left - app.left}px;top:${cr.top - app.top}px;margin:0;rotate:0deg;translate:0 0`;
+    document.getElementById('app').appendChild(voo); c.style.visibility = 'hidden';
+    await voo.animate([{ transform: 'none' }, { transform: `translate(${(vr.left - cr.left) * .5}px, ${(vr.top - cr.top) * .5 - 70}px) scale(.8) rotate(-8deg)`, offset: .55 },
+      { transform: `translate(${vr.left - cr.left - 10}px, ${vr.top - cr.top - 20}px) scale(.35)`, opacity: .2 }], { duration: D(520), easing: 'cubic-bezier(.4,0,.2,1)' }).finished;
+    voo.remove();
+    const fx = document.createElement('div'); fx.className = 'fx'; fx.textContent = '−' + forca; fx.style.left = (vr.left - app.left + 6) + 'px'; fx.style.top = (vr.top - app.top - 10) + 'px';
+    document.getElementById('app').appendChild(fx); fx.animate([{ translate: '0 0', scale: '.6' }, { translate: '0 -40px', scale: '1.2', offset: .3 }, { translate: '0 -60px', opacity: 0 }], { duration: D(900) }).finished.then(() => fx.remove());
+    el.querySelector('.fig').animate([{ translate: '0 0' }, { translate: '-5px 0', filter: 'brightness(2.4)' }, { translate: '5px 0' }, { translate: '0 0' }], { duration: D(260) });
+    await new Promise(r => setTimeout(r, D(300)));
+    for (const z of ORDEM) { const o = S.ondas[z]; if (!o) continue; const i = o.vultos.findIndex(x => x.uid === v); if (i < 0) continue;
+      o.vultos[i].vida -= forca;
+      if (o.vultos[i].vida <= 0) { await el.animate([{ opacity: 1, filter: 'none' }, { opacity: 0, filter: 'blur(6px) brightness(2)', transform: el.style.transform + ' translateY(-30px)' }], { duration: D(600), fill: 'forwards' }).finished; o.vultos.splice(i, 1); dica('Vulto vencido! A estrada ficou mais livre.'); }
+      else dica(`Ele perdeu ${forca} de Vida. Ainda tem <b>${o.vultos[i].vida}</b>.`); }
+    MAO.splice(S.sel, 1); S.sel = null; S.ocupado = false; desenhaMao(); desenha();
+  });
+
+  // --- o turno dos Vultos (Etapa 3 vista no tabuleiro): ataque, depois a estrada anda, depois a Névoa solta outro grupo ---
+  const espera = ms => new Promise(r => setTimeout(r, D(ms)));
+  async function andar(z, de, ate) {   // move as miniaturas hex a hex pelo caminho, com pulinhos
+    const o = S.ondas[z]; if (!o) return;
+    const els = o.vultos.map(v => [pecas.querySelector(`.vulto[data-v="${v.uid}"]`), pecas.querySelector(`.sombra[data-s="${v.uid}"]`)]);
+    const passos = CAMINHO.slice(idx(de) + 1, idx(ate) + 1);
+    let atual = o.vultos.map((v, i) => posNoHex(de, i, o.vultos.length));
+    for (const h of passos) {
+      const prox = o.vultos.map((v, i) => posNoHex(h, i, o.vultos.length));
+      await Promise.all(els.map(([e, s], i) => { if (!e) return null; const dx = prox[i].x - atual[i].x, dy = prox[i].y - atual[i].y;
+        const base = `translate(-50%, -100%) rotateX(calc(-1 * var(--tilt)))`;
+        s && s.animate([{ translate: '0 0' }, { translate: `${dx}px ${dy}px` }], { duration: D(300), easing: 'ease-in-out', fill: 'forwards' });
+        return e.animate([{ translate: '0 0' }, { translate: `${dx * .5}px ${dy * .5 - 16}px`, offset: .5 }, { translate: `${dx}px ${dy}px` }],
+          { duration: D(300), delay: D(i * 60), easing: 'ease-in-out', fill: 'forwards' }).finished; }));
+      atual = prox;
+    }
+  }
+  async function encerrar() {
+    if (S.ocupado) return; S.ocupado = true; S.sel = null; desenhaMao(); document.getElementById('encerrar').disabled = true;
+    // 1) o grupo do Portão ataca o bairro marcado
+    const p = S.ondas.portao;
+    if (p && p.vultos.length) {
+      const b = S.bairros[p.alvo], q = centro(...b.hex), dano = p.vultos.reduce((a, v) => a + v.atk, 0);
+      dica(`O grupo do <b>Portão</b> ataca o <b>${b.nome}</b>!`);
+      const els = p.vultos.map(v => pecas.querySelector(`.vulto[data-v="${v.uid}"]`));
+      await Promise.all(els.map((e, i) => { const s = posNoHex(ZONAS.portao, i, p.vultos.length);
+        return e.animate([{ translate: '0 0' }, { translate: `${(q.x - s.x) * .7}px ${(q.y - s.y) * .7 - 10}px`, offset: .45 }, { translate: '0 0' }], { duration: D(560), delay: D(i * 90), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; }));
+      const bx = pecas.querySelector(`.bairro[data-b="${p.alvo}"]`);
+      bx.animate([{ filter: 'none', translate: '0 0' }, { filter: 'brightness(2) saturate(2) hue-rotate(-20deg)', translate: '-4px 0' }, { translate: '4px 0' }, { filter: 'none', translate: '0 0' }], { duration: D(420) });
+      tab.animate([{ translate: '0 0' }, { translate: '0 3px' }, { translate: '0 -2px' }, { translate: '0 0' }], { duration: D(260) });
+      b.integ = Math.max(0, b.integ - Math.ceil(dano / 3)); S.vida = Math.max(0, S.vida - 1);
+      await espera(500); p.vultos = []; desenha();
+      dica(`O <b>${b.nome}</b> perdeu Integridade. Agora a estrada anda.`); await espera(500);
+    }
+    // 2) a estrada anda: Muralha → Portão, Campo → Muralha (do mais perto ao mais longe, para não se cruzarem)
+    if (S.ondas.muralha && S.ondas.muralha.vultos.length) { await andar('muralha', ZONAS.muralha, ZONAS.portao); }
+    if (S.ondas.campo && S.ondas.campo.vultos.length) { await andar('campo', ZONAS.campo, ZONAS.muralha); }
+    S.ondas.portao = S.ondas.muralha && S.ondas.muralha.vultos.length ? { ...S.ondas.muralha, alvo: Math.floor(Math.random() * 4) } : null;
+    S.ondas.muralha = S.ondas.campo; S.ondas.campo = null; desenha();
+    // 3) a Névoa solta um grupo novo, que desce até o Campo
+    await espera(250); dica('Da <b>Névoa</b> desce um grupo novo.');
+    const novos = { vultos: [vulto(3 + (S.turno % 3), 1 + (S.turno % 2)), ...(S.turno % 2 ? [vulto(2, 1)] : [])], alvo: 0 };
+    S.ondas.campo = novos; desenha();
+    const n0 = centro(...NEVOA);
+    novos.vultos.forEach((v, i) => { const e = pecas.querySelector(`.vulto[data-v="${v.uid}"]`), s = posNoHex(ZONAS.campo, i, novos.vultos.length);
+      e.animate([{ translate: `${n0.x - s.x}px ${n0.y - s.y}px`, opacity: 0, filter: 'brightness(.2) blur(4px)' }, { translate: `${(n0.x - s.x) * .5}px ${(n0.y - s.y) * .5 - 14}px`, opacity: 1, filter: 'none', offset: .5 }, { translate: '0 0' }],
+        { duration: D(900), delay: D(i * 140), easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' }); });
+    await espera(1000);
+    S.turno++; MAO.length = 0; MAO.push(['lamina_dentada', 3], ['escudo_de_carvalho', 2], ['a_porta_aberta', 2], ['gancho_de_ferro', 2], ['o_sinal_verde', 1]);
+    S.ocupado = false; document.getElementById('encerrar').disabled = false; desenhaMao(); desenha();
+    dica('Turno novo. As setas já mostram o próximo movimento: o vermelho é quem ataca no fim do turno.');
+  }
+
+  // câmera: mesa (inclinada, à maneira de Vampire Crawlers/miniaturas) ou do alto (como o tabuleiro de Grimheim)
+  let alto = false;
+  document.getElementById('cam').onclick = () => { alto = !alto; document.documentElement.style.setProperty('--tilt', alto ? '0deg' : '32deg'); document.getElementById('cam').textContent = 'Câmera: ' + (alto ? 'do alto' : 'mesa'); enquadra(); };
+  document.getElementById('encerrar').onclick = encerrar;
+  document.getElementById('reiniciar').onclick = () => { if (S.ocupado) return; novo(); MAO.length = 0; MAO.push(['lamina_dentada', 3], ['escudo_de_carvalho', 2], ['a_porta_aberta', 2], ['gancho_de_ferro', 2], ['o_sinal_verde', 1]); dica(); desenhaMao(); desenha(); };
+  // enquadra: a mesa inteira (da Névoa até os bairros) cabe entre o topo e a mão, em qualquer altura de tela
+  function enquadra() {
+    const bu = document.querySelector('.base-ui').offsetHeight; document.documentElement.style.setProperty('--baixo', (bu - 6) + 'px');
+    const palco = document.querySelector('.palco').getBoundingClientRect();
+    tab.style.transition = 'none'; document.documentElement.style.setProperty('--esc', 1);
+    const r = tab.getBoundingClientRect(), esc = Math.min(1.05, (palco.height - 26) / r.height, (palco.width - 8) / r.width);
+    document.documentElement.style.setProperty('--esc', esc.toFixed(3)); tab.offsetHeight; tab.style.transition = '';
+  }
+  addEventListener('resize', enquadra);
+  novo(); desenhaGrade(); desenhaMao(); desenha(); enquadra();
+})();
+</script>
+</body>
+</html>
