@@ -93,13 +93,21 @@ Cada etapa tem duas entregas: (a) o **laboratório** (`lab/`), onde você compar
 - Custo 4 a 7: golpe de clímax (vinheta, onda de choque, hit-stop longo).
 - Segurar a carta: cresce até a versão de leitura, com as duas artes se cruzando.
 
-### Etapa 3: turno do inimigo e chefes (GSAP timelines)
-- Fila de ações com durações fixas (0,25 / 0,5 / 1,0 s, como no StS), legível e pulável com um toque.
-- Investida do Vulto (90 px, ida rápida, volta suave), recuo de quem apanha (20 px), distrito que cai com poeira.
-- Entrada de chefe: escurece a tela, nome com SplitText, tremor e som grave.
-- Modo rápido automático em cadeias longas (como o Balatro).
+### Etapa 3: o turno dos Vultos na mesa (a maior melhoria de clareza; ver `CLAREZA_E_BELEZA.md`)
+Hoje o fim do turno vira um painel de texto por cima da mesa, e o jogador não vê quem fez o quê. Na Etapa 3, a lista de passos do `M.fimDoTurno(P)` passa a ser **tocada na mesa, um passo de cada vez**, e o painel vira um resumo curto no fim.
+- Antes do turno deles: as intenções ganham número de ordem (①②③) e o bairro-alvo de cada uma fica marcado com contorno vermelho.
+- Cada Vulto que age: o resto da mesa escurece a 50%; ele recua 6 px, avança até o bairro e o golpe sai dele. O bairro perde os losangos um a um, com hit-stop e número. Se cair, desmorona com poeira e tremor.
+- "Fica mais forte": o ícone de fortificação carimba o Vulto e os números de Vida e Ataque pulsam em verde.
+- A estrada anda: os Vultos deslizam Campo → Muralha → Portão (FLIP) e os novos sobem da Névoa.
+- Chefe: faixas de cinema, nome em Cinzel dourado, golpe com o mesmo tocador.
+- Tocar na tela pula só o passo atual; o modo rápido corta os tempos pela metade sem juntar passos.
+- Dados ensinam a regra: os que não contam ficam cinza e encolhem; sobre cada um que conta aparece "+1"; os "+1" voam até o Vulto como o golpe.
+- A origem pisca antes do efeito: Elo, Escada, Corrente, Embalo, torres e melhorias pulsam antes de o número mudar.
 
-### Etapa 4: ambiente vivo (mapa da Descida, título e acampamento)
+### Etapa 4: ambiente vivo e beleza (mapa da Descida, mesa, título e acampamento)
+- Luz dos braseiros e lanternas tremulando sobre a mesa (a luz segura a Névoa, como na lore); vinheta roxa fixa nas bordas.
+- Brilho âmbar de "jogável" nas cartas que dá para pagar; sombra que cresce quando a carta sobe.
+- Vultos com balanço lento, brilho nos olhos e entrada subindo da Névoa.
 - Névoa em 2 ou 3 camadas com paralaxe (textura de ruído CC0 rolando, sem WebGL).
 - Brasas e partículas lentas no acampamento; tochas cintilando.
 - Transição entre andares: a névoa fecha e abre.
@@ -115,6 +123,10 @@ Cada etapa tem duas entregas: (a) o **laboratório** (`lab/`), onde você compar
 - Medir em celular modesto (meta: 60 fps no combate, sem queda abaixo de 45).
 - Teto de partículas, DPR limitado a 2, laços parados quando nada se mexe (o `fx.js` já faz isso).
 - Opções: velocidade 1×/2×/4×, tremor de 0 a 100, reduzir movimento.
+
+## Prévia no próprio jogo
+
+`previa/aplicar_fx.py` aplica os efeitos numa versão do jogo e confere cada troca (se o jogo mudar, ele diz qual trecho não bateu). Com `--unico`, gera um `index.html` só, com o `fx.js` embutido e `<base>` apontando para a versão publicada. Assim, a prévia usa as mesmas imagens, sons e servidor do jogo real. A versão atual fica em `previa/jogo/index.html` e, quando estiver na `main`, abre em `https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jogo/`.
 
 ## Como a comunicação funciona
 

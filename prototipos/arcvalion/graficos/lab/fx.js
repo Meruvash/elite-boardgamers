@@ -238,13 +238,13 @@
    * const fim = FX.flipAntes(raiz);  render();  fim();
    * Guarda a posição de cada [data-uid] antes do redesenho; depois anima de lá até a posição nova.
    * Cartas novas entram subindo; cartas que sumiram não precisam de nada (use FX.voar antes). */
-  FX.flipAntes = (raiz = document, sel = '[data-uid]') => {
+  FX.flipAntes = (raiz = document, sel = '[data-uid]', chave = 'uid') => {
     const antes = new Map();
-    raiz.querySelectorAll(sel).forEach(el => antes.set(el.dataset.uid, el.getBoundingClientRect()));
+    raiz.querySelectorAll(sel).forEach(el => antes.set(el.dataset[chave], el.getBoundingClientRect()));
     return ({ ms = 320, entrada = true } = {}) => {
       if (reduz()) return;
       raiz.querySelectorAll(sel).forEach((el, i) => {
-        const a = antes.get(el.dataset.uid), b = el.getBoundingClientRect();
+        const a = antes.get(el.dataset[chave]), b = el.getBoundingClientRect();
         if (a) {
           const dx = a.left - b.left, dy = a.top - b.top, s = a.width / (b.width || 1);
           if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(s - 1) < .01) return;
@@ -276,10 +276,11 @@
   FX.seta = (origem) => {
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'fx-seta');
     svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9001;overflow:visible';
-    const SEG = 14, segs = [];
-    for (let i = 0; i < SEG; i++) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M-7,-5 L0,0 L-7,5'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.appendChild(p); segs.push(p); }
+    const SEG = 14, segs = [], sombras = [];
+    // cada chevron tem um contorno escuro por baixo: a seta fica legível sobre qualquer ilustração
+    for (let i = 0; i < SEG; i++) { for (const lista of [sombras, segs]) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M-7,-5 L0,0 L-7,5'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.appendChild(p); lista.push(p); } }
     const ponta = document.createElementNS(NS, 'path'); ponta.setAttribute('d', 'M-16,-13 L6,0 L-16,13 L-10,0 Z'); svg.appendChild(ponta);
     document.body.appendChild(svg);
     let t0 = performance.now();
@@ -292,15 +293,17 @@
         segs.forEach((p, i) => {
           const k = Math.min(.96, (i + fase) / SEG), q = Q(k), q2 = Q(Math.min(1, k + .02));
           const ang = Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI, s = .9 + .9 * k;
-          p.setAttribute('transform', `translate(${q.x},${q.y}) rotate(${ang}) scale(${s})`);
-          p.setAttribute('stroke', cor); p.setAttribute('stroke-width', 4); p.setAttribute('opacity', (.35 + .65 * k).toFixed(2));
+          const tr = `translate(${q.x},${q.y}) rotate(${ang}) scale(${s})`, op = (.45 + .55 * k).toFixed(2);
+          p.setAttribute('transform', tr); p.setAttribute('stroke', cor); p.setAttribute('stroke-width', 4.5); p.setAttribute('opacity', op);
+          const sb = sombras[i]; sb.setAttribute('transform', tr); sb.setAttribute('stroke', '#1a0f06'); sb.setAttribute('stroke-width', 8.5); sb.setAttribute('opacity', op);
         });
         const q = Q(1), q0 = Q(.97), ang = Math.atan2(q.y - q0.y, q.x - q0.x) * 180 / Math.PI;
         ponta.setAttribute('transform', `translate(${x},${y}) rotate(${ang}) scale(${travado ? 1.25 : 1})`);
         ponta.setAttribute('fill', cor); ponta.setAttribute('stroke', '#2a1a05'); ponta.setAttribute('stroke-width', 2);
         svg.style.filter = travado ? 'drop-shadow(0 0 6px rgba(255,200,80,.9))' : 'drop-shadow(0 2px 2px rgba(0,0,0,.8))';
       },
-      fim() { svg.remove(); }
+      fim() { svg.remove(); },
+      el: svg
     };
   };
 
