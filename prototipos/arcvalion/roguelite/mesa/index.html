@@ -1433,7 +1433,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     }
   }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function voar(cardEl, alvoEl) { if (window.FX) return FX.voar(cardEl, alvoEl, { ms: U.fxClimax ? 520 : 380, escalaFim: .45 }); return voarVelho(cardEl, alvoEl); }
+  function voar(cardEl, alvoEl) {
+    if (window.FX && cardEl) {
+      // a carta escolhida tem duas imagens (a normal e a de leitura por cima); fora da mão o CSS não as empilha, e voavam duas cartas.
+      // A cópia que voa leva uma imagem só: a de leitura, se estiver à mostra; senão, a normal.
+      const cl = cardEl.cloneNode(true), lei = cl.querySelector('.leitura-img');
+      if (lei) { const mostra = getComputedStyle(cardEl.querySelector('.leitura-img')).display !== 'none'; if (mostra) { cl.querySelectorAll('img:not(.leitura-img)').forEach(i => i.remove()); lei.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'; } else lei.remove(); }
+      return FX.voar(cardEl, alvoEl, { ms: U.fxClimax ? 520 : 380, escalaFim: .45, clone: cl });
+    }
+    return voarVelho(cardEl, alvoEl);
+  }
   function voarVelho(cardEl, alvoEl) {
     if (!cardEl || SEM_MOV || !cardEl.animate) return Promise.resolve();
     const r0 = cardEl.getBoundingClientRect(), app = $.getBoundingClientRect();
