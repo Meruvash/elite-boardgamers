@@ -257,7 +257,13 @@ Troque o bloco do barra.css colado no fim do estilo.css pelo `lab/barra.css` nov
 - Com até 700 px de altura, `.mesa.playmat > .cidade3` fica `position: sticky; bottom: 0`. A fileira dos Distritos aparece sempre, presa ao pé da mesa, e a estrada rola por trás dela. O seletor tem `.mesa.playmat` para vencer o `.playmat>.cidade3{position:relative}` que o fx.js injeta.
 Medido (Descida, prof 2, 2 placas de 2 linhas): a cidade3 aparece inteira em 390×600 (342–403 dentro da mesa, que vai até 413), 360×640 e 390×700. Em 390×844 nada muda.
 
-## 2o. Etapa 3 da auditoria: Acampamento, abertura da profundeza e laterais (AGUARDA aprovação do autor: NÃO integrar ainda)
+## 2o. Etapa 3 da auditoria: Acampamento, abertura da profundeza e laterais (APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
+
+INTEGRAÇÃO:
+1. Copie `lab/cenas.js` e `lab/cenas.css` para a versão: o .css no fim do estilo.css (ou num link), o .js como arquivo.
+2. Copie a arte `lab/img/acampamento.webp` para `img/acampamento/acampamento.webp`. É o caminho padrão do cenas.js; a prévia troca esse caminho com `window.CENAS_ARTE_FOGO`, e o jogo não precisa disso.
+3. No index.html, depois do `transicao.js` e do `TRANS.ligar()`: `<script src="cenas.js"></script><script>try { CENAS.ligar(); } catch (e) {}</script>`.
+4. Confira: na capa, Acampamento (quadro com fogo e medalhões na aba Fogueira); Descer (a abertura com zoom lento e o texto frase por frase); em 1280×800, as laterais.
 
 Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (sobre a 123205). Arquivos: `lab/cenas.js` e `lab/cenas.css` (MIT, sem biblioteca).
 - **Acampamento.** No alto, a pintura `img/eventos/fogueira_da_margem.webp` (já está no jogo) em zoom lento (Ken Burns, 26 s, ida e volta), com o fogo desenhado em código por cima: a luz tremula nos rostos, línguas de chama discretas e brasas que sobem. O título "O Acampamento" fica sobre o pé da pintura. Na aba Fogueira, cada talento ganha um medalhão de 56 px com o ícone (`img/ic_*.png`) e um anel de ouro que enche com o nível (o anel substitui os pips só nessa aba). Os medalhões de cada fileira ficam ligados por uma trilha, que acende até onde há talento comprado. O que dá para comprar pulsa devagar; o completo brilha; fileira fechada mostra um cadeado; ao comprar um nível, o anel acende e solta faíscas.
