@@ -33,10 +33,15 @@
   .ex-vida i { width: 12px; height: 12px; border-radius: 3px; background: #d8372a; box-shadow: 0 0 6px rgba(216,55,42,.7); transition: background .25s, box-shadow .25s, scale .25s; }
   .ex-vida i.fora { background: #3b3340; box-shadow: none; scale: .8; }
   .ex-pede { display: flex; gap: 4px; }
-  .ex-pede span { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); }
+  .ex-pede span { position: relative; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); }
   .ex-pede span img { width: 22px; height: 22px; opacity: .35; filter: grayscale(1); transition: opacity .25s, filter .25s; }
   .ex-pede span.cheio { background: rgba(143,184,255,.25); box-shadow: inset 0 0 0 1.5px #8fb8ff, 0 0 10px rgba(143,184,255,.6); }
   .ex-pede span.cheio img { opacity: 1; filter: none; }
+  .ex-pede span img.ex-cad, .ex-pede span.cheio img.ex-cad { position: absolute; width: 18px; height: 18px; right: -6px; top: -7px; opacity: 1; filter: drop-shadow(0 1px 1px #000); }
+  .ex-gloss { margin: 12px 0 4px; display: grid; gap: 8px; }
+  .ex-gloss p { margin: 0; display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; align-items: start; font: 500 17px/1.35 var(--f-ui, sans-serif); color: #efe6d2; }
+  .ex-gloss p img, .ex-gloss p i { grid-row: 1 / span 2; width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 1px 2px #000); }
+  .ex-gloss b { font: 800 18px var(--f-ui, sans-serif); color: #ffe6a6; }
   .ex-voa { position: absolute; z-index: 2; pointer-events: none; }
   .ex-pop { position: absolute; z-index: 3; pointer-events: none; font: 900 22px var(--f-tit, serif); color: #fff; text-shadow: 0 2px 0 #000, 0 0 8px #d8372a; }
   .ex-leg { margin: 6px 0 0; min-height: 40px; font: 600 15px/1.3 var(--f-ui, sans-serif); color: #efe6d2; }`;
@@ -91,26 +96,30 @@
   }
 
   async function cenaPalavra(c, ef, vivo) {
-    const da = iconesDa(ef), pede = ['C', 'V', 'U'];
+    const da = iconesDa(ef), pede = ['U', 'C', 'V'];
     c.palco.innerHTML = `<div class="ex-fonte"><div class="ex-chip">${da.map(k => `<span class="ex-ic" data-k="${k}">${k.length > 1 ? icHTML(k[0]) : icHTML(k)}</span>`).join('')}</div><small>${da.length ? `a carta: ${da.length} ícone${da.length > 1 ? 's' : ''}` : 'só os dados'}</small></div>
       <div class="ex-dado"><img src="img/dados/d20_neutro.webp" alt=""><b>?</b></div>
-      <div class="ex-alvo"><div class="ex-vulto"><img src="${arteVulto('pessoa', c.id)}" alt=""></div><div class="ex-pede">${pede.map(k => `<span data-k="${k}"><img src="img/ic_${IC[k]}.png" alt=""></span>`).join('')}</div></div>`;
+      <div class="ex-alvo"><div class="ex-vulto"><img src="${arteVulto('pessoa', c.id)}" alt=""></div><div class="ex-pede">${pede.map(k => `<span data-k="${k}"${k === 'V' ? ' class="tranca"' : ''}><img src="img/ic_${IC[k]}.png" alt="">${k === 'V' ? '<img class="ex-cad" src="img/ic_cadeado.png" alt="">' : ''}</span>`).join('')}</div></div>`;
     const nomes = da.map(k => k === 'T' ? 'um ícone qualquer' : k.split('').map(x => NOME[x]).filter(Boolean).join(' ou ')).filter(Boolean);
-    c.leg.textContent = `${nomes.length ? `A carta dá ${nomes.join(' e ')}.` : 'Esta carta não traz ícone próprio.'} Cada dado de 8 a 20 dá mais um. Encha o que a Pessoa pede e ela vira aliada.`;
+    c.leg.textContent = `${nomes.length ? `A carta dá ${nomes.join(' e ')}.` : 'Esta carta não traz ícone próprio.'} Cada dado de 8 a 20 dá mais um. A Urgência enche primeiro e abre o cadeado do Valor; com as três cheias, a Pessoa vira aliada.`;
     const P = c.palco, alvo = P.querySelector('.ex-vulto'), cheio = new Set();
-    const vaga = k => { const op = k === 'T' ? pede : k.split(''); const x = op.find(o => !cheio.has(o)) || op[0]; return P.querySelector(`.ex-pede span[data-k="${x}"]`) || P.querySelector('.ex-pede span'); };
+    // o Valor só abre depois da Urgência (cadeado)
+    const livre = o => !cheio.has(o) && (o !== 'V' || cheio.has('U'));
+    const vaga = k => { const op = k === 'T' ? pede : pede.filter(o => k.includes(o)); const x = op.find(livre) || pede.find(livre) || op[0]; return P.querySelector(`.ex-pede span[data-k="${x}"]`) || P.querySelector('.ex-pede span'); };
+    const enche = v => { v.classList.add('cheio'); cheio.add(v.dataset.k); tranco(alvo);
+      if (v.dataset.k === 'U') { const t = P.querySelector('.ex-pede span.tranca'); if (t) { t.classList.remove('tranca'); const c = t.querySelector('.ex-cad'); c && c.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -14px', rotate: '-25deg' }], { duration: D(600), fill: 'forwards' }); } } };
     // ícone que alterna entre as opções (Confiança ou Urgência) enquanto espera
     const troca = setInterval(() => P.querySelectorAll('.ex-chip .ex-ic[data-k]').forEach(s => { const k = s.dataset.k; if (k.length > 1) { s._i = ((s._i || 0) + 1) % k.length; s.innerHTML = icHTML(k[s._i]); } }), D(700));
     try {
       await dorme(D(500)); if (!vivo()) return;
       for (const s of P.querySelectorAll('.ex-chip .ex-ic')) {
         if (!vivo()) return; const v = vaga(s.dataset.k); s.style.visibility = 'hidden';
-        await voa(P, icHTML(v.dataset.k), pos(s, P), pos(v, P), D(620)); v.classList.add('cheio'); cheio.add(v.dataset.k); tranco(alvo); await dorme(D(380));
+        await voa(P, icHTML(v.dataset.k), pos(s, P), pos(v, P), D(620)); enche(v); await dorme(D(380));
       }
-      const resto = pede.find(k => !cheio.has(k)) || 'C';
+      const resto = pede.find(livre) || 'C';
       await rolaDado(c, 14, IC[resto], vivo); if (!vivo()) return;
       const v = P.querySelector(`.ex-pede span[data-k="${resto}"]`);
-      await voa(P, icHTML(resto), pos(P.querySelector('.ex-dado'), P), pos(v, P), D(620)); v.classList.add('cheio'); tranco(alvo);
+      await voa(P, icHTML(resto), pos(P.querySelector('.ex-dado'), P), pos(v, P), D(620)); enche(v);
       await dorme(D(1500));
     } finally { clearInterval(troca); }
   }
@@ -126,11 +135,28 @@
     await dorme(D(450));
   }
 
+  // as palavras-chave da carta, uma frase cada, em letra grande (textos do glossário da sessão do jogo: ARC_GLOSSARIO)
+  const ICG = { 'Revida': 'revide', 'Compre': 'comprar', 'Guarda': 'guarda_chefe', 'ícone': 'estrela_da_manha', 'Pessoa': 'aliado', 'Criatura': 'batalha', 'Energia': null };
+  const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function glossario(zoom, id) {
+    const G = global.ARC_GLOSSARIO, C = global.MESA && global.MESA.CARTA; if (!G || !C || !C[id]) return;
+    const lista = G.chaves(C[id].ef); if (!lista.length) return;
+    const g = document.createElement('div'); g.className = 'ex-gloss';
+    g.innerHTML = lista.map(({ chave, frase }) => { const f = chave in ICG ? ICG[chave] : semAcento(chave);
+      return `<p>${f ? `<img src="img/ic_${f}.png" alt="" onerror="this.replaceWith(document.createElement('i'))">` : '<i></i>'}<b>${chave}</b><span>${frase}</span></p>`; }).join('');
+    zoom.after(g);
+    // a lista antiga de termos do jogo sai; fica só a linha do verso
+    const velho = zoom.parentElement && zoom.parentElement.querySelector('.gloss');
+    if (velho) velho.querySelectorAll('p').forEach(p => { if (!/^Verso/.test(p.textContent.trim())) p.style.display = 'none'; });
+  }
+
   function monta(zoom) {
     if (zoom._ex) return; zoom._ex = true;
     const U = typeof global.U === 'object' ? global.U : (typeof window.eval === 'function' ? (0, eval)('typeof U === "object" ? U : null') : null), M = global.MESA, Pj = global.MESA_DEBUG && global.MESA_DEBUG(); if (!U || !M || !Pj) return;
     const inst = Pj.mao.find(i => i.uid === U.insp); if (!inst) return;
-    const ef = M.EF[inst.id]; if (!ef || !ef.cam || ef.cam === 'vicio') return;
+    const ef = M.EF[inst.id] || {};
+    glossario(zoom, inst.id);
+    if (!ef.cam || ef.cam === 'vicio') return;
     const cena = document.createElement('div'); cena.className = 'ex-cena'; cena.setAttribute('aria-hidden', 'true');
     cena.innerHTML = '<p class="ex-tit">O que esta carta faz</p><div class="ex-palco"></div><p class="ex-leg"></p>';
     zoom.after(cena);

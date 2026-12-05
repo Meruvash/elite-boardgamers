@@ -386,4 +386,8 @@ Aberta no site, na emulação de um Pixel 7: as fontes carregam do próprio site
 - Abaixo da cena vem uma frase de 15px com a regra. O Vulto da cena é um da mesa (criatura para Espada, pessoa para Palavra) ou, se a mesa estiver vazia, o verso da própria carta.
 - Os números saem da regra da carta (`MESA.EF`); o dado é ilustrativo. Decora a folha por fora (MutationObserver em `.zoom`), sem mudar regra. As durações passam por `FX.velocidade`. Com `prefers-reduced-motion`, a cena roda uma vez sem laço.
 - Conferido em 390x844, sem erros. Vitrine: "A carta explica o que faz" (`previa/jogo/?demo=explica`).
+- **Atualizado em 05/12/2026, a pedido da sessão do jogo (PLANO_FEEDBACK.md 2c):**
+  - Abaixo da cena entra a área das **palavras-chave**: cada palavra que aparece no texto da carta ganha uma linha com o ícone, o nome em dourado (18px) e uma frase (17px). Os textos vêm do `ARC_GLOSSARIO` da sessão do jogo (`mesa/glossario.js`); na prévia, a cópia fica em `lab/glossario_rascunho.js`.
+  - Essa área vale para toda carta da mão, mesmo as que não têm Espada nem Palavra. A lista antiga de termos da folha some, e fica só a linha do "Verso".
+  - Na Palavra, a cena segue a regra nova: os ícones pedidos aparecem na ordem Urgência, Confiança, Valor. O Valor começa com um cadeado, que cai quando a Urgência enche.
 - Integração depois da aprovação: carregar `explica.js` depois do `tela_folhas.js`. Se a sessão do jogo mudar a estrutura do `.zoom` (plano de textos curtos e carta ampliada com explicação), basta que a carta ampliada continue num `.zoom`.
