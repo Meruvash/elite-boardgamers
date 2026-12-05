@@ -1,0 +1,14 @@
+acao	gold	a bold golden lightning bolt (energy you can spend this turn)
+palavra	blue	a blue speech bubble with three small dots inside (a conversation card that persuades)
+revide	red	a red curved arrow looping back toward the viewer with a small spark burst at its tip (the wounded monster strikes back)
+avanca	purple	two purple monster footprints with a bold arrow pointing forward to the right (the monster walks forward on the road)
+ataca_bairro	red	a red monster claw slashing down onto a small house roof (the monster attacks a district)
+cadeado	grey	a closed grey padlock, chunky
+cadeado_aberto	green	an open padlock with the shackle popped open, green
+rendicao	grey	a white flag on a short stick, waving (the enemy surrenders)
+elo	gold	two interlocked golden chain links (chain combo)
+escada	gold	three golden steps going up to the right with a small upward arrow above (stair combo)
+combo	gold	three playing cards fanned out with a bold plus sign above them (each card played boosts the next)
+batalha	red	two red swords crossed in an X shape (battle mode)
+audiencia	blue	two blue speech bubbles facing each other (audience mode, conversation)
+relogio	purple	a large purple hourglass with mist swirling around it (time until the boss arrives)
