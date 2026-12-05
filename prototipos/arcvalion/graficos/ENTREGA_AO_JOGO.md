@@ -266,3 +266,4 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (sobre a 123205). Arquivo
 - **Como liga.** O gancho `depoisDoRender` só roda na luta, por isso o cenas.js envolve o `render()` (como o transicao.js) e roda depois de cada redesenho. Carregar depois do `transicao.js` e chamar `CENAS.ligar()`.
 - **Com "Reduzir movimento"** (ou `FX.semMovimento`): imagens paradas, sem partículas, texto inteiro de uma vez.
 - **Testado** em 390×844, 390×600 e 1280×800, também com "Reduzir movimento"; sem erro no console.
+- **Arte do Acampamento.** A "fogueira da margem" é provisória. A arte exclusiva foi pedida à sessão de arte em 05/12/2026: 1600×900, fogueira perto do centro e a 70% da altura, quarto de baixo escuro para o título. Regra do autor: arte exclusiva se pede à sessão de arte, direto ou pela sessão do jogo. Quando chegar, troco no laboratório (`ARTE_FOGO` no cenas.js) e mostro ao autor.
