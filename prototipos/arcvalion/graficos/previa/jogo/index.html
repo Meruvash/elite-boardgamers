@@ -602,11 +602,27 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .hp i:not(.fx-fantasma) { position: relative; z-index: 1; }
 </style>
 <style id="fx-resultado">
-.toast.v, .toast.f { top: auto; bottom: 10px; background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
-  box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 3px rgba(247,238,214,.55), 0 8px 22px rgba(0,0,0,.65); border-top: 4px solid var(--safira, #1f56b3); }
-.toast.v { border-top-color: #2f8a5a; }
-.toast.v .tt b, .toast.f .tt b { color: #5a3a12; } .toast.v .tt b { color: #1f6b45; }
-.toast.v .tt span, .toast.f .tt span, .toast.v li, .toast.f li, .toast.v, .toast.f { color: var(--tinta, #3b2a17); }
+.toast.fx-res { top: auto; bottom: 14px; left: 10px; right: 10px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
+.fx-res .fr { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; align-items: center; padding: 12px 14px 12px 12px; border-radius: 12px;
+  background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
+  box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 4px rgba(40,24,8,.55), 0 0 0 5.5px rgba(214,178,98,.75), 0 12px 28px rgba(0,0,0,.7);
+  animation: frEntra .26s cubic-bezier(.2,.9,.3,1.25) both; }
+@keyframes frEntra { from { opacity: 0; translate: 0 24px; scale: .94; } }
+.fx-res .fr::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--fr-cor); }
+.fx-res .fr-med { grid-row: span 2; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 32%, #fff8e4, #e6d3a6 60%, #c9ad74); box-shadow: 0 0 0 3px var(--fr-cor), 0 0 14px color-mix(in srgb, var(--fr-cor) 55%, transparent), inset 0 -3px 6px rgba(0,0,0,.18); }
+.fx-res .fr-med img { width: 38px; height: 38px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.fx-res .fr-tit { font: 900 24px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
+.fx-res .fr-sub { font: 600 17px/1.3 var(--f-txt); color: var(--tinta, #3b2a17); }
+.fx-res .fr-sub img { width: 1.25em; height: 1.25em; vertical-align: -.28em; }
+.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 6px; border-radius: 99px; font: 800 15px/1.2 var(--f-ui); font-style: normal;
+  background: rgba(255,250,235,.7); box-shadow: 0 0 0 1.5px var(--c, #8a6a32); color: #2a1a08; }
+.fx-res .fr-chips i img { width: 20px; height: 20px; }
+.fx-res .fr-chips i.ganha { --c: #2f8a5a; } .fx-res .fr-chips i.perde { --c: #a3241a; color: #7a1a10; } .fx-res .fr-chips i.bonus { --c: #c8902a; }
+.fx-res.r-pal { --fr-cor: #1f56b3; --fr-tinta: #1a3f86; } .fx-res.r-esp { --fr-cor: #a3241a; --fr-tinta: #7a1a10; }
+.fx-res.r-vence { --fr-cor: #2f8a5a; --fr-tinta: #1f6b45; } .fx-res.r-falha { --fr-cor: #6b5a72; --fr-tinta: #4a3a50; }
+@media (prefers-reduced-motion: reduce) { .fx-res .fr { animation: none; } }
 </style>
 </head>
 <body>
@@ -1744,8 +1760,52 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // ---------- turno direto: tocar a carta joga; o turno acaba sozinho ----------
   // jogável de verdade: dá para pagar e (se precisa de alvo) há alvo
   function jogavel(inst) { if (!M.podeJogar(P, inst)) return false; const ef = M.EF[inst.id]; if (ef.efeito && ef.efeito !== 'trocaCaminho') return true; return M.alvosDe(P, inst).length > 0; }
+  // FAIXA DE RESULTADO (pedido do autor, 05/12/2026: "bonita, fácil de entender e só com o que é relevante").
+  // Responde a 3 perguntas: o que aconteceu (título), o que falta para vencer ou o que você levou (linha de baixo)
+  // e o que mudou para você (até 3 selos: ganhos em verde, perdas em vermelho, bônus em dourado).
+  // Os dados já apareceram na rolagem e as trilhas sobem na carta do Vulto: não se repetem aqui.
+  function fxResultadoHTML(r) {
+    const pas = r.passos || [], pr = pas.find(p => p.t === 'progresso'), nome = esc(r.rei ? P.rei.nome : r.alvo.nome);
+    const ve = pas.find(p => p.t === 'vence'), rend = pas.some(p => p.rend), mostra = g => !!$.querySelector(`[data-g="${g}"]`);
+    const icn = n => `<img src="img/ic_${n}.png" alt="">`, chips = [];
+    let cls, ic, tit, sub;
+    if (r.venceu) {
+      const pal = r.caminho === 'P', carta = ve && (ve.txt.match(/a carta (.+?) vai para a mão/) || [])[1];
+      cls = 'r-vence'; ic = rend ? 'rendicao' : pal ? 'aliado' : 'vence';
+      tit = rend ? 'Rendeu-se!' : pal ? 'Convenceu!' : 'Venceu!';
+      sub = carta ? `${pal || rend ? 'Agora é seu aliado' : nome + ' caiu'}: <b>${esc(carta)}</b> vai para a sua mão` : `${nome} ${pal ? 'agora é seu aliado' : 'caiu'}`;
+      const esp = ve && (ve.txt.match(/\+(\d+) Esperança/) || [])[1]; if (esp && mostra('esperanca')) chips.push(['ganha', 'esperanca', `+${esp} Esperança`]);
+      if (ve && /Prestígio/.test(ve.txt) && mostra('prestigio')) chips.push(['ganha', 'prestigio', '+1 Prestígio']);
+    } else if (r.modo === 'confunde' || r.modo === 'ameaca') {
+      const ef = pas.find(p => /^(Confundir|Ameaçar)/.test(p.txt || ''));
+      cls = 'r-pal'; ic = r.modo === 'confunde' ? 'confuso' : 'ameaca'; tit = r.modo === 'confunde' ? 'Confundiu' : 'Ameaçou';
+      sub = ef ? esc(ef.txt.replace(/^(Confundir|Ameaçar)[^:]*:\s*/, '')) : nome;
+    } else if (pr && pr.cam === 'P') {
+      const ganho = ['U', 'C', 'V'].reduce((a, k) => a + (pr.prog[k] - pr.antes[k]), 0);
+      const falta = ['U', 'C', 'V'].filter(k => (pr.precisa[k] || 0) > pr.prog[k]).map(k => `${pr.precisa[k] - pr.prog[k]} ${icn(ICP[k])}`);
+      cls = ganho ? 'r-pal' : 'r-falha'; ic = ganho ? 'palavra' : 'reves';
+      tit = ganho ? `${nome} está ouvindo` : 'Não convenceu';
+      sub = falta.length ? `Falta para convencer: ${falta.join(' · ')}` : 'Quase lá';
+    } else if (pr) {
+      const resta = Math.max(0, pr.precisa - pr.total);
+      cls = pr.ganho ? 'r-esp' : 'r-falha'; ic = pr.ganho ? 'espada' : 'reves';
+      tit = pr.ganho ? `Tirou ${pr.ganho} de Vida` : 'Errou o golpe';
+      sub = `${nome}: falta${resta === 1 ? '' : 'm'} <b>${resta}</b> de Vida para cair`;
+    } else { cls = 'r-falha'; ic = 'reves'; tit = 'Nada mudou'; sub = nome; }
+    pas.forEach(p => {
+      if (p.t === 'falha' && p.dano) chips.push(['perde', 'vida', `−${p.dano} da sua Vida`]);
+      else if (p.t === 'falha' && /Suspeita/.test(p.txt) && mostra('suspeita')) chips.push(['perde', 'suspeita', '+1 Suspeita']);
+      else if (p.t === 'combo' && p.n) chips.push(['bonus', 'combo', `Combo +${p.n}`]);
+      else if (p.t === 'energia' && p.n) chips.push(['ganha', 'acao', `+${p.n} de energia`]);
+      else if (p.t === 'dano' && /−\d+/.test(p.txt)) chips.push(['perde', 'vida', `${p.txt.match(/−\d+/)[0]} da sua Vida`]);
+    });
+    if (!r.venceu && !r.rei && r.caminho === 'E' && P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(r.alvo.uid)) chips.unshift(['perde', 'revide', `No fim do turno ele revida: −${M.revideDe(P, r.alvo)}`]);
+    const ch = chips.slice(0, 3).map(([c, i, t]) => `<i class="${c}">${icn(i)}${t}</i>`).join('');
+    return `<div class="toast fx-res ${cls}" id="toast" role="status"><div class="fr"><span class="fr-med">${icn(ic)}</span><b class="fr-tit">${tit}</b><span class="fr-sub">${sub}</span>${ch ? `<span class="fr-chips">${ch}</span>` : ''}</div></div>`;
+  }
   function toastHTML() {
     const t = U.toast; if (!t) return '';
+    if (t.tentativa && window.FX) return fxResultadoHTML(t.tentativa);
     if (t.tentativa) {
       const r = t.tentativa, d = r.passos.find(p => p.t === 'dados'), pr = r.passos.find(p => p.t === 'progresso');
       const dados = d ? d.rol.map((x, i) => `<span class="d20 ${(d.cam === 'E' && x.f === 'E') || (d.cam === 'P' && x.f !== 'E') ? 'ok' : ''} ${x.f === 'X' ? 'X' : ''}" style="animation-delay:${i * 90}ms">${x.n ?? '✓'}<small>${M.NOME_IC[x.f].split(' ')[0]}</small></span>`).join('') : '';
