@@ -277,7 +277,7 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (sobre a 123205). Arquivo
 ## Conferência no ar: 20261205-130315 (05/12/2026)
 A 2m (etapa 2: transicao.js e dado.css) e a 2n (2ª revisão da etapa 1) estão no jogo, e conferi as duas no ar. A troca de telas e a laje que vira sala funcionam, e não sobra `.trans-foto`. Em 390×600 a cidade3 aparece inteira (342–403), sem erro no console. A prévia passou a usar o `transicao.js` e o `tabuleiro.js` do próprio jogo. Do laboratório, carrega só a etapa 3 (cenas.css e cenas.js).
 
-## 2p. Etapa 4 da auditoria, parte 1: fontes do próprio site, vibração e legibilidade da capa (AGUARDA aprovação do autor: NÃO integrar ainda)
+## 2p. Etapa 4 da auditoria, parte 1: fontes do próprio site, vibração e legibilidade da capa (APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
 
 Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (sobre a 130315, já com a etapa 3).
 - **Fontes (item 10)** em `lab/fontes/`: `fontes.css` e 9 arquivos woff2 do Fontsource (npm), licença SIL OFL 1.1 (textos `OFL-*.txt` na pasta, sem nenhuma alteração nos arquivos). Só o recorte latino, que cobre o português inteiro, e os mesmos pesos que o jogo pedia ao Google (Cinzel 700/900, Barlow Condensed 600/700/800, Barlow Semi Condensed 500/600/700). A Source Serif 4 vai na versão variável com tamanho óptico, como a do Google: a estática saía 5% mais larga e quebrava as linhas. Medido: as 8 combinações família/peso dão a mesma largura de texto que as do Google, sem nenhum pedido ao fonts.googleapis.com. Pré-carrega a Barlow Semi Condensed 600 e a Cinzel 900. No jogo: trocar o `<link>` do Google pelos dois `<link rel="preload" ... crossorigin>` e pelo fontes.css (ver o index da prévia), com a pasta em `fontes/`.
@@ -285,7 +285,7 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (sobre a 130315, já com 
 - **Legibilidade da capa (defeito achado agora)** em `lab/acabamento.css`. Com as Opções abertas sobre a parte clara da arte, a linha da versão e os rótulos quase sumiam. Agora "Opções" é uma pílula escura com borda de latão; aberto, ganha um painel escuro; a versão ganha sombra.
 - **Pedido à sessão de arte**: os 5 marcos do tabuleiro (item 12, 640×640 transparente, o coração em 2 camadas) e uma amostra do molde novo da placa do Vulto (item 9). Quando chegarem, eu posiciono e animo os marcos no hexágono da Névoa e testo a placa na prévia.
 
-## 2q. Peça e animação do chefe no tabuleiro (pedido do construtor em nome do autor, prioridade máxima; AGUARDA aprovação do autor: NÃO integrar ainda)
+## 2q. Peça e animação do chefe no tabuleiro (pedido do construtor em nome do autor, prioridade máxima; APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
 
 Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (agora com `lab/tabuleiro.js` no lugar do tabuleiro do jogo). Tudo dentro de `tabuleiro.js`, sem mexer no motor nem nas telas.
 - **`TAB.foto` leva `rei`**: `{ nome, arte: cartas/mao/<img||id>.webp, vida: vida − prog.E, max, atk, fora: fora >= rodada, alvo: intencao(P).rei.dist, vencido: P.fim==='vitoria' || P.audiencia, palavra: caminho==='P' || rendeu || P.audiencia }`.
@@ -297,7 +297,7 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (agora com `lab/tabuleiro
 - Os passos do motor são reconhecidos pelo nome do chefe; quando o construtor publicar a marca `deChefe:true`, ela também vale.
 - Testado com cenas sintéticas e com o motor real da 130315 (`entrarChefeJa` + Encerrar turno): entrada, ataque à Muralha, −3 em você e o próximo alvo, sem erro no console. Observação: quando a vitória abre a folha de fim ou a audiência, essas camadas podem cobrir a cena de queda; vale a cena terminar antes delas abrirem.
 
-## 2r. Selo "Ver carta" ao segurar a carta (pedido do autor, 05/12/2026: "visualizar a carta na tela inteira precisa ser intencional"; AGUARDA aprovação do autor: NÃO integrar ainda)
+## 2r. Selo "Ver carta" ao segurar a carta (pedido do autor, 05/12/2026: "visualizar a carta na tela inteira precisa ser intencional"; APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
 
 Prévia: `/prototipos/arcvalion/graficos/previa/jogo/`, que agora roda sobre a **133559** (a etapa 3 já vem do jogo; tirei da prévia as cópias de `cenas.js` e `cenas.css` do laboratório).
 - A regra de abrir é a do construtor na 133559: parado 0,7 s; mexer mais de 10 px, um segundo dedo ou uma animação em curso cancelam. Não mudei nada disso.
@@ -307,7 +307,7 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/`, que agora roda sobre a *
 - Medido (Pixel 7): o selo aparece em ~190 ms, a carta abre em ~730 ms, sem erros. Mexer o dedo apaga o selo junto com o timer do jogo.
 - No jogo: copiar os dois arquivos, `<link>` do css e `<script src="segurar.js">` + `SEGURAR.ligar()` depois do `tela_luta.js`. Se `SEGURAR_MS` ou `SEGURAR_TOL` mudarem no jogo, mudar `MS`/`TOL` no alto do `segurar.js` (ou expor os do jogo e o selo lê de lá).
 
-## 2s. Fluidez e modo pressa (pedido do construtor em nome do autor, 05/12/2026; vai junto da 2q, no `lab/tabuleiro.js`)
+## 2s. Fluidez e modo pressa (pedido do construtor em nome do autor, 05/12/2026; vai junto da 2q, no `lab/tabuleiro.js`; APROVADO pelo autor em 05/12/2026)
 
 Prévia agora sobre a **134508** (com o modo pressa do construtor: `U.pressa` multiplica `FX.velocidade` e `TAB.velocidade` por 2,2).
 - **Auditoria do D(ms)**: no `tabuleiro.js` do laboratório (com o chefe), toda duração, atraso e pausa de cena passa por `D()`, inclusive as cenas novas do chefe. No `fx.js` da 134508 também, com estas exceções, que estão certas: os ramos de "Reduzir movimento" (são curtos de propósito), o balanço parado das peças (enfeite em laço) e a faixa de brilho que passa nas cartas de recompensa a cada 3,5 a 4,5 s (enfeite parado fora do turno; acelerar só faria piscar mais). Não sobrou pausa de turno sem `D`.
@@ -316,7 +316,7 @@ Prévia agora sobre a **134508** (com o modo pressa do construtor: `U.pressa` mu
 - **Correção 2**: a barra de Vida do chefe desce com `transform: scaleX` em vez de `width`, que refazia o layout a cada quadro, e com a duração em `D(500)`, o que faz o modo pressa valer nela também.
 - **Fator**: 2,2 está bom. Com ele, o ataque do chefe cai de 15,3 s para 7,1 s, e a entrada cai de 12,8 s para 5,9 s, sem perder quadros. Não precisa de `FX.pressa()` meu: o que o construtor fez em `tela_base.js` cobre.
 
-## 2t. Marcos das profundezas no hexágono da Névoa (item 12; arte exclusiva da sessão de arte, commit 6d3a21c; AGUARDA aprovação do autor: NÃO integrar ainda)
+## 2t. Marcos das profundezas no hexágono da Névoa (item 12; arte exclusiva da sessão de arte, commit 6d3a21c; APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
 
 Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (no `lab/tabuleiro.js`, junto do chefe 2q e da fluidez 2s).
 - **Arte**: `lab/img/marcos/marco_{criptas,rio,saloes,floresta,coracao_base,coracao}.webp`, reduzidas de 640 para 320 px, sem nenhuma outra mudança (para 128 px na tela a 2× e 3× bastam; 10 a 30 KB cada). Originais em `prototipos/arcvalion/roguelite/kit_web/marcos/` na branch da sessão de arte.
@@ -338,3 +338,15 @@ Prévia agora sobre a **140410**.
 ## 2v. Defeito na 141001: o código dos marcos sem a pasta de arte (05/12/2026; correção de defeito)
 
 A 141001 copiou o `tabuleiro.js` com o código dos marcos (2t), mas sem `img/marcos/`. Toda luta da Descida pedia `img/marcos/marco_*.webp` e recebia 404, e a peça do marco ficava vazia sobre a Névoa. Correção no `lab/tabuleiro.js`: se a arte do marco não carrega, a peça sai e a placa "Névoa" volta ao lugar de antes. Testado com a pasta ausente: a Névoa fica igual à de antes dos marcos. Ainda assim sobram os pedidos 404 no console; para acabar com eles, copiar a pasta (se o autor aprovar a 2t) ou manter o jogo sem ela, com esta proteção.
+
+## Para integrar agora (autor aprovou 2p, 2q, 2r, 2s e 2t em 05/12/2026)
+
+1. **Fontes (2p)**: copiar `lab/fontes/` para `fontes/`, com os `OFL-*.txt`. No `index.html`, trocar o `<link>` do Google Fonts por:
+   `<link rel="preload" href="fontes/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>`,
+   `<link rel="preload" href="fontes/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>` e
+   `<link rel="stylesheet" href="fontes/fontes.css">`. O `fontes.css` usa caminhos relativos à própria pasta.
+2. **Vibração (2p)**: copiar `lab/vibra.js`; `<script src="vibra.js">` + `VIBRA.ligar()` depois do `CENAS.ligar()` (e do `SEGURAR.ligar()`).
+3. **Capa (2p)**: o conteúdo de `lab/acabamento.css` no fim do `estilo.css`.
+4. **Tabuleiro (2q, 2s, 2t, 2u, 2v)**: `lab/tabuleiro.js` inteiro e a pasta `lab/img/marcos/` em `img/marcos/`.
+5. **Selo (2r, 2u)**: `lab/segurar.js` inteiro (o css não mudou desde a 140410).
+6. Depois de publicar, me avise a versão: eu confiro no ar (fontes sem pedido ao Google, marcos na Descida, vibração na capa do Android).
