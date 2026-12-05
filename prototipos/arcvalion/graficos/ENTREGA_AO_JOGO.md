@@ -377,3 +377,13 @@ Aberta no site, na emulação de um Pixel 7: as fontes carregam do próprio site
 - Decora o `.rolagem` do jogo por fora, com MutationObserver: não muda regra nem tempo do jogo. As durações passam por `FX.velocidade`, então o modo pressa vale. Com `prefers-reduced-motion`, nada voa. Letra de 14px ou mais.
 - Conferido em 390x844 e 390x600, sem erros. Vitrine: `previa/?` → "Dados que ensinam a regra" (`previa/jogo/?demo=dados`).
 - Integração depois da aprovação: carregar `dados_ensina.js` depois do `tela_luta.js`. Não há chamada `ligar()` a fazer: o arquivo se liga ao carregar.
+
+## 2y. Etapa 5, parte 1: a carta explica o que faz (ESPERANDO O AUTOR; arquivo separado `lab/explica.js`, só na prévia)
+- Na carta ampliada (folha "inspecionar", aberta pelo selo "Ver carta"), aparece logo abaixo da carta um painel "O que esta carta faz" com uma cena curta em laço:
+  - **Espada**: as Espadas da carta (`EF.E`) voam até um Vulto da mesa e cada uma apaga 1 quadradinho de Vida, com "−1"; depois um d20 cai em 5 e tira mais 1.
+  - **Palavra**: os ícones da carta (`EF.ic`; "CU" alterna Confiança e Urgência, "T" vale qualquer) voam para os ícones que a Pessoa pede e os acendem; depois um d20 cai em 14 e acende mais um.
+  - **Espada e Palavra**: as duas cenas, uma depois da outra.
+- Abaixo da cena vem uma frase de 15px com a regra. O Vulto da cena é um da mesa (criatura para Espada, pessoa para Palavra) ou, se a mesa estiver vazia, o verso da própria carta.
+- Os números saem da regra da carta (`MESA.EF`); o dado é ilustrativo. Decora a folha por fora (MutationObserver em `.zoom`), sem mudar regra. As durações passam por `FX.velocidade`. Com `prefers-reduced-motion`, a cena roda uma vez sem laço.
+- Conferido em 390x844, sem erros. Vitrine: "A carta explica o que faz" (`previa/jogo/?demo=explica`).
+- Integração depois da aprovação: carregar `explica.js` depois do `tela_folhas.js`. Se a sessão do jogo mudar a estrutura do `.zoom` (plano de textos curtos e carta ampliada com explicação), basta que a carta ampliada continue num `.zoom`.
