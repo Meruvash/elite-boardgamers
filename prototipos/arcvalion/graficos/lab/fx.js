@@ -155,7 +155,7 @@
     // vel em px/s, vida em s, g = gravidade px/s², cor HSL, modo de mistura
     faisca: { n: 26, vel: [260, 620], vida: [.25, .55], g: 900, tam: [1.5, 3], cor: () => `hsl(${rnd(30, 50)},100%,${rnd(60, 80)}%)`, mix: 'lighter', risco: true },
     brasa: { n: 18, vel: [40, 140], vida: [.8, 1.6], g: -60, tam: [1.5, 3.5], cor: () => `hsl(${rnd(15, 35)},100%,${rnd(50, 65)}%)`, mix: 'lighter' },
-    palavra: { n: 22, vel: [60, 200], vida: [.6, 1.1], g: -120, tam: [2, 4], cor: () => Math.random() < .3 ? `hsl(215,20%,${rnd(80, 92)}%)` : `hsl(${rnd(212, 222)},85%,${rnd(55, 75)}%)`  // azul-safira e prata da Palavra, mix: 'lighter' },
+    palavra: { n: 22, vel: [60, 200], vida: [.6, 1.1], g: -120, tam: [2, 4], cor: () => Math.random() < .3 ? `hsl(215,20%,${rnd(80, 92)}%)` : `hsl(${rnd(212, 222)},85%,${rnd(55, 75)}%)` /* azul-safira e prata da Palavra */, mix: 'lighter' },
     ouro: { n: 28, vel: [180, 420], vida: [.5, .9], g: 700, tam: [2, 4.5], cor: () => `hsl(${rnd(40, 52)},100%,${rnd(55, 75)}%)`, mix: 'lighter', gira: true },
     nevoa: { n: 34, vel: [20, 90], vida: [1.1, 2.2], g: -25, tam: [14, 34], cor: () => `hsla(${rnd(260, 290)},35%,${rnd(55, 75)}%,`, mix: 'source-over', fumo: true }
   };
