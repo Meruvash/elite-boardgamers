@@ -638,7 +638,7 @@
     if (ef.segura_escada) { P.rodadaF.escadaSegura = true; pas.push({ t: 'efeito', txt: 'Mudança de Passo: a próxima carta não recomeça a Escada.' }); }
     if (venceu && cam === 'P' && al.esp !== 'rei' && ef.vit_aliado) { P.aliados += ef.vit_aliado; pas.push({ t: 'efeito', txt: `${CARTA[inst.id].nome}: +${ef.vit_aliado} Aliado.` }); }
     if (venceu && cam === 'P' && ef.vit_credito) { P.credito += ef.vit_credito; pas.push({ t: 'cred', txt: `${CARTA[inst.id].nome}: +${ef.vit_credito} Crédito.` }); }
-    if (venceu && cam === 'P' && ef.vit_compra) comprar(P, ef.vit_compra, pas);
+    // (05/12/2026) o vit_compra rodava aqui e de novo mais abaixo: vencer pela Palavra comprava o dobro. Fica só o de baixo.
     if (venceu && ef.vit_cura) { const a0 = P.vida; P.vida = Math.min(P.vidaMax || REGRAS.vida, P.vida + ef.vit_cura); if (P.vida > a0) pas.push({ t: 'efeito', txt: `+${P.vida - a0} Vida.` }); }
     if (ef.todos && cam === 'E' && !P.fim) vultosNaMesa(P).filter(x => x.v !== v).forEach(x => { const v2 = x.v; if (v2.caminho === 'P') v2.prog = { E: 0, C: 0, V: 0, U: 0 }; v2.caminho = 'E'; v2.prog.E += ef.todos; pas.push({ t: 'efeito', txt: `${CARTA[inst.id].nome}: Espada +${ef.todos} em ${v2.nome}.` }); if (v2.prog.E >= vidaV(v2)) vencer(P, v2, x, 'E', {}, v2.carta, pas); else (P.rodadaF.feridos = P.rodadaF.feridos || new Set()).add(v2.uid); });
     if (ef.turno_moeda_cred) P.rodadaF.moedaCred = ef.turno_moeda_cred;
