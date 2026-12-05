@@ -19,6 +19,7 @@
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    if (U.pressa && (P !== U.pressaP || (P && P.rodada !== U.pressaR && !U.ocupado && !U.invasao))) pressaDesliga();   // turno novo: volta ao ritmo normal
     gancho('depoisDoRender');
     const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
     if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
@@ -376,7 +377,7 @@
     const ov = document.createElement('div'); ov.className = 'rolagem'; ov.setAttribute('role', 'status');
     ov.innerHTML = `<div class="rtit">${d.cam === 'E' ? 'Espada: 1 a 7 acerta' : 'Palavra: 8 a 20 dá um ícone'}</div><div class="rdados">${d.rol.map((x, i) => `<div class="d20g" style="--i:${i};--cor:${FACE_COR[x.f]}"><img class="dimg" src="img/dados/d20_giro_1.webp" alt=""><b>?</b><small></small></div>`).join('')}</div><div class="rres"></div>`;
     $.appendChild(ov); Som.toca('dados');
-    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
+    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : U.pressa ? 380 : 900;
     let q = 0; const giro = setInterval(() => { q = q % 4 + 1; els.forEach(e => { if (!e.classList.contains('parou')) { e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); e.querySelector('.dimg').src = `img/dados/d20_giro_${q}.webp`; } }); }, 70);
     els.forEach((e, i) => setTimeout(() => {
       const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' || !FX.PAL[x.f] ? null : FX.PAL[x.f].ic); } else if (window.FX) FX.dadoFora(e); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
