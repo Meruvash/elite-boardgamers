@@ -2,6 +2,14 @@
 
 Atualizado em 05/12/2026, versão do jogo **20261205-043231**. Este é o registro único: a cada entrega, a sessão gráfica atualiza esta lista e manda à sessão do jogo o que mudou.
 
+Par deste registro: `prototipos/arcvalion/roguelite/mesa/ENTREGA_DO_JOGO.md`, no ramo `claude/arcvalion-roguelite-web` (o que a sessão do jogo publica, versão por versão). O protocolo entre as duas sessões, decidido pelo autor em 05/12/2026, está lá. Em resumo:
+- cada lado avisa o outro a cada entrega ou publicação;
+- cada lado lê o registro e os últimos commits do outro antes de começar;
+- gráficos desenha e testa, e o jogo integra;
+- só vai para o jogo o que o autor aprovou.
+
+**Aprovação do autor (05/12/2026):** "Eu aprovei tudo que eu vi aqui até agora [...] Elas estão aprovadas." Isso vale para todos os itens da seção 2.
+
 Lugares:
 - **No jogo**: já publicado em `/jogar/arcvalion-553aded5/`.
 - **Na prévia**: pronto e testado em `/prototipos/arcvalion/graficos/previa/jogo/`, falta integrar.
