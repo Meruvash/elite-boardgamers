@@ -1,0 +1,49 @@
+# Auditoria de clareza (05/12/2026)
+
+Pedido do autor: "Precisamos que as regras do jogo e as opções disponíveis sejam tão claras que até uma criança de 5 anos consiga entender quais são as opções e quais as consequências de jogar cada carta. A maior reclamação é que as pessoas não estão entendendo o jogo."
+
+Limites que vêm de decisões anteriores do autor: nada de bloco de texto fixo na mesa ("as palavras fixas atrapalham", 04/12) e nada escrito por cima das cartas ("não pode descaracterizar as cartas", 04/12). Por isso a clareza vem de três lugares: o aviso sobre o alvo, o modo "O que é?" e os símbolos novos (pedidos à sessão de arte).
+
+## O que mudou
+
+### 1. O aviso sobre o alvo diz a consequência em palavras
+Ao escolher uma carta, cada monstro que pode ser alvo mostra o que acontece se você jogar ali.
+
+| Antes | Agora |
+|---|---|
+| `−2~4 0%` | **tira 2 a 4** · ainda não vence · se não cair, bate de volta: −1 |
+| `vence!` | **tira 5** · VENCE! |
+| `+2 dados` (Palavra) | **conversa** · enche as barras marcadas · ainda não convence (ou "40% de convencer") |
+| `Confunde · próxima Espada +2 · sem revide` | **Confunde** · a próxima Espada nele tira +2 · ele não vai bater de volta |
+| `Ameaça · +1 Urgência · −1 Confiança · 4% de render` | **Ameaça** · +1 de Urgência, −1 de Confiança · 20% de chance de ele se render |
+| `troca 2/4` | troca de modo: 2 de 4 |
+| no chefe: só o dano | também "ele bate de volta: −1 de Vida" |
+
+### 2. Modo "O que é?"
+O antigo "Ajuda" do topo da luta virou **"O que é?"**, e o botão também aparece na Descida e no Acampamento. Tocando nele e depois em qualquer coisa, aparece uma bolha com o nome e o que aquilo faz, em frases curtas. Nada é jogado enquanto o modo está ligado. São 60 explicações: cada número do topo, energia, Guarda, Combo, Embalo, as pilhas, o monstro, as barras da conversa, o cadeado, Confuso, revide, Batalha e Audiência, as intenções ("vai atacar", "vai andar", "fica mais forte"), o bairro e as partes dele, cada tipo de sala do mapa, Clarear, as matérias-primas, as moedas do Acampamento, o Favor. O passeio guiado antigo abre de dentro do modo.
+
+### 3. Textos que eram código ou abreviação
+- "+1 Fort." → "fica mais forte" (com o símbolo de Fortificação).
+- "4 vs 1 · Celeiro −3 · CAI" → "vai atacar · Celeiro: −3 e CAI"; "aguenta" → "o bairro aguenta".
+- "avança" → "vai andar".
+- "NA FRENTE" → "MAIS PERTO".
+- "Brumas 3 / Descarte 0" → "Brumas (comprar) 3 / Descarte (usadas) 0".
+- "SENTINELA 2 dados" → "SENTINELA rola 2 dados".
+- "ondas 2" → "faltam 2 ondas"; "Etapa 1: 0/3" → "faltam 3 vitórias para carta nova".
+- O marcador de energia ganhou a palavra "energia".
+- Mapa: "Desvendado 10% · 70% dá prêmio extra" → "Você já viu 10% do andar. Veja 70% e o chefe dá prêmio extra."; "Clarear (2)" → "Clarear: ver as salas à frente (2 de óleo)"; "Acampamento:" → "Para o Acampamento:".
+- Mascate: o preço das cartas ganhou a moeda; "Comprar por 8" → "Comprar por 8 Crédito"; "Tirar 1 carta (4)" → "por 4 Crédito".
+
+### 4. Tirado da tela o que não faz nada
+Na Descida, o **Relógio de Guerra**, o **Prestígio** e a **Suspeita** apareciam, mas não mudam nada lá (só contam na luta avulsa). Saíram da tela da Descida. Continuam na luta avulsa, onde valem.
+
+### 5. Símbolos novos (pedidos à sessão de arte)
+Lista completa de cerca de 90 símbolos enviada em 05/12, com a regra de desenho (uma ideia por símbolo, silhueta chapada, legível a 24 px, cor por família: vermelho Espada, azul Palavra, verde ganho, dourado recursos, roxo Névoa). Prioridade: energia (hoje é um punho; vai virar raio), Palavra, revide, "vai andar", "vai atacar bairro", cadeado, rendição, Elo, Escada, Combo, Batalha, Audiência, Relógio. Quando chegarem, entram no jogo com os mesmos nomes de arquivo.
+
+## O que ainda falta
+- Trocar os ícones quando a arte chegar, e usar os símbolos novos nas intenções, nas pilhas e no modo "O que é?".
+- Na tela de 600 px de altura, os bairros ficam atrás da mão; só aparecem rolando.
+- A carta impressa (texto pequeno no celular) continua sendo lida pela versão de leitura ampliada.
+
+## Conferido
+Testes do motor todos passando; robô do tutorial completa as 4 lições; auditoria de letra em 29 telas a 600 px sem nenhum problema; modo "O que é?" respondendo certo em 844 e 600 (fotos em `v87/`).

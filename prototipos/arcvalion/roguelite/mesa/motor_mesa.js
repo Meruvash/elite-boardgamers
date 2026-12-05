@@ -818,17 +818,11 @@
     pas.push({ t: 'efeito', txt: `Confundir${seq ? ` (${seq + 1}ª seguida, +${seq})` : ''}: ${chefe ? `${v.nome} já estava ferido: a conversa também o confunde` : `${v.nome} já estava ferido e não escuta, mas hesita`}. A próxima Espada nele ganha +${v.confuso}.${v.confuso >= MISTURA.atordoado ? ' Atordoado: ela também dá +1 de energia.' : v.confuso >= MISTURA.desnorteado ? ' Desnorteado: ele não vai revidar.' : ''}` });
   }
   // RENDIÇÃO PELO MEDO (pedido do autor, 05/12/2026: "a ameaça precisa ter uma possibilidade de convencer o inimigo, uma vitória
-  // pelas cartas de palavra usando as cartas vermelhas de ameaça. A chance tem que ser pequena, mas tem que existir").
-  // Toda Ameaça que não fecha o acordo rola a chance: 3% na 1ª do turno nesse alvo, 6% na 2ª, 9% na 3ª, até 12%;
-  // +2% se a Urgência já estava cheia antes do golpe. Chefe na Audiência: um terço disso, até 4%. O Rei-Cinza e Koschei não se rendem.
-  // Rendeu: conta como convencido pela Palavra (vira Aliado e deixa a carta).
-  const RENDICAO = { porAmeaca: 3, teto: 12, urgenciaCheia: 2, chefeDiv: 3, chefeTeto: 4 };
-  function chanceRendicao(P, v, need, seq, rei) {
-    if (rei && (!P.rei || P.rei.efeito === 'rei_fases' || P.rei.efeito === 'ovo')) return 0;
-    let c = Math.min(RENDICAO.teto, RENDICAO.porAmeaca * seq) + (v.prog.U >= need.U ? RENDICAO.urgenciaCheia : 0);
-    if (rei) c = Math.min(RENDICAO.chefeTeto, Math.round(c / RENDICAO.chefeDiv));
-    return c;
-  }
+  // pelas cartas de palavra usando as cartas vermelhas de ameaça"). Revisão do autor no mesmo dia: "a chance do inimigo render,
+  // caso ele seja um vulto, pode ser de 20%. Os chefes, é melhor que não tenha rendição."
+  // Toda Ameaça num Vulto que não fecha o acordo rola 20%. Rendeu: conta como convencido pela Palavra (vira Aliado e deixa a carta).
+  const RENDICAO = { vulto: 20, chefe: 0 };
+  function chanceRendicao(P, v, need, seq, rei) { return rei ? RENDICAO.chefe : RENDICAO.vulto; }
   function ameacar(P, v, dano, need, pas, chefe, inst) {
     const efi = (inst && EF[inst.id]) || {};
     const pc = inst ? { U: melSoma(inst, 'U'), C: melSoma(inst, 'C'), V: melSoma(inst, 'V'), T: melSoma(inst, 'T') } : { U: 0, C: 0, V: 0, T: 0 };

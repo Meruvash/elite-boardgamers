@@ -150,3 +150,7 @@ Decisão do autor: "a ameaça no jogo tem que ter uma possibilidade de convencer
 - Na mesa física: role 1d20 depois da Ameaça; rende com 1 (5%), ou com 1 a 2 a partir da 2ª Ameaça seguida no mesmo alvo (proposta para a sessão de arte; a chance exata do digital não cabe num d20).
 
 Medição (robô, 800 Descidas, tudo no máximo; pouco confiável): com 4% por Ameaça e teto de 15%, 38% a 39%; baixei para 3% e teto de 12%: 34% a 37%.
+
+### Rendição, revisão do autor (05/12/2026)
+
+"A chance do inimigo render, caso ele seja um vulto, pode ser de 20%. Os chefes, é melhor que não tenha rendição." Agora: toda Ameaça num Vulto que não fecha o acordo tem 20% de rendição, sempre igual (sem escalar com a sequência). Chefes nunca se rendem. Medição (robô, 800 Descidas, tudo no máximo): 34% e 35%.
