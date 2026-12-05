@@ -83,3 +83,9 @@ Pedido do autor: "Adiciona também recompensas para todo mundo que completar o t
 - **Limites, ditos com clareza:** o servidor não tem como conferir se o treino foi mesmo completado (quem confere é o jogo, no aparelho), e "pessoa" aqui é "aparelho": quem limpar os dados do navegador é um aparelho novo. A mesma rede não leva duas cartas no mesmo dia.
 - **Sem internet:** as Memórias, Pedras e Chaves são dadas na hora. A carta fica pendente, e o jogo tenta de novo toda vez que abrir.
 - **Arte:** a carta só aparece no jogo e no baralho quando a ilustração chegar. Até lá, a vaga do ganhador fica guardada.
+
+## Nomes das lições (05/12/2026)
+
+Pedido do autor: "esses nomes de aula extra opcional não ficaram legais. Põe apenas aula extra, próximas aulas, próxima lição. A opcional o pessoal pula."
+
+O treino virou quatro lições numeradas: Lição 1 (o básico), Lição 2 (Combos), Lição 3 (Misturar) e Lição 4 (O chefe). A palavra "opcional" saiu. Na tela final a seção se chama "Próximas lições", a lição seguinte vem marcada como "É a próxima", e o botão principal passou a ser "Próxima lição" (o outro é "Depois"). As recompensas falam em "as 4 lições".

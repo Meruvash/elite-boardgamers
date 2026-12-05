@@ -979,10 +979,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   //  - promessa única: ao fim do treino básico o jogador joga o primeiro turno sozinho;
   //  - ordem: a meta, a ideia do jogo (3 frases, 4 termos), os passos do turno no ponto de uso, um exemplo resolvido,
   //    um "complete" e a mão de verdade do jogador;
-  //  - o que só aparece depois fica em "Ainda não precisa saber", com o lugar onde se aprende (as aulas extras, a um toque);
+  //  - o que só aparece depois fica em "Ainda não precisa saber", com o lugar onde se aprende (as próximas lições, a um toque);
   //  - os erros mais caros ditos como regra; os mesmos nomes sempre; frases curtas, sem travessão.
-  const TR_ROTULO = { basico: { 1: 'Passo 1 de 3 · A Espada', 2: 'Passo 2 de 3 · A Palavra', 6: 'Passo 3 de 3 · Sozinho' }, combos: { 1: 'Aula extra · Combos' }, misturar: { 5: 'Aula extra · Misturar' }, chefe: { 3: 'Aula extra · O chefe', 4: 'Aula extra · O chefe, sozinho' } };
-  const TR_AULA_NOME = { combos: 'Combos: pagar menos e bater mais', misturar: 'Misturar Espada e Palavra', chefe: 'Como enfrentar um chefe' };
+  const TR_ROTULO = { basico: { 1: 'Lição 1 de 4 · A Espada', 2: 'Lição 1 de 4 · A Palavra', 6: 'Lição 1 de 4 · Sozinho' }, combos: { 1: 'Lição 2 de 4 · Combos' }, misturar: { 5: 'Lição 3 de 4 · Misturar' }, chefe: { 3: 'Lição 4 de 4 · O chefe', 4: 'Lição 4 de 4 · O chefe, sozinho' } };
+  const TR_AULA_NOME = { combos: 'Lição 2: Combos, pagar menos e bater mais', misturar: 'Lição 3: Misturar Espada e Palavra', chefe: 'Lição 4: Como enfrentar um chefe' };
   const TR_AULAS = {
     // ---------- o treino básico: "comece a jogar em 3 minutos" ----------
     basico: [
@@ -1009,9 +1009,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       { t: 'livre', ate: () => !M.vultosNaMesa(P).length && trLivre() },
       { t: 'vence' },
     ],
-    // ---------- aulas extras (opcionais, a um toque na tela final) ----------
+    // ---------- as próximas lições (a um toque na tela final) ----------
     combos: [
-      { t: 'fala', txt: 'Aula extra: os <b>combos</b>. O jogo já faz a conta sozinho. Aqui você aprende a ordem que rende mais.', bt: 'Vamos' },
+      { t: 'fala', txt: 'Lição 2: os <b>combos</b>. O jogo já faz a conta sozinho. Aqui você aprende a ordem que rende mais.', bt: 'Vamos' },
       { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: 'Comece pelo <b>GOLPE DE GUARDA</b> na Sombra, como antes.' },
       { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'A Carroças ficou <b class="tr-verde">VERDE</b> e custa 0. É o <b>Elo</b>: carta com o mesmo ícone da anterior custa 1 a menos.' },
       { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'E tem o <b>Combo</b>: cada carta jogada no turno dá +1 às próximas, até +2.' },
@@ -1024,7 +1024,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ],
     misturar: [
       { t: 'faz', fase: 5 },
-      { t: 'fala', txt: 'Aula extra: <b>misturar</b> Espada e Palavra no mesmo alvo.', bt: 'Mostre' },
+      { t: 'fala', txt: 'Lição 3: <b>misturar</b> Espada e Palavra no mesmo alvo.', bt: 'Mostre' },
       { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Este Saqueador já tem 4 de dano. Gente ferida não escuta conversa. Mas a Palavra ainda serve para outra coisa.' },
       { t: 'joga', carta: 'palavra_mansa', alvo: 'Saqueador de Celeiro', txt: 'Jogue a <b>PALAVRA MANSA</b> no Saqueador. Falar com quem já está ferido é <b>Confundir</b>.' },
       { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Etiqueta nova: <b>CONFUSO +2</b>. O dano ficou, e a próxima Espada nele bate 2 a mais.' },
@@ -1038,7 +1038,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ],
     chefe: [
       { t: 'faz', fase: 3 },
-      { t: 'fala', foco: () => '.reimini, #rei', txt: 'Aula extra: um <b>chefe</b>. Regra 1: ele tem Guarda. Enquanto houver Vulto na estrada, ninguém toca nele.' },
+      { t: 'fala', foco: () => '.reimini, #rei', txt: 'Lição 4: um <b>chefe</b>. Regra 1: ele tem Guarda. Enquanto houver Vulto na estrada, ninguém toca nele.' },
       { t: 'fala', foco: () => '.reimini, #rei', txt: 'Regra 2: ele <b>revida na hora</b> cada carta que o acerta. Regra 3: no fim de todo turno ele bate em você e na cidade.' },
       { t: 'joga', carta: 'bolsa_de_viagem', alvo: 'Sentinela de Cinza', txt: 'Primeiro, abra a guarda: jogue a <b>BOLSA DE VIAGEM</b> na Sentinela. Ela custa 0.' },
       { t: 'joga', carta: 'golpe_de_guarda', alvo: 'rei', txt: 'Guarda aberta. Agora o <b>GOLPE DE GUARDA</b> no chefe.' },
@@ -1141,7 +1141,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // tela final do treino: o diploma, o que falta saber (mapa, melhorias, Mascate, Acampamento) e o presente
   const TR_FIM = [
-    ['Você já sabe jogar', () => { let f = {}; try { f = JSON.parse(localStorage.getItem('arc_aulas') || '{}'); } catch (e) {}
+    ['Você já sabe jogar', () => { let f = {}; try { f = JSON.parse(localStorage.getItem('arc_aulas') || '{}'); } catch (e) {} const prox = trProximaAula();
       return `<p class="tr-d-sub">O Corvo assina embaixo, com a pata. O essencial é isto:</p><ul class="tr-lista">
       <li><b>Energia:</b> 3 por turno. Cada carta gasta o número do canto.</li>
       <li><b>Espada</b> derruba: a carta soma dano e cada dado de 1 a 7 acerta.</li>
@@ -1151,8 +1151,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <li><b>Deixar Vulto no Portão.</b> Ele ataca a cidade no fim do turno, e bairro que cai tira Vida sua.</li>
       <li><b>Bater e não derrubar.</b> O Vulto ferido que fica de pé revida.</li>
       <li><b>Esquecer o cadeado.</b> O Valor só enche depois da Urgência cheia.</li></ul>
-      <h3 class="tr-h">Ainda não precisa saber</h3><p>O jogo avisa na hora em que cada coisa acontece. Quando quiser, o Corvo ensina em uma aula curta:</p>
-      <div class="tr-aulas">${Object.keys(TR_AULA_NOME).map(a => `<button data-aula="${a}"><b>${TR_AULA_NOME[a]}</b><small>${f[a] ? 'Aula feita. Toque para rever.' : 'Aula extra, opcional'}</small></button>`).join('')}</div>
+      <h3 class="tr-h">Próximas lições</h3><p>Cada uma leva um minuto e ensina a ganhar mais. Quem faz as quatro leva o prêmio do treino completo.</p>
+      <div class="tr-aulas">${Object.keys(TR_AULA_NOME).map(a => `<button data-aula="${a}"><b>${TR_AULA_NOME[a]}</b><small>${f[a] ? 'Feita. Toque para rever.' : a === prox ? 'É a próxima. Toque para começar.' : 'Toque para começar.'}</small></button>`).join('')}</div>
       <p>O mapa, as Melhorias, o Mascate e o Acampamento estão nas próximas páginas.</p>
       <h3 class="tr-h">Como a Descida acaba</h3><p>Você vence quando derruba ou convence o Rei-Cinza, no fundo da Névoa. Você cai se a sua Vida chegar a zero. Cair faz parte: o que você juntou fica no Acampamento.</p>
       ${TR_PREMIO ? `<p>Presente do Corvo por terminar o treino: <b>+${TR_PREMIO} Memórias</b> já estão no seu Acampamento.</p>` : ''}
@@ -1176,12 +1176,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 `],
   ];
   let TR_PG = 0, TR_PREMIO = 0;
-  // RECOMPENSAS DO TREINO (pedido do autor, 05/12/2026; TREINO.md): quem termina o básico e as três aulas extras ganha
+  // RECOMPENSAS DO TREINO (pedido do autor, 05/12/2026; TREINO.md): quem termina as quatro lições ganha
   // Memórias, Pedras e Chaves (uma vez). Os 7 primeiros do mundo a terminar tudo ganham a carta exclusiva O Monge Estudioso:
   // quem conta os 7 é o servidor do site (/jogar/arcvalion-premio).
   const TR_COMPLETO = { memorias: 40, pedras: 6, chaves: 2 }, MONGE = 'o_monge_estudioso', MONGE_URL = '/jogar/arcvalion-premio';
   let TR_MONGE = { restam: null, pedindo: false };
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
+  const trProximaAula = () => Object.keys(TR_AULA_NOME).find(a => !trAulasFeitas().includes(a)) || null;
   function trAulasFeitas() { let f = {}; try { f = JSON.parse(ls('arc_aulas') || '{}'); } catch (e) {} return Object.keys(TR_AULA_NOME).filter(a => f[a]); }
   const trCompleto = () => !!ls('arc_treino_premio') && trAulasFeitas().length === Object.keys(TR_AULA_NOME).length;
   function trAparelho() { let d = ls('arc_aparelho'); if (!/^[0-9a-f]{32}$/.test(d || '')) { const b = new Uint8Array(16); crypto.getRandomValues(b); d = [...b].map(x => x.toString(16).padStart(2, '0')).join(''); ls('arc_aparelho', d); } return d; }
@@ -1205,10 +1206,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const monge = tem ? `<b>A carta é sua${L.mongeNumero ? `: você foi o ${L.mongeNumero}º de 7` : ''}.</b> ${arte ? 'O Monge Estudioso começa no seu baralho em toda Descida.' : 'O Monge Estudioso entra no seu baralho assim que a ilustração ficar pronta.'}`
       : est === 'acabou' || TR_MONGE.restam === 0 ? 'As 7 cartas já foram entregues.'
       : comp ? (TR_MONGE.pedindo ? 'Conferindo com o Corvo se ainda há carta…' : 'Não deu para falar com o servidor agora. O jogo tenta de novo quando você abrir de novo, com internet.')
-      : `Os <b>7 primeiros</b> a terminar tudo ganham.${TR_MONGE.restam != null ? ` Restam <b>${TR_MONGE.restam} de 7</b>.` : ''}`;
+      : `Os <b>7 primeiros</b> a terminar as 4 lições ganham.${TR_MONGE.restam != null ? ` Restam <b>${TR_MONGE.restam} de 7</b>.` : ''}`;
     return `<h3 class="tr-h">Recompensas do treino</h3><ul class="tr-lista">
-      <li><b>Treino básico:</b> 10 Memórias. ${ls('arc_treino_premio') ? 'Recebido.' : ''}</li>
-      <li><b>Básico e as 3 aulas extras (${feitas} de ${tot} feitas):</b> mais ${TR_COMPLETO.memorias} Memórias, ${TR_COMPLETO.pedras} Pedras da Névoa e ${TR_COMPLETO.chaves} Chaves de Ferro. ${ls('arc_treino_completo') ? 'Recebido.' : ''}</li>
+      <li><b>Lição 1:</b> 10 Memórias. ${ls('arc_treino_premio') ? 'Recebido.' : ''}</li>
+      <li><b>As 4 lições (${feitas + (ls('arc_treino_premio') ? 1 : 0)} de ${tot + 1} feitas):</b> mais ${TR_COMPLETO.memorias} Memórias, ${TR_COMPLETO.pedras} Pedras da Névoa e ${TR_COMPLETO.chaves} Chaves de Ferro. ${ls('arc_treino_completo') ? 'Recebido.' : ''}</li>
       <li><b>Carta exclusiva O Monge Estudioso:</b> ${monge}</li></ul>
       ${arte && (tem || !comp) ? `<div class="tr-monge"><img src="cartas/leitura/${MONGE}.webp" alt="O Monge Estudioso: custo 0. Espada +3 ou 3 ícones à escolha. Compre 1 carta."></div>` : ''}`;
   }
@@ -1229,10 +1230,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const [tit, corpo] = TR_FIM[TR_PG], ult = TR_PG === TR_FIM.length - 1;
     $.innerHTML = `<div class="titulo tr-fim"><span class="tr-corvo grande ${TR_PG === 0 ? 'ri' : ''}" aria-hidden="true"></span><h2>${tit}</h2>
       <div class="tr-pts">${TR_FIM.map((_, k) => `<i class="${k === TR_PG ? 'on' : ''}"></i>`).join('')}</div><div class="tr-pag">${corpo()}</div>
-      <div class="tr-nav"><button class="btn sec" id="tr-volta" ${TR_PG ? '' : 'disabled'}>Voltar</button><button class="btn" id="tr-vai">${ult ? 'Descer' : 'Próximo'}</button></div>
+      <div class="tr-nav">${TR_PG === 0 && trProximaAula() ? `<button class="btn sec" id="tr-vai">Depois</button><button class="btn" data-aula="${trProximaAula()}">Próxima lição</button>` : `<button class="btn sec" id="tr-volta" ${TR_PG ? '' : 'disabled'}>Voltar</button><button class="btn" id="tr-vai">${ult ? 'Descer' : 'Próximo'}</button>`}</div>
       ${ult ? '<button class="btn sec" id="tr-tit">Voltar ao início</button>' : ''}</div>`;
     $.querySelector('.tr-fim').scrollTop = 0;
-    $.querySelector('#tr-volta').onclick = () => { TR_PG = Math.max(0, TR_PG - 1); Som.toca('clique'); treinoFimTela(); };
+    $.querySelector('#tr-volta')?.addEventListener('click', () => { TR_PG = Math.max(0, TR_PG - 1); Som.toca('clique'); treinoFimTela(); });
     $.querySelector('#tr-vai').onclick = () => { Som.toca('clique'); if (ult) return treinoSair('descida'); TR_PG++; treinoFimTela(); };
     $.querySelector('#tr-tit')?.addEventListener('click', () => treinoSair('titulo'));
     if (P && P.fim === 'vitoria' && TR_PG === 0) { const de = () => { if (TR && TR.acabou && TR_PG === 0 && document.querySelector('.tr-fim')) treinoFimTela(); }; trVerMonge(de); trPedirMonge(de); }
