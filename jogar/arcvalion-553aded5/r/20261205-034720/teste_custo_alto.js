@@ -22,4 +22,7 @@ t = mesa(['assembleia_no_mercado']); t.P.descarte = [{ uid: 1, id: 'investida', 
 t = mesa(['promessa_diante_de_todos']); joga(t.P, 0, t.z); ok(t.z.prog.U === 3 && t.z.prog.C === 2, 'Promessa Diante de Todos: +3 Urgência e +2 Confiança');
 t = mesa(['palavra_do_conselho', 'o_espelho_do_amanha']); t.z.avancos = 1; ok(M.previa(t.P, 9100, t.z.uid).dados === M.previa(t.P, 9101, t.z.uid).dados + 2, 'Palavra do Conselho: 2 dados a mais');
 t = mesa(['o_grande_acordo'], { C: 3, V: 3, U: 3 }); t.P.descarte = [{ uid: 1, id: 'investida', mel: { sup: null, inf: null } }, { uid: 2, id: 'folego', mel: { sup: null, inf: null } }]; const cr = t.P.credito; r = joga(t.P, 0, t.z); ok(r.venceu && t.P.credito >= cr + 5 && t.P.mao.length >= 2, 'O Grande Acordo: convence, +5 Crédito e 2 cartas');
+{ globalThis.MESA = M; globalThis.LEGADO = require('./legado.js'); globalThis.AUDIENCIA = require('./audiencia.js'); const DS = require('./descida.js'); const D = Object.values(global).find(x => x && x.cartas && x.melhorias);
+  const comArte = ids.filter(id => (D.cartas.find(c => c.id === id) || {}).arte);
+  ok(comArte.every(id => DS.raridade(id) === 'rara'), 'as cartas com arte entram nas ofertas raras (' + comArte.length + ' de 8)'); }
 console.log(erros ? `CUSTO ALTO: ${erros} falha(s)` : 'CUSTO ALTO: energia por turno e as 8 cartas OK'); process.exit(erros ? 1 : 0);
