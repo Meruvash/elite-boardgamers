@@ -28,6 +28,10 @@
   };
 
   const FX = { velocidade: 1, semMovimento: false, EASE };
+  /* Camada dos efeitos: acima da mesa e da mão, ABAIXO de qualquer mensagem do jogo (faixa de resultado 50,
+   * resumo do turno 55, folhas 60). Assim nenhum efeito passa por cima de uma mensagem aberta.
+   * Só o zoom da leitura (FX.ampliar) e o foco do "O que é?" ficam acima, porque fazem parte da mensagem. */
+  FX.Z = 45;
 
   /* ---------- 1. Tremor por trauma (Eiserloh) ----------
    * FX.trauma(0.3) num golpe leve, 0.6 num golpe forte, 1 na queda do chefe. Somas acumulam (teto 1).
@@ -94,7 +98,7 @@
     const n = document.createElement('div'); const [cor, borda] = COR[tipo] || COR.dano;
     const tam = Math.min(64, 30 + Math.sqrt(Math.abs(valor || 0)) * 6);
     n.textContent = texto; n.setAttribute('aria-hidden', 'true');
-    n.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;z-index:9000;pointer-events:none;font:900 ${tam}px "Barlow Condensed","Arial Narrow",sans-serif;color:${cor};-webkit-text-stroke:${Math.max(2, tam / 14)}px ${borda};paint-order:stroke fill;text-shadow:0 3px 0 ${borda},0 0 18px rgba(0,0,0,.6);translate:-50% -50%;white-space:nowrap`;
+    n.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;z-index:${FX.Z};pointer-events:none;font:900 ${tam}px "Barlow Condensed","Arial Narrow",sans-serif;color:${cor};-webkit-text-stroke:${Math.max(2, tam / 14)}px ${borda};paint-order:stroke fill;text-shadow:0 3px 0 ${borda},0 0 18px rgba(0,0,0,.6);translate:-50% -50%;white-space:nowrap`;
     document.body.appendChild(n);
     if (reduz()) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 300 }).finished.then(() => n.remove(), () => n.remove()); return; }
     const lado = rnd(-1, 1) * 46, subida = 70 + tam;
@@ -146,7 +150,7 @@
   function garanteCanvas() {
     if (cv && cv.isConnected) return;
     cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:8999';
+    cv.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${FX.Z}`;
     document.body.appendChild(cv); cx = cv.getContext('2d'); redim();
     addEventListener('resize', redim);
   }
@@ -221,13 +225,13 @@
     }
     return f;
   }
-  FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone } = {}) => {
+  FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone, z = FX.Z } = {}) => {
     if (!de || !de.isConnected) return Promise.resolve();
     const r0 = de.getBoundingClientRect();
     const p1 = para && para.nodeType ? centro(para) : para || { x: r0.left + r0.width / 2, y: r0.top - r0.height };
     const f = clone || copiaVisivel(de);
     f.removeAttribute && f.removeAttribute('id');
-    f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:8998;pointer-events:none;transform-origin:50% 50%;will-change:transform`;
+    f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:${z};pointer-events:none;transform-origin:50% 50%;will-change:transform`;
     document.body.appendChild(f);
     if (some) de.style.visibility = 'hidden';
     if (reduz()) { f.remove(); return Promise.resolve(); }
@@ -292,7 +296,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'fx-seta');
-    svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9001;overflow:visible';
+    svg.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${FX.Z + 1};overflow:visible`;
     const SEG = 14, segs = [], sombras = [];
     // cada chevron tem um contorno escuro por baixo: a seta fica legível sobre qualquer ilustração
     for (let i = 0; i < SEG; i++) { for (const lista of [sombras, segs]) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M-7,-5 L0,0 L-7,5'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.appendChild(p); lista.push(p); } }
@@ -411,7 +415,7 @@
     const vs = [];
     for (let i = 0; i < Math.min(n, 7); i++) {
       const b = document.createElement('i');
-      b.style.cssText = `position:fixed;left:${o.x}px;top:${o.y}px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;z-index:9002;pointer-events:none;background:radial-gradient(circle,#fffbe0 0 30%,#ffcf5a 60%,rgba(255,180,60,0) 72%);box-shadow:0 0 12px #ffcf5a`;
+      b.style.cssText = `position:fixed;left:${o.x}px;top:${o.y}px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;z-index:${FX.Z + 1};pointer-events:none;background:radial-gradient(circle,#fffbe0 0 30%,#ffcf5a 60%,rgba(255,180,60,0) 72%);box-shadow:0 0 12px #ffcf5a`;
       document.body.appendChild(b);
       const dx = alvo.x - o.x, dy = alvo.y - o.y, cxp = dx * .3 + rnd(-30, 30), cyp = Math.min(dy, 0) - 70 - i * 8;
       const q = []; for (let k = 0; k <= 8; k++) { const t = k / 8, u = 1 - t; q.push({ transform: `translate(${2 * u * t * cxp + t * t * dx}px,${2 * u * t * cyp + t * t * dy}px) scale(${1 - t * .4})` }); }
@@ -455,22 +459,23 @@
    * e assentando (Slay the Spire ~ 0,1 s entre cartas).
    * FX.descartar(cartas, pilha): a mão inteira voa para o descarte em sequência.
    * FX.embaralhar(descarte, monte, n): versos voam do descarte para o monte; o monte balança. */
-  FX.comprar = async (monte, cartas, { intervalo = 90 } = {}) => {
+  /* Compra: cada carta nova sai pequena da pilha de onde veio de fato e cresce até o lugar dela na mão,
+   * num arco curto. Nada passa por cima de mensagens: quem chama só deve chamar com a mesa livre. */
+  FX.comprar = async (monte, cartas, { intervalo = 80 } = {}) => {
     if (!monte || reduz()) return;
-    const m = monte.getBoundingClientRect();
-    for (const c of cartas) {
-      if (!c.isConnected) continue;
-      const r = c.getBoundingClientRect();
-      const base = getComputedStyle(c).transform; const fim = base && base !== 'none' ? base : 'none';
-      c.animate([{ transform: `translate(${m.left + m.width / 2 - (r.left + r.width / 2)}px,${m.top + m.height / 2 - (r.top + r.height / 2)}px) rotate(-35deg) scale(${m.width / r.width})`, opacity: .3 },
-        { transform: fim, opacity: 1 }], { duration: D(360), easing: EASE.sai });
-      monte.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: D(160) });
-      await espera(intervalo);
-    }
+    const m = monte.getBoundingClientRect(), mx = m.left + Math.min(m.width, 40) / 2, my = m.top + m.height / 2, vs = [];
+    cartas.filter(c => c.isConnected).forEach((c, i) => {   // todas começam escondidas e saem da pilha uma a uma
+      const r = c.getBoundingClientRect(), dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      vs.push(c.animate([{ translate: `${dx}px ${dy}px`, scale: '.22', rotate: '-14deg', opacity: 0 },
+        { translate: `${dx * .45}px ${dy * .45 - 30}px`, scale: '.6', opacity: 1, offset: .45 },
+        { translate: '0 0', scale: '1', rotate: '0deg', opacity: 1 }], { duration: D(380), delay: D(i * intervalo), easing: EASE.sai, composite: 'add', fill: 'backwards' }).finished.catch(() => {}));
+      setTimeout(() => monte.isConnected && monte.animate([{ scale: '1' }, { scale: '1.12' }, { scale: '1' }], { duration: D(160) }), D(i * intervalo));
+    });
+    await Promise.all(vs);
   };
-  FX.descartar = async (cartas, pilha, { intervalo = 45 } = {}) => {
+  FX.descartar = async (cartas, pilha, { intervalo = 45, z = 40 } = {}) => {
     const vs = [];
-    for (const c of cartas) { vs.push(FX.voar(c, pilha, { ms: 340, escalaFim: .45, altura: .12, giro: 14 })); await espera(intervalo); }
+    for (const c of cartas) { vs.push(FX.voar(c, pilha, { ms: 340, escalaFim: .2, altura: .12, giro: 10, z })); await espera(intervalo); }
     await Promise.all(vs);
     if (pilha && !reduz()) pilha.animate([{ scale: '1.12' }, { scale: '1' }], { duration: D(220), easing: EASE.salta, composite: 'add' });
   };
@@ -479,7 +484,7 @@
     const a = descarte.getBoundingClientRect(), b = monte.getBoundingClientRect(), vs = [];
     for (let i = 0; i < Math.min(n, 12); i++) {
       const f = document.createElement('div');
-      f.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${b.width}px;height:${b.height}px;border-radius:5px;z-index:8998;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.7);background:${verso ? `url(${verso}) center/cover` : '#3a2a40'}`;
+      f.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${b.width}px;height:${b.height}px;border-radius:5px;z-index:${FX.Z};pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.7);background:${verso ? `url(${verso}) center/cover` : '#3a2a40'}`;
       document.body.appendChild(f);
       const dx = b.left - a.left, dy = b.top - a.top, alto = -90 - rnd(0, 50);
       vs.push(f.animate([{ transform: 'rotate(0)' }, { transform: `translate(${dx / 2}px,${dy / 2 + alto}px) rotate(${rnd(-200, -160)}deg)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(-360deg)` }],
@@ -570,14 +575,14 @@
   FX.onda = (el, cor = '#ffcf5a') => {
     if (!el || reduz()) return;
     const c = centro(el), o = document.createElement('div'), t = Math.max(c.r.width, c.r.height) * 1.1;
-    o.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px;border-radius:50%;z-index:9000;pointer-events:none;border:6px solid ${cor};box-shadow:0 0 24px ${cor}, inset 0 0 24px ${cor}`;
+    o.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px;border-radius:50%;z-index:${FX.Z};pointer-events:none;border:6px solid ${cor};box-shadow:0 0 24px ${cor}, inset 0 0 24px ${cor}`;
     document.body.appendChild(o);
     o.animate([{ transform: 'scale(.2)', opacity: 1, borderWidth: '10px' }, { transform: 'scale(2.6)', opacity: 0, borderWidth: '1px' }], { duration: D(560), easing: EASE.sai }).finished.then(() => o.remove(), () => o.remove());
   };
   FX.vinheta = (ms = 700, forca = .55) => {
     if (reduz()) return;
     const v = document.createElement('div');
-    v.style.cssText = 'position:fixed;inset:0;z-index:8997;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%)';
+    v.style.cssText = `position:fixed;inset:0;z-index:${FX.Z - 1};pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%)`;
     document.body.appendChild(v);
     v.animate([{ opacity: 0 }, { opacity: forca, offset: .3 }, { opacity: forca, offset: .7 }, { opacity: 0 }], { duration: D(ms), easing: 'ease-in-out' }).finished.then(() => v.remove(), () => v.remove());
   };
@@ -732,12 +737,12 @@
     if (cssPal) return; cssPal = true;
     const st = document.createElement('style');
     st.textContent = `
-.fx-pal-ic{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:9050;pointer-events:none;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 2px #000)}
-.fx-pal-rot{position:fixed;z-index:9060;pointer-events:none;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;
+.fx-pal-ic{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:46;pointer-events:none;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 2px #000)}
+.fx-pal-rot{position:fixed;z-index:47;pointer-events:none;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;
   font:900 24px/1 var(--f-tit,Georgia,serif);letter-spacing:.02em;color:var(--c);
   text-shadow:0 2px 0 #120a04,0 0 2px #120a04,0 0 12px color-mix(in srgb,var(--c) 70%,transparent)}
 .fx-pal-rot img{width:28px;height:28px;filter:drop-shadow(0 1px 1px #000)}
-.fx-conv{position:fixed;z-index:9070;pointer-events:none;translate:-50% -50%;text-align:center;white-space:nowrap}
+.fx-conv{position:fixed;z-index:48;pointer-events:none;translate:-50% -50%;text-align:center;white-space:nowrap}
 .fx-conv b{display:block;font:900 30px/1.05 var(--f-tit,Georgia,serif);letter-spacing:.03em;
   background:linear-gradient(#fff6d0,#ffd36a 55%,#c8902a);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 #1a0f04) drop-shadow(0 0 10px rgba(255,200,90,.6))}

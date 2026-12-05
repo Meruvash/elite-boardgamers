@@ -602,23 +602,23 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .hp i:not(.fx-fantasma) { position: relative; z-index: 1; }
 </style>
 <style id="fx-resultado">
-.toast.fx-res { top: auto; bottom: 14px; left: 10px; right: 10px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
-.fx-res .fr { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; align-items: center; padding: 12px 14px 12px 12px; border-radius: 12px;
+.toast.fx-res { top: auto; bottom: auto; left: 12px; right: 12px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
+.fx-res .fr { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; align-items: center; padding: 9px 12px 9px 10px; border-radius: 12px;
   background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
   box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 4px rgba(40,24,8,.55), 0 0 0 5.5px rgba(214,178,98,.75), 0 12px 28px rgba(0,0,0,.7);
   animation: frEntra .26s cubic-bezier(.2,.9,.3,1.25) both; }
 @keyframes frEntra { from { opacity: 0; translate: 0 24px; scale: .94; } }
 .fx-res .fr::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--fr-cor); }
-.fx-res .fr-med { grid-row: span 2; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+.fx-res .fr-med { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
   background: radial-gradient(circle at 38% 32%, #fff8e4, #e6d3a6 60%, #c9ad74); box-shadow: 0 0 0 3px var(--fr-cor), 0 0 14px color-mix(in srgb, var(--fr-cor) 55%, transparent), inset 0 -3px 6px rgba(0,0,0,.18); }
-.fx-res .fr-med img { width: 38px; height: 38px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
-.fx-res .fr-tit { font: 900 24px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
-.fx-res .fr-sub { font: 600 17px/1.3 var(--f-txt); color: var(--tinta, #3b2a17); }
+.fx-res .fr-med img { width: 30px; height: 30px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.fx-res .fr-tit { font: 900 20px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
+.fx-res .fr-sub { font: 600 15px/1.25 var(--f-txt); color: var(--tinta, #3b2a17); }
 .fx-res .fr-sub img { width: 1.25em; height: 1.25em; vertical-align: -.28em; }
-.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 6px; border-radius: 99px; font: 800 15px/1.2 var(--f-ui); font-style: normal;
+.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 5px; border-radius: 99px; font: 800 14px/1.2 var(--f-ui); font-style: normal;
   background: rgba(255,250,235,.7); box-shadow: 0 0 0 1.5px var(--c, #8a6a32); color: #2a1a08; }
-.fx-res .fr-chips i img { width: 20px; height: 20px; }
+.fx-res .fr-chips i img { width: 18px; height: 18px; }
 .fx-res .fr-chips i.ganha { --c: #2f8a5a; } .fx-res .fr-chips i.perde { --c: #a3241a; color: #7a1a10; } .fx-res .fr-chips i.bonus { --c: #c8902a; }
 .fx-res.r-pal { --fr-cor: #1f56b3; --fr-tinta: #1a3f86; } .fx-res.r-esp { --fr-cor: #a3241a; --fr-tinta: #7a1a10; }
 .fx-res.r-vence { --fr-cor: #2f8a5a; --fr-tinta: #1f6b45; } .fx-res.r-falha { --fr-cor: #6b5a72; --fr-tinta: #4a3a50; }
@@ -665,6 +665,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   };
 
   const FX = { velocidade: 1, semMovimento: false, EASE };
+  /* Camada dos efeitos: acima da mesa e da mão, ABAIXO de qualquer mensagem do jogo (faixa de resultado 50,
+   * resumo do turno 55, folhas 60). Assim nenhum efeito passa por cima de uma mensagem aberta.
+   * Só o zoom da leitura (FX.ampliar) e o foco do "O que é?" ficam acima, porque fazem parte da mensagem. */
+  FX.Z = 45;
 
   /* ---------- 1. Tremor por trauma (Eiserloh) ----------
    * FX.trauma(0.3) num golpe leve, 0.6 num golpe forte, 1 na queda do chefe. Somas acumulam (teto 1).
@@ -731,7 +735,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const n = document.createElement('div'); const [cor, borda] = COR[tipo] || COR.dano;
     const tam = Math.min(64, 30 + Math.sqrt(Math.abs(valor || 0)) * 6);
     n.textContent = texto; n.setAttribute('aria-hidden', 'true');
-    n.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;z-index:9000;pointer-events:none;font:900 ${tam}px "Barlow Condensed","Arial Narrow",sans-serif;color:${cor};-webkit-text-stroke:${Math.max(2, tam / 14)}px ${borda};paint-order:stroke fill;text-shadow:0 3px 0 ${borda},0 0 18px rgba(0,0,0,.6);translate:-50% -50%;white-space:nowrap`;
+    n.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;z-index:${FX.Z};pointer-events:none;font:900 ${tam}px "Barlow Condensed","Arial Narrow",sans-serif;color:${cor};-webkit-text-stroke:${Math.max(2, tam / 14)}px ${borda};paint-order:stroke fill;text-shadow:0 3px 0 ${borda},0 0 18px rgba(0,0,0,.6);translate:-50% -50%;white-space:nowrap`;
     document.body.appendChild(n);
     if (reduz()) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 300 }).finished.then(() => n.remove(), () => n.remove()); return; }
     const lado = rnd(-1, 1) * 46, subida = 70 + tam;
@@ -783,7 +787,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function garanteCanvas() {
     if (cv && cv.isConnected) return;
     cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:8999';
+    cv.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${FX.Z}`;
     document.body.appendChild(cv); cx = cv.getContext('2d'); redim();
     addEventListener('resize', redim);
   }
@@ -858,13 +862,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     }
     return f;
   }
-  FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone } = {}) => {
+  FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone, z = FX.Z } = {}) => {
     if (!de || !de.isConnected) return Promise.resolve();
     const r0 = de.getBoundingClientRect();
     const p1 = para && para.nodeType ? centro(para) : para || { x: r0.left + r0.width / 2, y: r0.top - r0.height };
     const f = clone || copiaVisivel(de);
     f.removeAttribute && f.removeAttribute('id');
-    f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:8998;pointer-events:none;transform-origin:50% 50%;will-change:transform`;
+    f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:${z};pointer-events:none;transform-origin:50% 50%;will-change:transform`;
     document.body.appendChild(f);
     if (some) de.style.visibility = 'hidden';
     if (reduz()) { f.remove(); return Promise.resolve(); }
@@ -929,7 +933,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'fx-seta');
-    svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9001;overflow:visible';
+    svg.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${FX.Z + 1};overflow:visible`;
     const SEG = 14, segs = [], sombras = [];
     // cada chevron tem um contorno escuro por baixo: a seta fica legível sobre qualquer ilustração
     for (let i = 0; i < SEG; i++) { for (const lista of [sombras, segs]) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M-7,-5 L0,0 L-7,5'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.appendChild(p); lista.push(p); } }
@@ -1048,7 +1052,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const vs = [];
     for (let i = 0; i < Math.min(n, 7); i++) {
       const b = document.createElement('i');
-      b.style.cssText = `position:fixed;left:${o.x}px;top:${o.y}px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;z-index:9002;pointer-events:none;background:radial-gradient(circle,#fffbe0 0 30%,#ffcf5a 60%,rgba(255,180,60,0) 72%);box-shadow:0 0 12px #ffcf5a`;
+      b.style.cssText = `position:fixed;left:${o.x}px;top:${o.y}px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;z-index:${FX.Z + 1};pointer-events:none;background:radial-gradient(circle,#fffbe0 0 30%,#ffcf5a 60%,rgba(255,180,60,0) 72%);box-shadow:0 0 12px #ffcf5a`;
       document.body.appendChild(b);
       const dx = alvo.x - o.x, dy = alvo.y - o.y, cxp = dx * .3 + rnd(-30, 30), cyp = Math.min(dy, 0) - 70 - i * 8;
       const q = []; for (let k = 0; k <= 8; k++) { const t = k / 8, u = 1 - t; q.push({ transform: `translate(${2 * u * t * cxp + t * t * dx}px,${2 * u * t * cyp + t * t * dy}px) scale(${1 - t * .4})` }); }
@@ -1092,22 +1096,23 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
    * e assentando (Slay the Spire ~ 0,1 s entre cartas).
    * FX.descartar(cartas, pilha): a mão inteira voa para o descarte em sequência.
    * FX.embaralhar(descarte, monte, n): versos voam do descarte para o monte; o monte balança. */
-  FX.comprar = async (monte, cartas, { intervalo = 90 } = {}) => {
+  /* Compra: cada carta nova sai pequena da pilha de onde veio de fato e cresce até o lugar dela na mão,
+   * num arco curto. Nada passa por cima de mensagens: quem chama só deve chamar com a mesa livre. */
+  FX.comprar = async (monte, cartas, { intervalo = 80 } = {}) => {
     if (!monte || reduz()) return;
-    const m = monte.getBoundingClientRect();
-    for (const c of cartas) {
-      if (!c.isConnected) continue;
-      const r = c.getBoundingClientRect();
-      const base = getComputedStyle(c).transform; const fim = base && base !== 'none' ? base : 'none';
-      c.animate([{ transform: `translate(${m.left + m.width / 2 - (r.left + r.width / 2)}px,${m.top + m.height / 2 - (r.top + r.height / 2)}px) rotate(-35deg) scale(${m.width / r.width})`, opacity: .3 },
-        { transform: fim, opacity: 1 }], { duration: D(360), easing: EASE.sai });
-      monte.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: D(160) });
-      await espera(intervalo);
-    }
+    const m = monte.getBoundingClientRect(), mx = m.left + Math.min(m.width, 40) / 2, my = m.top + m.height / 2, vs = [];
+    cartas.filter(c => c.isConnected).forEach((c, i) => {   // todas começam escondidas e saem da pilha uma a uma
+      const r = c.getBoundingClientRect(), dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      vs.push(c.animate([{ translate: `${dx}px ${dy}px`, scale: '.22', rotate: '-14deg', opacity: 0 },
+        { translate: `${dx * .45}px ${dy * .45 - 30}px`, scale: '.6', opacity: 1, offset: .45 },
+        { translate: '0 0', scale: '1', rotate: '0deg', opacity: 1 }], { duration: D(380), delay: D(i * intervalo), easing: EASE.sai, composite: 'add', fill: 'backwards' }).finished.catch(() => {}));
+      setTimeout(() => monte.isConnected && monte.animate([{ scale: '1' }, { scale: '1.12' }, { scale: '1' }], { duration: D(160) }), D(i * intervalo));
+    });
+    await Promise.all(vs);
   };
-  FX.descartar = async (cartas, pilha, { intervalo = 45 } = {}) => {
+  FX.descartar = async (cartas, pilha, { intervalo = 45, z = 40 } = {}) => {
     const vs = [];
-    for (const c of cartas) { vs.push(FX.voar(c, pilha, { ms: 340, escalaFim: .45, altura: .12, giro: 14 })); await espera(intervalo); }
+    for (const c of cartas) { vs.push(FX.voar(c, pilha, { ms: 340, escalaFim: .2, altura: .12, giro: 10, z })); await espera(intervalo); }
     await Promise.all(vs);
     if (pilha && !reduz()) pilha.animate([{ scale: '1.12' }, { scale: '1' }], { duration: D(220), easing: EASE.salta, composite: 'add' });
   };
@@ -1116,7 +1121,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const a = descarte.getBoundingClientRect(), b = monte.getBoundingClientRect(), vs = [];
     for (let i = 0; i < Math.min(n, 12); i++) {
       const f = document.createElement('div');
-      f.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${b.width}px;height:${b.height}px;border-radius:5px;z-index:8998;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.7);background:${verso ? `url(${verso}) center/cover` : '#3a2a40'}`;
+      f.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${b.width}px;height:${b.height}px;border-radius:5px;z-index:${FX.Z};pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.7);background:${verso ? `url(${verso}) center/cover` : '#3a2a40'}`;
       document.body.appendChild(f);
       const dx = b.left - a.left, dy = b.top - a.top, alto = -90 - rnd(0, 50);
       vs.push(f.animate([{ transform: 'rotate(0)' }, { transform: `translate(${dx / 2}px,${dy / 2 + alto}px) rotate(${rnd(-200, -160)}deg)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(-360deg)` }],
@@ -1207,14 +1212,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   FX.onda = (el, cor = '#ffcf5a') => {
     if (!el || reduz()) return;
     const c = centro(el), o = document.createElement('div'), t = Math.max(c.r.width, c.r.height) * 1.1;
-    o.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px;border-radius:50%;z-index:9000;pointer-events:none;border:6px solid ${cor};box-shadow:0 0 24px ${cor}, inset 0 0 24px ${cor}`;
+    o.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px;border-radius:50%;z-index:${FX.Z};pointer-events:none;border:6px solid ${cor};box-shadow:0 0 24px ${cor}, inset 0 0 24px ${cor}`;
     document.body.appendChild(o);
     o.animate([{ transform: 'scale(.2)', opacity: 1, borderWidth: '10px' }, { transform: 'scale(2.6)', opacity: 0, borderWidth: '1px' }], { duration: D(560), easing: EASE.sai }).finished.then(() => o.remove(), () => o.remove());
   };
   FX.vinheta = (ms = 700, forca = .55) => {
     if (reduz()) return;
     const v = document.createElement('div');
-    v.style.cssText = 'position:fixed;inset:0;z-index:8997;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%)';
+    v.style.cssText = `position:fixed;inset:0;z-index:${FX.Z - 1};pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%)`;
     document.body.appendChild(v);
     v.animate([{ opacity: 0 }, { opacity: forca, offset: .3 }, { opacity: forca, offset: .7 }, { opacity: 0 }], { duration: D(ms), easing: 'ease-in-out' }).finished.then(() => v.remove(), () => v.remove());
   };
@@ -1369,12 +1374,12 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (cssPal) return; cssPal = true;
     const st = document.createElement('style');
     st.textContent = `
-.fx-pal-ic{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:9050;pointer-events:none;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 2px #000)}
-.fx-pal-rot{position:fixed;z-index:9060;pointer-events:none;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;
+.fx-pal-ic{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:46;pointer-events:none;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 2px #000)}
+.fx-pal-rot{position:fixed;z-index:47;pointer-events:none;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;
   font:900 24px/1 var(--f-tit,Georgia,serif);letter-spacing:.02em;color:var(--c);
   text-shadow:0 2px 0 #120a04,0 0 2px #120a04,0 0 12px color-mix(in srgb,var(--c) 70%,transparent)}
 .fx-pal-rot img{width:28px;height:28px;filter:drop-shadow(0 1px 1px #000)}
-.fx-conv{position:fixed;z-index:9070;pointer-events:none;translate:-50% -50%;text-align:center;white-space:nowrap}
+.fx-conv{position:fixed;z-index:48;pointer-events:none;translate:-50% -50%;text-align:center;white-space:nowrap}
 .fx-conv b{display:block;font:900 30px/1.05 var(--f-tit,Georgia,serif);letter-spacing:.03em;
   background:linear-gradient(#fff6d0,#ffd36a 55%,#c8902a);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 #1a0f04) drop-shadow(0 0 10px rgba(255,200,90,.6))}
@@ -1589,10 +1594,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
+    if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
     const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
     if (U.folha === 'recompensa' && P.recompensa) { const ch = P.recompensa.join(); if (U.fxRevelou !== ch) { U.fxRevelou = ch;
       $.querySelectorAll('[data-rec]').forEach((b, i) => { const r = C[b.dataset.rec] && C[b.dataset.rec].rar; FX.revelar(b, r === 'exclusiva' || r === 'rara' ? 'rara' : r === 'incomum' ? 'incomum' : 'comum', 250 + i * 260); }); } }
-    if (U.fxTurnoNovo && !U.invasao && !U.folha && maoEl) { const pb = $.querySelector('.pilhas span'); if (pb) FX.comprar(pb, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha && !U.toast && maoEl && !document.querySelector('.veu, .toast, .golpe-chefe, .tut-foco, .rolagem')) {
+      const [pb, pd] = $.querySelectorAll('.pilhas span'), de = U.fxPilhas && U.fxPilhas.d > P.descarte.length ? pd : pb;
+      if (de) FX.comprar(de, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
     const mesa = $.querySelector('.mesa.playmat');
     if (mesa) FX.ambiente(mesa, { luzes: [mesa.querySelector('#braseiro')], fracas: [...mesa.querySelectorAll('.cidade3 .dt')].filter((_, i, a) => i === 0 || i === a.length - 1) });
     $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
@@ -2376,7 +2385,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (window.FX) { const ve = $.querySelector(`.mesa .vc[data-v="${r.rei ? 'rei' : r.alvo.uid}"]`) || (r.rei && $.querySelector('#rei'));
       U.fxRect = ve ? ve.getBoundingClientRect() : null;
       if (ve && r.venceu && !r.rei) { const rr = U.fxRect, cl = ve.cloneNode(true); cl.removeAttribute('data-v');
-        cl.style.cssText = `position:fixed;left:${rr.left}px;top:${rr.top}px;width:${rr.width}px;height:${rr.height}px;margin:0;z-index:70;pointer-events:none`;
+        cl.style.cssText = `position:fixed;left:${rr.left}px;top:${rr.top}px;width:${rr.width}px;height:${rr.height}px;margin:0;z-index:45;pointer-events:none`;
         document.body.appendChild(cl); (r.caminho === 'P' && FX.convencer ? FX.convencer(cl, $.querySelector('#mao')) : FX.dissolver(cl)).then(() => cl.remove()); } }
     popCombo(r.passos);
     revideNaTela(r);
@@ -2484,7 +2493,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function encerrarTurno() {
     if (!P || P.fim) return;
     if (window.FX && P.ritmo && !U.fxDescartando && !U.ocupado) { const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
-      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true; FX.descartar(cs, pd).then(() => { U.ocupado = false; encerrarTurno(); U.fxDescartando = false; }); return; } }
+      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true;
+        if (U.toast) { U.toast = null; clearTimeout(timerToast); const tt = $.querySelector('#toast'); if (tt) tt.remove(); }
+        FX.descartar(cs, pd).then(() => { U.ocupado = false; U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length }; encerrarTurno(); U.fxDescartando = false; }); return; } }
     clearTimeout(timerFim); U.mira = null; U.toast = null;
     const reiAntes = P.rei ? { nome: P.rei.nome, img: P.rei.img } : null;
     const pas = M.fimDoTurno(P);
