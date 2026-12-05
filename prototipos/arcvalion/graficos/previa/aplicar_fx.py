@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aplica os efeitos do fx.js (Etapas 1 e 2) numa cópia de uma versão do Arcvalion.
+"""Aplica os efeitos do fx.js (Etapas 1 e 2, mais a luz, a névoa e os dados da pesquisa de beleza e clareza) numa cópia de uma versão do Arcvalion.
 
 Uso: python3 aplicar_fx.py <pasta-da-versão> <pasta-de-saída> [--unico]
 Com --unico, gera um index.html só, com o fx.js embutido e <base> apontando para a versão do jogo
@@ -27,12 +27,17 @@ TROCAS = [
      """function render() {
     if (!window.FX || !P) return renderBase();
     const f1 = FX.flipAntes($, '.mao .cm[data-uid]'), f2 = FX.flipAntes($, '.mesa .vc[data-v]', 'v'), f3 = FX.numerosAntes($, ['.orbe b', '.pilhas b']);
+    const vA = U.fxVBase || new Set([...$.querySelectorAll('.mesa .vc[data-v]')].map(e => e.dataset.v));
     const r = renderBase();
-    try { f1({ entrada: true }); f2({ entrada: false }); f3(); fxDepois(); } catch (e) { console.warn('fx', e); }
+    try { f1({ entrada: true }); f2({ entrada: false }); f3();
+      if (U.invasao) U.fxVBase = vA; else { U.fxVBase = null; let k = 0; if (vA.size) $.querySelectorAll('.mesa .vc[data-v]').forEach(e => { if (!vA.has(e.dataset.v)) FX.surgir(e, 150 * k++); }); }
+      fxDepois(); } catch (e) { console.warn('fx', e); }
     return r;
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    const mesa = $.querySelector('.mesa.playmat');
+    if (mesa) FX.ambiente(mesa, { luzes: [mesa.querySelector('#braseiro')], fracas: [...mesa.querySelectorAll('.cidade3 .dt')].filter((_, i, a) => i === 0 || i === a.length - 1) });
     $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
       if (rar === 'rara') FX.brilho(b, 'rara'); else if (rar === 'exclusiva') FX.brilho(b, 'exclusiva', { medalhao: [.84, .42, .105] }); });
     if (U.folha === 'inspecionar' && U.fxDe) { const img = $.querySelector('.zoom img'); if (img) FX.ampliar(U.fxDe, img); U.fxDe = null; }
@@ -104,6 +109,10 @@ TROCAS = [
     ('guarda a posição da carta para ampliar até a leitura',
      "U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid;",
      "U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid;"),
+
+    ('dados que ensinam: +1 sobre o que conta, cinza no que não conta',
+     "if (conta(x)) e.classList.add('conta');",
+     "if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e); } else if (window.FX) FX.dadoFora(e);"),
 
     ('turno novo: intenções e energia animadas',
      "U.invasao = null; if (P.fim) U.folha = 'fim'; render();",
