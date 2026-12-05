@@ -138,6 +138,8 @@ Testado na prévia sobre a 053640: 3 turnos, 6 cenas no meio do turno e 3 no fim
 
 Ajuste para as regras da 063150 (pedido do construtor): os rótulos da cena passam a ter no mínimo 14 px na tela (medido em 390 px: Névoa 17, Campo 20, Muralha 23, Portão 26, bairros 24 e 25, "Você" 29). Os quadradinhos do bairro leem `integ/integMax` (até 8 ou 9, em pinos de 7 por 9 px) e a defesa do turno (`d.defTemp`) aparece como quadradinhos dourados ao lado. Para isso, a `fxFoto()` ganha `prot: d.defTemp || 0` na linha dos bairros. Se a fxFoto já está no jogo, o `aplicar_fx.py` só troca `max: d.integMax, caido: d.caido })),` por `max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),`. Testado na prévia sobre a 063150: as cenas rodam, sem erro no console.
 
+Ajuste para a 065501 (os acampados atacam o bairro deles todo fim de turno): a cena mostra "Os acampados atacam o <bairro>" com as peças acampadas avançando sobre o hexágono, mesmo sem onda no Portão. Se o bairro já caiu, as peças avançam sobre "Você ♥N", que perde a Vida ("Os acampados atacam você: −N de Vida"). Se o grupo do Portão chega a um bairro caído, avança sobre você ("Atacam você: −N"), e o recado final diz "Próximo alvo: você" quando o bairro na mira já caiu. Só muda o tabuleiro.js; a fxFoto já tinha `vida`. Testado sobre a 065501 com 8 turnos passando sem jogar e com 3 turnos jogando: nenhum erro no console.
+
 ## 3. Só no laboratório (ainda não ligado)
 
 | Melhoria | Função | Observação |

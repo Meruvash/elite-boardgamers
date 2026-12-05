@@ -216,12 +216,19 @@
       const doPortao = o.fim ? [...A].filter(([u, l]) => l.z === 'portao' && !(B2.get(u) && B2.get(u).z)) : [];
       const perdeu = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ < b.integ ? i : -1).filter(i => i >= 0);
       const alvo = perdeu[0] ?? antes.alvo;
-      if (doPortao.length && cena.B[alvo]) {
+      const portaoEmVoce = doPortao.length > 0 && !!(antes.bairros[alvo] && antes.bairros[alvo].caido);
+      if (doPortao.length && cena.B[alvo] && !portaoEmVoce) {
         diz(cena, `Atacam ${oA(cena.B[alvo].b.nome)}!`, 0); await espera(550);
         const q = cena.B[alvo].q;
         await Promise.all(doPortao.map(([u], i) => { const p = cena.P.get(u); return p && p.e.animate([{ translate: '0 0' }, { translate: `${(q.x - p.x) * .75}px ${(q.y - p.y) * .75 - 10}px`, offset: .45 }, { translate: '0 0' }],
           { duration: D(560), delay: D(i * 90), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; }));
       }
+      // 2b) os acampados atacam o bairro deles todo fim de turno, haja ou não onda no Portão
+      const acAtk = o.fim ? perdeu.filter(i => (antes.acamp[i] || []).length && !(doPortao.length && i === alvo) && cena.B[i]) : [];
+      for (const i of acAtk) { const q = cena.B[i].q;
+        diz(cena, `Os acampados atacam ${oA(cena.B[i].b.nome)}`, 0); await espera(500);
+        await Promise.all(antes.acamp[i].map((v, k) => { const p = cena.P.get(v.uid); return p && p.e.animate([{ translate: '0 0' }, { translate: `${(q.x - p.x) * .8}px ${(q.y - p.y) * .8 - 8}px`, offset: .45 }, { translate: '0 0' }],
+          { duration: D(480), delay: D(k * 80), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; })); }
       if (perdeu.length) som('devastar');
       perdeu.forEach(i => { const b = cena.B[i], dano = antes.bairros[i].integ - depois.bairros[i].integ;
         b.bx.animate([{ filter: 'none', translate: '0 0' }, { filter: 'brightness(2.2) saturate(2) hue-rotate(-20deg)', translate: '-5px 0' }, { translate: '5px 0' }, { filter: 'none', translate: '0 0' }], { duration: D(460) });
@@ -232,6 +239,14 @@
       const caiu = depois.bairros.map((b, i) => b.caido && !antes.bairros[i].caido ? i : -1).filter(i => i >= 0 && cena.B[i]);
       for (const i of caiu) { const b = cena.B[i]; b.bx.classList.add('caido'); som('boom');
         cena.add('empe', b.q.x, b.q.y + 4, '<span class="dano">CAIU</span>'); await diz(cena, `${OA(b.b.nome)} caiu`, 800); }
+      // 2c) acampados num bairro que já caiu atacam você (o que sobra da Vida perdida, fora revide e chefe)
+      const jaFoi = pas.filter(x => (x.t === 'revide' || x.t === 'chefe') && x.dano > 0).reduce((s, x) => s + x.dano, 0);
+      const resto = o.fim && cena.voce && typeof antes.vida === 'number' && typeof depois.vida === 'number' ? antes.vida - depois.vida - jaFoi : 0;
+      const acV = antes.bairros.map((b, i) => b.caido && (antes.acamp[i] || []).length ? i : -1).filter(i => i >= 0);
+      if (resto > 0 && (acV.length || portaoEmVoce)) { const alvoV = cena.voce;
+        await Promise.all([...acV.flatMap(i => antes.acamp[i]), ...(portaoEmVoce ? doPortao.map(([, l]) => l.v) : [])].map((v, k) => { const p = cena.P.get(v.uid); return p && p.e.animate([{ translate: '0 0' }, { translate: `${(alvoV.x - p.x) * .6}px ${(alvoV.y - p.y) * .6 - 10}px`, offset: .45 }, { translate: '0 0' }],
+          { duration: D(520), delay: D(k * 80), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; }));
+        cena.ferir(resto); som('boom'); await diz(cena, portaoEmVoce ? `Atacam você: −${resto} de Vida` : `Os acampados atacam você: −${resto} de Vida`, 700); }
       await Promise.all(doPortao.map(async ([u]) => { const p = cena.P.get(u), d = B2.get(u); if (!p) return;
         if (d && d.acamp != null && cena.B[d.acamp]) { const q = cena.B[d.acamp].q; await anda(p, [{ x: q.x, y: q.y + 6 }]); p.e.animate([{ scale: '1' }, { scale: '.7' }], { duration: D(200), fill: 'forwards' }); }
         else { await p.e.animate([{ opacity: 1 }, { opacity: 0, filter: 'blur(5px)' }], { duration: D(420), fill: 'forwards' }).finished; p.s.remove(); } }));
@@ -282,7 +297,8 @@
       if (o.fim) {
         if (pas.some(x => x.t === 'rei')) { som('reiEntra'); await diz(cena, 'O chefe chegou', 900); }
         if (o.energia) await diz(cena, `Turno novo: energia sobe para ${o.energia}`, 900);
-        await diz(cena, depois.alvo >= 0 && cena.B[depois.alvo] ? `Próximo alvo: ${cena.B[depois.alvo].b.nome}` : 'Nenhum bairro ameaçado agora', 900);
+        const bA = depois.alvo >= 0 && cena.B[depois.alvo] ? depois.bairros[depois.alvo] : null;
+        await diz(cena, bA ? (bA.caido ? 'Próximo alvo: você' : `Próximo alvo: ${cena.B[depois.alvo].b.nome}`) : 'Nenhum bairro ameaçado agora', 900);
       }
     });
   }
