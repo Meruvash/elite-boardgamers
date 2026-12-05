@@ -62,6 +62,26 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | Mapa dos Salões Afundados (mesa e chão) | rosa empoeirado e ouro oxidado, sombra índigo |
 | Mapa da Floresta sem Sol (mesa e chão) | verde-musgo e violeta, acento de seiva dourada |
 | Mapa do Coração da Névoa (mesa e chão) | carvão e carmim de brasa, acento prata pálido |
+| Evento de lugar: placa_trocada | dusty slate blue and parchment yellow |
+| Evento de lugar: contrabandista_de_sal | salt white and smuggler indigo |
+| Evento de lugar: jogo_dos_ossinhos | candle ochre and tomb moss green |
+| Evento de lugar: sala_que_aperta | oppressive iron grey and spilled crimson cloth |
+| Evento de lugar: pescador_de_cinza | ash silver and rust copper |
+| Evento de lugar: barcos_de_papel | soft paper cream and river teal dusk |
+| Evento de lugar: ponte_de_barcos | rotten wood brown-green and tarpaulin orange |
+| Evento de lugar: fiscal_do_cais | bureaucratic olive and ink black with sealing-wax red |
+| Evento de lugar: outro_arauto | pale bone and dying lantern blue |
+| Evento de lugar: ecos_adiantados | resonant violet stone and pale gold sound waves |
+| Evento de lugar: arquivo_afogado | drowned ash grey and silver seal glint |
+| Evento de lugar: coluna_que_sua | dark oil black and amber lamplight |
+| Evento de lugar: vulto_que_lembra | root brown and phantom pale green |
+| Evento de lugar: frutas_ao_contrario | upside-down orchard emerald and glowing fruit coral |
+| Evento de lugar: o_raizeiro | knotted root umber and moss gold |
+| Evento de lugar: laco_de_raiz | tangled root ochre and nest glitter |
+| Evento de lugar: ultima_cereira | soft beeswax gold and cold stone blue |
+| Evento de lugar: porta_da_sua_rua | thick fog violet and warm kitchen yellow |
+| Evento de lugar: dados_das_ruas | ghostly guild green and bone dice |
+| Evento de lugar: vendedora_de_folego | misty sage and glass bottle glints |
 
 ## Colorização rica (pedido do autor, 03/12/2026)
 
