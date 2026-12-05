@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-130315 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-132439 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -52,6 +52,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-123205 | Etapa 1 da auditoria gráfica (seção 2k, aprovada pelo autor): `barra.css` no fim do `estilo.css`. A linha da `.relogio` (tela_luta.js) leva `span.rot-rel`, `span.acoes` com ícones e `#som.mudo`; os ids são os mesmos. Defeito em aberto, que já existia: em 390x600 e 360x640, numa luta com intenções de 2 linhas, a `.cidade3` fica abaixo do fim visível da mesa e os bairros não aparecem. Avisado à sessão de gráficos |
 | 20261205-124856 | Pedidos do autor. **Subchefe** na última fileira antes do chefe (`SUB_ANDAR = 5`; as garantias de sala não mexem nela). **Segurar a carta**: `contextmenu` e `dragstart` de imagem bloqueados no documento (fora de textarea, input e links), mais `-webkit-touch-callout: none` em `img`, `.cm`, `.vc`, `.mao` e `.mesa`. **Tutorial**: depois do primeiro resumo, o Corvo repete o turno como cena (`TAB.invasao` com fotos tiradas por ganchos `antesDoFimDoTurno`/`fimDoTurno` do treino; passo `cena` em tela_treino.js; balão `.tr-bal.topo.na-cena` abaixo do título da cena) e explica a cena do meio do turno; com "Reduzir movimento", esses passos pulam. **Legenda do mapa**: `.dm-leg b { flex: none }` |
 | 20261205-130315 | Etapa 2 da auditoria (seção 2m, aprovada pelo autor): `transicao.js` carregado depois dos `tela_*.js`, com `TRANS.ligar()`; `dado.css` no fim do `estilo.css`. 2ª revisão da barra (seção 2n): o bloco do `barra.css` foi trocado pelo novo (`.app { overflow: clip }`, placas `.int` mais justas e `.cidade3` sticky em telas até 700 px). Em 390x600, os bairros vão até 402 e o botão até 435; em 360x640, até 431 e 464. A `.trans-foto` some antes de 1,4 s |
+| 20261205-132439 | Etapa 3 da auditoria (seção 2o, aprovada pelo autor): `cenas.js` depois do transicao.js, com `CENAS.ligar()`; `cenas.css` no fim do `estilo.css`; `img/acampamento/acampamento.webp`. No motor, os passos do chefe saem marcados para a cena do tabuleiro: o devastar do chefe e o golpe/revide em você levam `deChefe: true, img, nome` (`devastarChefe` no motor_mesa.js). Pedido do autor: a animação do chefe no tabuleiro, encaminhada à sessão de gráficos |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
