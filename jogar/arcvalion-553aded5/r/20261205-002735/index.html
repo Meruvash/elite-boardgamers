@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-000419",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-002735",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -247,6 +247,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .tr-pag { padding: 12px 14px; border-radius: 14px; background: rgba(18,11,22,.82); box-shadow: inset 0 0 0 1px #6b5a72; } .tr-pag p:last-child { margin-bottom: 0; }
 .tr-pag p, .tr-fim > p { font: 500 19px/1.42 var(--f-txt); color: #e6dac4; }
 .tr-lista { margin: 0 0 8px; padding-left: 20px; font: 500 19px/1.42 var(--f-txt); color: #e6dac4; } .tr-lista li { margin-bottom: 9px; } .tr-lista b, .tr-pag p b { color: #ffe9ad; }
+.tr-ganhou { padding: 10px 12px; border-radius: 12px; background: rgba(60,40,10,.7); box-shadow: inset 0 0 0 1.5px var(--ouro); color: #ffe9ad !important; } .tr-monge { display: grid; justify-items: center; margin: 4px 0 10px; } .tr-monge img { width: min(72%, 260px); height: auto; border-radius: 12px; box-shadow: 0 0 0 2px var(--ouro), 0 8px 22px rgba(0,0,0,.6); }
+.tr-h { margin: 14px 0 6px; font: 900 19px var(--f-tit); color: var(--ouro); } .tr-aulas { display: grid; gap: 8px; margin: 0 0 10px; } .tr-aulas button { display: block; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; border-radius: 12px; background: linear-gradient(#3a2a40, #24182a); box-shadow: inset 0 0 0 1.5px #a07c3e; color: var(--creme); text-align: left; cursor: pointer; } .tr-aulas b { display: block; font: 800 18px var(--f-ui); color: #ffe9ad; } .tr-aulas small { font: 600 15px var(--f-ui); color: #d9cbb0; }
 .tr-niveis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; } .tr-niveis span { padding: 8px 2px; border-radius: 8px; text-align: center; font: 900 15px var(--f-tit); color: #1a1008; }
 .tr-niveis .nv1 { background: linear-gradient(#d99a62, #9a5a2c); } .tr-niveis .nv2 { background: linear-gradient(#eef1f4, #9aa3ad); } .tr-niveis .nv3 { background: linear-gradient(#ffe58a, #c9962a); } .tr-niveis .nvr { background: linear-gradient(#d9a8ff, #7a3fc0); color: #fff; }
 .tr-fim .aj-leg { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 10px; } .tr-fim .aj-leg div { display: flex; gap: 8px; align-items: flex-start; font: 500 17px/1.3 var(--f-txt); color: #d9cbb0; } .tr-fim .aj-leg b { display: block; color: #ffe9ad; }
@@ -996,66 +998,89 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const trUid = id => { const c = P.mao.find(x => x.id === id); return c ? c.uid : -1; };
   const trCm = id => `.mao .cm[data-uid="${trUid(id)}"]`;
   const trVc = nome => nome === 'rei' ? '#rei' : `.mesa .vc[data-v="${(M.vultosNaMesa(P).find(x => x.v.nome === nome) || { v: {} }).v.uid}"]`;
-  const TR_LICAO = ['', 'Lição 1 de 4 · A Espada', 'Lição 2 de 4 · A Palavra', 'Lição 4 de 4 · O chefe', 'Prova final · Sozinho', 'Lição 3 de 4 · Misturar'];
-  // Texto do Corvo: frases curtas, uma ideia por balão (a letra é grande: cada balão tem no máximo umas 5 linhas no celular)
-  const TR_PASSOS = [
-    { t: 'fala', txt: 'Crá! Eu sou o <b>Corvo</b>. Já vi muito mercador virar adubo nesta estrada. Quatro lições curtas e você desce sabendo o que faz.', bt: 'Vamos' },
-    { t: 'fala', txt: 'Aqui tudo é de verdade: as cartas, os dados e os tapas.', bt: 'Certo' },
-    { t: 'fala', foco: () => '.orbe', txt: 'Esta é a sua <b>ENERGIA</b>: 3 por turno. Cada carta gasta o número que está no canto dela.' },
-    { t: 'fala', foco: () => '.arena', txt: 'Os Vultos descem a estrada: <b>Campo, Muralha, Portão</b>. Quem chega ao Portão ataca a cidade no fim do turno.' },
-    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'Esta é a <b>Sombra do Medo</b>. O coração é a Vida (7), a garra é o Ataque. <b>Só Espada</b>: criatura não conversa.' },
-    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: 'Toque em <b>GOLPE DE GUARDA</b> e depois na Sombra. A carta dá +2 e você rola 2 dados: cada dado de <b>1 a 7</b> vale +1 de dano.' },
-    { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: '2 da carta + 2 dos dados = <b>4 de dano</b>. Ela ficou de pé e ganhou a etiqueta <b>REVIDA</b>: vai bater em você no fim do turno.' },
-    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'A Carroças está <b class="tr-verde">VERDE</b> e custa 0. É o <b>ELO</b>: carta com o mesmo ícone da anterior custa 1 a menos.' },
-    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'E tem o <b>COMBO</b>: cada carta jogada no turno dá +1 às próximas (até +2).' },
-    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Sombra do Medo', txt: 'Jogue a <b>CARROÇAS</b> na Sombra. De graça. Eu adoro de graça.' },
-    { t: 'fala', foco: () => trCm('golpe_de_guarda_2'), txt: 'Caiu! Você ganhou <b>Guarda 2</b> e Crédito. E a carta que a Sombra carregava agora é <b>sua</b>: todo Vulto vencido vira carta na sua mão.' },
-    { t: 'fala', foco: () => trCm('investida'), txt: 'A Investida pisca <b class="tr-branco">BRANCO</b>: é a <b>ESCADA</b>. Carta de custo <b>maior</b> que a anterior bate +1. Jogue do barato para o caro.' },
-    { t: 'joga', carta: 'investida', alvo: 'Lobo da Fumaça', txt: '<b>INVESTIDA</b> no Lobo. São 4 da carta, +1 da Escada e +2 do Combo. Coitado do Lobo.' },
-    { t: 'fala', foco: () => '.orbe', txt: 'Dois Vultos no mesmo turno dão <b>EMBALO</b>: +1 de energia. A estrada ficou limpa e a cidade está a salvo.' },
-    { t: 'fim', txt: 'Toque em <b>ENCERRAR TURNO</b>. É no fim do turno que os Vultos agem: revidam, atacam e descem a estrada.' },
-    { t: 'resumo', txt: 'Este é o <b>resumo do turno</b>: quem atacou e quem desceu. Leia sempre. <b>Toque no resumo</b> para continuar.' },
-    { t: 'faz', fase: 2 },
-    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza'), txt: 'Visita! Este é uma <b>PESSOA</b>. Gente não se mata: se <b>CONVENCE</b>, com as cartas azuis de <b>Palavra</b>.' },
-    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Encha as três barrinhas: <b>Urgência, Confiança e Valor</b>. O cadeado: o Valor só conta <b>depois</b> que a Urgência estiver cheia.' },
-    { t: 'joga', carta: 'o_espelho_do_amanha', alvo: 'Arauto do Rei-Cinza', txt: 'Jogue <b>O ESPELHO DO AMANHÃ</b> nele: +2 de Urgência. Na Palavra, dado de <b>8 a 20</b> dá um ícone do tipo que saiu.' },
-    { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Urgência cheia: <b>o cadeado abriu</b>. E um dado deu 1 de Confiança de brinde. Falta 1 de Confiança e 1 de Valor.' },
-    { t: 'fala', foco: () => trCm('proposta_selada'), txt: 'A Proposta custa 2, mais que o Espelho. Brilho <b class="tr-branco">BRANCO</b>: é a Escada. Na Palavra, cada degrau vale <b>+1 ícone que falta</b>.' },
-    { t: 'joga', carta: 'proposta_selada', alvo: 'Arauto do Rei-Cinza', txt: '<b>PROPOSTA SELADA</b> no Arauto: +2 de Valor, +1 da Escada, +1 do Combo. Feche o negócio.' },
-    { t: 'fala', foco: () => '.placar', txt: 'Convencido! Ele virou seu <b>ALIADO</b>, deixou a carta dele na sua mão e pagou Crédito. Aliados votam em você quando um chefe aceitar conversar.' },
-    { t: 'faz', fase: 5 },
-    { t: 'fala', txt: 'Agora o pulo do gato: <b>misturar</b> Espada e Palavra no mesmo sujeito. Quem aprende isto joga o dobro.', bt: 'Mostre' },
-    { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Este <b>Saqueador</b> já apanhou: tem 4 de dano. Gente ferida não escuta conversa. Mas a Palavra ainda serve para outra coisa.' },
-    { t: 'joga', carta: 'palavra_mansa', alvo: 'Saqueador de Celeiro', txt: 'Jogue a <b>PALAVRA MANSA</b> no Saqueador. Falar com quem já está ferido é <b>CONFUNDIR</b>.' },
-    { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Etiqueta nova: <b>CONFUSO +2</b>. O dano ficou, e a próxima Espada nele bate mais forte. Falar de novo em seguida soma ainda mais: com 3 ou mais, ele nem revida.' },
-    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Saqueador de Celeiro', txt: '<b>GOLPE DE GUARDA</b> nele, agora: 2 da carta, +2 do Confuso e +1 do Combo. Ele está olhando para o lado errado.' },
-    { t: 'fala', foco: () => trVc('Desertor Assustado') + ' .req', txt: 'Caiu. Agora o <b>Desertor</b>: ele já estava ouvindo. A Confiança está cheia, mas a Urgência está vazia e o cadeado, fechado.' },
-    { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'Bater em quem já está ouvindo é <b>AMEAÇAR</b>. O golpe não fere: cada 2 de dano viram +1 de <b>Urgência</b>, e ele perde 1 de <b>Confiança</b>.' },
-    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Desertor Assustado', txt: 'Jogue a <b>CARROÇAS</b> no Desertor. Repare no aviso em cima dele: <b>Ameaça</b>.' },
-    { t: 'fala', foco: () => trVc('Desertor Assustado') + ' .req', txt: 'Urgência cheia, cadeado aberto. Custou 1 de Confiança, só na primeira ameaça do turno. Ameaçar de novo em seguida faz a Urgência que sobra virar Valor.' },
-    { t: 'fala', txt: 'Decore: <b>ferido + Palavra = CONFUNDIR</b> (a próxima Espada bate mais). <b>Ouvindo + Espada = AMEAÇAR</b> (sobe a Urgência, cai a Confiança).', bt: 'Decorei' },
-    { t: 'fala', txt: 'Hum. Sentiu o chão tremer? Não fui eu.', bt: 'Ai, ai' },
-    { t: 'faz', fase: 3 },
-    { t: 'fala', foco: () => '.reimini, #rei', txt: 'Um <b>CHEFE</b>. Três regras. <b>1)</b> Ele tem Guarda: com Vulto na estrada, ninguém toca nele.' },
-    { t: 'fala', foco: () => '.reimini, #rei', txt: '<b>2)</b> Ele <b>revida na hora</b> cada carta que o acerta. <b>3)</b> No fim de <b>todo</b> turno ele bate em você e na cidade.' },
-    { t: 'joga', carta: 'bolsa_de_viagem', alvo: 'Sentinela de Cinza', txt: 'Primeiro, abra a guarda. A <b>BOLSA DE VIAGEM</b> custa 0: jogue na Sentinela. Custo 0 é o melhor começo de Escada.' },
-    { t: 'fala', foco: () => '#rei', txt: 'Guarda aberta. Leia a etiqueta dele: <b>REVIDA NA HORA</b>. E o seu Golpe ficou de graça (Elo) e mais forte (Escada).' },
-    { t: 'joga', carta: 'golpe_de_guarda', alvo: 'rei', txt: '<b>GOLPE DE GUARDA</b> no chefe. Prepare a cara.' },
-    { t: 'fala', foco: () => '.placar', txt: 'Viu? Bateu, levou. Cada carta nele custa Vida sua. Contra chefe, a conta é: <b>poucas cartas, cada uma bem gorda de combo</b>.' },
-    { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'rei', txt: '<b>CARROÇAS</b> nele. Custo igual ao da carta anterior <b>mantém</b> o degrau da Escada. E a Guarda segura parte do golpe dele.' },
-    { t: 'joga', carta: 'investida', alvo: 'rei', txt: '<b>INVESTIDA</b>. É o terceiro Elo do turno: fecha a <b>CORRENTE</b> e você compra 1 carta.' },
-    { t: 'fala', foco: () => '#encerrar', txt: 'Corrente fechada, carta nova na mão. Gaste o que sobrou e depois <b>encerre o turno</b>. Agora é ele quem bate.', bt: 'Entendi' },
-    { t: 'livre', ate: () => !!U.invasao },
-    { t: 'resumo', txt: 'Ele atacou a <b>CIDADE</b> e atacou <b>VOCÊ</b>. Todo turno. Bairro que cai tira Vida sua. <b>Toque no resumo</b> para continuar.' },
-    { t: 'faz', fase: 4 },
-    { t: 'fala', txt: 'Tome um gole do meu cantil: <b>Vida cheia</b>. Prova final, sem a minha asa: <b>derrube a Sombra sozinho</b>.', bt: 'Certo' },
-    { t: 'fala', txt: 'Dica de corvo velho: do barato para o caro, ícone puxando ícone. Bolsa (0), Golpe (1), Investida (2).', bt: 'Deixa comigo' },
-    { t: 'livre', ate: () => false },
-  ];
-  function treinoComecar(depois) {
+  // O TREINO SEGUE O PADRÃO DO COMO JOGAR DO SITE (docs/padrao/como-jogar.md; pedido do autor, 05/12/2026):
+  //  - promessa única: ao fim do treino básico o jogador joga o primeiro turno sozinho;
+  //  - ordem: a meta, a ideia do jogo (3 frases, 4 termos), os passos do turno no ponto de uso, um exemplo resolvido,
+  //    um "complete" e a mão de verdade do jogador;
+  //  - o que só aparece depois fica em "Ainda não precisa saber", com o lugar onde se aprende (as aulas extras, a um toque);
+  //  - os erros mais caros ditos como regra; os mesmos nomes sempre; frases curtas, sem travessão.
+  const TR_ROTULO = { basico: { 1: 'Passo 1 de 3 · A Espada', 2: 'Passo 2 de 3 · A Palavra', 6: 'Passo 3 de 3 · Sozinho' }, combos: { 1: 'Aula extra · Combos' }, misturar: { 5: 'Aula extra · Misturar' }, chefe: { 3: 'Aula extra · O chefe', 4: 'Aula extra · O chefe, sozinho' } };
+  const TR_AULA_NOME = { combos: 'Combos: pagar menos e bater mais', misturar: 'Misturar Espada e Palavra', chefe: 'Como enfrentar um chefe' };
+  const TR_AULAS = {
+    // ---------- o treino básico: "comece a jogar em 3 minutos" ----------
+    basico: [
+      { t: 'fala', txt: 'Crá! Eu sou o <b>Corvo</b>. A meta é uma só: em 3 minutos você joga o seu primeiro turno sem a minha ajuda.', bt: 'Vamos' },
+      { t: 'fala', foco: () => '.arena', txt: 'A ideia do jogo: os <b>Vultos</b> descem a estrada até o <b>Portão</b> e atacam a cidade. Você os detém com cartas.' },
+      { t: 'fala', foco: () => '.orbe', txt: 'Cada carta gasta <b>energia</b>: é o número no canto dela. Você tem 3 de energia por turno.' },
+      { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'Esta Sombra já está no Portão. O coração mostra a Vida dela: 7. Vamos derrubá-la com uma carta de <b>Espada</b>.' },
+      { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: '<b>1.</b> Toque na carta <b>GOLPE DE GUARDA</b>. <b>2.</b> Toque na Sombra.' },
+      { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'A carta deu 2 e os dados deram mais 2: <b>4 de dano</b>. Na Espada, cada dado de 1 a 7 acerta.' },
+      { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'Ela ficou de pé e ganhou a etiqueta <b>REVIDA</b>. Vulto que apanha e não cai bate em você no fim do turno.' },
+      { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Sombra do Medo', txt: 'Agora complete você: faltam 3 de Vida. Jogue a <b>CARROÇAS</b> na Sombra.' },
+      { t: 'fala', foco: () => trCm('golpe_de_guarda_2'), txt: 'Caiu! A carta que a Sombra carregava agora é sua. Todo Vulto vencido vira carta na sua mão.' },
+      { t: 'fim', txt: '<b>3.</b> Toque em <b>ENCERRAR TURNO</b>. É no fim do turno que os Vultos agem: revidam, andam e atacam.' },
+      { t: 'resumo', txt: 'Este é o <b>resumo do turno</b>: o que aconteceu e o que vem a seguir. <b>Toque nele</b> para continuar.' },
+      { t: 'faz', fase: 2 },
+      { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza'), txt: 'Agora uma <b>Pessoa</b>. Gente não se derruba: se <b>convence</b>, com as cartas azuis de <b>Palavra</b>.' },
+      { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Para convencer, encha as três barras embaixo dele: <b>Urgência, Confiança e Valor</b>.' },
+      { t: 'joga', carta: 'o_espelho_do_amanha', alvo: 'Arauto do Rei-Cinza', txt: 'Jogue <b>O ESPELHO DO AMANHÃ</b> no Arauto. Na Palavra, cada dado de 8 a 20 enche um pouco de uma barra.' },
+      { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'A Urgência encheu e o <b>cadeado</b> abriu. Guarde esta: o Valor só enche depois da Urgência cheia.' },
+      { t: 'joga', carta: 'proposta_selada', alvo: 'Arauto do Rei-Cinza', txt: 'Complete você: jogue a <b>PROPOSTA SELADA</b> no Arauto e feche o negócio.' },
+      { t: 'fala', foco: () => '.placar', txt: 'Convencido! Ele virou seu <b>Aliado</b> e deixou a carta dele na sua mão.' },
+      { t: 'faz', fase: 6 },
+      { t: 'fala', txt: 'Agora é com você: um Vulto e uma Pessoa. Antes de cada carta, olhe duas coisas: <b>quanto ela custa</b> e <b>quem está no Portão</b>.', bt: 'Deixa comigo' },
+      { t: 'livre', ate: () => !M.vultosNaMesa(P).length && trLivre() },
+      { t: 'vence' },
+    ],
+    // ---------- aulas extras (opcionais, a um toque na tela final) ----------
+    combos: [
+      { t: 'fala', txt: 'Aula extra: os <b>combos</b>. O jogo já faz a conta sozinho. Aqui você aprende a ordem que rende mais.', bt: 'Vamos' },
+      { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: 'Comece pelo <b>GOLPE DE GUARDA</b> na Sombra, como antes.' },
+      { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'A Carroças ficou <b class="tr-verde">VERDE</b> e custa 0. É o <b>Elo</b>: carta com o mesmo ícone da anterior custa 1 a menos.' },
+      { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'E tem o <b>Combo</b>: cada carta jogada no turno dá +1 às próximas, até +2.' },
+      { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Sombra do Medo', txt: 'Jogue a <b>CARROÇAS</b> na Sombra. De graça.' },
+      { t: 'fala', foco: () => trCm('investida'), txt: 'A Investida pisca <b class="tr-branco">BRANCO</b>. É a <b>Escada</b>: carta de custo maior que a anterior bate +1.' },
+      { t: 'joga', carta: 'investida', alvo: 'Lobo da Fumaça', txt: '<b>INVESTIDA</b> no Lobo: 4 da carta, +1 da Escada e +2 do Combo.' },
+      { t: 'fala', foco: () => '.orbe', txt: 'Dois Vultos vencidos no mesmo turno dão <b>Embalo</b>: +1 de energia.' },
+      { t: 'fala', txt: 'Guarde a ordem: <b>do barato para o caro, ícone puxando ícone</b>. Três Elos no mesmo turno fecham a <b>Corrente</b>: você compra 1 carta.', bt: 'Entendi' },
+      { t: 'vence' },
+    ],
+    misturar: [
+      { t: 'faz', fase: 5 },
+      { t: 'fala', txt: 'Aula extra: <b>misturar</b> Espada e Palavra no mesmo alvo.', bt: 'Mostre' },
+      { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Este Saqueador já tem 4 de dano. Gente ferida não escuta conversa. Mas a Palavra ainda serve para outra coisa.' },
+      { t: 'joga', carta: 'palavra_mansa', alvo: 'Saqueador de Celeiro', txt: 'Jogue a <b>PALAVRA MANSA</b> no Saqueador. Falar com quem já está ferido é <b>Confundir</b>.' },
+      { t: 'fala', foco: () => trVc('Saqueador de Celeiro'), txt: 'Etiqueta nova: <b>CONFUSO +2</b>. O dano ficou, e a próxima Espada nele bate 2 a mais.' },
+      { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Saqueador de Celeiro', txt: '<b>GOLPE DE GUARDA</b> nele: 2 da carta, +2 do Confuso e +1 do Combo.' },
+      { t: 'fala', foco: () => trVc('Desertor Assustado') + ' .req', txt: 'Agora o Desertor. Ele já estava ouvindo: a Confiança está cheia, mas a Urgência está vazia.' },
+      { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'Bater em quem já está ouvindo é <b>Ameaçar</b>. O golpe não fere: sobe a Urgência e tira 1 de Confiança.' },
+      { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Desertor Assustado', txt: 'Jogue a <b>CARROÇAS</b> no Desertor.' },
+      { t: 'fala', foco: () => trVc('Desertor Assustado') + ' .req', txt: 'Urgência cheia, cadeado aberto. Custou 1 de Confiança.' },
+      { t: 'fala', txt: 'Guarde: <b>ferido + Palavra = Confundir</b>. <b>Ouvindo + Espada = Ameaçar</b>. Em sequência no mesmo turno, as duas ficam mais fortes.', bt: 'Entendi' },
+      { t: 'vence' },
+    ],
+    chefe: [
+      { t: 'faz', fase: 3 },
+      { t: 'fala', foco: () => '.reimini, #rei', txt: 'Aula extra: um <b>chefe</b>. Regra 1: ele tem Guarda. Enquanto houver Vulto na estrada, ninguém toca nele.' },
+      { t: 'fala', foco: () => '.reimini, #rei', txt: 'Regra 2: ele <b>revida na hora</b> cada carta que o acerta. Regra 3: no fim de todo turno ele bate em você e na cidade.' },
+      { t: 'joga', carta: 'bolsa_de_viagem', alvo: 'Sentinela de Cinza', txt: 'Primeiro, abra a guarda: jogue a <b>BOLSA DE VIAGEM</b> na Sentinela. Ela custa 0.' },
+      { t: 'joga', carta: 'golpe_de_guarda', alvo: 'rei', txt: 'Guarda aberta. Agora o <b>GOLPE DE GUARDA</b> no chefe.' },
+      { t: 'fala', foco: () => '.placar', txt: 'Bateu, levou: cada carta nele custa Vida sua. Contra chefe, use <b>poucas cartas, cada uma com bastante combo</b>.' },
+      { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'rei', txt: '<b>CARROÇAS</b> nele. A Guarda que ela dá segura parte do golpe do fim do turno.' },
+      { t: 'joga', carta: 'investida', alvo: 'rei', txt: '<b>INVESTIDA</b> nele. É o terceiro Elo do turno: fecha a Corrente e você compra 1 carta.' },
+      { t: 'fala', foco: () => '#encerrar', txt: 'Gaste o que sobrou, se quiser, e <b>encerre o turno</b>. Agora é ele quem bate.', bt: 'Entendi' },
+      { t: 'livre', ate: () => !!U.invasao },
+      { t: 'resumo', txt: 'Ele atacou a cidade e atacou você. Bairro que cai tira Vida sua. <b>Toque no resumo</b> para continuar.' },
+      { t: 'faz', fase: 4 },
+      { t: 'fala', txt: 'Vida cheia. Agora derrube a Sombra de Treino sozinho: do barato para o caro, ícone puxando ícone.', bt: 'Deixa comigo' },
+      { t: 'livre', ate: () => false },
+    ],
+  };
+  const trPassos = () => TR_AULAS[(TR && TR.aula) || 'basico'];
+  function treinoComecar(depois, aula) {
     P = M.treino(); DR = null; J = null; DU = { tela: null };
     U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] };
-    TR = { i: 0, depois: depois || 'titulo', n0: 0, visto: -1 };
+    TR = { i: 0, depois: depois || 'titulo', aula: TR_AULAS[aula] ? aula : 'basico', n0: 0, visto: -1 };
     document.body.classList.add('treino'); Som.toca('encerrar'); render();
     clearInterval(TR.rel); TR.rel = setInterval(treinoTick, 180); treinoTick();
   }
@@ -1071,7 +1096,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function treinoTick() {
     if (!TR || !P) return;
     if (P.fim) return;                                  // a tela final é desenhada pelo render()
-    const s = TR_PASSOS[TR.i]; if (!s) return;
+    const s = trPassos()[TR.i]; if (!s) return;
+    if (s.t === 'vence') { if (!trLivre()) return treinoTrava(null); P.fim = 'vitoria'; P.motivo = 'treino'; treinoBalao(null); render(); return; }
     // passos automáticos
     if (s.t === 'faz') {
       if (!trLivre()) return treinoTrava(null);
@@ -1125,8 +1151,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const chave = TR.i + '|' + (U.mira ? 1 : 0);
     if (!bal) { bal = document.createElement('div'); bal.className = 'tr-bal'; document.body.appendChild(bal); }
     if (bal.dataset.k !== chave) {
-      bal.dataset.k = chave; const n = P.treino ? P.treino.fase : 1, pct = Math.round(100 * TR.i / (TR_PASSOS.length - 1));
-      bal.innerHTML = `<div class="tr-cx"><small><span class="tr-corvo" aria-hidden="true"></span>${TR_LICAO[n]}<i><u style="width:${pct}%"></u></i></small><p>${s.t === 'joga' && U.mira ? `Isso. Agora toque no alvo que está brilhando.` : s.txt}</p>
+      bal.dataset.k = chave; const n = P.treino ? P.treino.fase : 1, pct = Math.round(100 * TR.i / (trPassos().length - 1));
+      bal.innerHTML = `<div class="tr-cx"><small><span class="tr-corvo" aria-hidden="true"></span>${(TR_ROTULO[TR.aula] || {})[n] || 'Treino'}<i><u style="width:${pct}%"></u></i></small><p>${s.t === 'joga' && U.mira ? `Isso. Agora toque no alvo que está brilhando.` : s.txt}</p>
         <div class="tr-bts"><button class="tr-pular">Pular o treino</button>${s.t === 'fala' ? `<button class="tr-prox">${s.bt || 'Próximo'}</button>` : `<span class="tr-vez">${s.t === 'resumo' ? 'toque no resumo' : 'sua vez'}</span>`}</div></div>`;
       bal.querySelector('.tr-pular').onclick = () => { if (bal.querySelector('.tr-pular').dataset.c) return treinoSair(); const b = bal.querySelector('.tr-pular'); b.dataset.c = 1; b.textContent = 'Pular mesmo?'; };
       const px = bal.querySelector('.tr-prox'); if (px) px.onclick = () => { Som.toca('clique'); TR.i++; TR.visto = -1; treinoBalao(null); treinoTick(); };
@@ -1138,15 +1164,23 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // tela final do treino: o diploma, o que falta saber (mapa, melhorias, Mascate, Acampamento) e o presente
   const TR_FIM = [
-    ['Diploma de Arauto', () => `<p class="tr-d-sub">O Corvo assina embaixo, com a pata. Você já sabe:</p><ul class="tr-lista">
-      <li><b>Energia:</b> 3 por turno; cada carta gasta o número do canto.</li>
-      <li><b>Espada:</b> a carta soma dano e cada dado de 1 a 7 dá +1. Zere a Vida.</li>
-      <li><b>Palavra:</b> encha Urgência, Confiança e Valor. O Valor só conta com a Urgência cheia. Convencido vira Aliado.</li>
-      <li><b>Elo</b> <i class="tr-verde">(verde)</i>: mesmo ícone da carta anterior, custa 1 a menos. Três Elos fecham a Corrente: +1 carta.</li>
-      <li><b>Escada</b> <i class="tr-branco">(branco)</i>: custo maior que a anterior, +1 por degrau. Custo igual mantém; menor recomeça.</li>
-      <li><b>Combo e Embalo:</b> cada carta dá +1 às próximas (até +2); 2 Vultos vencidos no turno dão +1 de energia.</li>
-      <li><b>Misturar:</b> Palavra em quem já está ferido <b>confunde</b> (a próxima Espada bate mais). Espada em quem já está ouvindo <b>ameaça</b> (sobe a Urgência, cai 1 de Confiança). Em sequência no mesmo turno, as duas ficam mais fortes. Vale contra chefes.</li>
-      <li><b>Revide:</b> Vulto ferido bate no fim do turno. Chefe revida na hora e bate em você e na cidade todo turno.</li></ul>`],
+    ['Você já sabe jogar', () => { let f = {}; try { f = JSON.parse(localStorage.getItem('arc_aulas') || '{}'); } catch (e) {}
+      return `<p class="tr-d-sub">O Corvo assina embaixo, com a pata. O essencial é isto:</p><ul class="tr-lista">
+      <li><b>Energia:</b> 3 por turno. Cada carta gasta o número do canto.</li>
+      <li><b>Espada</b> derruba: a carta soma dano e cada dado de 1 a 7 acerta.</li>
+      <li><b>Palavra</b> convence: encha Urgência, Confiança e Valor. Cada dado de 8 a 20 ajuda.</li>
+      <li><b>Encerrar turno:</b> é quando os Vultos revidam, andam e atacam.</li></ul>
+      <h3 class="tr-h">Os erros mais caros</h3><ul class="tr-lista">
+      <li><b>Deixar Vulto no Portão.</b> Ele ataca a cidade no fim do turno, e bairro que cai tira Vida sua.</li>
+      <li><b>Bater e não derrubar.</b> O Vulto ferido que fica de pé revida.</li>
+      <li><b>Esquecer o cadeado.</b> O Valor só enche depois da Urgência cheia.</li></ul>
+      <h3 class="tr-h">Ainda não precisa saber</h3><p>O jogo avisa na hora em que cada coisa acontece. Quando quiser, o Corvo ensina em uma aula curta:</p>
+      <div class="tr-aulas">${Object.keys(TR_AULA_NOME).map(a => `<button data-aula="${a}"><b>${TR_AULA_NOME[a]}</b><small>${f[a] ? 'Aula feita. Toque para rever.' : 'Aula extra, opcional'}</small></button>`).join('')}</div>
+      <p>O mapa, as Melhorias, o Mascate e o Acampamento estão nas próximas páginas.</p>
+      <h3 class="tr-h">Como a Descida acaba</h3><p>Você vence quando derruba ou convence o Rei-Cinza, no fundo da Névoa. Você cai se a sua Vida chegar a zero. Cair faz parte: o que você juntou fica no Acampamento.</p>
+      ${TR_PREMIO ? `<p>Presente do Corvo por terminar o treino: <b>+${TR_PREMIO} Memórias</b> já estão no seu Acampamento.</p>` : ''}
+      ${TR && TR.ganhouCompleto ? `<p class="tr-ganhou">Treino completo! <b>+${TR.ganhouCompleto.memorias} Memórias, +${TR.ganhouCompleto.pedras} Pedras da Névoa e +${TR.ganhouCompleto.chaves} Chaves de Ferro</b> já estão no seu Acampamento.</p>` : ''}
+      ${trPremiosHTML()}`; }],
     ['O mapa da Descida', () => `<p>De cada sala saem <b>2 ou 3 caminhos</b>, sempre para baixo. Não dá para voltar: pense no caminho inteiro.</p>
       <p><b>A lanterna (${IC('oleo')} Óleo):</b> cada passo gasta 1 e mostra as salas logo abaixo. Sem Óleo você anda no escuro e as lutas ficam mais difíceis. <b>Clarear</b> (2 de Óleo) mostra 2 andares e é o único jeito de achar uma Fenda.</p>
       <div class="aj-leg">${LEG_SALAS.map(([k, t]) => `<div>${icSala(k)}<span><b>${DS.NO[k].nome}</b>${t}</span></div>`).join('')}</div>
@@ -1162,21 +1196,58 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <li><b>Pedras da Névoa:</b> de lutas, baús, Elites e Fendas. Erguem as Obras.</li>
       <li><b>Chaves de Ferro:</b> de Elites e chefes. Abrem fileiras, alternativas e Lembranças.</li>
       <li><b>Cinza Fria:</b> de chefes convencidos e do fundo da Névoa. Desperta os Aspectos.</li></ul>
-      <p>${TR_PREMIO ? `Presente do Corvo por terminar o treino: <b>+${TR_PREMIO} Memórias</b> já estão no seu Acampamento.` : 'O presente do Corvo você já levou da outra vez. Corvo não dá duas.'}</p>`],
+`],
   ];
   let TR_PG = 0, TR_PREMIO = 0;
+  // RECOMPENSAS DO TREINO (pedido do autor, 05/12/2026; TREINO.md): quem termina o básico e as três aulas extras ganha
+  // Memórias, Pedras e Chaves (uma vez). Os 7 primeiros do mundo a terminar tudo ganham a carta exclusiva O Monge Estudioso:
+  // quem conta os 7 é o servidor do site (/jogar/arcvalion-premio).
+  const TR_COMPLETO = { memorias: 40, pedras: 6, chaves: 2 }, MONGE = 'o_monge_estudioso', MONGE_URL = '/jogar/arcvalion-premio';
+  let TR_MONGE = { restam: null, pedindo: false };
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
+  function trAulasFeitas() { let f = {}; try { f = JSON.parse(ls('arc_aulas') || '{}'); } catch (e) {} return Object.keys(TR_AULA_NOME).filter(a => f[a]); }
+  const trCompleto = () => !!ls('arc_treino_premio') && trAulasFeitas().length === Object.keys(TR_AULA_NOME).length;
+  function trAparelho() { let d = ls('arc_aparelho'); if (!/^[0-9a-f]{32}$/.test(d || '')) { const b = new Uint8Array(16); crypto.getRandomValues(b); d = [...b].map(x => x.toString(16).padStart(2, '0')).join(''); ls('arc_aparelho', d); } return d; }
+  // entrega a recompensa de quem completou tudo (uma vez) e devolve o que foi dado agora
+  function trEntregarCompleto() { if (!trCompleto() || ls('arc_treino_completo')) return null; ls('arc_treino_completo', '1'); const L = LG.carregar(); L.memorias += TR_COMPLETO.memorias; L.total = (L.total || 0) + TR_COMPLETO.memorias; L.pedras += TR_COMPLETO.pedras; L.chaves += TR_COMPLETO.chaves; LG.salvar(L); return TR_COMPLETO; }
+  const trTemMonge = () => ((LG.carregar().exclusivas) || []).includes(MONGE);
+  // pede a carta ao servidor; "depois" redesenha a tela. Sem rede, tenta de novo na próxima vez que o jogo abrir.
+  function trPedirMonge(depois) {
+    if (!trCompleto() || trTemMonge() || ls('arc_monge') === 'acabou' || TR_MONGE.pedindo || typeof fetch !== 'function') return;
+    TR_MONGE.pedindo = true;
+    fetch(MONGE_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ d: trAparelho() }) }).then(r => r.json()).then(j => {
+      TR_MONGE.pedindo = false;
+      if (j && j.ganhou) { const L = LG.carregar(); L.exclusivas = [...new Set([...(L.exclusivas || []), MONGE])]; L.mongeNumero = j.numero; LG.salvar(L); ls('arc_monge', 'ganhou'); TR_MONGE.restam = null; }
+      else if (j && j.restam === 0) { ls('arc_monge', 'acabou'); TR_MONGE.restam = 0; }
+      depois && depois();
+    }).catch(() => { TR_MONGE.pedindo = false; });
+  }
+  function trVerMonge(depois) { if (TR_MONGE.restam != null || typeof fetch !== 'function') return; fetch(MONGE_URL).then(r => r.json()).then(j => { if (j && typeof j.restam === 'number') { TR_MONGE.restam = j.restam; depois && depois(); } }).catch(() => {}); }
+  function trPremiosHTML() {
+    const feitas = trAulasFeitas().length, tot = Object.keys(TR_AULA_NOME).length, comp = trCompleto(), L = LG.carregar(), tem = (L.exclusivas || []).includes(MONGE), arte = !!(C[MONGE] && C[MONGE].arte), est = ls('arc_monge');
+    const monge = tem ? `<b>A carta é sua${L.mongeNumero ? `: você foi o ${L.mongeNumero}º de 7` : ''}.</b> ${arte ? 'O Monge Estudioso começa no seu baralho em toda Descida.' : 'O Monge Estudioso entra no seu baralho assim que a ilustração ficar pronta.'}`
+      : est === 'acabou' || TR_MONGE.restam === 0 ? 'As 7 cartas já foram entregues.'
+      : comp ? (TR_MONGE.pedindo ? 'Conferindo com o Corvo se ainda há carta…' : 'Não deu para falar com o servidor agora. O jogo tenta de novo quando você abrir de novo, com internet.')
+      : `Os <b>7 primeiros</b> a terminar tudo ganham.${TR_MONGE.restam != null ? ` Restam <b>${TR_MONGE.restam} de 7</b>.` : ''}`;
+    return `<h3 class="tr-h">Recompensas do treino</h3><ul class="tr-lista">
+      <li><b>Treino básico:</b> 10 Memórias. ${ls('arc_treino_premio') ? 'Recebido.' : ''}</li>
+      <li><b>Básico e as 3 aulas extras (${feitas} de ${tot} feitas):</b> mais ${TR_COMPLETO.memorias} Memórias, ${TR_COMPLETO.pedras} Pedras da Névoa e ${TR_COMPLETO.chaves} Chaves de Ferro. ${ls('arc_treino_completo') ? 'Recebido.' : ''}</li>
+      <li><b>Carta exclusiva O Monge Estudioso:</b> ${monge}</li></ul>
+      ${arte && (tem || !comp) ? `<div class="tr-monge"><img src="cartas/leitura/${MONGE}.webp" alt="O Monge Estudioso: custo 0. Espada +3 ou 3 ícones à escolha. Compre 1 carta."></div>` : ''}`;
+  }
   function treinoFimTela() {
     document.querySelectorAll('.pop-combo, .golpe-chefe, .rolagem, .flut').forEach(e => e.remove());
     if (TR && !TR.acabou) {
       TR.acabou = true; clearInterval(TR.rel); document.querySelectorAll('.tr-bal, .tr-veu, .tr-foco').forEach(e => e.remove()); document.body.classList.remove('treino'); TR_PG = 0; TR_PREMIO = 0;
       clearTimeout(timerToast); clearTimeout(timerFim); U.toast = null; U.invasao = null;
-      if (P.fim === 'vitoria') { Som.toca('vitoria'); let ja = false; try { ja = !!localStorage.getItem('arc_treino_premio'); localStorage.setItem('arc_treino_premio', '1'); localStorage.setItem('arc_treino', '1'); localStorage.setItem('arc_tutorial', '1'); } catch (e) { ja = true; }
+      if (P.fim === 'vitoria' && TR.aula !== 'basico') { Som.toca('vitoria'); try { const f = JSON.parse(localStorage.getItem('arc_aulas') || '{}'); f[TR.aula] = 1; localStorage.setItem('arc_aulas', JSON.stringify(f)); } catch (e) {} TR.ganhouCompleto = trEntregarCompleto(); }
+      else if (P.fim === 'vitoria') { Som.toca('vitoria'); let ja = false; try { ja = !!localStorage.getItem('arc_treino_premio'); localStorage.setItem('arc_treino_premio', '1'); localStorage.setItem('arc_treino', '1'); localStorage.setItem('arc_tutorial', '1'); } catch (e) { ja = true; }
         if (!ja) { const L = LG.carregar(); L.memorias += 10; LG.salvar(L); TR_PREMIO = 10; } } else Som.toca('derrota');
     }
     if (P.fim !== 'vitoria') {
-      $.innerHTML = `<div class="titulo tr-fim"><span class="tr-corvo grande" aria-hidden="true"></span><h2>Caiu no treino</h2><p>Crá. Acontece com os melhores, e com você também. A Sombra de Treino não guarda rancor. Tente de novo: do barato para o caro, ícone puxando ícone.</p>
+      $.innerHTML = `<div class="titulo tr-fim"><span class="tr-corvo grande" aria-hidden="true"></span><h2>Caiu no treino</h2><p>Crá. Acontece com os melhores, e com você também. Ninguém aqui guarda rancor. Tente de novo: do barato para o caro, ícone puxando ícone.</p>
         <button class="btn grande" id="tr-denovo">Tentar de novo</button><button class="btn sec grande" id="tr-sair">Sair do treino</button></div>`;
-      $.querySelector('#tr-denovo').onclick = () => { const d = TR.depois; TR = null; treinoComecar(d); }; $.querySelector('#tr-sair').onclick = () => treinoSair('titulo'); return;
+      $.querySelector('#tr-denovo').onclick = () => { const d = TR.depois, a = TR.aula; TR = null; treinoComecar(d, a); }; $.querySelector('#tr-sair').onclick = () => treinoSair('titulo'); return;
     }
     const [tit, corpo] = TR_FIM[TR_PG], ult = TR_PG === TR_FIM.length - 1;
     $.innerHTML = `<div class="titulo tr-fim"><span class="tr-corvo grande ${TR_PG === 0 ? 'ri' : ''}" aria-hidden="true"></span><h2>${tit}</h2>
@@ -1187,6 +1258,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#tr-volta').onclick = () => { TR_PG = Math.max(0, TR_PG - 1); Som.toca('clique'); treinoFimTela(); };
     $.querySelector('#tr-vai').onclick = () => { Som.toca('clique'); if (ult) return treinoSair('descida'); TR_PG++; treinoFimTela(); };
     $.querySelector('#tr-tit')?.addEventListener('click', () => treinoSair('titulo'));
+    if (P && P.fim === 'vitoria' && TR_PG === 0) { const de = () => { if (TR && TR.acabou && TR_PG === 0 && document.querySelector('.tr-fim')) treinoFimTela(); }; trVerMonge(de); trPedirMonge(de); }
+    $.querySelectorAll('[data-aula]').forEach(b => b.onclick = () => { const d = TR ? TR.depois : 'titulo'; Som.toca('clique'); TR = null; treinoComecar(d, b.dataset.aula); });
   }
   // o combo aparece na tela: "ELO −1", "ESCADA +2", "CORRENTE!"
   function popCombo(passos) {
@@ -1783,6 +1856,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#lg-descer').onclick = () => novaDescida();
   }
   function titulo() {
+    try { trPedirMonge(); } catch (e) {}   // quem completou o treino sem internet: tenta buscar a carta exclusiva de novo
     // os botões de começar ficam logo abaixo do título (a tela do iPhone no Safari tem uns 660 px úteis); as opções vão para baixo
     $.innerHTML = `<div class="titulo capa">${SEM_MOV ? '<img class="capa-v" src="img/titulo/capa_animada_poster.webp" alt="">' : '<video class="capa-v" autoplay muted loop playsinline preload="auto" poster="img/titulo/capa_animada_poster.webp"><source src="img/titulo/capa_animada_720.webm" type="video/webm"><source src="img/titulo/capa_animada_720.mp4" type="video/mp4"></video>'}
       <span class="capa-vao" aria-hidden="true"></span><h1><img src="img/titulo/titulo_arcvalion.webp" alt="Arcvalion"></h1>

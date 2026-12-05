@@ -117,6 +117,8 @@
       mp: { grao: 0, sal: 0, ferro: 0, pergaminho: 0, madeira: 0, cera: 0 }, ofi: { escora: 0, vigilia: 0, banquete: 0 }, vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
       prof: 0, vida: vmax, vidaMax: vmax, credito: fx.credito || 0, aliados: fx.aliados || 0, poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + (fx.oleo || 0) - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + (fx.oleo || 0), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
     R.chefes = sortearChefes(R); R.elites = sortearElites(R);
+    // cartas exclusivas (dadas por conquista, como O Monge Estudioso): quem tem começa toda Descida com elas; só com a arte pronta
+    ((legado && legado.exclusivas) || []).forEach(id => { const c = D.cartas.find(x => x.id === id && x.origem === 'exclusiva'); if (c && c.arte && !R.baralho.some(b => b.id === id)) { R.baralho.push({ id, mel: { sup: null, inf: null } }); R.exclusivas = (R.exclusivas || []).concat(id); } });
     for (let k = 0; k < (fx.heranca || 0); k++) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
     // Baralho Enxuto: tira as cartas iniciais mais fracas
     ['golpe_de_guarda_2', 'ouvir_nas_tavernas'].slice(0, fx.enxuto || 0).forEach(id => { const i = R.baralho.findIndex(c => c.id === id); if (i >= 0) R.baralho.splice(i, 1); });

@@ -3173,7 +3173,7 @@
    "nome": "Trato Fechado",
    "custo": 2,
    "vel": "L",
-   "elem": "V",
+   "elem": "M",
    "alc": "Aqui",
    "rar": "incomum",
    "molde": "palavra",
@@ -3225,7 +3225,7 @@
    "nome": "Discurso na Praça",
    "custo": 3,
    "vel": "L",
-   "elem": "CVU",
+   "elem": "CMU",
    "alc": "Aqui",
    "rar": "rara",
    "molde": "palavra",
@@ -3505,6 +3505,55 @@
    },
    "arte": true,
    "leitura": true
+  },
+  {
+   "nome": "O Monge Estudioso",
+   "custo": 0,
+   "vel": "R",
+   "elem": "ECMU",
+   "alc": "Aqui",
+   "rar": "exclusiva",
+   "molde": "palavra",
+   "linha": "exclusiva",
+   "ef": "Escolha: <b>Espada +3</b> ou <b>Palavra: +3 ícones à escolha</b> em 1 Vulto. <b>Compre 1 carta.</b> Tem os quatro ícones: faz Elo com qualquer carta.",
+   "ap": [
+    0,
+    "+1 Espada ou +1 ícone à escolha"
+   ],
+   "ar": [
+    0,
+    "−1 ícone"
+   ],
+   "efx": {
+    "cam": "EP",
+    "E": 3,
+    "qualquer": 3,
+    "compra": 1
+   },
+   "exclusiva": true,
+   "id": "o_monge_estudioso",
+   "origem": "exclusiva",
+   "vulto": {
+    "fam": "Pessoa",
+    "nome": "Noviço que Largou os Livros",
+    "nv": "2f",
+    "vida": 10,
+    "atk": 2,
+    "pal": {
+     "C": 3,
+     "V": 2,
+     "U": 2
+    },
+    "obj": "Li tudo. Não achei nenhum motivo para ficar.",
+    "tipo": "Confiança",
+    "social": "+2 Crédito e 1 Aliado",
+    "esp": "+2 Crédito",
+    "caido": "Noviço de Cinza",
+    "caido_atk": 3,
+    "habil": ""
+   },
+   "arte": false,
+   "leitura": false
   }
  ],
  "reserva": [],
