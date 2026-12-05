@@ -12,7 +12,7 @@
  *   await TAB.invasao(antes, depois, { passos, energia, som })  // fim do turno: substitui o resumo; revide e chefe em você, ataque ao bairro,
  *                                                               // estrada andando, grupo novo, próximo alvo e energia
  *   await TAB.mudou(antes, depois, { aliado, atraso, som })     // no meio do turno, só se TAB.relevante(antes, depois)
- *   (foto também traz vida e merc, e cada Vulto traz nome e fort)
+ *   (foto também traz vida e merc; cada bairro pode trazer prot, a proteção do turno, em quadradinhos dourados; cada Vulto traz nome e fort)
  * Tocar na cena pula. Com "Reduzir movimento", as cenas não rodam (devolvem na hora).
  * Camada 49: acima da mesa e dos efeitos (45), abaixo da faixa de resultado (50), do resumo do turno (55) e das folhas (60).
  */
@@ -55,7 +55,7 @@
 .tab-cena .hx.nevoa { fill: rgba(120,80,200,.35); stroke: #b79cff; stroke-width: 2; }
 .tab-cena .trilha { fill: none; stroke: #f6deaa; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .55; stroke-dasharray: 2 9; }
 .tab-cena .empe, .tab-cena .vt { position: absolute; transform-origin: 50% 100%; transform: translate(-50%, -100%) rotateX(calc(-1 * var(--tilt))); }
-.tab-cena .rot { font: 800 13px var(--f-tit, Georgia, serif); letter-spacing: .08em; color: #fff3d0; text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
+.tab-cena .rot { font: 800 18px var(--f-tit, Georgia, serif); letter-spacing: .08em; color: #fff3d0; text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
   background: linear-gradient(#4a3416, #2a1c0a); box-shadow: 0 0 0 1px #e9c46a, 0 3px 6px #000a; white-space: nowrap; }
 .tab-cena .rot.n { background: linear-gradient(#4b2f86, #2a1a52); box-shadow: 0 0 0 1px #b79cff, 0 0 14px #8a5cff99; }
 .tab-cena .bruma { position: absolute; width: 150px; height: 90px; margin: -45px 0 0 -75px; border-radius: 50%; background: radial-gradient(closest-side, #a07cffaa, #6a3fd655 55%, transparent); filter: blur(6px); animation: tabBruma 4s ease-in-out infinite; }
@@ -63,17 +63,18 @@
 .tab-cena .bairro { position: absolute; width: 58px; height: 66px; margin: -33px 0 0 -29px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background-size: 210% auto; background-position: 50% 42%; }
 .tab-cena .bairro.caido { filter: grayscale(1) brightness(.5); }
 .tab-cena .bplaca { text-align: center; }
-.tab-cena .bplaca .nome { font: 800 13px var(--f-tit, Georgia, serif); color: #fff3d0; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
+.tab-cena .bplaca .nome { font: 800 17px var(--f-tit, Georgia, serif); color: #fff3d0; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
 .tab-cena .pips { display: flex; gap: 2px; justify-content: center; margin-top: 1px; }
-.tab-cena .pips i { width: 8px; height: 8px; border-radius: 2px; background: #3a1410; box-shadow: 0 0 0 1px #000; }
-.tab-cena .pips i.on { background: linear-gradient(#ffd36a, #c8902a); }
+.tab-cena .pips i { width: 7px; height: 9px; border-radius: 2px; background: #3a1410; box-shadow: 0 0 0 1px #000; }
+.tab-cena .pips i.on { background: linear-gradient(#ff8a6a, #b3241a); }
+.tab-cena .pips i.ouro { background: linear-gradient(#ffe9a0, #d4a237); box-shadow: 0 0 0 1px #000, 0 0 5px #ffd36a; }
 .tab-cena .ameaca { animation: tabPerigo 1.1s ease-in-out infinite; }
 @keyframes tabPerigo { 50% { filter: saturate(1.3) brightness(1.3) drop-shadow(0 0 6px #f00); } }
 .tab-cena .vt { width: 48px; height: 66px; }
 .tab-cena .vt .base { position: absolute; left: 50%; bottom: -6px; width: 44px; height: 13px; margin-left: -22px; border-radius: 50%; background: radial-gradient(#1a1208, #000); box-shadow: 0 0 0 2px #8a6a32, 0 4px 8px #000; }
 .tab-cena .vt .fig { position: absolute; inset: 0 0 4px; border-radius: 22px 22px 6px 6px; background-size: 150% auto; background-position: 50% 16%; box-shadow: 0 0 0 2px #2a1c0a, 0 0 0 3.5px #c9a35a, 0 8px 14px #000c; }
 .tab-cena .vt .st { position: absolute; left: -6px; right: -6px; bottom: 6px; display: flex; justify-content: space-between; }
-.tab-cena .vt .st span { font: 900 13px var(--f-tit, Georgia, serif); color: #fff; padding: 0 4px; border-radius: 99px; text-shadow: 0 1px 1px #000; }
+.tab-cena .vt .st span { font: 900 16px var(--f-tit, Georgia, serif); color: #fff; padding: 0 4px; border-radius: 99px; text-shadow: 0 1px 1px #000; }
 .tab-cena .vt .st .v { background: #7a1a10; box-shadow: 0 0 0 1.5px #ffb09a; } .tab-cena .vt .st .a { background: #3a2a6a; box-shadow: 0 0 0 1.5px #b79cff; }
 .tab-cena .vt.aliado .fig { box-shadow: 0 0 0 2px #2a1c0a, 0 0 0 3.5px #ffd36a, 0 0 22px #ffd36acc; }
 .tab-cena .sombra { position: absolute; width: 44px; height: 16px; margin: -8px 0 0 -22px; border-radius: 50%; background: radial-gradient(#000c, transparent 70%); }
@@ -81,11 +82,11 @@
 .tab-cena .faixa { position: absolute; z-index: 2; left: 50%; top: max(14px, env(safe-area-inset-top)); translate: -50% 0; padding: 7px 18px; border-radius: 10px; white-space: nowrap;
   font: 800 18px var(--f-tit, Georgia, serif); color: #3b2a17; background: linear-gradient(170deg, #f7eed6, #e4cf9f); box-shadow: 0 0 0 1.5px #8a6a32, 0 0 0 4px rgba(40,24,8,.55), 0 10px 22px #000a; }
 .tab-cena .pula { position: absolute; z-index: 2; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); font: 700 14px var(--f-txt, system-ui); color: #e8dcff; opacity: .8; }
-.tab-cena .voce { display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 99px; white-space: nowrap; font: 800 13px var(--f-tit, Georgia, serif); color: #2a1a08;
+.tab-cena .voce { display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 99px; white-space: nowrap; font: 800 17px var(--f-tit, Georgia, serif); color: #2a1a08;
   background: linear-gradient(#f2d48a, #c8902a); box-shadow: 0 0 0 1.5px #5a3a10, 0 0 14px #ffd36a99, 0 4px 8px #000a; }
 .tab-cena .voce span { color: #7a1a10; }
 .tab-cena .cura { font: 900 20px var(--f-tit, Georgia, serif); color: #fff; background: #2f8a5a; padding: 0 8px; border-radius: 7px; box-shadow: 0 0 0 2px #b9ffd0, 0 0 14px #3aff8a; }
-.tab-cena .vt .escudo { position: absolute; right: -10px; top: -8px; font: 900 13px var(--f-tit, Georgia, serif); color: #fff; padding: 1px 6px; border-radius: 8px 8px 12px 12px;
+.tab-cena .vt .escudo { position: absolute; right: -10px; top: -8px; font: 900 16px var(--f-tit, Georgia, serif); color: #fff; padding: 1px 6px; border-radius: 8px 8px 12px 12px;
   background: linear-gradient(#c8902a, #7a4a10); box-shadow: 0 0 0 1.5px #ffe0a0, 0 0 10px #ffb84a; }
 .tab-cena svg .seta { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 10 8; animation: tabCorre .9s linear infinite; }
 .tab-cena svg .seta.ataca { stroke: #ff5a4a; stroke-width: 5.5; } .tab-cena svg .seta.anda { stroke: #ffe08a; }
@@ -117,7 +118,7 @@
     const B = foto.bairros.slice(0, 4).map((b, i) => { const q = centro(...HEX_B[i]);
       const bx = add('bairro' + (b.caido ? ' caido' : ''), q.x, q.y, ''); bx.style.backgroundImage = `url("${TAB.base}img/mesa/distrito_${b.id}.webp")`;
       const pl = add('empe bplaca', q.x, q.y + 30, ''); return { bx, pl, q, b: { ...b } }; });
-    const pips = i => { const b = B[i].b; B[i].pl.innerHTML = `<div class="nome">${b.nome}</div><div class="pips">${Array.from({ length: b.max }, (_, j) => `<i class="${j < b.integ ? 'on' : ''}"></i>`).join('')}</div>`; };
+    const pips = i => { const b = B[i].b; B[i].pl.innerHTML = `<div class="nome">${b.nome}</div><div class="pips">${Array.from({ length: b.max }, (_, j) => `<i class="${j < b.integ ? 'on' : ''}"></i>`).join('')}${'<i class="ouro"></i>'.repeat(Math.max(0, b.prot || 0))}</div>`; };
     B.forEach((_, i) => pips(i));
     const P = new Map();   // uid -> { e, s, x, y }
     const figura = (v, x, y) => {

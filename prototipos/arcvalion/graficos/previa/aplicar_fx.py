@@ -338,7 +338,7 @@ TROCAS_TABULEIRO = [
     const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
       vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
     ['campo', 'muralha', 'portao'].forEach(e => { const o = P.estrada[e]; ondas[e] = o && o.vultos.length ? { dist: o.dist, vultos: o.vultos.map(vt) } : null; });
-    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido })),
+    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
       alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc };
   }
   // a cada redesenho, no meio do turno: se algo relevante mudou no tabuleiro desde a última foto, a cena mostra (pedido do autor, 05/12/2026)
@@ -385,7 +385,13 @@ def aplicar(txt):
     if 'FX.descartar(cs, pd)' in txt:   # a versão já integrou descarte, compra e dados numa forma anterior: corrige em cima dela
         pulam = [t for t in belezas if t[0].startswith(PULAM_SE_INTEGRADO)]
         ja += len(pulam); belezas = [t for t in belezas if t not in pulam] + AJUSTES_INTEGRADO
-    for nome, velho, novo in base + belezas + TROCAS_TABULEIRO:
+    tabs = TROCAS_TABULEIRO
+    if 'function fxFoto()' in txt:   # a versão já integrou as cenas (061713 em diante): só corrige a foto dos bairros, sem duplicar a função
+        tabs = [t for t in TROCAS_TABULEIRO if not t[0].startswith('tabuleiro: foto do estado')] + [
+            ('tabuleiro (correção): a foto dos bairros leva a proteção do turno (d.defTemp), em quadradinhos dourados',
+             "max: d.integMax, caido: d.caido })),",
+             "max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),")]
+    for nome, velho, novo in base + belezas + tabs:
         if novo in txt:
             ja += 1
             continue
