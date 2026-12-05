@@ -330,7 +330,7 @@
     if (cam === 'EP') cam = arg.caminho || (rei || !temPalavra(v) ? 'E' : v.caminho === 'E' ? 'E' : 'P');
     if (arg.caminho && arg.caminho !== cam) return null;     // a carta define o caminho pelos ícones
     if (cam === 'P' && !rei && !temPalavra(v)) return null;
-    const pas = []; let modo = null;
+    const pas = []; let modo = null; if (rei) v.desnorteado = null;   // no chefe, o Desnorteado vale só para o golpe que gasta o Confuso
     // MISTURAR OS CAMINHOS (pedido do autor, 04/12/2026): Palavra em Vulto já ferido CONFUNDE (a próxima Espada nele bate mais forte);
     // Espada em Vulto que já está sendo convencido AMEAÇA (+Urgência, −1 Confiança). Nenhuma das duas zera o progresso.
     if (v.caminho && v.caminho !== cam && ef.troca_sem_zerar && !rei) {
