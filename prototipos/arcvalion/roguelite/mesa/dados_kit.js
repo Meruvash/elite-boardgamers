@@ -4959,7 +4959,18 @@
   "vigia_dos_cofres",
   "volta_no_pilao"
  ],
- "mapas_arte": [],
+ "mapas_arte": [
+  "chao_coracao",
+  "chao_criptas",
+  "chao_floresta",
+  "chao_rio",
+  "chao_saloes",
+  "mesa_coracao",
+  "mesa_criptas",
+  "mesa_floresta",
+  "mesa_rio",
+  "mesa_saloes"
+ ],
  "dilemas_arte": [
   "a_agulha",
   "a_cabeca",
