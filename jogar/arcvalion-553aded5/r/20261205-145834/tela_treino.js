@@ -3,7 +3,7 @@
 // Os arquivos tela_*.js são scripts comuns carregados em ordem: o que é declarado no topo de um vale para os outros.
   // TUTORIAL GUIADO (pedido do playtest, 04/12/2026): na 1ª luta, um foco de luz passa por cada parte da tela com uma frase curta.
   const TUT = [
-    ['.orbe', 'Energia', 'No 1º turno de cada luta você tem 3 de energia, e a cada turno ganha 1 a mais, até 7. Cada carta gasta o número que está no canto dela.'],
+    ['.orbe', 'Energia', 'No 1º turno de cada luta você tem 3 de energia. Ela cresce a cada turno até chegar a 7. Cada carta gasta o número que está no canto dela.'],
     ['#mao', 'Sua mão', 'Toque numa carta e depois no monstro que brilhar. Carta vermelha é Espada: tira Vida. Carta azul é Palavra: convence.'],
     ['.mesa .vc:not(.rei)', 'Os Vultos', 'Eles descem a estrada: Campo, Muralha, Portão. Quem chega ao Portão ataca a cidade no fim do turno. Vença antes.'],
     ['.mesa .req', 'Espada ou Palavra', 'Pela Espada, zere a Vida (o número grande). Pela Palavra, encha estes 3: Urgência, Confiança e Valor. O Valor só conta depois da Urgência cheia. Quem é convencido vira Aliado.'],
@@ -55,7 +55,7 @@
     basico: [
       { t: 'fala', txt: 'Crá! Eu sou o <b>Corvo</b>. A meta é uma só: em 3 minutos você joga o seu primeiro turno sem a minha ajuda.', bt: 'Vamos' },
       { t: 'fala', foco: () => '.arena', txt: 'A ideia do jogo: os <b>Vultos</b> descem a estrada até o <b>Portão</b> e atacam a cidade. Você os detém com cartas.' },
-      { t: 'fala', foco: () => '.orbe', txt: 'Cada carta gasta <b>energia</b>: é o número no canto dela. No 1º turno você tem 3. A cada turno, ganha <b>1 a mais</b>, até 7.' },
+      { t: 'fala', foco: () => '.orbe', txt: 'Cada carta gasta <b>energia</b>: é o número no canto dela. No 1º turno você tem 3. Ela <b>cresce</b> a cada turno, até 7.' },
       { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'Esta Sombra já está no Portão. O coração mostra a Vida dela: 7. Vamos derrubá-la com uma carta de <b>Espada</b>.' },
       { t: 'joga', carta: 'golpe_de_guarda', alvo: 'Sombra do Medo', txt: '<b>1.</b> Toque na carta <b>GOLPE DE GUARDA</b>. <b>2.</b> Toque na Sombra.' },
       { t: 'fala', foco: () => trVc('Sombra do Medo'), txt: 'A carta deu 2 e os dados deram mais 2: <b>4 de dano</b>. Na Espada, cada dado de 1 a 7 acerta.' },

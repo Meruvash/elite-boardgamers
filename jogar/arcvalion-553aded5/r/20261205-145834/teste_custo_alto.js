@@ -5,8 +5,8 @@ const ids = ['brado_da_muralha', 'assembleia_no_mercado', 'malho_do_mestre_ferre
 ok(ids.every(id => M.CARTA[id] && M.EF[id]), 'as 8 cartas existem com efeito');
 ok([4, 5, 6, 7].every(c => ids.filter(id => M.CARTA[id].custo === c).length === 2), 'duas de cada custo, de 4 a 7');
 // a energia: 3, 4, 5, 6, 7, 7...
-const E = [1, 2, 3, 4, 5, 6, 9].map(r => M.energiaDoTurno({ ritmo: true, rodada: r }));
-ok(E.join() === '3,4,5,6,7,7,7', 'energia por turno: ' + E.join());
+const E = [1, 2, 3, 4, 5, 6, 7, 9].map(r => M.energiaDoTurno({ ritmo: true, rodada: r }));
+ok(E.join() === '3,4,5,5,6,6,7,7', 'energia por turno (decisão do autor, 05/12/2026: chega a 7, mais devagar): ' + E.join());
 ok(M.energiaDoTurno({ ritmo: false, rodada: 5 }) === M.REGRAS.acoes, 'modo antigo (sem ritmo) não muda');
 // numa luta de verdade, o turno 2 começa com 4
 { const P = M.novaPartida({ ritmo: true, seed: 3, estilo: 'dados', nivel: 'normal' }); M.comecarTurnoDireto(P); ok(P.acoes === 3 && P.acoesTurno === 3, 'turno 1: 3 de energia (' + P.acoes + ')');

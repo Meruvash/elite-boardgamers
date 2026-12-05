@@ -64,7 +64,7 @@
     U.golpeVisto = false;
     const prox = previsaoInvasao();
     // a energia que cresce (05/12/2026): avisa quando o turno novo traz mais energia
-    if (!P.fim && P.ritmo && !P.treino && P.rodada > 1 && P.acoesTurno > M.energiaDoTurno({ ritmo: true, rodada: P.rodada - 1 })) prox.unshift(linhaIv('verde', `<img class="iv-d ic" src="img/ic_acao.png" alt="">`, `Energia sobe para ${P.acoesTurno}`, P.acoesTurno >= M.RAMPA.teto ? 'É o máximo. Dá para jogar as cartas mais caras.' : `A cada turno, +1, até ${M.RAMPA.teto}.`));
+    if (!P.fim && P.ritmo && !P.treino && P.rodada > 1 && P.acoesTurno > M.energiaDoTurno({ ritmo: true, rodada: P.rodada - 1 })) prox.unshift(linhaIv('verde', `<img class="iv-d ic" src="img/ic_acao.png" alt="">`, `Energia sobe para ${P.acoesTurno}`, P.acoesTurno >= M.RAMPA.teto ? 'É o máximo. Dá para jogar as cartas mais caras.' : `Ela cresce até ${M.RAMPA.teto}.`));
     U.invasao = { passos: pas.map(p => p.txt).filter(Boolean), resumo: resumoInvasao(pas), prox };
     Som.toca('sino');
     if (pas.some(p => p.t === 'devastar')) setTimeout(() => Som.toca('devastar'), 350);

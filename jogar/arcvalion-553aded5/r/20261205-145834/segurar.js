@@ -7,7 +7,9 @@
  * Uso: carregar depois do tela_luta.js e chamar SEGURAR.ligar(). Os tempos seguem os do jogo (SEGURAR.MS, SEGURAR.TOL). */
 (function (global) {
   'use strict';
-  const MS = 700, TOL = 10, ESPERA = 180;
+  // os tempos vêm do jogo (window.ARC_SEGURAR, definido no tela_luta.js); sem ele, os de 05/12/2026
+  const CFG = () => global.ARC_SEGURAR || {}, ESPERA = 180;
+  const MSf = () => CFG().ms || 700, TOLf = () => CFG().tol || 10;
   let at = null;   // { el, x, y, id, t, anel }
   const ocupado = () => { try { return !!(global.U && global.U.ocupado); } catch (e) { return false; } };
   function apaga() {
@@ -18,7 +20,7 @@
   function mostra() {
     if (!at || !at.el.isConnected || at.el.classList.contains('saiu') || ocupado()) return apaga();
     const d = document.createElement('div'); d.className = 'seg-ver'; d.setAttribute('aria-hidden', 'true');
-    d.style.setProperty('--seg-ms', (MS - ESPERA) + 'ms');
+    d.style.setProperty('--seg-ms', (MSf() - ESPERA) + 'ms');
     d.innerHTML = `<span class="seg-disco"><svg class="seg-anel" viewBox="0 0 64 64"><circle class="trilho" cx="32" cy="32" r="29"/><circle class="fio" cx="32" cy="32" r="29" pathLength="100"/></svg>`
       + `<svg class="seg-olho" viewBox="0 0 32 32"><path d="M2 16c4-7 8.5-10 14-10s10 3 14 10c-4 7-8.5 10-14 10S6 23 2 16z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.2" fill="currentColor"/><circle cx="14.2" cy="14.2" r="1.6" fill="#10131f"/></svg></span><b>Ver carta</b>`;
     // fora da carta, no corpo da página: a carta inclina, sobe e às vezes cresce, e o selo não deve crescer junto
@@ -27,7 +29,7 @@
     d.style.top = Math.round(Math.max(8, b.top - 14)) + 'px';
     document.body.appendChild(d); at.anel = d;
     // fechou: a carta abre (o jogo redesenha a mão) e o selo sai logo depois
-    at.cheio = setTimeout(() => { d.classList.add('cheio'); at && (at.t = setTimeout(apaga, 160)); }, MS - ESPERA);
+    at.cheio = setTimeout(() => { d.classList.add('cheio'); at && (at.t = setTimeout(apaga, 160)); }, MSf() - ESPERA);
   }
   function desce(e) {
     if (!e.isPrimary) return apaga();   // um segundo dedo cancela
@@ -37,10 +39,10 @@
   }
   function move(e) {
     if (!at || e.pointerId !== at.id) return;
-    if (Math.hypot(e.clientX - at.x, e.clientY - at.y) > TOL || at.el.classList.contains('saiu')) apaga();
+    if (Math.hypot(e.clientX - at.x, e.clientY - at.y) > TOLf() || at.el.classList.contains('saiu')) apaga();
   }
   const SEGURAR = {
-    MS, TOL,
+    get MS() { return MSf(); }, get TOL() { return TOLf(); },
     ligar() {
       if (SEGURAR._ligado) return false; SEGURAR._ligado = true;
       addEventListener('pointerdown', desce, true);
