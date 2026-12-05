@@ -39,7 +39,7 @@ M:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#f
 U:'<svg viewBox="0 0 24 24"><path d="M6 3h12v2c0 4-4 5-4 7s4 3 4 7v2H6v-2c0-4 4-5 4-7S6 9 6 5z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M9 18h6l-3-3z" fill="#fff"/></svg>'};
 const COL={E:'#b8402c',C:'#2f7f99',M:'#b98a1c',U:'#6e58a0'};
 I.V=I.M;COL.V=COL.M;   // Valor aparece como V nos dados novos (Etapa 3)
-const acao=n=>n===null||n===undefined?'':n+(n<2?' ação':' ações');
+const acao=n=>n===null||n===undefined?'':n+' energia';
 window.montar=function(D){
   const c=document.getElementById('c');let B=D.B;c.className='card '+(D.kind==='vulto'?'v':'h');
   c.style.backgroundImage=`url(${D.fundo})`;
