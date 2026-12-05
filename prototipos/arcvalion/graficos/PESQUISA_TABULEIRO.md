@@ -2,7 +2,7 @@
 
 Pedido do autor: o jogo foi pensado para mostrar a defesa como num dungeon crawler, à maneira de Vampire Crawlers, com o cenário, a carta dentro dele e a noção de movimento: de onde os inimigos vêm e aonde vão chegar. A ideia original era um tabuleiro hexagonal, como em Senhor dos Anéis: Jornadas na Terra-média e em Fate: Defensores de Grimheim, com os monstros vindo em direção aos lugares que defendemos.
 
-Protótipo para testar: `lab/tabuleiro.html`, publicado em https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/lab/tabuleiro.html
+Protótipo para testar: `lab/tabuleiro.html`, publicado em https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/lab/tabuleiro
 
 ## O que falta hoje no jogo
 
