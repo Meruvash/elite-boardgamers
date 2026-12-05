@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-113744 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-121010 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -47,6 +47,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-084426 | Fundo da luta por lugar: `mesa_lugar.css` da sessão de gráficos (main 9514e1a, 2i) no fim do `estilo.css`; a `.mesa` recebe só `style="--mapa:url(img/descida/mesa_<lugar>.webp)"`. As 5 fases ficam distintas |
 | 20261205-084639 | As cartas dos 10 subchefes (sessão de arte, d78fee9) em `cartas/{jogo,mao}/<id>.webp`: os subchefes entram na fileira do andar 3 de cada Profundeza (`.dl.sub`, sala "Subchefe" com a carta, luta como a Elite) |
 | 20261205-113744 | Aprovados pelo autor ("Aprovado, pode lançar", 05/12/2026): `ambiente.js` da main (o ar animado de cada lugar, num canvas na `.mesa.playmat[data-lugar]`), carregado antes do `tabuleiro.js` com `AMB.vigiar()` logo depois; `subchefe.css` no fim do `estilo.css` (aro de brasa e rótulo de lacre nas lajes `.dl.sub`) |
+| 20261205-121010 | Mão tocável durante a cena do meio do turno (seção 2j, aprovada pelo autor): `tabuleiro.js` do ramo de gráficos (bd0330d). A cena para acima da `#mao`, e tocar numa carta fecha a cena. Defeito avisado: a cena do Vulto vencido começa 1,1 a 1,9 s depois da jogada e pode cobrir o alvo quando o jogador já escolheu a próxima carta |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
