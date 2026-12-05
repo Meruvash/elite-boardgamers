@@ -71,7 +71,7 @@
   const CARTA = {}; D.cartas.forEach(c => { CARTA[c.id] = c; });
   const MEL = {}; D.melhorias.forEach(m => { MEL[m.id] = m; });
   // Cartas de OFERTA (recompensas e loja, kit/cartas.py): o efeito vem do resumo efx de cada carta.
-  D.cartas.filter(c => c.origem === 'oferta' && c.efx).forEach(c => { const x = { ...c.efx }; if (x.def_) { x.defBonus = x.def_; delete x.def_; } if (x.cred) { x.credJogar = x.cred; delete x.cred; } EF[c.id] = x; });
+  D.cartas.filter(c => (c.origem === 'oferta' || c.origem === 'exclusiva') && c.efx).forEach(c => { const x = { ...c.efx }; if (x.def_) { x.defBonus = x.def_; delete x.def_; } if (x.cred) { x.credJogar = x.cred; delete x.cred; } EF[c.id] = x; });
   // molde da carta (espada, palavra ou mercador): é o que as condições "se já jogou carta de ..." leem
   function MOLDE(id) { const c = CARTA[id]; if (c && c.molde) return c.molde; const ef = EF[id] || {}; return ef.cam === 'E' ? 'espada' : ef.cam === 'P' ? 'palavra' : 'mercador'; }
   // ESPÓLIOS que mudam COMO a carta joga (04/12/2026; ESPOLIOS.md). Os de número (+Espada, +ícone, +dado) seguem pelo fr da carta.
