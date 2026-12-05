@@ -248,3 +248,11 @@ Prévia: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jo
    - o dado `.fx-fora` ganha a etiqueta "não conta".
 3. A auditoria foi corrigida: o item 4 (cartas que reagem ao dedo) já existia no jogo e saiu do plano.
 Testado: capa → luta, abertura → sala, mapa → laje → sala, tutorial em 390×600 e quatro turnos seguidos, sem erro e sem `.trans-foto` sobrando.
+
+## 2n. Etapa 1, 2ª revisão (05/12/2026, caso do construtor na 123205: Descida em 390x600). Correção de defeito da etapa já aprovada.
+
+Troque o bloco do barra.css colado no fim do estilo.css pelo `lab/barra.css` novo, ou cole só o trecho "2ª revisão" no fim:
+- `.app { overflow: clip; }`: a mão que espia passava da borda e a .app podia ser rolada por código. Ela subia 64 px e escondia a barra do topo (era o "app rola 64 px" das suas medidas). Esse defeito veio da etapa 1.
+- Com até 700 px de altura, as placas `.int` ficam mais justas (de 80 para uns 56 a 70 px em 2 linhas, letra de 14 px).
+- Com até 700 px de altura, `.mesa.playmat > .cidade3` fica `position: sticky; bottom: 0`. A fileira dos Distritos aparece sempre, presa ao pé da mesa, e a estrada rola por trás dela. O seletor tem `.mesa.playmat` para vencer o `.playmat>.cidade3{position:relative}` que o fx.js injeta.
+Medido (Descida, prof 2, 2 placas de 2 linhas): a cidade3 aparece inteira em 390×600 (342–403 dentro da mesa, que vai até 413), 360×640 e 390×700. Em 390×844 nada muda.
