@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-084426 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-084639 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -45,6 +45,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-083009 | Os 10 mapas da sessão de arte (aa12fbe) em `img/descida/mesa_<lugar>.webp` e `chao_<lugar>.webp`. O chão do tabuleiro troca por fase e aparece bem. O fundo da luta (`mesa_<lugar>`, inline na `.mesa.playmat`) quase não aparece: a imagem é vertical (1170x2532), com o tema no alto e no pé e o centro escuro, e o `cover` numa mesa mais larga mostra só o centro; além disso, a superfície roxa da mesa fica por cima. Pedido de solução à sessão de gráficos |
 | 20261205-083839 | As 20 ilustrações dos eventos de lugar (sessão de arte, a59c880 e 5254f63) em `img/eventos/<id>.webp`: os eventos entram no sorteio de cada Profundeza. Na opção com aposta, a linha pequena do botão diz "Metade das vezes dá sorte." |
 | 20261205-084426 | Fundo da luta por lugar: `mesa_lugar.css` da sessão de gráficos (main 9514e1a, 2i) no fim do `estilo.css`; a `.mesa` recebe só `style="--mapa:url(img/descida/mesa_<lugar>.webp)"`. As 5 fases ficam distintas |
+| 20261205-084639 | As cartas dos 10 subchefes (sessão de arte, d78fee9) em `cartas/{jogo,mao}/<id>.webp`: os subchefes entram na fileira do andar 3 de cada Profundeza (`.dl.sub`, sala "Subchefe" com a carta, luta como a Elite) |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
