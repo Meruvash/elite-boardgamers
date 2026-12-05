@@ -48,3 +48,15 @@
   .arena .vc .verso { width: 70%; }
   .mao { --espia: 60px; }
 }
+
+/* 2ª revisão (05/12/2026, caso achado pelo construtor na 123205: luta da Descida em 390x600 com placas de 2 linhas) */
+/* a mão que espia passa da borda de baixo: com overflow hidden a .app ainda podia ser rolada por código (rolar até um elemento)
+   e subia 64 px, escondendo a barra do topo; "clip" corta sem deixar rolar */
+.app { overflow: clip; }
+@media (max-height: 700px) {
+  /* placas de intenção mais justas: de 80 para uns 60 px quando quebram em 2 linhas (letra continua com 14 px) */
+  .int { padding: 2px 6px 3px; margin-bottom: 3px; font-size: 14px; line-height: 1.05; }
+  .int small { line-height: 1.1; }
+  /* a fileira dos Distritos fica presa ao pé da mesa: aparece sempre, e a estrada rola por trás dela se faltar espaço (".mesa.playmat" vence o ".playmat>.cidade3" que o fx.js injeta) */
+  .mesa.playmat > .cidade3 { position: sticky; bottom: 0; z-index: 4; margin-top: 2px; padding: 6px 0 1px; background: linear-gradient(rgba(16, 10, 14, 0), rgba(16, 10, 14, .82) 26%); }
+}
