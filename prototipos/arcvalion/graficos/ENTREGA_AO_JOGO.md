@@ -326,3 +326,11 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (no `lab/tabuleiro.js`, j
 - **Qual marco**: `TAB.foto` leva `marco` ('criptas', 'rio', 'saloes', 'floresta', 'coracao') pela `DESCIDA_DEBUG().prof`, só em luta da Descida; luta avulsa e treino ficam sem marco, como antes. Conferido: avulsa → nenhum; prof 2 → saloes; prof além da 4ª → coracao; treino → nenhum.
 - A classe é `.mnevoa`, não `.marco`, porque o `estilo.css` do jogo já tem um `.marco` (uma pílula dourada) que pintava um disco amarelo atrás da arte.
 - No jogo: copiar a pasta para `img/marcos/` (o `tabuleiro.js` procura lá; a prévia aponta para o laboratório com `window.TAB_MARCOS`).
+
+## 2u. Ajustes pedidos pelo construtor depois da 140410 (05/12/2026; correção do que já foi integrado, no `lab/tabuleiro.js` e no `lab/segurar.js`)
+
+Prévia agora sobre a **140410**.
+- **`TAB.ocupado` e `TAB.esperar()`**: `TAB.ocupado` é a promessa da fila de cenas enquanto houver cena rodando ou esperando; sem cena, é `null`. `await TAB.esperar()` dá antes a vez ao gancho `depoisDoRender` (30 ms), para a cena que o redesenho acabou de disparar já estar na fila, e resolve quando a fila esvazia. Uso no jogo: `await TAB.esperar()` antes de abrir a folha de fim ou a Audiência, no lugar do observador. Medido: a queda do chefe libera em 5,6 s (o observador dava 9,6 s).
+- **Dica da cena com a luta acabada**: `TAB.foto` leva `acabou: !!P.fim`. Com a luta acabada, a cena do meio do turno mostra "toque para pular" em vez de "toque numa carta para jogar".
+- **Selo "Ver carta"** lê `window.ARC_SEGURAR.ms` e `.tol` do jogo (com 700 e 10 se não houver).
+- O `tabuleiro.js` do laboratório também já traz a fluidez (2s) e os marcos (2t). A 140410 copiou a versão de antes deles (d261b17).

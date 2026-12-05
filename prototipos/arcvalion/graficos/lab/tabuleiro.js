@@ -128,11 +128,11 @@
   }
 
   // monta a cena com a foto dada; devolve { el, tab, pecas, mostra(foto), peca(uid) }
-  function montar(foto, texto, livre = 0) {
+  function montar(foto, texto, livre = 0, acabou = false) {
     estilo();
     const el = document.createElement('div'); el.className = 'tab-cena'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', texto);
     if (livre) { el.classList.add('meio'); el.style.setProperty('--livre', livre + 'px'); }
-    el.innerHTML = `<div class="faixa">${texto}</div><div class="pula">${livre ? 'toque numa carta para jogar' : 'toque para pular'}</div><div class="tab"><div class="chao"></div><svg width="${LARG}" height="${ALT}"></svg><div class="pecas"></div></div>`;
+    el.innerHTML = `<div class="faixa">${texto}</div><div class="pula">${livre && !acabou ? 'toque numa carta para jogar' : 'toque para pular'}</div><div class="tab"><div class="chao"></div><svg width="${LARG}" height="${ALT}"></svg><div class="pecas"></div></div>`;
     document.body.appendChild(el);
     const tab = el.querySelector('.tab'), svg = el.querySelector('svg'), pecas = el.querySelector('.pecas');
     if (TAB.lugar && global.AMB) { const am = global.AMB.ligar(tab, TAB.lugar, { forca: .85 }); if (am) tab.insertBefore(am.el, svg); }   // o ar do lugar da Descida, sobre o chão
@@ -230,7 +230,14 @@
 
   // as cenas entram em fila: se o turno se encerra sozinho enquanto a cena da vitória roda, a invasão espera ela acabar
   let fila = Promise.resolve();
-  const naFila = fn => { const r = fila.then(fn); fila = r.catch(() => {}); return r; };
+  // TAB.ocupado: a promessa da fila de cenas enquanto houver cena rodando ou esperando, senão null.
+  // O jogo espera por ela antes de abrir a tela de fim ou a Audiência (a queda do chefe acaba antes de a folha cobrir a mesa).
+  let pendentes = 0;
+  const naFila = fn => { pendentes++; const r = fila.then(fn); fila = r.catch(() => {}).then(() => { if (--pendentes === 0) TAB.ocupado = null; }); TAB.ocupado = fila; return r; };
+  TAB.ocupado = null;
+  // TAB.esperar(): resolve quando nenhuma cena roda nem espera. Dá antes a vez ao gancho depoisDoRender (setTimeout 0),
+  // para a cena que um redesenho acabou de disparar já estar na fila. Uso: await TAB.esperar(); antes de abrir a folha de fim.
+  TAB.esperar = async () => { await new Promise(r => setTimeout(r, 30)); while (TAB.ocupado) await TAB.ocupado; };
   // a cena roda até o fim ou até o toque; sai com um esmaecer
   function rodar(cena, roteiro) {
     return new Promise(fim => {
@@ -288,7 +295,7 @@
     // (decisão do autor, 05/12/2026). No fim do turno, a cena ocupa a tela toda.
     const mao = !o.fim && document.getElementById('mao'), rm = mao && mao.getBoundingClientRect();
     const livre = rm && rm.height && rm.top > innerHeight * .45 ? Math.round(innerHeight - rm.top + 6) : 0;
-    const cena = montar(antes, o.titulo || 'No tabuleiro', livre);
+    const cena = montar(antes, o.titulo || 'No tabuleiro', livre, !!(depois && depois.acabou));   // luta acabada: nada de "toque numa carta"
     const A = lugarDe(antes), B2 = lugarDe(depois), som = n => { try { o.som && o.som(n); } catch (e) {} };
     const pas = o.passos || [];
     const RA = antes.rei || null, RD = depois.rei || null;
@@ -519,7 +526,7 @@
       fora: R.fora != null && R.fora >= P.rodada, alvo: INT.rei ? INT.rei.dist : -1,
       vencido: P.fim === 'vitoria' || !!P.audiencia, palavra: R.caminho === 'P' || !!R.rendeu || !!P.audiencia } : null;
     return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
-      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei, marco: marcoDe(P) };
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei, marco: marcoDe(P), acabou: !!P.fim };
   };
   const H = global.ARC_GANCHOS = global.ARC_GANCHOS || {};
   const pendura = (nome, f) => (H[nome] = H[nome] || []).push(f);
