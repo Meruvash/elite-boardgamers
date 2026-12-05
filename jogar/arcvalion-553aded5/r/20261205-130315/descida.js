@@ -56,8 +56,9 @@
   function sortearElites(R) { return sortearSemRepetir(R, ELITES, DIF_ELITE); }
   function eliteDe(R, prof = R.prof) { return (R.elites && R.elites[prof]) || null; }
   // SUBCHEFES (pedido do autor, 05/12/2026): um por Profundeza, sorteado entre os 2 dela (kit/cartas.py, SUBCHEFES). Ficam na
-  // fileira inteira do andar 3 do mapa (todo caminho passa por um). Só entram os que já têm a carta desenhada (campo 'arte').
-  const SUB_ANDAR = 3, VIDA_SUB_PROF = 0;
+  // fileira inteira do último andar de salas, logo antes do chefe (autor, 05/12/2026: "tem que aparecer na última tile antes do chefe,
+  // não no meio da descida"). Todo caminho passa por um. Só entram os que já têm a carta desenhada (campo 'arte').
+  const SUB_ANDAR = 5, VIDA_SUB_PROF = 0;
   const SUBCHEFES = (D.subchefes || []).map(c => ({ id: c.id, img: c.id, nome: c.nome, prof: c.prof, vida: c.vida, atk: c.atk, pal: c.pal || null, efeito: c.efeito, arte: c.arte,
     habil: semTag((c.regras || []).join(' ')), fala: `“${c.fala}”`, vitoria: c.vitoria, sub: true }));
   function sortearSubs(R) { return PROF.map((_, k) => { const ls = SUBCHEFES.filter(c => c.prof === k && (c.arte || globalThis.SUB_SEM_ARTE)); return ls.length ? ls[Math.floor(R.r() * ls.length)] : null; }); }
@@ -240,7 +241,7 @@
       g.push(linha);
     }
     // garantias: um santuário no andar 4 ou 5, no máximo 2 mascates, 1 ou 2 Fendas escondidas em corredores
-    const meio = g.slice(1, ANDARES - 1).flat();
+    const meio = g.slice(1, ANDARES - 1).flat().filter(x => !x.sub);   // as garantias não mexem na fileira do subchefe
     const perto = (x, t) => g[x.a].some(y => y !== x && Math.abs(y.c - x.c) <= 2 && y.tipo === t);
     if (!meio.some(x => x.tipo === 'santuario' && x.a >= 4)) { const k = sortear(R, meio.filter(x => x.a >= 4 && !perto(x, 'santuario')), 1)[0]; if (k) k.tipo = 'santuario'; }
     meio.filter(x => x.tipo === 'mascate').slice(2).forEach(x => { x.tipo = ['luta', 'evento', 'bau'].find(t => !perto(x, t)) || 'luta'; });

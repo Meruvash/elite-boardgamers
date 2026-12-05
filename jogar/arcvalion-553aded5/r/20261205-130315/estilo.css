@@ -609,7 +609,7 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
 @keyframes subGira { to { --sub-ang: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .dl.sub::before { animation: none; } }
 
-/* Barra do topo em duas faixas e modo compacto (sessão de gráficos, etapa 1, seção 2k; aprovado pelo autor em 05/12/2026) */
+/* Barra do topo em duas faixas e modo compacto (sessão de gráficos, etapa 1, seções 2k e 2n; aprovado pelo autor em 05/12/2026) */
 /* barra.css: Etapa 1 da auditoria gráfica (05/12/2026). Licença MIT.
  * 1) A barra do topo da luta em duas faixas que não se atropelam: na de cima, os recursos e a vigília; na de baixo,
  *    o Relógio (só os marcadores) e, embaixo dele, o lugar, o turno e a meta. Registro, O que é? e Som viram três botões
@@ -660,3 +660,68 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
   .arena .vc .verso { width: 70%; }
   .mao { --espia: 60px; }
 }
+
+/* 2ª revisão (05/12/2026, caso achado pelo construtor na 123205: luta da Descida em 390x600 com placas de 2 linhas) */
+/* a mão que espia passa da borda de baixo: com overflow hidden a .app ainda podia ser rolada por código (rolar até um elemento)
+   e subia 64 px, escondendo a barra do topo; "clip" corta sem deixar rolar */
+.app { overflow: clip; }
+@media (max-height: 700px) {
+  /* placas de intenção mais justas: de 80 para uns 60 px quando quebram em 2 linhas (letra continua com 14 px) */
+  .int { padding: 2px 6px 3px; margin-bottom: 3px; font-size: 14px; line-height: 1.05; }
+  .int small { line-height: 1.1; }
+  /* a fileira dos Distritos fica presa ao pé da mesa: aparece sempre, e a estrada rola por trás dela se faltar espaço (".mesa.playmat" vence o ".playmat>.cidade3" que o fx.js injeta) */
+  .mesa.playmat > .cidade3 { position: sticky; bottom: 0; z-index: 4; margin-top: 2px; padding: 6px 0 1px; background: linear-gradient(rgba(16, 10, 14, 0), rgba(16, 10, 14, .82) 26%); }
+}
+
+/* segurar a carta não abre o menu de imagem do navegador (autor, 05/12/2026) */
+img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
+.cm, .vc, .mao, .mesa { -webkit-touch-callout: none; }
+
+/* o balão do Corvo durante a cena do tutorial fica logo abaixo do título da cena, sem cobrir o Portão e os bairros */
+.tr-bal.topo.na-cena { top: calc(env(safe-area-inset-top, 0px) + 62px); }
+
+/* legenda do mapa da Descida: o nome da sala não encolhe e o texto não passa por cima dele */
+.dm-leg b { flex: none; }
+
+/* Dados da rolagem (sessão de gráficos, etapa 2, seção 2m; aprovado pelo autor em 05/12/2026) */
+/* dado.css: a rolagem de dados (Etapa 2 da auditoria gráfica, 05/12/2026). Licença MIT. Só CSS, sobre o .rolagem do jogo.
+ * Os d20 pintados do jogo ficam (são lindos); muda o resto:
+ *  1) o véu fica leve: a mesa continua à vista atrás dos dados (antes ia a 82% de preto);
+ *  2) o dado é arremessado de baixo, da mão, quica duas vezes e assenta, com uma sombra no chão que cresce quando ele desce;
+ *     os pares vêm da direita e os ímpares da esquerda. Termina antes de o número parar (900 ms + 220 ms por dado, como no jogo);
+ *  3) o dado que não conta deixa de ser um número cinza solto: fica um pouco menor e mais apagado, com a etiqueta "não conta".
+ * Com "Reduzir movimento", nada de arremesso. */
+.rolagem { background: radial-gradient(62% 42% at 50% 47%, rgba(22, 12, 10, .5), rgba(8, 4, 10, .66) 75%, rgba(6, 3, 8, .72)); }
+.rolagem .rtit { padding: 4px 12px; border-radius: 99px; background: rgba(12, 7, 12, .72); box-shadow: 0 0 0 1px rgba(233, 196, 106, .45); }
+
+.rolagem .d20g { animation: dadoRolaD .85s cubic-bezier(.25, .6, .3, 1) backwards; animation-delay: calc(var(--i) * 200ms); }
+.rolagem .d20g:nth-child(even) { animation-name: dadoRolaE; }
+.rolagem .d20g::before { content: ''; position: absolute; left: 50%; bottom: -8px; width: 74%; height: 14px; margin-left: -37%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent); animation: dadoSombra .85s cubic-bezier(.25, .6, .3, 1) backwards; animation-delay: calc(var(--i) * 200ms); }
+@keyframes dadoRolaD {
+  0% { transform: translate(150px, 300px) rotate(-300deg) scale(.7); opacity: 0; }
+  10% { opacity: 1; }
+  42% { transform: translate(46px, -56px) rotate(-110deg) scale(1.06); }
+  62% { transform: translate(16px, 0) rotate(-36deg) scale(1.06, .92); }
+  76% { transform: translate(7px, -18px) rotate(-12deg) scale(1); }
+  89% { transform: translate(2px, 0) rotate(-3deg) scale(1.04, .95); }
+  100% { transform: none; } }
+@keyframes dadoRolaE {
+  0% { transform: translate(-150px, 300px) rotate(300deg) scale(.7); opacity: 0; }
+  10% { opacity: 1; }
+  42% { transform: translate(-46px, -56px) rotate(110deg) scale(1.06); }
+  62% { transform: translate(-16px, 0) rotate(36deg) scale(1.06, .92); }
+  76% { transform: translate(-7px, -18px) rotate(12deg) scale(1); }
+  89% { transform: translate(-2px, 0) rotate(3deg) scale(1.04, .95); }
+  100% { transform: none; } }
+@keyframes dadoSombra { 0%, 30% { opacity: 0; transform: scale(.4); } 42% { opacity: .35; transform: scale(.6); } 62% { opacity: 1; transform: scale(1.1); } 76% { opacity: .7; transform: scale(.85); } 89%, 100% { opacity: 1; transform: scale(1); } }
+
+/* o que não conta */
+.rolagem .d20g.fx-fora { scale: .88; opacity: .85; }
+.rolagem .d20g.fx-fora .dimg { filter: grayscale(.6) brightness(.95) !important; }
+.rolagem .d20g.fx-fora b { color: #d8ccb8; }
+.rolagem .d20g.fx-fora small { visibility: hidden; }
+.rolagem .d20g.fx-fora::after { content: 'não conta'; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); white-space: nowrap;
+  font: 700 14px var(--f-ui); color: #cbbfae; padding: 0 7px; border-radius: 99px; background: rgba(12, 7, 12, .7); }
+
+@media (prefers-reduced-motion: reduce) { .rolagem .d20g, .rolagem .d20g::before { animation: none; } }

@@ -35,6 +35,10 @@
   // É uma luta de verdade (MESA.treino), com a mesa, a mão e os dados combinados. O Corvo fala, aponta e só libera o toque certo.
   // Tipos de passo: fala (Próximo), joga (carta + alvo), fim (Encerrar turno), resumo (tela de fim de turno), faz (monta a lição), livre (joga sozinho).
   let TR = null;
+  // fotos do tabuleiro antes e depois do fim do turno no treino (TAB.foto, tabuleiro.js), para o passo 'cena'
+  const trTemCena = () => !!(window.TAB && TAB.invasao && TR && TR.fotoA && TR.fotoB && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  ARC_GANCHOS.antesDoFimDoTurno.push(ctx => { if (TR && ctx.P && ctx.P.treino && window.TAB && TAB.foto) { try { TR.fotoA = TAB.foto(ctx); TR.fotoB = null; } catch (e) { TR.fotoA = null; } } });
+  ARC_GANCHOS.fimDoTurno.push((ctx, pas) => { if (TR && TR.fotoA && ctx.P && ctx.P.treino) { try { TR.fotoB = TAB.foto(ctx); TR.pas = pas; } catch (e) { TR.fotoA = null; } } });
   const trUid = id => { const c = P.mao.find(x => x.id === id); return c ? c.uid : -1; };
   const trCm = id => `.mao .cm[data-uid="${trUid(id)}"]`;
   const trVc = nome => nome === 'rei' ? '#rei' : `.mesa .vc[data-v="${(M.vultosNaMesa(P).find(x => x.v.nome === nome) || { v: {} }).v.uid}"]`;
@@ -60,6 +64,10 @@
       { t: 'fala', foco: () => trCm('golpe_de_guarda_2'), txt: 'Caiu! A carta que a Sombra carregava agora é sua. Todo Vulto vencido vira carta na sua mão.' },
       { t: 'fim', txt: '<b>3.</b> Toque em <b>ENCERRAR TURNO</b>. É no fim do turno que os Vultos agem: revidam, andam e atacam.' },
       { t: 'resumo', txt: 'Este é o <b>resumo do turno</b>: o que aconteceu e o que vem a seguir. <b>Toque nele</b> para continuar.' },
+      // AS ANIMAÇÕES DE BATALHA (autor, 05/12/2026: "o tutorial precisa mostrar as animações de batalha e explicar elas pelo menos uma vez")
+      { t: 'fala', txt: 'Nas lutas de verdade, o fim do turno não vem em texto: vem em <b>cena</b>, no tabuleiro. Veja o mesmo turno de novo, agora em cena.', bt: 'Mostrar', cena: true },
+      { t: 'cena', txt: 'Cada Vulto <b>anda uma casa</b> rumo ao Portão. No Portão, ele <b>ataca o bairro</b>. Quem você feriu <b>revida</b>. Toque na cena para pular.' },
+      { t: 'fala', txt: 'Os quadradinhos embaixo de cada bairro são a vida dele. Toda vez que um Vulto cai, uma cena curta mostra também. Ela para acima da sua mão: tocar numa carta fecha a cena e você segue jogando.', cena: true },
       { t: 'faz', fase: 2 },
       { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza'), txt: 'Agora uma <b>Pessoa</b>. Gente não se derruba: se <b>convence</b>, com as cartas azuis de <b>Palavra</b>.' },
       { t: 'fala', foco: () => trVc('Arauto do Rei-Cinza') + ' .req', txt: 'Para convencer, encha as três barras embaixo dele: <b>Urgência, Confiança e Valor</b>.' },
@@ -138,6 +146,16 @@
     if (!TR || !P) return;
     if (P.fim) return;                                  // a tela final é desenhada pelo render()
     const s = trPassos()[TR.i]; if (!s) return;
+    // a cena do fim do turno, repetida do jeito que aparece nas lutas (o turno que acabou de acontecer)
+    if (s.t === 'cena' || (s.cena && !trTemCena() && !TR.cenaVista)) {
+      if (!trTemCena()) { TR.i++; TR.visto = -1; return treinoTick(); }
+      if (TR.cenaIni) return;
+      if (!trLivre()) return treinoTrava(null);
+      TR.cenaIni = true; U.ocupado = true; treinoTrava('nada'); treinoBalao(s, null, false, 'topo'); { const bl = document.querySelector('.tr-bal'); if (bl) bl.classList.add('na-cena'); }
+      const fim = () => { U.ocupado = false; TR.cenaIni = false; TR.cenaVista = true; TR.fotoA = null; TR.i++; TR.visto = -1; treinoBalao(null); render(); treinoTick(); };
+      try { Som.toca('sino'); TAB.invasao(TR.fotoA, TR.fotoB, { passos: TR.pas || [], energia: 0, som: n => Som.toca(n) }).then(fim, fim); } catch (e) { fim(); }
+      return;
+    }
     if (s.t === 'vence') { if (!trLivre()) return treinoTrava(null); P.fim = 'vitoria'; P.motivo = 'treino'; treinoBalao(null); render(); return; }
     // passos automáticos
     if (s.t === 'faz') {
@@ -194,7 +212,7 @@
     if (bal.dataset.k !== chave) {
       bal.dataset.k = chave; const n = P.treino ? P.treino.fase : 1, pct = Math.round(100 * TR.i / (trPassos().length - 1));
       bal.innerHTML = `<div class="tr-cx"><small><span class="tr-corvo" aria-hidden="true"></span>${(TR_ROTULO[TR.aula] || {})[n] || 'Treino'}<i><u style="width:${pct}%"></u></i></small><p>${s.t === 'joga' && U.mira ? `Isso. Agora toque no alvo que está brilhando.` : s.txt}</p>
-        <div class="tr-bts"><button class="tr-pular">Pular o treino</button>${s.t === 'fala' ? `<button class="tr-prox">${s.bt || 'Próximo'}</button>` : `<span class="tr-vez">${s.t === 'resumo' ? 'toque no resumo' : 'sua vez'}</span>`}</div></div>`;
+        <div class="tr-bts"><button class="tr-pular">Pular o treino</button>${s.t === 'fala' ? `<button class="tr-prox">${s.bt || 'Próximo'}</button>` : `<span class="tr-vez">${s.t === 'resumo' ? 'toque no resumo' : s.t === 'cena' ? 'olhe a cena' : 'sua vez'}</span>`}</div></div>`;
       bal.querySelector('.tr-pular').onclick = () => { if (bal.querySelector('.tr-pular').dataset.c) return treinoSair(); const b = bal.querySelector('.tr-pular'); b.dataset.c = 1; b.textContent = 'Pular mesmo?'; };
       const px = bal.querySelector('.tr-prox'); if (px) px.onclick = () => { Som.toca('clique'); TR.i++; TR.visto = -1; treinoBalao(null); treinoTick(); };
     }
