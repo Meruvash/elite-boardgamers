@@ -40,6 +40,8 @@ Como integrar o que está na prévia, sem duplicar nada:
 | Intenções em pergaminho envelhecido (043231) | `.int` mais escuro |
 | "O que é?" com foco (043231) | Anel dourado na peça, resto escurecido, bolha com ponta; se a bolha não cabe, fica no alto sem ponta |
 
+> **05/12/2026, autor, sobre a prévia inteira:** "tá tudo completamente aprovado. Ficou muito bom, tá aprovado. Pode avisar outra seção que é para botar no jogo." Vale para as seções 2, 2b, 2c e 2d.
+
 ## 2. Na prévia (aprovado pelo autor em 05/12/2026; falta integrar, todas em `TROCAS_BELEZA`)
 
 Os itens 9 a 11 já entraram na 043231. O script reconhece isso (a versão tem `FX.foco`) e não os aplica de novo.
@@ -60,7 +62,7 @@ Os itens 9 a 11 já entraram na 043231. O script reconhece isso (a versão tem `
 
 Também no `fx.js`: o `FX.voar` copia só a imagem à mostra, o que corrige a carta voando em dobro. Com isso, a opção `clone` do seu `voar()` deixa de ser necessária, mas continua funcionando.
 
-### 2b. Pedido do autor de 05/12/2026: a Palavra convence, não fere (na prévia; falta o autor ver)
+### 2b. Pedido do autor de 05/12/2026: a Palavra convence, não fere (APROVADO pelo autor em 05/12/2026; falta integrar)
 
 | # | Melhoria | O que o jogador vê | Onde mexe no index.html |
 |---|---|---|---|
@@ -69,7 +71,7 @@ Também no `fx.js`: o `FX.voar` copia só a imagem à mostra, o que corrige a ca
 | 14 | Dados da Palavra | O dado que conta mostra "+1" com o ícone da face (Confiança, Valor, Urgência; a Estrela mostra "+1 ★") | `rolarDados` |
 | 15 | Faixa de resultado nova (pedido do autor: "um dos maiores problemas do jogo") | A caixa escura no meio da mesa, com os dados repetidos, as trilhas e até 3 frases do registro, virou uma faixa de pergaminho compacta, no pé do tabuleiro, logo acima da energia. Ajuste do autor: não pode ficar sobre as cartas. A posição é calculada a cada desenho, pela borda de baixo de `.mesa`. Ela responde a 3 perguntas. **O que aconteceu:** medalhão com ícone e título curto ("Tirou 3 de Vida", "Saqueador está ouvindo", "Convenceu!", "Venceu!", "Errou o golpe", "Não convenceu", "Confundiu", "Ameaçou", "Rendeu-se!"). **O que falta ou o que você levou:** "faltam 2 de Vida para cair", "Falta para convencer: 1 [Valor] · 2 [Confiança]", "Agora é seu aliado: Investida vai para a sua mão". **O que mudou para você:** até 3 selos, em verde (ganho), vermelho (perda) ou dourado (bônus): "No fim do turno ele revida: −2", "−1 da sua Vida", "+1 Suspeita", "Combo +2", "+2 Esperança", "+1 Prestígio", "+1 de energia". Prestígio, Suspeita e Esperança só aparecem quando estão na tela daquele modo. Os dados e as trilhas não se repetem: já apareceram na rolagem e na carta do Vulto | CSS `#fx-resultado`, função nova `fxResultadoHTML(r)` antes do `toastHTML()` e 1 linha no começo do ramo `t.tentativa` |
 
-### 2c. Ajustes do autor de 05/12/2026: nada passa por cima de mensagem (na prévia)
+### 2c. Ajustes do autor de 05/12/2026: nada passa por cima de mensagem (APROVADO pelo autor em 05/12/2026; falta integrar)
 
 | # | Ajuste | O que mudou |
 |---|---|---|
@@ -77,7 +79,7 @@ Também no `fx.js`: o `FX.voar` copia só a imagem à mostra, o que corrige a ca
 | 17 | Encerrar com mensagem aberta | Ao encerrar, a faixa de resultado fecha na hora, antes de a mão voar para o Descarte. As cartas voam pequenas (até 20%), na camada 40 |
 | 18 | Compra de onde veio de fato | Pela regra (`fonte: 'descarte'`), a compra sai do Descarte, e a animação tirava das Brumas, no canto, com as cartas em tamanho cheio. Agora as cartas saem pequenas da pilha que de fato diminuiu e crescem uma a uma até a mão. Todas começam escondidas, e a animação só roda com a mesa livre (sem faixa, folha, resumo, rolagem ou golpe do chefe aberto) |
 
-### 2d. O problema do encerramento na 20261205-050730 (relato do autor: "é no encerramento do turno que acontece o problema")
+### 2d. (APROVADO pelo autor em 05/12/2026; falta integrar) O problema do encerramento na 20261205-050730 (relato do autor: "é no encerramento do turno que acontece o problema")
 
 A 050730 integrou os itens 1 a 8, mas numa forma anterior às correções 16 a 18. Gravei o encerramento quadro a quadro no jogo no ar: com a caixa de resultado aberta, o jogador toca em Encerrar turno e as cartas da mão voam **por cima** da caixa, porque:
 
