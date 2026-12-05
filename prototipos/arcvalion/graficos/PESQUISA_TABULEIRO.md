@@ -50,3 +50,16 @@ Nenhuma imagem nova foi gerada.
 4. **Acabamento:** chão por região da descida (floresta, criptas, rio, salões, coração), usando as aberturas que o jogo já tem em `img/descida/`; neblina nas bordas que ainda não foram vistas; chefe como miniatura maior; marcadores de Fortificação e Confuso sobre as peças.
 
 Cuidados para a etapa 2: letra mínima de 14 px no celular (os rótulos das zonas ficam grandes na tela de 390 px, mas em 667 px de altura a mesa encolhe e eles passam a ter menos que isso; aí a solução é rolar a mesa ou cortar a Névoa, não diminuir o texto); botões sempre à vista; nada de caixa preta.
+
+## Segunda ideia do autor (05/12/2026): o tabuleiro como cena, mantendo o layout de cartas
+
+"O jogo mantém esse layout de cartas e, na hora que a carta for usada para combater ou na hora que os vultos forem invadir, tivessem animações que fizessem essa representação do tabuleiro hexagonal e da cidade sendo defendida."
+
+Feito na prévia do jogo de verdade (https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jogo/), lendo o estado real da partida. Módulo `lab/tabuleiro.js` (objeto `TAB`), 6 trocas `TROCAS_TABULEIRO` no `aplicar_fx.py`:
+
+- **Invasão (Encerrar turno):** depois de a mão voar para o Descarte e antes do resumo "Fim do turno", entra o tabuleiro com a estrada como estava: o grupo do Portão avança sobre o bairro que ele ameaçava, o bairro treme e perde os quadradinhos de Integridade ("−2"), quem acampa fica no bairro, a estrada anda hex a hex (Muralha → Portão, Campo → Muralha), quem é novo desce da Névoa, e a seta vermelha mostra o próximo alvo. Depois a cena sai e abre o resumo de sempre.
+- **Vulto vencido:** a câmera aproxima da peça. Na Espada, ela se desfaz; na Palavra, acende em dourado e desce a estrada até a cidade, como aliada. A faixa de resultado continua por cima (camada 50; a cena fica na 49).
+- Tocar na cena pula. As cenas entram em fila (o turno que se encerra sozinho espera a cena da vitória acabar). Fora do tutorial e com "Reduzir movimento" desligado.
+- A "foto" do estado (`fxFoto()`): as três ondas com uid, arte (`cartas/jogo/<carta>_vulto.webp`), Vida e Ataque; os acampados; os 4 bairros com Integridade; e o bairro que o Portão ameaça (`M.intencao(P).portao.dist`). Tirada antes de cada carta e antes e depois do `M.fimDoTurno(P)`.
+
+Duração: a invasão leva de 4 a 6 s, conforme quantos grupos andam; a vitória, uns 2,5 s. Se pesar, dá para encurtar ou deixar a cena da vitória só para o último Vulto da estrada.

@@ -323,6 +323,43 @@ AJUSTES_INTEGRADO = [
 ]
 
 
+# CENAS DO TABULEIRO HEXAGONAL (ideia do autor, 05/12/2026: "o jogo mantém esse layout de cartas e, na hora que a carta for usada
+# para combater ou na hora que os vultos forem invadir, animações que façam a representação do tabuleiro hexagonal e da cidade").
+# Laboratório: lab/tabuleiro.js. Ainda NÃO aprovado: só na prévia.
+TAB = AQUI.parent / 'lab' / 'tabuleiro.js'
+TROCAS_TABULEIRO = [
+    ('tabuleiro: carrega tabuleiro.js',
+     '<script src="fx.js"></script>',
+     '<script src="fx.js"></script>\n<script src="tabuleiro.js"></script>'),
+
+    ('tabuleiro: foto do estado (estrada, acampados, bairros, alvo do Portão) para as cenas',
+     '  function encerrarTurno() {',
+     """  function fxFoto() {
+    const INT = M.intencao(P), vt = v => ({ uid: v.uid, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
+      vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
+    ['campo', 'muralha', 'portao'].forEach(e => { const o = P.estrada[e]; ondas[e] = o && o.vultos.length ? { dist: o.dist, vultos: o.vultos.map(vt) } : null; });
+    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido })), alvo: INT.portao ? INT.portao.dist : -1 };
+  }
+  function encerrarTurno() {"""),
+
+    ('tabuleiro: foto antes do fim do turno',
+     '    const pas = M.fimDoTurno(P);',
+     '    const fotoA = window.TAB && !P.treino ? fxFoto() : null;\n    const pas = M.fimDoTurno(P);'),
+
+    ('tabuleiro: a invasão encenada no tabuleiro antes do resumo do turno',
+     '    abrirResumo(pas);\n  }',
+     '    if (fotoA) { U.ocupado = true; render(); TAB.invasao(fotoA, fxFoto()).then(() => { U.ocupado = false; abrirResumo(pas); }); return; }\n    abrirResumo(pas);\n  }'),
+
+    ('tabuleiro: foto antes de cada carta jogada (para a cena da vitória)',
+     'voar(cardEl, alvoEl).then(() => { U.ocupado = false; resolver(uid, alvo); });',
+     'U.fxFoto = window.TAB && !P.treino ? fxFoto() : null; voar(cardEl, alvoEl).then(() => { U.ocupado = false; resolver(uid, alvo); });'),
+
+    ('tabuleiro: Vulto vencido sai da estrada no tabuleiro (depois da animação da carta)',
+     '    popCombo(r.passos);',
+     "    if (window.TAB && U.fxFoto && r.venceu && !r.rei) { const f = U.fxFoto, a = r.alvo.uid, pal = r.caminho === 'P'; U.fxFoto = null; TAB.vitoria(f, a, pal, pal ? 1900 : 1100); }\n    popCombo(r.passos);"),
+]
+
+
 def aplicar(txt):
     """Aplica cada troca uma vez. Se o jogo já tem a troca (a versão já integrou aquela etapa), pula."""
     falhas, ja = [], 0
@@ -336,7 +373,7 @@ def aplicar(txt):
     if 'FX.descartar(cs, pd)' in txt:   # a versão já integrou descarte, compra e dados numa forma anterior: corrige em cima dela
         pulam = [t for t in belezas if t[0].startswith(PULAM_SE_INTEGRADO)]
         ja += len(pulam); belezas = [t for t in belezas if t not in pulam] + AJUSTES_INTEGRADO
-    for nome, velho, novo in base + belezas:
+    for nome, velho, novo in base + belezas + TROCAS_TABULEIRO:
         if novo in txt:
             ja += 1
             continue
@@ -376,10 +413,13 @@ def main():
         fx = FX.read_text(encoding='utf-8')
         assert '</script' not in fx
         txt = txt.replace('<script src="fx.js"></script>', '<script>\n' + fx + '\n</script>', 1)
+        tb = TAB.read_text(encoding='utf-8'); assert '</script' not in tb
+        txt = txt.replace('<script src="tabuleiro.js"></script>', '<script>\n' + tb + '\n</script>', 1)
         txt = txt.replace('<head>', f'<head>\n<base href="/jogar/arcvalion-553aded5/r/{versao}/">\n<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão {versao} do jogo publicado -->', 1)
         txt = txt.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
     else:
         shutil.copy(FX, dst / 'fx.js')
+        shutil.copy(TAB, dst / 'tabuleiro.js')
     (dst / 'index.html').write_text(txt, encoding='utf-8')
     for f in falhas:
         print('FALHOU:', f)
