@@ -843,5 +843,25 @@
     });
   };
 
+  /* ---------- Rede de proteção (pedido da sessão do jogo, 05/12/2026) ----------
+   * Cada efeito roda dentro de try/catch: se um aparelho não aceitar algum recurso, só aquele efeito some,
+   * o jogo e os outros efeitos seguem. No erro, a função devolve NADA: um valor que aceita ser chamado,
+   * lido (s.mover, s.fim...) e esperado (await / .then), para quem usa o retorno não quebrar.
+   * Promessas rejeitadas viram aviso no console e resolvem vazias. */
+  const NADA = new Proxy(function () {}, {
+    get: (t, k) => k === 'then' ? (ok) => { if (typeof ok === 'function') ok(); return Promise.resolve(); } : k === Symbol.toPrimitive ? () => '' : NADA,
+    apply: () => NADA });
+  const avisou = new Set();
+  const avisa = (nome, e) => { if (!avisou.has(nome)) { avisou.add(nome); console.warn('FX.' + nome + ' falhou neste aparelho:', e); } };
+  Object.keys(FX).forEach(nome => {
+    const f = FX[nome]; if (typeof f !== 'function') return;
+    FX[nome] = function () {
+      try {
+        const r = f.apply(this, arguments);
+        return r && typeof r.then === 'function' && typeof r.catch === 'function' ? r.catch(e => { avisa(nome, e); }) : r;
+      } catch (e) { avisa(nome, e); return NADA; }
+    };
+  });
+
   global.FX = FX;
 })(window);
