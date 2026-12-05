@@ -1,0 +1,62 @@
+# Arcvalion: o que a sessão gráfica fez e o que está em cada lugar
+
+Atualizado em 05/12/2026, versão do jogo **20261205-042202**. Este é o registro único: a cada entrega, a sessão gráfica atualiza esta lista e manda à sessão do jogo o que mudou.
+
+Lugares:
+- **No jogo**: já publicado em `/jogar/arcvalion-553aded5/`.
+- **Na prévia**: pronto e testado em `/prototipos/arcvalion/graficos/previa/jogo/`, falta integrar.
+- **No laboratório**: existe em `lab/`, mas ainda não foi ligado ao jogo nem à prévia.
+
+Como integrar o que está na prévia, sem duplicar nada:
+1. Troque o `fx.js` da versão pelo `prototipos/arcvalion/graficos/lab/fx.js`.
+2. Rode `python3 prototipos/arcvalion/graficos/previa/aplicar_fx.py <pasta-da-versão> <saída>`.
+3. Ele pula sozinho as 13 trocas das Etapas 1 e 2 (a versão já tem `fxDepois`) e aplica só as de `TROCAS_BELEZA`.
+4. Se algum trecho do jogo tiver mudado, ele avisa qual em vez de gerar código quebrado.
+
+## 1. No jogo (Etapas 1 e 2, integradas pela sessão do jogo na 20261205-041704)
+
+| Melhoria | O que o jogador vê |
+|---|---|
+| Seta curva no arrasto | Ao arrastar a carta, uma seta em arco até o alvo, que trava no Vulto |
+| Voo da carta em arco | A carta afunda, sobe em arco e encolhe até o alvo |
+| Impacto | Pausa curta no golpe, faíscas (azuis na Palavra), tremor proporcional, número maior quanto maior o golpe |
+| Clímax (custo 4 a 7) | Voo mais lento, bordas escurecidas, onda de choque |
+| Vulto vencido | Desfaz-se em névoa |
+| Energia | As bolinhas voam até a carta jogada; no turno novo, as novas acendem uma a uma |
+| Números de estado | Energia e pilhas pulsam quando mudam |
+| Mão e mesa deslizam | As cartas deslizam para o lugar novo em vez de pular |
+| Brilho de rara e exclusiva | Reflexo que acompanha o dedo; medalhão dourado no Monge |
+| Ler a carta | A imagem de leitura cresce da posição da carta |
+| Intenções no turno novo | Aparecem uma a uma |
+
+## 2. Na prévia (falta integrar, todas em `TROCAS_BELEZA`)
+
+| # | Melhoria | O que o jogador vê | Onde mexe no index.html |
+|---|---|---|---|
+| 1 | Mão em leque | As cartas abrem em arco (até ±6°) e a carta sobe 18 px ao ser tocada | CSS `#fx-cartas` (propriedades `rotate` e `translate`, que não brigam com o `transform` do jogo) e `FX.leque` no `fxDepois` |
+| 2 | Compra saindo das Brumas | No turno novo, as cartas vêm girando da pilha Brumas | `fxDepois`, quando `U.fxTurnoNovo` |
+| 3 | Descarte ao encerrar | Ao tocar em Encerrar turno, a mão voa para o Descarte antes do resumo (só com `P.ritmo`, em que a mão é mesmo descartada) | início de `encerrarTurno()` |
+| 4 | Recompensa revelada por raridade | As 3 cartas viram uma a uma; a rara segura mais, brilha dourado e solta faíscas | `fxDepois`, quando `U.folha === 'recompensa'` (uma vez por recompensa) |
+| 5 | Barra de vida com rastro | O pedaço de vida perdido fica claro e escorre depois que os dados somem | começo do `render()` e CSS `.hp .fx-fantasma` |
+| 6 | Dados que ensinam | O dado que conta ganha "+1" saltando; o que não conta fica cinza e menor | `rolarDados`: `FX.dadoConta` e `FX.dadoFora` |
+| 7 | Vulto novo sobe da Névoa | Depois que o resumo do turno fecha, o Vulto novo sobe 40 px saindo do escuro, com névoa | `render()`, usando `U.fxVBase` enquanto `U.invasao` está aberto |
+| 8 | Ambiente da mesa | Névoa roxa em 2 camadas atrás das cartas, luz do braseiro tremulando, luz fraca nos bairros das pontas, vinheta roxa, Vultos respirando e balançando, contorno âmbar pulsando nas cartas que dá para pagar, botões com mola | `FX.ambiente` no `fxDepois` |
+| 9 | Placa do alvo sobre o texto do Vulto | A placa (`.prev`) desce para o pé da carta: arte, Vida e Ataque ficam à vista | CSS `#fx-clareza` |
+| 10 | Intenções em pergaminho envelhecido | `.int` mais escuro, para não ser o bloco mais claro da mesa | CSS `#fx-clareza` |
+| 11 | "O que é?" com foco | A peça tocada acende com anel dourado e o resto escurece; a bolha fica ao lado, com a ponta apontando para ela | 3 trocas no clique do `explica-cap` e 1 no `explicaDesligar`; `FX.foco` |
+
+Também no `fx.js`: o `FX.voar` copia só a imagem à mostra, o que corrige a carta voando em dobro. Com isso, a opção `clone` do seu `voar()` deixa de ser necessária, mas continua funcionando.
+
+## 3. Só no laboratório (ainda não ligado)
+
+| Melhoria | Função | Observação |
+|---|---|---|
+| Fechar a leitura encolhendo até a carta | `FX.reduzir(img, retângulo)` | Falta guardar o retângulo da carta ao fechar a folha |
+| Descarte voltando às Brumas quando acaba o monte | `FX.embaralhar(descarte, monte, n, { verso })` | Precisa saber quando o motor reembaralha |
+| Crédito subindo contando | `FX.contar(el, de, para)` | Placar do topo |
+| Carta volta com salto quando o arrasto é cancelado | uma linha no `soltarArrasto` | |
+| Vulto anuncia antes de agir | `FX.anunciar(el)` | Vai com a Etapa 3 |
+
+## 4. Próximo: Etapa 3, o turno dos Vultos na mesa
+
+Tocar os passos de `M.fimDoTurno(P)` na mesa, um por vez, antes do resumo. Passos usados: `revide`, `chefe`, `devastar`, `cai`, `acampa`, `fort`, `explorar`, mais a estrada comparada por `uid`. Cada Vulto que age fica aceso e o resto escurece; ele avança até o bairro, o dano cai e a estrada desliza.
