@@ -225,3 +225,10 @@ Prévia: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jo
 2. `tela_luta.js`, linha da `.relogio`: a palavra Relógio vai num `<span class="rot-rel">`, os separadores " · " antes dos botões saem e os três botões vão para `<span class="acoes">` com ícone (os ids `ver-log`, `ver-tut` e `som` continuam, então os listeners não mudam). `#som` ganha a classe `mudo` quando o som está desligado. A linha pronta está em `previa/jogo/tela_luta.js` (procure `class="acoes"`).
 3. O modo compacto entra só com `max-height: 700px` (e 660 px): a carta do Vulto encolhe (`.arena .vc .verso`), a mão espia 44 ou 60 px de baixo, a carta tocada sobe a mesma medida e amplia com `--zoom: 1.85`. Assim a previsão do Vulto ("4–6, não vence") fica à vista. Isso resolve o item da carta ampliada em 600 px.
 4. Com até 380 px de largura, as pilhas escondem "(comprar)" e "(usadas)" e não quebram linha.
+
+## 2l. Cena do meio do turno com quem joga rápido (05/12/2026, caso achado pelo robô do construtor na 121010)
+
+Mesma decisão do autor da 2j (mão tocável), aplicada ao caso de quem joga rápido. Arquivo: `lab/tabuleiro.js` (substitui o do jogo inteiro).
+- A cena atrasada (`atraso` 1100/1900 ms) não abre se, quando chega a hora, já houver `#mao .cm.mirando`: a pessoa já escolheu a próxima carta. `TAB.mudou` devolve false.
+- Com a cena do meio do turno aberta, um toque fora da mão fecha a cena, e o toque chega ao que está embaixo (`button`, `[data-v]` ou `[role=button]`, achado por `elementFromPoint` no pointerup): Vulto, `#rei`, botão. Um toque só, não dois.
+- Testado: carta escolhida antes da cena (a cena não abre); cena aberta e toque no Vulto (a cena fecha e abre a ficha do Vulto); toque em área vazia (só fecha). Sem erro.
