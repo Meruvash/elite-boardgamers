@@ -158,10 +158,12 @@
     svg.innerHTML = g;
     const add = (cls, x, y, html) => { const e = document.createElement('div'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = html; pecas.appendChild(e); return e; };
     const n = centro(...NEVOA), MK = foto.marco, mdir = global.TAB_MARCOS || `${TAB.base}img/marcos/`;
-    if (MK) add('empe mnevoa ' + MK, n.x, n.y + 19, MK === 'coracao'
+    if (MK) { const mk = add('empe mnevoa ' + MK, n.x, n.y + 19, MK === 'coracao'
       ? `<img src="${mdir}marco_coracao_base.webp" alt="" draggable="false"><img class="pulsa" src="${mdir}marco_coracao.webp" alt="" draggable="false">`
       : `<img src="${mdir}marco_${MK}.webp" alt="" draggable="false">`);
-    add('bruma', n.x, n.y, ''); add('empe rot n', MK ? n.x - 104 : n.x, MK ? n.y - 4 : n.y - 26, 'Névoa');
+      mk.querySelectorAll('img').forEach(i => i.addEventListener('error', () => mk.remove(), { once: true })); }   // sem a arte (pasta img/marcos ausente), a Névoa fica como antes
+    add('bruma', n.x, n.y, ''); const rotN = add('empe rot n', MK ? n.x - 104 : n.x, MK ? n.y - 4 : n.y - 26, 'Névoa');
+    if (MK) pecas.querySelectorAll('.mnevoa img').forEach(i => i.addEventListener('error', () => { rotN.style.left = n.x + 'px'; rotN.style.top = (n.y - 26) + 'px'; }, { once: true }));
     ORDEM.forEach(z => { const q = centro(...ZONAS[z]), lado = z === 'campo' ? -1 : 1; add('empe rot', q.x + lado * 84, q.y - 8, NOME[z]); });
     const B = foto.bairros.slice(0, 4).map((b, i) => { const q = centro(...HEX_B[i]);
       const bx = add('bairro' + (b.caido ? ' caido' : ''), q.x, q.y, ''); bx.style.backgroundImage = `url("${TAB.base}img/mesa/distrito_${b.id}.webp")`;
