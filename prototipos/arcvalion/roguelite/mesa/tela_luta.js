@@ -19,6 +19,7 @@
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    gancho('depoisDoRender');
     setTimeout(fxVigia, 0);
     const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
     if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
@@ -347,6 +348,7 @@
     const cardEl = $.querySelector(`.mao .cm[data-uid="${uid}"]`), alvoEl = alvo != null ? $.querySelector(`.mesa .vc[data-v="${alvo}"]`) : null;
     U.ocupado = true; Som.toca('jogar');
     try { const cn = M.custoDe(P, inst); U.fxClimax = !!alvoEl && cn >= 4; if (window.FX && cn > 0) FX.gastarEnergia($.querySelector('.orbe'), cardEl, cn); } catch (e) {}
+    gancho('antesDoVoo', cardEl, alvoEl);
     voar(cardEl, alvoEl).then(() => { U.ocupado = false; resolver(uid, alvo); });
   }
   function resolver(uid, alvo) {

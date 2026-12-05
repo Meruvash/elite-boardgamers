@@ -22,6 +22,17 @@
   let P = null, U = { folha: null, sel: null, rasc: null, res: null, cresc: { op: null, uids: [], mover: null }, reab: [] };
   let OPT = { estilo: 'dados', distrito: 1, ritmo: true, seed: (Date.now() % 1e6) | 0 };
   let J = null, JU = { tela: null, sel: null, alvo: null };
+  // GANCHOS estáveis para a sessão de gráficos (proposta dela, 05/12/2026): o fx.js e o tabuleiro.js penduram funções aqui,
+  // em vez de trocar texto no código. Cada gancho recebe ctx = { P, M, U, Som, render } e roda dentro de try/catch:
+  // um erro num gancho nunca para o jogo. Lista: depoisDoRender, antesDoFimDoTurno, fimDoTurno(ctx, passos) (se algum
+  // devolver uma Promise, o jogo espera e não abre o resumo), antesDoVoo(ctx, carta, alvo), noImpacto(ctx, info), aoVencer(ctx, vulto, modo).
+  const ARC_GANCHOS = window.ARC_GANCHOS = Object.assign({ depoisDoRender: [], antesDoFimDoTurno: [], fimDoTurno: [], antesDoVoo: [], noImpacto: [], aoVencer: [] }, window.ARC_GANCHOS || {});
+  function gancho(nome, ...args) {
+    const fs = ARC_GANCHOS[nome]; if (!fs || !fs.length) return [];
+    const ctx = { P, M: window.MESA, U, Som: typeof Som !== 'undefined' ? Som : null, render: () => render() }, out = [];
+    fs.forEach(f => { try { const r = f(ctx, ...args); if (r && typeof r.then === 'function') out.push(r.catch(e => console.warn('gancho', nome, e))); } catch (e) { console.warn('gancho', nome, e); } });
+    return out;
+  }
   let DR = null, DU = { tela: null };  // a Descida
   const DS = window.DESCIDA;  // Jornada (roguelite por cima)
   const JR = window.JORNADA;
