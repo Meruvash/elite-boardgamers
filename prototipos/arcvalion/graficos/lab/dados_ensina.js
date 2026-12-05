@@ -1,4 +1,4 @@
-/* dados_ensina.js: Etapa 5, parte 2 (sessão de gráficos, 05/12/2026). ESPERANDO O AUTOR: arquivo separado, só na prévia.
+/* dados_ensina.js: Etapa 5, parte 2 (sessão de gráficos, 05/12/2026). RECUSADO pelo autor em 05/12/2026: não vai para o jogo; fica só como registro.
  * Os dados ensinam a regra sem texto a ler:
  *  1) Régua de 1 a 20 sob o título da rolagem, com a faixa que conta acesa (Espada 1 a 7, Palavra 8 a 20).
  *     Cada dado, ao parar, finca um pino com o número na régua: aceso dentro da faixa, cinza fora.

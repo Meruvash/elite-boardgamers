@@ -370,7 +370,7 @@ Prévia à parte: `/prototipos/arcvalion/graficos/previa/vulto2/`. É a mesma pr
 
 Aberta no site, na emulação de um Pixel 7: as fontes carregam do próprio site (Cinzel, Barlow Semi Condensed e Source Serif 4; o Barlow Condensed só carrega quando uma tela o usa), sem nenhum pedido para fora do eliteboardgamers.com.br; `fontes/fontes.css` e `img/marcos/*` dão 200; a chave "Vibração" aparece nas Opções da capa (Android); `VIBRA`, `SEGURAR` e `TAB.esperar` existem; nenhum 404 nem erro no console, nem na capa nem na luta. Com isso estão no jogo a 2p, a 2q, a 2r, a 2s, a 2t, a 2u e a 2v.
 
-## 2x. Etapa 5, parte 2: dados que ensinam a regra (ESPERANDO O AUTOR; arquivo separado `lab/dados_ensina.js`, só na prévia)
+## 2x. Etapa 5, parte 2: dados que ensinam a regra (RECUSADO pelo autor em 05/12/2026: "Não gostei dos dados que ensina a regra. Não vamos colocar isso no jogo." NÃO integrar; o arquivo fica só como registro; arquivo separado `lab/dados_ensina.js`, só na prévia)
 - Na rolagem, abaixo do título, uma **régua de 1 a 20** num painel escuro, com a faixa que conta acesa (Espada de 1 a 7 em vermelho, Palavra de 8 a 20 em azul). Cada dado, ao parar, finca na régua um pino com o seu número: aceso se cai na faixa, cinza se cai fora. O jogador vê por que um dado conta e outro não, sem precisar ler.
 - Quando a rolagem acaba, os "+1" dos dados que contam voam e se somam no resultado, que só aparece quando o primeiro "+1" chega.
 - Quando a rolagem fecha, ela esmaece e o total (as espadas ou os ícones da Palavra) voa até o Vulto atingido, que dá um tranco. Se o Vulto saiu da mesa (vencido ou convencido), não há voo: o desfecho do jogo já cobre esse momento.
