@@ -36,6 +36,19 @@
       } },
     marcos: { titulo: 'Marcos da Névoa', olhar: 'No alto do tabuleiro, o marco de cada profundeza: Criptas, Rio, Salões, Floresta e o Coração pulsando.',
       async roda() { for (const m of ['criptas', 'rio', 'saloes', 'floresta', 'coracao']) await TAB.invasao(foto({ marco: m }), foto({ marco: m, alvo: 3 }), { passos: [] }); } },
+    dados: { titulo: 'Dados que ensinam a regra', olhar: 'Na rolagem: a régua de 1 a 20 mostra a faixa que conta e onde cada dado caiu. Os +1 se somam e o total voa até o Vulto.',
+      async roda({ M }) {
+        // joga uma carta de Espada e depois uma de Palavra, cada uma no primeiro Vulto que ela alcança (e mais uma, se houver)
+        for (const cam of ['E', 'P', 'E', 'P']) {
+          const P = global.MESA_DEBUG(); const c = P.mao.find(i => M.podeJogar(P, i) && M.EF[i.id].cam === cam && M.alvosDe(P, i).length);
+          if (!c) continue;
+          if (document.querySelector('.rolagem')) await ate(() => !document.querySelector('.rolagem'), 8000);
+          clica(document.querySelector(`.mao .cm[data-uid="${c.uid}"]`)); await dorme(800);
+          clica(await ate(() => document.querySelector('.vc.alvo'), 3000));
+          await ate(() => document.querySelector('.rolagem'), 4000); await ate(() => !document.querySelector('.rolagem'), 12000);
+          await dorme(2200);
+        }
+      } },
     vercarta: { titulo: 'Selo "Ver carta"', olhar: 'Segure o dedo parado numa carta da mão: o selo aparece e, quando o anel fecha, a carta abre. Solte antes e ela não abre.',
       async roda() { const c = document.querySelectorAll('.mao .cm')[2]; if (c) c.animate([{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }], { duration: 700, iterations: 3 }); } }
   };
