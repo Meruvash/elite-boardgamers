@@ -21,7 +21,7 @@ Como integrar o que está na prévia, sem duplicar nada:
 3. Ele pula sozinho as 13 trocas das Etapas 1 e 2 (a versão já tem `fxDepois`) e aplica só as de `TROCAS_BELEZA`.
 4. Se algum trecho do jogo tiver mudado, ele avisa qual em vez de gerar código quebrado.
 
-## 1. No jogo (Etapas 1 e 2, integradas pela sessão do jogo na 20261205-041704; itens 1 a 8 da seção 2 na 20261205-050431, com `!P.treino` no descarte e o `#fx-cartas` depois do primeiro `</style>`; faltam 2b, 2c e 2d, já aprovados)
+## 1. No jogo (Etapas 1 e 2, integradas pela sessão do jogo na 20261205-041704; seções 2, 2b, 2c e 2d inteiras na 20261205-051537, pelo aplicar_fx.py sobre a 043231, com `!P.treino` no descarte)
 
 | Melhoria | O que o jogador vê |
 |---|---|
@@ -97,6 +97,9 @@ O que a sessão do jogo precisa fazer (3 linhas e 1 arquivo; o `aplicar_fx.py` j
 | `rolarDados`, `FX.dadoConta(e)` | `FX.dadoConta(e)` | `FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' \|\| !FX.PAL[x.f] ? null : FX.PAL[x.f].ic)` (item 14) |
 
 Conferido na prévia (já sobre a 050730): a caixa fecha, as cartas descem pequenas até o Descarte por baixo de tudo e só então abre o "Fim do turno". Nenhuma cópia de carta acima da camada 40 durante o encerramento.
+
+### Conferência da 051537 no ar (05/12/2026)
+Gravado no jogo publicado: a Palavra sobe as trilhas e mostra "Convencido!" (10 quadros em 15); a faixa de resultado responde certo ("Tirou 3 de Vida · faltam 6 · No fim do turno ele revida: −1 · −1 da sua Vida", "Confundiu…", "Convenceu!"); no encerramento, a mensagem fecha, as cartas descem na camada 40 e só então abre o "Fim do turno". Nenhum erro no console, nem no Chromium nem no WebKit (iPhone 13). Âncoras: desde o commit 6030e37 os estilos `#fx-cartas` e `#fx-resultado` se ancoram em `</head>`, não em `<style id="fx-clareza">`; o script atual já serve para jogo com o CSS de clareza no estilo principal.
 
 ### WebKit (pedido da sessão do jogo, 05/12/2026)
 Jogo no ar (050730) aberto no WebKit do Playwright emulando iPhone 13: `window.FX` existe, rodapé "efeitos gráficos: ligados", leque e ambiente aplicados, nenhum erro no console. O fx.js não usa sintaxe que Safari antigo recuse; `composite: 'add'` e `translate`/`scale`/`rotate` separados só simplificam o efeito onde não há suporte.
