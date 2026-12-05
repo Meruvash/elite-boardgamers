@@ -674,9 +674,10 @@
   /* ---------- 24. Dados que ensinam a regra ----------
    * FX.dadoConta(dado) mostra "+1" saltando sobre o dado que conta; FX.dadoFora(dado) acinzenta e encolhe
    * o que não conta. O jogador vê a regra (o que vale e o que não vale) sem ler. */
-  FX.dadoConta = (dado, txt = '+1') => {
+  FX.dadoConta = (dado, txt = '+1', ic) => {
     garanteCssAmbiente();
     const s = document.createElement('span'); s.className = 'fx-mais'; s.textContent = txt; dado.appendChild(s);
+    if (ic) { const im = document.createElement('img'); im.src = `img/ic_${ic}.png`; im.alt = ''; im.style.cssText = 'width:26px;height:26px;vertical-align:-5px;margin-left:2px;filter:drop-shadow(0 1px 1px #000)'; s.appendChild(im); }
     if (reduz()) return;
     s.animate([{ opacity: 0, translate: '-50% 14px', scale: '.4' }, { opacity: 1, translate: '-50% -18px', scale: '1.25', offset: .45 }, { opacity: 1, translate: '-50% -14px', scale: '1' }],
       { duration: D(520), easing: EASE.salta, fill: 'both' });
@@ -709,6 +710,132 @@
     if (!reduz()) f.animate([{ opacity: 0, scale: '1.15' }, { opacity: 1, scale: '1' }], { duration: D(260), easing: EASE.sai });
     focoT = setInterval(() => { if (!el.isConnected) FX.foco(null); }, 300);
     return f;
+  };
+
+  /* ---------- 27. Palavra: convencer, não ferir ----------
+   * A Palavra não dá dano: ela enche as trilhas de Confiança, Valor e Urgência do Vulto até ele virar aliado.
+   * FX.palavraSobe(vulto, { C, V, U }): cada ícone ganho sai do ponto onde a carta tocou o Vulto e voa até a
+   * sua trilha (.rq-C, .rq-V, .rq-U); o número da trilha sobe de 1 em 1 quando o ícone chega, a trilha pulsa
+   * na cor dela e, se encheu, acende com um anel. Sobre o Vulto sobe o nome do que cresceu ("+2 Confiança").
+   * O Vulto não treme: ele se inclina e clareia, como quem escuta (Griftlands e Slay the Spire separam o
+   * golpe do efeito de estado; aqui o efeito é de estado).
+   * FX.convencer(copiaDoVulto, destino): a sombra sai do Vulto, uma luz dourada o lava, aparece
+   * "Convencido! Agora é seu aliado" e a carta dele voa para a sua mão. */
+  const PAL = {
+    C: { nome: 'Confiança', cor: '#6db4ff', ic: 'confianca' },
+    V: { nome: 'Valor', cor: '#ffd36a', ic: 'valor' },
+    U: { nome: 'Urgência', cor: '#c99bff', ic: 'urgencia' }
+  };
+  FX.PAL = PAL;
+  let cssPal = false;
+  function garanteCssPal() {
+    if (cssPal) return; cssPal = true;
+    const st = document.createElement('style');
+    st.textContent = `
+.fx-pal-ic{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:9050;pointer-events:none;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 2px #000)}
+.fx-pal-rot{position:fixed;z-index:9060;pointer-events:none;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;
+  font:900 24px/1 var(--f-tit,Georgia,serif);letter-spacing:.02em;color:var(--c);
+  text-shadow:0 2px 0 #120a04,0 0 2px #120a04,0 0 12px color-mix(in srgb,var(--c) 70%,transparent)}
+.fx-pal-rot img{width:28px;height:28px;filter:drop-shadow(0 1px 1px #000)}
+.fx-conv{position:fixed;z-index:9070;pointer-events:none;translate:-50% -50%;text-align:center;white-space:nowrap}
+.fx-conv b{display:block;font:900 30px/1.05 var(--f-tit,Georgia,serif);letter-spacing:.03em;
+  background:linear-gradient(#fff6d0,#ffd36a 55%,#c8902a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #1a0f04) drop-shadow(0 0 10px rgba(255,200,90,.6))}
+.fx-conv span{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:8px;font:700 17px/1.2 var(--f-txt,Georgia,serif);color:#3a2408;
+  background:linear-gradient(170deg,#f6ead0,#e2cfa2);box-shadow:0 0 0 1.5px #8a6a30,0 4px 12px rgba(0,0,0,.6)}`;
+    document.head.appendChild(st);
+  }
+  const jit = i => (i * 7) % 3;
+  /* mantém um letreiro centrado em x inteiro dentro da tela (com 8 px de folga) */
+  const prende = (el, x) => { const w = el.offsetWidth; el.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, x)) + 'px'; };
+  const ctr = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  function rotulo(x, y, k, n, atraso) {
+    const p = PAL[k], s = document.createElement('div'); s.className = 'fx-pal-rot'; s.style.setProperty('--c', p.cor);
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.innerHTML = `<img src="img/ic_${p.ic}.png" alt="">+${n} ${p.nome}`;
+    document.body.appendChild(s); prende(s, x);
+    const a = s.animate([{ opacity: 0, translate: '-50% -30%', scale: '.6' }, { opacity: 1, translate: '-50% -60%', scale: '1.08', offset: .18 },
+      { opacity: 1, translate: '-50% -90%', scale: '1', offset: .75 }, { opacity: 0, translate: '-50% -120%', scale: '1' }],
+      { duration: D(1600), delay: D(atraso), easing: 'ease-out', fill: 'both' });
+    a.finished.then(() => s.remove(), () => s.remove());
+  }
+  function numeroDaTrilha(chip) {
+    const w = document.createTreeWalker(chip, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (/\d+\s*\/\s*\d+/.test(n.nodeValue)) return n;
+    return null;
+  }
+  FX.palavraSobe = (vulto, ganhos = {}) => {
+    if (!vulto) return Promise.resolve();
+    garanteCssPal();
+    const R = vulto.getBoundingClientRect(), o = { x: R.left + R.width / 2, y: R.top + R.height * .38 };
+    const chaves = ['U', 'C', 'V'].filter(k => ganhos[k] > 0);
+    if (!reduz()) {
+      vulto.animate([{ filter: 'brightness(1)', rotate: '0deg', scale: '1' }, { filter: 'brightness(1.35) drop-shadow(0 0 14px #6db4ff)', rotate: '-1.5deg', scale: '1.04', offset: .3 },
+        { filter: 'brightness(1)', rotate: '0deg', scale: '1' }], { duration: D(900), easing: EASE.suave, composite: 'add' });
+      FX.particulas(o, 'palavra', { qtd: 14, dy: -1, espalha: Math.PI * 1.4 });
+    }
+    chaves.forEach((k, j) => rotulo(o.x, R.top + R.height * .22 - j * 30, k, ganhos[k], 120 + j * 140));
+    const voos = [];
+    let ordem = 0;
+    chaves.forEach(k => {
+      const chip = vulto.querySelector('.rq-' + k), p = PAL[k];
+      if (!chip) return;
+      const txt = numeroDaTrilha(chip), m = txt && txt.nodeValue.match(/(\d+)\s*\/\s*(\d+)/);
+      const novo = m ? +m[1] : 0, total = m ? +m[2] : 0, g = ganhos[k];
+      if (txt && !reduz()) txt.nodeValue = txt.nodeValue.replace(/\d+(\s*\/)/, `${Math.max(0, novo - g)}$1`);
+      for (let i = 0; i < g; i++) {
+        const atraso = D(260 + ordem++ * 170);
+        voos.push(new Promise(fim => setTimeout(() => {
+          const alvo = ctr(chip.getBoundingClientRect());
+          const chega = () => {
+            if (txt) txt.nodeValue = txt.nodeValue.replace(/\d+(\s*\/)/, `${Math.min(novo, novo - g + i + 1)}$1`);
+            chip.animate([{ scale: '1.45', filter: `drop-shadow(0 0 8px ${p.cor}) brightness(1.4)` }, { scale: '1', filter: 'none' }], { duration: D(320), easing: EASE.salta });
+            FX.particulas(alvo, k === 'V' ? 'ouro' : 'palavra', { qtd: 8 });
+            if (i === g - 1 && total && novo >= total) setTimeout(() => {
+              chip.animate([{ boxShadow: `0 0 0 0 ${p.cor}` }, { boxShadow: `0 0 0 10px transparent` }], { duration: D(520), easing: 'ease-out' });
+              FX.particulas(alvo, 'ouro', { qtd: 16 });
+            }, D(120));
+            fim();
+          };
+          if (reduz()) return chega();
+          const ic = document.createElement('img'); ic.className = 'fx-pal-ic'; ic.src = `img/ic_${p.ic}.png`; ic.alt = '';
+          ic.style.setProperty('--c', p.cor); ic.style.left = o.x + 'px'; ic.style.top = o.y + 'px';
+          document.body.appendChild(ic);
+          const dx = alvo.x - o.x, dy = alvo.y - o.y, ab = (i % 2 ? 1 : -1) * (24 + 10 * jit(i));
+          ic.animate([{ translate: '0 0', scale: '.3', opacity: 0 }, { translate: `${dx * .35 + ab}px ${dy * .2 - 40}px`, scale: '1.25', opacity: 1, offset: .4 },
+            { translate: `${dx}px ${dy}px`, scale: '.7', opacity: 1 }], { duration: D(460), easing: EASE.suave })
+            .finished.then(() => { ic.remove(); chega(); }, () => { ic.remove(); chega(); });
+        }, atraso)));
+      }
+    });
+    return Promise.all(voos);
+  };
+  FX.convencer = (copia, destino) => {
+    if (!copia) return Promise.resolve();
+    garanteCssPal();
+    const R = copia.getBoundingClientRect(), c = ctr(R);
+    if (reduz()) return copia.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished.catch(() => {});
+    FX.particulas(c, 'nevoa', { qtd: 30 });
+    const banner = document.createElement('div'); banner.className = 'fx-conv';
+    banner.style.left = c.x + 'px'; banner.style.top = Math.max(60, R.top + R.height * .3) + 'px';
+    banner.innerHTML = '<b>Convencido!</b><span>Agora é seu aliado: a carta vai para a sua mão</span>';
+    document.body.appendChild(banner); prende(banner, c.x);
+    banner.animate([{ opacity: 0, scale: '.6' }, { opacity: 1, scale: '1.08', offset: .12 }, { opacity: 1, scale: '1', offset: .8 }, { opacity: 0, scale: '1' }],
+      { duration: D(2200), easing: 'ease-out', fill: 'both' }).finished.then(() => banner.remove(), () => banner.remove());
+    setTimeout(() => { if (copia.isConnected) FX.onda(copia, '#ffd36a'); FX.particulas(c, 'ouro', { qtd: 34 }); }, D(260));
+    const lava = copia.animate([
+      { filter: 'brightness(1) saturate(1)', scale: '1' },
+      { filter: 'brightness(1.6) saturate(.6) drop-shadow(0 0 18px #ffd36a)', scale: '1.08', offset: .35 },
+      { filter: 'brightness(1.15) saturate(1.1) drop-shadow(0 0 12px #ffd36a)', scale: '1.04' }],
+      { duration: D(900), easing: EASE.suave, fill: 'forwards' }).finished.catch(() => {});
+    return lava.then(() => new Promise(r => setTimeout(r, D(350)))).then(() => {
+      if (!copia.isConnected) return;
+      const d = destino && destino.getBoundingClientRect ? ctr(destino.getBoundingClientRect()) : { x: c.x, y: innerHeight - 80 };
+      return copia.animate([{ translate: '0 0', scale: '1.04', opacity: 1 },
+        { translate: `${(d.x - c.x) * .4}px ${(d.y - c.y) * .2 - 60}px`, scale: '.8', opacity: 1, offset: .4 },
+        { translate: `${d.x - c.x}px ${d.y - c.y}px`, scale: '.3', opacity: .2 }], { duration: D(620), easing: EASE.suave, fill: 'forwards' })
+        .finished.then(() => { if (destino && destino.animate) destino.animate([{ scale: '1.04' }, { scale: '1' }], { duration: D(260), easing: EASE.salta, composite: 'add' }); FX.particulas(d, 'ouro', { qtd: 18 }); }, () => {});
+    });
   };
 
   global.FX = FX;

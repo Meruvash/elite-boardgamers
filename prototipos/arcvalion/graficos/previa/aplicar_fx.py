@@ -129,7 +129,7 @@ TROCAS_BELEZA = [
 
     ('dados que ensinam: +1 sobre o que conta, cinza no que não conta',
      "if (conta(x)) e.classList.add('conta');",
-     "if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e); } else if (window.FX) FX.dadoFora(e);"),
+     "if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' || !FX.PAL[x.f] ? null : FX.PAL[x.f].ic); } else if (window.FX) FX.dadoFora(e);"),
     ('placa do alvo sobre o texto do Vulto (a arte, a Vida e o Ataque continuam à vista); intenções em pergaminho envelhecido',
      '</head>',
      """<style id="fx-clareza">
@@ -193,6 +193,31 @@ TROCAS_BELEZA = [
     if (!P || P.fim) return;
     if (window.FX && P.ritmo && !U.fxDescartando && !U.ocupado) { const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
       if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true; FX.descartar(cs, pd).then(() => { U.ocupado = false; encerrarTurno(); U.fxDescartando = false; }); return; } }"""),
+    ('Palavra: guarda o que cada trilha ganhou e se o Vulto foi convencido',
+     "    const pr = r.passos.find(p => p.t === 'progresso');",
+     "    const pr = r.passos.find(p => p.t === 'progresso');\n    U.fxPal = pr && pr.cam === 'P' ? { C: pr.prog.C - pr.antes.C, V: pr.prog.V - pr.antes.V, U: pr.prog.U - pr.antes.U } : null; U.fxConv = !!(r.venceu && !r.rei && r.caminho === 'P');"),
+
+    ('Palavra: Vulto convencido vira aliado e a carta voa para a mão (a Espada continua se desfazendo em névoa)',
+     "document.body.appendChild(cl); FX.dissolver(cl).then(() => cl.remove()); } }",
+     "document.body.appendChild(cl); (r.caminho === 'P' && FX.convencer ? FX.convencer(cl, $.querySelector('#mao')) : FX.dissolver(cl)).then(() => cl.remove()); } }"),
+
+    ('Palavra: ícones voam até as trilhas de Confiança, Valor e Urgência, no lugar do número de dano',
+     "    if (vivo && !venceu) {",
+     "    if (vivo && !venceu && pal && U.fxPal && FX.palavraSobe) { const g = U.fxPal; U.fxPal = null; if (climax) { FX.vinheta(800); FX.onda(el, '#5b93ff'); } FX.palavraSobe(el, g); return; }\n    if (vivo && !venceu) {"),
+
+    ('Palavra: sem o número "VENCEU" quando o Vulto foi convencido (o letreiro do convencimento já diz)',
+     "    } else {\n      if (climax && pos) FX.onda(el, pal ? '#5b93ff' : '#ff7a4a');",
+     "    } else {\n      if (U.fxConv) { U.fxConv = false; return; }\n      if (climax && pos) FX.onda(el, pal ? '#5b93ff' : '#ff7a4a');"),
+    ('resultado da jogada em pergaminho, embaixo, sem cobrir o Vulto e as trilhas que estão subindo',
+     '</head>',
+     """<style id="fx-resultado">
+.toast.v, .toast.f { top: auto; bottom: 10px; background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
+  box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 3px rgba(247,238,214,.55), 0 8px 22px rgba(0,0,0,.65); border-top: 4px solid var(--safira, #1f56b3); }
+.toast.v { border-top-color: #2f8a5a; }
+.toast.v .tt b, .toast.f .tt b { color: #5a3a12; } .toast.v .tt b { color: #1f6b45; }
+.toast.v .tt span, .toast.f .tt span, .toast.v li, .toast.f li, .toast.v, .toast.f { color: var(--tinta, #3b2a17); }
+</style>
+</head>"""),
 ]
 
 

@@ -60,6 +60,15 @@ Os itens 9 a 11 já entraram na 043231. O script reconhece isso (a versão tem `
 
 Também no `fx.js`: o `FX.voar` copia só a imagem à mostra, o que corrige a carta voando em dobro. Com isso, a opção `clone` do seu `voar()` deixa de ser necessária, mas continua funcionando.
 
+### 2b. Pedido do autor de 05/12/2026: a Palavra convence, não fere (na prévia; falta o autor ver)
+
+| # | Melhoria | O que o jogador vê | Onde mexe no index.html |
+|---|---|---|---|
+| 12 | Trilhas que sobem | Ao acertar com a Palavra, não aparece mais o número "+3", que parecia dano. Sobre o Vulto sobe o nome do que cresceu ("+2 Confiança", "+1 Urgência"), com ícone e na cor da trilha. Cada ícone ganho voa até a trilha certa no pé da carta, o número sobe de 1 em 1 quando ele chega, a trilha pulsa e, quando enche, acende com um anel. O Vulto não treme: inclina-se e clareia, como quem escuta | `posTentativa` (guarda `U.fxPal` com o ganho de C, V e U) e `fxImpacto` (`FX.palavraSobe`) |
+| 13 | Vulto convencido | Em vez de se desfazer em névoa, como na Espada, a sombra sai dele, uma luz dourada o lava, aparece "Convencido! Agora é seu aliado: a carta vai para a sua mão" e a carta voa para a mão | `posTentativa` (`FX.convencer` quando `r.caminho === 'P'`) e `fxImpacto` (sem o "VENCEU" solto, `U.fxConv`) |
+| 14 | Dados da Palavra | O dado que conta mostra "+1" com o ícone da face (Confiança, Valor, Urgência; a Estrela mostra "+1 ★") | `rolarDados` |
+| 15 | Resultado da jogada em pergaminho, embaixo | O painel do resultado (`.toast.v` e `.toast.f`) era uma caixa escura no meio da mesa, bem em cima do Vulto e das trilhas que subiam. Agora fica embaixo, sobre a mão, em pergaminho com faixa azul-safira (verde quando vence) | CSS `#fx-resultado` |
+
 ## 3. Só no laboratório (ainda não ligado)
 
 | Melhoria | Função | Observação |
