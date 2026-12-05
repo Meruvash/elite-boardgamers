@@ -151,3 +151,7 @@ Ajuste para as regras da 063150 (pedido do construtor): os rótulos da cena pass
 ## 4. Próximo: Etapa 3, o turno dos Vultos na mesa
 
 Tocar os passos de `M.fimDoTurno(P)` na mesa, um por vez, antes do resumo. Passos usados: `revide`, `chefe`, `devastar`, `cai`, `acampa`, `fort`, `explorar`, mais a estrada comparada por `uid`. Cada Vulto que age fica aceso e o resto escurece; ele avança até o bairro, o dano cai e a estrada desliza.
+
+## 4. Combinado com o construtor (05/12/2026, versão 20261205-064119)
+
+O jogo foi dividido em arquivos: estilo.css e tela_*.js, ao lado do index.html. As trocas por texto das seções 2 a 2f já estão no jogo. A partir de agora, a integração é por ganchos (`window.ARC_GANCHOS`: depoisDoRender, antesDoFimDoTurno, fimDoTurno, que pode devolver uma Promise e então substitui o resumo, antesDoVoo, noImpacto, aoVencer), cada um chamado com `ctx = { P, M, U, Som, render }` dentro de try/catch. Quando os ganchos existirem, a fxFoto e a fxVigia passam para o tabuleiro.js, e as TROCAS_TABULEIRO saem.
