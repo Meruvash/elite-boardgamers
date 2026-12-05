@@ -81,6 +81,9 @@
 .tab-cena .dano { font: 900 20px var(--f-tit, Georgia, serif); color: #fff; background: #b3241a; padding: 0 8px; border-radius: 7px; box-shadow: 0 0 0 2px #ffcf9a, 0 0 14px #ff3a2a; }
 .tab-cena .faixa { position: absolute; z-index: 2; left: 50%; top: max(14px, env(safe-area-inset-top)); translate: -50% 0; padding: 7px 18px; border-radius: 10px; white-space: nowrap;
   font: 800 18px var(--f-tit, Georgia, serif); color: #3b2a17; background: linear-gradient(170deg, #f7eed6, #e4cf9f); box-shadow: 0 0 0 1.5px #8a6a32, 0 0 0 4px rgba(40,24,8,.55), 0 10px 22px #000a; }
+.tab-cena.meio .pula { right: auto; left: 50%; bottom: auto; top: calc(max(14px, env(safe-area-inset-top)) + 44px); translate: -50% 0; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+.tab-cena.meio .empe, .tab-cena.meio .vt .st { scale: var(--comp, 1); } .tab-cena.meio .vt .st { transform-origin: 50% 100%; }
+.tab-cena.meio { bottom: var(--livre, 0px); -webkit-mask: linear-gradient(#000 calc(100% - 26px), transparent); mask: linear-gradient(#000 calc(100% - 26px), transparent); }
 .tab-cena .pula { position: absolute; z-index: 2; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); font: 700 14px var(--f-txt, system-ui); color: #e8dcff; opacity: .8; }
 .tab-cena .voce { display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 99px; white-space: nowrap; font: 800 17px var(--f-tit, Georgia, serif); color: #2a1a08;
   background: linear-gradient(#f2d48a, #c8902a); box-shadow: 0 0 0 1.5px #5a3a10, 0 0 14px #ffd36a99, 0 4px 8px #000a; }
@@ -95,10 +98,11 @@
   }
 
   // monta a cena com a foto dada; devolve { el, tab, pecas, mostra(foto), peca(uid) }
-  function montar(foto, texto) {
+  function montar(foto, texto, livre = 0) {
     estilo();
     const el = document.createElement('div'); el.className = 'tab-cena'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', texto);
-    el.innerHTML = `<div class="faixa">${texto}</div><div class="pula">toque para pular</div><div class="tab"><div class="chao"></div><svg width="${LARG}" height="${ALT}"></svg><div class="pecas"></div></div>`;
+    if (livre) { el.classList.add('meio'); el.style.setProperty('--livre', livre + 'px'); }
+    el.innerHTML = `<div class="faixa">${texto}</div><div class="pula">${livre ? 'toque numa carta para jogar' : 'toque para pular'}</div><div class="tab"><div class="chao"></div><svg width="${LARG}" height="${ALT}"></svg><div class="pecas"></div></div>`;
     document.body.appendChild(el);
     const tab = el.querySelector('.tab'), svg = el.querySelector('svg'), pecas = el.querySelector('.pecas');
     if (TAB.lugar && global.AMB) { const am = global.AMB.ligar(tab, TAB.lugar, { forca: .85 }); if (am) tab.insertBefore(am.el, svg); }   // o ar do lugar da Descida, sobre o chão
@@ -106,6 +110,15 @@
     // cabe na tela: a mesa inclinada inteira, com folga para a faixa de cima
     const esc = Math.min(1.1, (innerWidth - 8) / (LARG + 80), (innerHeight - 90) / (ALT * .92));
     tab.style.transform = `translateY(18px) scale(${esc.toFixed(3)}) rotateX(var(--tilt))`;
+    if (livre) {   // acima da mão: mede a mesa já inclinada (a perspectiva aumenta a borda de perto) e encaixa entre a faixa e a mão
+      const caixa = el.getBoundingClientRect(), r = el.querySelector('.chao').getBoundingClientRect(), topo = 84, folga = 10;
+      const f = Math.min(1, (caixa.height - topo - folga) / r.height), e2 = esc * f;
+      tab.style.transform = `translateY(18px) scale(${e2.toFixed(3)}) rotateX(var(--tilt))`;
+      const r2 = el.querySelector('.chao').getBoundingClientRect(), dy = Math.round(caixa.top + topo - r2.top);
+      tab.style.transform = `translateY(${18 + dy}px) scale(${e2.toFixed(3)}) rotateX(var(--tilt))`;
+      el.style.setProperty('--comp', Math.min(1.4, Math.max(1, .86 / e2)).toFixed(2));   // rótulos com no mínimo uns 14 px, mesmo com a mesa reduzida
+      el.dataset.esc = e2.toFixed(3);
+    }
     const est = new Set(CAMINHO.map(k)), zon = new Set(Object.values(ZONAS).map(k)), bai = new Set(HEX_B.map(k));
     let g = '';
     for (let r = 0; r <= 11; r++) for (let c = 0; c < 7; c++) { const h = [c, r]; if (bai.has(k(h))) continue;
@@ -170,8 +183,10 @@
     return new Promise(fim => {
       let acabou = false;
       const sai = () => { if (acabou) return; acabou = true;
-        cena.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(260), fill: 'forwards' }).finished.then(() => { cena.el.remove(); fim(); }); };
+        cena.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(260), fill: 'forwards' }).finished.then(() => { cena.el.remove(); if (cena.solta) cena.solta(); fim(); }); };
       cena.el.addEventListener('pointerdown', sai);
+      const mao = cena.el.classList.contains('meio') && document.getElementById('mao');
+      if (mao) { mao.addEventListener('pointerdown', sai, { capture: true, once: true }); cena.solta = () => mao.removeEventListener('pointerdown', sai, { capture: true }); }
       cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
       cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
       Promise.resolve().then(roteiro).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
@@ -200,7 +215,11 @@
   /* A cena única: mostra, em ordem, tudo o que mudou entre as duas fotos.
    * opts: { titulo, passos (os do motor, no fim do turno), aliado (o Vulto vencido virou aliado), energia (sobe para N), fim (é o fim do turno), som(nome) } */
   function cenaMudanca(antes, depois, o = {}) {
-    const cena = montar(antes, o.titulo || 'No tabuleiro');
+    // no meio do turno a cena para acima da mão, que segue tocável: tocar numa carta encerra a cena e escolhe a carta
+    // (decisão do autor, 05/12/2026). No fim do turno, a cena ocupa a tela toda.
+    const mao = !o.fim && document.getElementById('mao'), rm = mao && mao.getBoundingClientRect();
+    const livre = rm && rm.height && rm.top > innerHeight * .45 ? Math.round(innerHeight - rm.top + 6) : 0;
+    const cena = montar(antes, o.titulo || 'No tabuleiro', livre);
     const A = lugarDe(antes), B2 = lugarDe(depois), som = n => { try { o.som && o.som(n); } catch (e) {} };
     const pas = o.passos || [];
     return rodar(cena, async () => {
