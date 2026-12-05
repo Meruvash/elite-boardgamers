@@ -1,0 +1,105 @@
+# Arcvalion: plano de melhorias gráficas e de animação
+
+Sessão responsável: "Melhorias gráficas Arquivalho" (05/12/2026). Pesquisa, protótipo de cada etapa em `lab/` e entrega à sessão que constrói o jogo ("Arcvalion: jogo de navegador"). Com a sessão de cartas e arte ("Protótipo de jogo de cartas deck building") esta sessão combina só o que precisa de imagem ou de som novo.
+
+## Como o jogo está hoje (diagnóstico)
+
+- Tudo é HTML/CSS. A tela inteira é redesenhada com `innerHTML` a cada mudança (`render()`), e por isso as cartas "teleportam": um elemento some e outro nasce no lugar.
+- 31 `@keyframes` em CSS, 1 animação em JS (`voar`, 360 ms), nenhum canvas e nenhuma partícula.
+- O tremor da tela é fixo (450 ms, a mesma força para golpe leve e queda de chefe). O número de dano é um só (`.flut`, 30 px, igual para −1 e −20). A barra de vida pula direto para o valor novo.
+- Ao arrastar, quem segue o dedo é um clone da carta, e não uma seta até o alvo.
+- O som é bom (37 mp3 CC0 com variações), mas sai sem variação de altura e nem sempre no quadro do impacto.
+- O GSAP 3.15 está na pasta `vendor/`, mas não é carregado.
+
+## Critério: como os jogos de referência resolvem
+
+Os números abaixo vêm do código do **Slay the Spire** (Java decompilado) e do **Balatro** (Lua), lidos pela pesquisa. Os dois são proprietários: estudamos as fórmulas e as reescrevemos, sem copiar nenhum arquivo. Também entram as palestras "Juice it or lose it" (Jonasson e Purho, 2012), "The Art of Screenshake" (Nijman, 2013) e "Juicing Your Cameras With Math" (Eiserloh, GDC 2016).
+
+| Problema | Como o mercado faz | O que adotamos |
+|---|---|---|
+| Mão em tela estreita | StS: leque de 25° com 5 cartas e 50° com 10, vizinhas empurradas 0,4 carta. Balatro: ~11,5° no total, carta escolhida sobe 0,2 da altura | `FX.leque`: arco de até ±14°, pontas descendo 26 px; a carta tocada sobe 46 px com escala 1,32 |
+| Mirar o alvo | StS: seta curva (Bézier com 20 pontos), que fica maior e muda de cor sobre alvo válido | `FX.seta`: chevrons ao longo da curva, com o ponto de controle do StS; a seta fica dourada e 1,25× sobre alvo válido |
+| Peso do golpe | Nijman: "sleep" de ~20 ms. StS: alvo recua 20 px em 0,3 s. Hearthstone: tremor proporcional ao ataque | `FX.impacto`: hit-stop de 60 a 110 ms com clarão branco, empurrão e volta com mola |
+| Tremor de tela | Eiserloh: trauma de 0 a 1 que se acumula; tremor = trauma² × ruído; rotação além de deslocamento | `FX.trauma(q)`: até 14 px e 2,2°, some em ~0,6 s. Golpe leve quase não treme, chefe sacode |
+| Número de dano | StS: 1,2 s, escala grande que encolhe, deriva lateral e gravidade. Balatro: tamanho cresce com o valor | `FX.numero`: tamanho de 30 a 64 px conforme o valor, salto em arco, cor por tipo (dano, Palavra, ouro, cura) |
+| Barra de vida | StS: a barra amarela espera 1,2 s e depois desce | `FX.barra`: o fantasma claro espera 0,6 s e desce em 0,5 s; cura sem atraso |
+| Balanço da carta | Balatro `juice_up`: escala e rotação oscilam e morrem em 400 ms | `FX.juice(el, q)`: 0,05 ao tocar, 0,4 no padrão, 0,7 ao pontuar |
+| Vida parada | Balatro: cada carta respira fora de fase | `FX.respirar`: Vultos sobem 2 px e crescem 1% em ~3 s |
+| Carta viajando | StS: carta vai ao descarte ou ao monte por lerp | `FX.voar`: arco de Bézier com antecipação (afunda antes de sair) e giro na direção do voo |
+| Continuidade ao redesenhar | GSAP Flip / técnica FLIP | `FX.flipAntes(raiz)` antes do `render()` e `fim()` depois: cada `[data-uid]` desliza da posição antiga até a nova |
+| Recompensa | Marvel Snap, N3TWORK ("Choreographed Emotion"): comum rápida, rara com suspense, som subindo, pausa, impacto | `FX.revelar(carta, raridade)`: a rara segura 380 ms, brilha em ouro, solta partículas e dá um tremor leve |
+| Ritmo | StS: Fast Mode. Balatro: 0,5×, 1×, 2× e 4×, e acelera sozinho em cadeias longas | `FX.velocidade` (1 ou 2) divide todos os tempos |
+| Acessibilidade | Balatro: "reduced motion" desliga tudo; tremor regulável de 0 a 100 | Todos os efeitos respeitam `prefers-reduced-motion` e `FX.semMovimento` |
+| Som | Balatro: altura sorteada entre 0,9 e 1,1. Regra: o som toca no quadro do impacto | Variação de ±6% no laboratório; o golpe sai quando a carta chega (300 ms de 380) |
+
+## Bibliotecas e recursos livres (licenças conferidas em 05/12/2026)
+
+**Stack escolhida, a menor possível:**
+1. **`fx.js` próprio (MIT, ~10 KB, sem dependências)**: Web Animations API e um canvas de partículas. Cobre a Etapa 1 inteira e não traz risco de licença.
+2. **GSAP 3.15.1** (já está no `vendor/`): fica para as Etapas 3 e 4, onde as timelines longas compensam (turno do inimigo, chefes). A licença "Standard No Charge" da Webflow permite uso comercial e inclui todos os plugins (Flip, MotionPath, CustomEase, CustomWiggle, Physics2D, SplitText, Draggable, Inertia). Só proíbe usar o GSAP em ferramenta visual de animação que concorra com a Webflow. Não é open source: é preciso manter o cabeçalho `@license`.
+3. **Howler e ZzFX**: já estão no jogo, ambos MIT.
+
+**Recursos (sem imagem gerada por IA):**
+- Kenney Particle Pack (CC0): 80 texturas de faísca, fumaça, brilho e traço de golpe. Kenney Casino Audio, Impact Sounds, UI Audio e RPG Audio (CC0).
+- Brackeys VFX Bundle (CC0): flipbooks de efeito, combina com arte pintada.
+- Screaming Brain Studios (CC0): texturas de ruído para névoa e máscara de dissolução.
+- webgl-noise (Ashima/stegu, MIT): ruído GLSL para névoa procedural, se um dia formos para WebGL.
+- game-icons.net (CC BY 3.0): exige crédito por autor.
+- Freesound: só CC0 ou CC BY. Sonniss GDC: royalty-free, proibido redistribuir os sons soltos.
+- Referências MIT para estudar ou usar: yoannchb-pro/card3d (tilt 3D), 3d-dice/dice-box (dados 3D no navegador), canvas-confetti (ISC, 6 KB).
+
+**Não usar o código (só ideias):** simeydotme/pokemon-cards-css (GPL-3.0), oskarrough/slaytheweb (AGPL-3.0), Theatre.js Studio (AGPL), LYGIA (Prosperity, não comercial), shaders do Shadertoy sem licença explícita (o padrão é CC BY-NC-SA), Spine/pixi-spine (licença paga), Mixkit (licença não confirmada para jogos), packs de pixel art (destoam da arte pintada).
+
+**Descartados por peso:** PixiJS (~290 KB), Three.js, Rive (~490 KB com WASM), Lottie, Motion e anime.js (duplicariam o GSAP).
+
+## Etapas (cada uma você testa e aprova antes da próxima)
+
+Cada etapa tem duas entregas: (a) o **laboratório** (`lab/`), onde você compara "Antes" e "Depois" com o mesmo material; (b) a **versão do jogo** com a etapa integrada, publicada pela sessão do jogo.
+
+### Etapa 1: impacto e mão (pronta no laboratório)
+- Mão em leque; tocar ergue a carta; segurar amplia com inclinação que segue o dedo.
+- Seta curva de alvo no lugar do clone que segue o dedo.
+- Carta voando em arco até o alvo; o golpe sai no quadro da chegada.
+- Hit-stop, clarão, faíscas, tremor por trauma, número de dano proporcional, barra com fantasma, `juice` no alvo.
+- Vulto vencido se desfaz em névoa roxa; chefe com tremor máximo e brasas.
+- Compra em sequência a partir do monte; descarte voando para a pilha.
+- Ouro com contador girando e moedas; recompensa com revelação por raridade.
+- Botão de velocidade 1×/2×; tudo respeita "reduzir movimento".
+
+**Para aprovar:** abra o laboratório no celular, jogue cartas nos Vultos, aperte "Antes (como está)" e compare.
+
+### Etapa 2: continuidade e leitura (integração no motor)
+- `FX.flipAntes()` envolvendo cada `render()` da mesa e da mão: nenhuma carta teleporta.
+- Intenção do Vulto (ataca, fortifica) entra com pop e pulsa no turno dele.
+- Pilhas de compra e descarte com contagem animada; embaralhar o descarte de volta com cartas voando.
+- Energia: as bolinhas acendem uma a uma; gastar faz a bolinha voar até a carta.
+
+### Etapa 3: turno do inimigo e chefes (GSAP timelines)
+- Fila de ações com durações fixas (0,25 / 0,5 / 1,0 s, como no StS), legível e pulável com um toque.
+- Investida do Vulto (90 px, ida rápida, volta suave), recuo de quem apanha (20 px), distrito que cai com poeira.
+- Entrada de chefe: escurece a tela, nome com SplitText, tremor e som grave.
+- Modo rápido automático em cadeias longas (como o Balatro).
+
+### Etapa 4: ambiente vivo (mapa da Descida, título e acampamento)
+- Névoa em 2 ou 3 camadas com paralaxe (textura de ruído CC0 rolando, sem WebGL).
+- Brasas e partículas lentas no acampamento; tochas cintilando.
+- Transição entre andares: a névoa fecha e abre.
+- Paralaxe leve no título, seguindo a inclinação do celular.
+
+### Etapa 5: brilho das cartas e acabamento
+- Carta rara com reflexo holográfico próprio (gradiente cônico e máscara, escrito do zero; nada do pokemon-cards-css).
+- Dados 3D (dice-box, MIT) no lugar dos dados 2D, se você aprovar o peso.
+- Mixagem: altura sorteada em todos os sons, camadas por intensidade, abafar a música no golpe de chefe.
+- Tela de créditos com as atribuições exigidas.
+
+### Etapa 6: desempenho e qualidade
+- Medir em celular modesto (meta: 60 fps no combate, sem queda abaixo de 45).
+- Teto de partículas, DPR limitado a 2, laços parados quando nada se mexe (o `fx.js` já faz isso).
+- Opções: velocidade 1×/2×/4×, tremor de 0 a 100, reduzir movimento.
+
+## Como a comunicação funciona
+
+- Esta sessão manda à sessão do jogo o `fx.js` e um guia de integração por etapa (onde ligar cada chamada no `index.html`).
+- A sessão do jogo integra e publica uma versão nova (o jogo já troca de versão sozinho via `versao.txt`).
+- Se uma etapa precisar de textura ou som novo, esta sessão pede à sessão de cartas e arte, com a licença já conferida.
+- Você aprova cada etapa no laboratório e depois no jogo.
