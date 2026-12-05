@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-123205 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-124856 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -50,6 +50,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-121010 | Mão tocável durante a cena do meio do turno (seção 2j, aprovada pelo autor): `tabuleiro.js` do ramo de gráficos (bd0330d). A cena para acima da `#mao`, e tocar numa carta fecha a cena. Defeito avisado: a cena do Vulto vencido começa 1,1 a 1,9 s depois da jogada e pode cobrir o alvo quando o jogador já escolheu a próxima carta |
 | 20261205-122009 | Correção do caso acima (seção 2l, `tabuleiro.js` 26a6cf4): a cena atrasada não abre se já há `#mao .cm.mirando`, e um toque fora da mão fecha a cena e chega ao alvo embaixo. O robô do chefe joga até o fim |
 | 20261205-123205 | Etapa 1 da auditoria gráfica (seção 2k, aprovada pelo autor): `barra.css` no fim do `estilo.css`. A linha da `.relogio` (tela_luta.js) leva `span.rot-rel`, `span.acoes` com ícones e `#som.mudo`; os ids são os mesmos. Defeito em aberto, que já existia: em 390x600 e 360x640, numa luta com intenções de 2 linhas, a `.cidade3` fica abaixo do fim visível da mesa e os bairros não aparecem. Avisado à sessão de gráficos |
+| 20261205-124856 | Pedidos do autor. **Subchefe** na última fileira antes do chefe (`SUB_ANDAR = 5`; as garantias de sala não mexem nela). **Segurar a carta**: `contextmenu` e `dragstart` de imagem bloqueados no documento (fora de textarea, input e links), mais `-webkit-touch-callout: none` em `img`, `.cm`, `.vc`, `.mao` e `.mesa`. **Tutorial**: depois do primeiro resumo, o Corvo repete o turno como cena (`TAB.invasao` com fotos tiradas por ganchos `antesDoFimDoTurno`/`fimDoTurno` do treino; passo `cena` em tela_treino.js; balão `.tr-bal.topo.na-cena` abaixo do título da cena) e explica a cena do meio do turno; com "Reduzir movimento", esses passos pulam. **Legenda do mapa**: `.dm-leg b { flex: none }` |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
