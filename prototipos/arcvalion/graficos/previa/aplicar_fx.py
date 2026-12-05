@@ -171,10 +171,14 @@ TROCAS_BELEZA = [
 
     ('leque recalculado a cada desenho da mão; recompensa revelada por raridade; compra saindo das Brumas',
      "    const mesa = $.querySelector('.mesa.playmat');\n",
-     """    const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
+     """    const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
+    if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
+    const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
     if (U.folha === 'recompensa' && P.recompensa) { const ch = P.recompensa.join(); if (U.fxRevelou !== ch) { U.fxRevelou = ch;
       $.querySelectorAll('[data-rec]').forEach((b, i) => { const r = C[b.dataset.rec] && C[b.dataset.rec].rar; FX.revelar(b, r === 'exclusiva' || r === 'rara' ? 'rara' : r === 'incomum' ? 'incomum' : 'comum', 250 + i * 260); }); } }
-    if (U.fxTurnoNovo && !U.invasao && !U.folha && maoEl) { const pb = $.querySelector('.pilhas span'); if (pb) FX.comprar(pb, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha && !U.toast && maoEl && !document.querySelector('.veu, .toast, .golpe-chefe, .tut-foco, .rolagem')) {
+      const [pb, pd] = $.querySelectorAll('.pilhas span'), de = U.fxPilhas && U.fxPilhas.d > P.descarte.length ? pd : pb;
+      if (de) FX.comprar(de, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
     const mesa = $.querySelector('.mesa.playmat');
 """),
 
@@ -192,7 +196,9 @@ TROCAS_BELEZA = [
      """  function encerrarTurno() {
     if (!P || P.fim) return;
     if (window.FX && P.ritmo && !U.fxDescartando && !U.ocupado) { const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
-      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true; FX.descartar(cs, pd).then(() => { U.ocupado = false; encerrarTurno(); U.fxDescartando = false; }); return; } }"""),
+      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true;
+        if (U.toast) { U.toast = null; clearTimeout(timerToast); const tt = $.querySelector('#toast'); if (tt) tt.remove(); }
+        FX.descartar(cs, pd).then(() => { U.ocupado = false; U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length }; encerrarTurno(); U.fxDescartando = false; }); return; } }"""),
     ('Palavra: guarda o que cada trilha ganhou e se o Vulto foi convencido',
      "    const pr = r.passos.find(p => p.t === 'progresso');",
      "    const pr = r.passos.find(p => p.t === 'progresso');\n    U.fxPal = pr && pr.cam === 'P' ? { C: pr.prog.C - pr.antes.C, V: pr.prog.V - pr.antes.V, U: pr.prog.U - pr.antes.U } : null; U.fxConv = !!(r.venceu && !r.rei && r.caminho === 'P');"),
@@ -211,23 +217,23 @@ TROCAS_BELEZA = [
     ('faixa de resultado nova: o que aconteceu, o que falta e o que você ganhou ou perdeu (estilo)',
      '</head>',
      """<style id="fx-resultado">
-.toast.fx-res { top: auto; bottom: 14px; left: 10px; right: 10px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
-.fx-res .fr { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; align-items: center; padding: 12px 14px 12px 12px; border-radius: 12px;
+.toast.fx-res { top: auto; bottom: auto; left: 12px; right: 12px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
+.fx-res .fr { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; align-items: center; padding: 9px 12px 9px 10px; border-radius: 12px;
   background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
   box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 4px rgba(40,24,8,.55), 0 0 0 5.5px rgba(214,178,98,.75), 0 12px 28px rgba(0,0,0,.7);
   animation: frEntra .26s cubic-bezier(.2,.9,.3,1.25) both; }
 @keyframes frEntra { from { opacity: 0; translate: 0 24px; scale: .94; } }
 .fx-res .fr::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--fr-cor); }
-.fx-res .fr-med { grid-row: span 2; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+.fx-res .fr-med { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
   background: radial-gradient(circle at 38% 32%, #fff8e4, #e6d3a6 60%, #c9ad74); box-shadow: 0 0 0 3px var(--fr-cor), 0 0 14px color-mix(in srgb, var(--fr-cor) 55%, transparent), inset 0 -3px 6px rgba(0,0,0,.18); }
-.fx-res .fr-med img { width: 38px; height: 38px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
-.fx-res .fr-tit { font: 900 24px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
-.fx-res .fr-sub { font: 600 17px/1.3 var(--f-txt); color: var(--tinta, #3b2a17); }
+.fx-res .fr-med img { width: 30px; height: 30px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.fx-res .fr-tit { font: 900 20px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
+.fx-res .fr-sub { font: 600 15px/1.25 var(--f-txt); color: var(--tinta, #3b2a17); }
 .fx-res .fr-sub img { width: 1.25em; height: 1.25em; vertical-align: -.28em; }
-.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 6px; border-radius: 99px; font: 800 15px/1.2 var(--f-ui); font-style: normal;
+.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 5px; border-radius: 99px; font: 800 14px/1.2 var(--f-ui); font-style: normal;
   background: rgba(255,250,235,.7); box-shadow: 0 0 0 1.5px var(--c, #8a6a32); color: #2a1a08; }
-.fx-res .fr-chips i img { width: 20px; height: 20px; }
+.fx-res .fr-chips i img { width: 18px; height: 18px; }
 .fx-res .fr-chips i.ganha { --c: #2f8a5a; } .fx-res .fr-chips i.perde { --c: #a3241a; color: #7a1a10; } .fx-res .fr-chips i.bonus { --c: #c8902a; }
 .fx-res.r-pal { --fr-cor: #1f56b3; --fr-tinta: #1a3f86; } .fx-res.r-esp { --fr-cor: #a3241a; --fr-tinta: #7a1a10; }
 .fx-res.r-vence { --fr-cor: #2f8a5a; --fr-tinta: #1f6b45; } .fx-res.r-falha { --fr-cor: #6b5a72; --fr-tinta: #4a3a50; }
@@ -287,6 +293,9 @@ TROCAS_BELEZA = [
     return `<div class="toast fx-res ${cls}" id="toast" role="status"><div class="fr"><span class="fr-med">${icn(ic)}</span><b class="fr-tit">${tit}</b><span class="fr-sub">${sub}</span>${ch ? `<span class="fr-chips">${ch}</span>` : ''}</div></div>`;
   }
   function toastHTML() {"""),
+    ('Vulto vencido some na camada dos efeitos, abaixo das mensagens',
+     "margin:0;z-index:70;pointer-events:none`;",
+     "margin:0;z-index:45;pointer-events:none`;"),
 ]
 
 
