@@ -233,7 +233,7 @@ Mesma decisão do autor da 2j (mão tocável), aplicada ao caso de quem joga rá
 - Com a cena do meio do turno aberta, um toque fora da mão fecha a cena, e o toque chega ao que está embaixo (`button`, `[data-v]` ou `[role=button]`, achado por `elementFromPoint` no pointerup): Vulto, `#rei`, botão. Um toque só, não dois.
 - Testado: carta escolhida antes da cena (a cena não abre); cena aberta e toque no Vulto (a cena fecha e abre a ficha do Vulto); toque em área vazia (só fecha). Sem erro.
 
-## 2m. Etapa 2 da auditoria: transições entre telas e rolagem de dados (AGUARDA aprovação; está na prévia)
+## 2m. Etapa 2 da auditoria: transições entre telas e rolagem de dados (APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
 
 Prévia: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jogo/ (sobre a 20261205-122009, junto com a etapa 1).
 1. `lab/transicao.js`: carregar depois de todos os tela_*.js e chamar `try { TRANS.ligar(); } catch (e) {}`. Ele envolve o `render` global e, quando a "chave" da tela muda, faz a transição:
@@ -256,3 +256,13 @@ Troque o bloco do barra.css colado no fim do estilo.css pelo `lab/barra.css` nov
 - Com até 700 px de altura, as placas `.int` ficam mais justas (de 80 para uns 56 a 70 px em 2 linhas, letra de 14 px).
 - Com até 700 px de altura, `.mesa.playmat > .cidade3` fica `position: sticky; bottom: 0`. A fileira dos Distritos aparece sempre, presa ao pé da mesa, e a estrada rola por trás dela. O seletor tem `.mesa.playmat` para vencer o `.playmat>.cidade3{position:relative}` que o fx.js injeta.
 Medido (Descida, prof 2, 2 placas de 2 linhas): a cidade3 aparece inteira em 390×600 (342–403 dentro da mesa, que vai até 413), 360×640 e 390×700. Em 390×844 nada muda.
+
+## 2o. Etapa 3 da auditoria: Acampamento, abertura da profundeza e laterais (AGUARDA aprovação do autor: NÃO integrar ainda)
+
+Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (sobre a 123205). Arquivos: `lab/cenas.js` e `lab/cenas.css` (MIT, sem biblioteca).
+- **Acampamento.** No alto, a pintura `img/eventos/fogueira_da_margem.webp` (já está no jogo) em zoom lento (Ken Burns, 26 s, ida e volta), com o fogo desenhado em código por cima: a luz tremula nos rostos, línguas de chama discretas e brasas que sobem. O título "O Acampamento" fica sobre o pé da pintura. Na aba Fogueira, cada talento ganha um medalhão de 56 px com o ícone (`img/ic_*.png`) e um anel de ouro que enche com o nível (o anel substitui os pips só nessa aba). Os medalhões de cada fileira ficam ligados por uma trilha, que acende até onde há talento comprado. O que dá para comprar pulsa devagar; o completo brilha; fileira fechada mostra um cadeado; ao comprar um nível, o anel acende e solta faíscas.
+- **Abertura de cada profundeza** (tela `DU.tela === 'prof'`). A arte `abertura_<lugar>.webp` sai do fundo da `.jt` e vai para uma camada embaixo dela, em zoom lento (24 s), com o ar do lugar do `ambiente.js` por cima. O texto entra frase por frase, no tempo de leitura (0,9 s + 0,23 s por palavra, mínimo 1,7 s; respeita `FX.velocidade`). A tela rola sozinha se a frase nova cair atrás da barra. Um toque adianta uma frase. O aviso do chefe aparece no fim. O botão Descer fica sempre à vista e funciona a qualquer momento. Só anima na primeira vez em cada profundeza da Descida.
+- **Laterais** (de 700 px de largura para cima; no celular nada muda). Atrás da coluna de 560 px fica a arte do lugar, desfocada e escurecida, com o ar do lugar se mexendo. Na luta, a arte vem do `data-lugar` da mesa; na Descida, da profundeza; no Acampamento, da fogueira, com brasas. Ao trocar de lugar, uma imagem se dissolve na outra (1,4 s). A coluna do jogo ganha uma borda fina de latão e sombra.
+- **Como liga.** O gancho `depoisDoRender` só roda na luta, por isso o cenas.js envolve o `render()` (como o transicao.js) e roda depois de cada redesenho. Carregar depois do `transicao.js` e chamar `CENAS.ligar()`.
+- **Com "Reduzir movimento"** (ou `FX.semMovimento`): imagens paradas, sem partículas, texto inteiro de uma vez.
+- **Testado** em 390×844, 390×600 e 1280×800, também com "Reduzir movimento"; sem erro no console.
