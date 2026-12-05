@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-083009 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-083839 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -43,6 +43,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-073056 | Cenas do tabuleiro só pelos ganchos: `tabuleiro.js` da main 82c08d6 (com `TAB.foto` e os ganchos depoisDoRender, antesDoFimDoTurno e fimDoTurno; acampados na cena; "Próximo alvo: você"). Apagados `fxFoto`, `fxVigia`, o `setTimeout(fxVigia, 0)` e o bloco do `TAB.invasao` no `abrirResumo`; as 5 TROCAS_TABULEIRO não valem mais. O `tela_base.js` completa o `window.ARC_GANCHOS` que já existe (o tabuleiro.js carrega antes), em vez de criar outro |
 | 20261205-073316 | `tabuleiro.js` da main 765a27b: o chão da cena usa `TAB.chao` (o mapa de cada Profundeza, quando a arte chegar). O ar animado por lugar (`ambiente.js`) e o destaque do subchefe (`subchefe.css`) aguardam a aprovação do autor |
 | 20261205-083009 | Os 10 mapas da sessão de arte (aa12fbe) em `img/descida/mesa_<lugar>.webp` e `chao_<lugar>.webp`. O chão do tabuleiro troca por fase e aparece bem. O fundo da luta (`mesa_<lugar>`, inline na `.mesa.playmat`) quase não aparece: a imagem é vertical (1170x2532), com o tema no alto e no pé e o centro escuro, e o `cover` numa mesa mais larga mostra só o centro; além disso, a superfície roxa da mesa fica por cima. Pedido de solução à sessão de gráficos |
+| 20261205-083839 | As 20 ilustrações dos eventos de lugar (sessão de arte, a59c880 e 5254f63) em `img/eventos/<id>.webp`: os eventos entram no sorteio de cada Profundeza. Na opção com aposta, a linha pequena do botão diz "Metade das vezes dá sorte." |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
