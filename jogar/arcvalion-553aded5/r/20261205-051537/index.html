@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-050431",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-051537",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -594,6 +594,29 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 </head>
 <body>
 
+<style id="fx-resultado">
+.toast.fx-res { top: auto; bottom: auto; left: 12px; right: 12px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
+.fx-res .fr { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; align-items: center; padding: 9px 12px 9px 10px; border-radius: 12px;
+  background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
+  box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 4px rgba(40,24,8,.55), 0 0 0 5.5px rgba(214,178,98,.75), 0 12px 28px rgba(0,0,0,.7);
+  animation: frEntra .26s cubic-bezier(.2,.9,.3,1.25) both; }
+@keyframes frEntra { from { opacity: 0; translate: 0 24px; scale: .94; } }
+.fx-res .fr::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--fr-cor); }
+.fx-res .fr-med { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 32%, #fff8e4, #e6d3a6 60%, #c9ad74); box-shadow: 0 0 0 3px var(--fr-cor), 0 0 14px color-mix(in srgb, var(--fr-cor) 55%, transparent), inset 0 -3px 6px rgba(0,0,0,.18); }
+.fx-res .fr-med img { width: 30px; height: 30px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.fx-res .fr-tit { font: 900 20px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
+.fx-res .fr-sub { font: 600 15px/1.25 var(--f-txt); color: var(--tinta, #3b2a17); }
+.fx-res .fr-sub img { width: 1.25em; height: 1.25em; vertical-align: -.28em; }
+.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 5px; border-radius: 99px; font: 800 14px/1.2 var(--f-ui); font-style: normal;
+  background: rgba(255,250,235,.7); box-shadow: 0 0 0 1.5px var(--c, #8a6a32); color: #2a1a08; }
+.fx-res .fr-chips i img { width: 18px; height: 18px; }
+.fx-res .fr-chips i.ganha { --c: #2f8a5a; } .fx-res .fr-chips i.perde { --c: #a3241a; color: #7a1a10; } .fx-res .fr-chips i.bonus { --c: #c8902a; }
+.fx-res.r-pal { --fr-cor: #1f56b3; --fr-tinta: #1a3f86; } .fx-res.r-esp { --fr-cor: #a3241a; --fr-tinta: #7a1a10; }
+.fx-res.r-vence { --fr-cor: #2f8a5a; --fr-tinta: #1f6b45; } .fx-res.r-falha { --fr-cor: #6b5a72; --fr-tinta: #4a3a50; }
+@media (prefers-reduced-motion: reduce) { .fx-res .fr { animation: none; } }
+</style>
 <style id="fx-cartas">
 .mao .cm { rotate: var(--leque-r, 0deg); translate: 0 var(--leque-y, 0px); transition: transform .18s ease-out, filter .18s, margin .18s, rotate .22s cubic-bezier(.2,.9,.3,1.2), translate .22s cubic-bezier(.2,.9,.3,1.2); }
 .mao .cm.inclina { rotate: 0deg; translate: 0 -18px; }
@@ -719,10 +742,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
+    if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
     const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
     if (U.folha === 'recompensa' && P.recompensa) { const ch = P.recompensa.join(); if (U.fxRevelou !== ch) { U.fxRevelou = ch;
       $.querySelectorAll('[data-rec]').forEach((b, i) => { const r = C[b.dataset.rec] && C[b.dataset.rec].rar; FX.revelar(b, r === 'exclusiva' || r === 'rara' ? 'rara' : r === 'incomum' ? 'incomum' : 'comum', 250 + i * 260); }); } }
-    if (U.fxTurnoNovo && !U.invasao && !U.folha && maoEl) { const pb = $.querySelector('.pilhas span'); if (pb) FX.comprar(pb, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha && !U.toast && maoEl && !document.querySelector('.veu, .toast, .golpe-chefe, .tut-foco, .rolagem')) {
+      const [pb, pd] = $.querySelectorAll('.pilhas span'), de = U.fxPilhas && U.fxPilhas.d > P.descarte.length ? pd : pb;
+      if (de) FX.comprar(de, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
     const mesa = $.querySelector('.mesa.playmat');
     if (mesa) FX.ambiente(mesa, { luzes: [mesa.querySelector('#braseiro')], fracas: [...mesa.querySelectorAll('.cidade3 .dt')].filter((_, i, a) => i === 0 || i === a.length - 1) });
     $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
@@ -890,8 +917,52 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // ---------- turno direto: tocar a carta joga; o turno acaba sozinho ----------
   // jogável de verdade: dá para pagar e (se precisa de alvo) há alvo
   function jogavel(inst) { if (!M.podeJogar(P, inst)) return false; const ef = M.EF[inst.id]; if (ef.efeito && ef.efeito !== 'trocaCaminho') return true; return M.alvosDe(P, inst).length > 0; }
+  // FAIXA DE RESULTADO (pedido do autor, 05/12/2026: "bonita, fácil de entender e só com o que é relevante").
+  // Responde a 3 perguntas: o que aconteceu (título), o que falta para vencer ou o que você levou (linha de baixo)
+  // e o que mudou para você (até 3 selos: ganhos em verde, perdas em vermelho, bônus em dourado).
+  // Os dados já apareceram na rolagem e as trilhas sobem na carta do Vulto: não se repetem aqui.
+  function fxResultadoHTML(r) {
+    const pas = r.passos || [], pr = pas.find(p => p.t === 'progresso'), nome = esc(r.rei ? P.rei.nome : r.alvo.nome);
+    const ve = pas.find(p => p.t === 'vence'), rend = pas.some(p => p.rend), mostra = g => !!$.querySelector(`[data-g="${g}"]`);
+    const icn = n => `<img src="img/ic_${n}.png" alt="">`, chips = [];
+    let cls, ic, tit, sub;
+    if (r.venceu) {
+      const pal = r.caminho === 'P', carta = ve && (ve.txt.match(/a carta (.+?) vai para a mão/) || [])[1];
+      cls = 'r-vence'; ic = rend ? 'rendicao' : pal ? 'aliado' : 'vence';
+      tit = rend ? 'Rendeu-se!' : pal ? 'Convenceu!' : 'Venceu!';
+      sub = carta ? `${pal || rend ? 'Agora é seu aliado' : nome + ' caiu'}: <b>${esc(carta)}</b> vai para a sua mão` : `${nome} ${pal ? 'agora é seu aliado' : 'caiu'}`;
+      const esp = ve && (ve.txt.match(/\+(\d+) Esperança/) || [])[1]; if (esp && mostra('esperanca')) chips.push(['ganha', 'esperanca', `+${esp} Esperança`]);
+      if (ve && /Prestígio/.test(ve.txt) && mostra('prestigio')) chips.push(['ganha', 'prestigio', '+1 Prestígio']);
+    } else if (r.modo === 'confunde' || r.modo === 'ameaca') {
+      const ef = pas.find(p => /^(Confundir|Ameaçar)/.test(p.txt || ''));
+      cls = 'r-pal'; ic = r.modo === 'confunde' ? 'confuso' : 'ameaca'; tit = r.modo === 'confunde' ? 'Confundiu' : 'Ameaçou';
+      sub = ef ? esc(ef.txt.replace(/^(Confundir|Ameaçar)[^:]*:\s*/, '')) : nome;
+    } else if (pr && pr.cam === 'P') {
+      const ganho = ['U', 'C', 'V'].reduce((a, k) => a + (pr.prog[k] - pr.antes[k]), 0);
+      const falta = ['U', 'C', 'V'].filter(k => (pr.precisa[k] || 0) > pr.prog[k]).map(k => `${pr.precisa[k] - pr.prog[k]} ${icn(ICP[k])}`);
+      cls = ganho ? 'r-pal' : 'r-falha'; ic = ganho ? 'palavra' : 'reves';
+      tit = ganho ? `${nome} está ouvindo` : 'Não convenceu';
+      sub = falta.length ? `Falta para convencer: ${falta.join(' · ')}` : 'Quase lá';
+    } else if (pr) {
+      const resta = Math.max(0, pr.precisa - pr.total);
+      cls = pr.ganho ? 'r-esp' : 'r-falha'; ic = pr.ganho ? 'espada' : 'reves';
+      tit = pr.ganho ? `Tirou ${pr.ganho} de Vida` : 'Errou o golpe';
+      sub = `${nome}: falta${resta === 1 ? '' : 'm'} <b>${resta}</b> de Vida para cair`;
+    } else { cls = 'r-falha'; ic = 'reves'; tit = 'Nada mudou'; sub = nome; }
+    pas.forEach(p => {
+      if (p.t === 'falha' && p.dano) chips.push(['perde', 'vida', `−${p.dano} da sua Vida`]);
+      else if (p.t === 'falha' && /Suspeita/.test(p.txt) && mostra('suspeita')) chips.push(['perde', 'suspeita', '+1 Suspeita']);
+      else if (p.t === 'combo' && p.n) chips.push(['bonus', 'combo', `Combo +${p.n}`]);
+      else if (p.t === 'energia' && p.n) chips.push(['ganha', 'acao', `+${p.n} de energia`]);
+      else if (p.t === 'dano' && /−\d+/.test(p.txt)) chips.push(['perde', 'vida', `${p.txt.match(/−\d+/)[0]} da sua Vida`]);
+    });
+    if (!r.venceu && !r.rei && r.caminho === 'E' && P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(r.alvo.uid)) chips.unshift(['perde', 'revide', `No fim do turno ele revida: −${M.revideDe(P, r.alvo)}`]);
+    const ch = chips.slice(0, 3).map(([c, i, t]) => `<i class="${c}">${icn(i)}${t}</i>`).join('');
+    return `<div class="toast fx-res ${cls}" id="toast" role="status"><div class="fr"><span class="fr-med">${icn(ic)}</span><b class="fr-tit">${tit}</b><span class="fr-sub">${sub}</span>${ch ? `<span class="fr-chips">${ch}</span>` : ''}</div></div>`;
+  }
   function toastHTML() {
     const t = U.toast; if (!t) return '';
+    if (t.tentativa && window.FX) return fxResultadoHTML(t.tentativa);
     if (t.tentativa) {
       const r = t.tentativa, d = r.passos.find(p => p.t === 'dados'), pr = r.passos.find(p => p.t === 'progresso');
       const dados = d ? d.rol.map((x, i) => `<span class="d20 ${(d.cam === 'E' && x.f === 'E') || (d.cam === 'P' && x.f !== 'E') ? 'ok' : ''} ${x.f === 'X' ? 'X' : ''}" style="animation-delay:${i * 90}ms">${x.n ?? '✓'}<small>${M.NOME_IC[x.f].split(' ')[0]}</small></span>`).join('') : '';
@@ -1023,7 +1094,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
     let q = 0; const giro = setInterval(() => { q = q % 4 + 1; els.forEach(e => { if (!e.classList.contains('parou')) { e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); e.querySelector('.dimg').src = `img/dados/d20_giro_${q}.webp`; } }); }, 70);
     els.forEach((e, i) => setTimeout(() => {
-      const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e); } else if (window.FX) FX.dadoFora(e); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
+      const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' || !FX.PAL[x.f] ? null : FX.PAL[x.f].ic); } else if (window.FX) FX.dadoFora(e); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
       e.querySelector('b').textContent = x.n; e.querySelector('small').textContent = M.NOME_IC[x.f].split(' ')[0]; Som.toca('dado_cai');
       if (i === els.length - 1) { clearInterval(giro); const n = d.rol.filter(conta).length;
         const cont = k => d.rol.filter(x => x.f === k).length, partes = ['C', 'V', 'U', 'X'].filter(k => cont(k)).map(k => `${cont(k)} ${k === 'X' ? 'Estrela (vale qualquer um)' : M.NOME_IC[k]}`);
@@ -1462,12 +1533,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (window.FX) { const ve = $.querySelector(`.mesa .vc[data-v="${r.rei ? 'rei' : r.alvo.uid}"]`) || (r.rei && $.querySelector('#rei'));
       U.fxRect = ve ? ve.getBoundingClientRect() : null;
       if (ve && r.venceu && !r.rei) { const rr = U.fxRect, cl = ve.cloneNode(true); cl.removeAttribute('data-v');
-        cl.style.cssText = `position:fixed;left:${rr.left}px;top:${rr.top}px;width:${rr.width}px;height:${rr.height}px;margin:0;z-index:70;pointer-events:none`;
-        document.body.appendChild(cl); FX.dissolver(cl).then(() => cl.remove()); } }
+        cl.style.cssText = `position:fixed;left:${rr.left}px;top:${rr.top}px;width:${rr.width}px;height:${rr.height}px;margin:0;z-index:45;pointer-events:none`;
+        document.body.appendChild(cl); (r.caminho === 'P' && FX.convencer ? FX.convencer(cl, $.querySelector('#mao')) : FX.dissolver(cl)).then(() => cl.remove()); } }
     popCombo(r.passos);
     revideNaTela(r);
     mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid;
     const pr = r.passos.find(p => p.t === 'progresso');
+    U.fxPal = pr && pr.cam === 'P' ? { C: pr.prog.C - pr.antes.C, V: pr.prog.V - pr.antes.V, U: pr.prog.U - pr.antes.U } : null; U.fxConv = !!(r.venceu && !r.rei && r.caminho === 'P');
     U.flutua = { alvo: r.rei ? 'rei' : r.alvo.uid, txt: r.venceu ? 'VENCEU' : pr ? (pr.cam === 'E' ? `−${pr.ganho}` : `+${['C', 'V', 'U'].reduce((a, k) => a + (pr.prog[k] - pr.antes[k]), 0)}`) : '', cls: r.venceu ? 'v' : pr && pr.cam === 'P' ? 'p' : 'e' };
     Som.toca(r.venceu ? (r.caminho === 'P' ? 'acordo' : 'venceE') : pr && pr.cam === 'P' ? 'palavra' : (pr && pr.ganho >= 5) ? 'forte' : (pr && pr.ganho > 0) ? 'acerto' : 'erro');
     if (r.venceu && !r.rei) setTimeout(() => Som.toca('voltar'), 500);
@@ -1478,6 +1550,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const vivo = el.classList.contains('vc'), val = Math.abs(parseInt(f.txt, 10)) || 0, pal = f.cls === 'p', venceu = f.cls === 'v';
     const climax = U.fxClimax; U.fxClimax = false;
     const R = U.fxRect, pos = R ? { x: R.left + R.width / 2, y: R.top + R.height / 2 } : null;
+    if (vivo && !venceu && pal && U.fxPal && FX.palavraSobe) { const g = U.fxPal; U.fxPal = null; if (climax) { FX.vinheta(800); FX.onda(el, '#5b93ff'); } FX.palavraSobe(el, g); return; }
     if (vivo && !venceu) {
       const forca = Math.min(1, val / 10);
       if (climax) { FX.vinheta(800); FX.onda(el, pal ? '#5b93ff' : '#ff7a4a'); }
@@ -1486,6 +1559,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       FX.trauma(pal ? .12 : climax ? .8 : .18 + .5 * forca);
       FX.numero(el, f.txt, { tipo: pal ? 'palavra' : 'dano', valor: val });
     } else {
+      if (U.fxConv) { U.fxConv = false; return; }
       if (climax && pos) FX.onda(el, pal ? '#5b93ff' : '#ff7a4a');
       FX.numero(null, f.txt, { tipo: 'ouro', valor: 25, x: pos ? pos.x : undefined, y: pos ? pos.y : undefined });
       if (pos) FX.particulas(pos, 'ouro', { qtd: 26 });
@@ -1493,7 +1567,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     }
   }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function voar(cardEl, alvoEl) {  // o FX.voar da main (b69dcd1) já copia só a imagem à mostra; a cópia montada aqui fica por segurança
+  function voar(cardEl, alvoEl) {
     if (window.FX && cardEl) {
       // a carta escolhida tem duas imagens (a normal e a de leitura por cima); fora da mão o CSS não as empilha, e voavam duas cartas.
       // A cópia que voa leva uma imagem só: a de leitura, se estiver à mostra; senão, a normal.
@@ -1567,7 +1641,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function encerrarTurno() {
     if (!P || P.fim) return;
     if (window.FX && P.ritmo && !P.treino && !U.fxDescartando && !U.ocupado) {   /* no treino, não: o roteiro do Corvo espera o resumo na hora */ const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
-      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true; FX.descartar(cs, pd).then(() => { U.ocupado = false; encerrarTurno(); U.fxDescartando = false; }); return; } }
+      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true;
+        if (U.toast) { U.toast = null; clearTimeout(timerToast); const tt = $.querySelector('#toast'); if (tt) tt.remove(); }
+        FX.descartar(cs, pd).then(() => { U.ocupado = false; U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length }; encerrarTurno(); U.fxDescartando = false; }); return; } }
     clearTimeout(timerFim); U.mira = null; U.toast = null;
     const reiAntes = P.rei ? { nome: P.rei.nome, img: P.rei.img } : null;
     const pas = M.fimDoTurno(P);
@@ -2096,7 +2172,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <button class="btn grande" id="descida">Começar a Descida</button>
       <div class="capa-bts"><button class="btn sec" id="acampamento">Acampamento<small>${LG.carregar().memorias} Memórias</small></button><button class="btn sec" id="treino">Treino<small>com o Corvo</small></button><button class="btn sec" id="jogar">Partida<small>rápida</small></button></div>
       <p>Toda noite, Vultos sobem das masmorras sob Valderren. Alguém precisa descer e desvendar a Névoa.</p>
-      <small class="versao">Versão ${esc((location.pathname.match(/\/r\/([0-9-]+)\//) || [])[1] || 'local')}</small>
+      <small class="versao">Versão ${esc((location.pathname.match(/\/r\/([0-9-]+)\//) || [])[1] || 'local')} · ${!window.FX ? 'efeitos gráficos: não carregaram neste aparelho' : SEM_MOV ? 'efeitos gráficos: desligados pelo “Reduzir movimento” do aparelho' : 'efeitos gráficos: ligados'}</small>
       <details class="opcoes"><summary>Opções</summary>
         <div class="rot"><span>Tentativa</span></div>
         <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.estilo === 'dados' ? 'on' : ''}" data-est="dados"><b>Dados</b><small>Rola os d20.</small></button>

@@ -28,6 +28,10 @@
   };
 
   const FX = { velocidade: 1, semMovimento: false, EASE };
+  /* Camada dos efeitos: acima da mesa e da mão, ABAIXO de qualquer mensagem do jogo (faixa de resultado 50,
+   * resumo do turno 55, folhas 60). Assim nenhum efeito passa por cima de uma mensagem aberta.
+   * Só o zoom da leitura (FX.ampliar) e o foco do "O que é?" ficam acima, porque fazem parte da mensagem. */
+  FX.Z = 45;
 
   /* ---------- 1. Tremor por trauma (Eiserloh) ----------
    * FX.trauma(0.3) num golpe leve, 0.6 num golpe forte, 1 na queda do chefe. Somas acumulam (teto 1).
@@ -94,7 +98,7 @@
     const n = document.createElement('div'); const [cor, borda] = COR[tipo] || COR.dano;
     const tam = Math.min(64, 30 + Math.sqrt(Math.abs(valor || 0)) * 6);
     n.textContent = texto; n.setAttribute('aria-hidden', 'true');
-    n.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;z-index:9000;pointer-events:none;font:900 ${tam}px "Barlow Condensed","Arial Narrow",sans-serif;color:${cor};-webkit-text-stroke:${Math.max(2, tam / 14)}px ${borda};paint-order:stroke fill;text-shadow:0 3px 0 ${borda},0 0 18px rgba(0,0,0,.6);translate:-50% -50%;white-space:nowrap`;
+    n.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;z-index:${FX.Z};pointer-events:none;font:900 ${tam}px "Barlow Condensed","Arial Narrow",sans-serif;color:${cor};-webkit-text-stroke:${Math.max(2, tam / 14)}px ${borda};paint-order:stroke fill;text-shadow:0 3px 0 ${borda},0 0 18px rgba(0,0,0,.6);translate:-50% -50%;white-space:nowrap`;
     document.body.appendChild(n);
     if (reduz()) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 300 }).finished.then(() => n.remove(), () => n.remove()); return; }
     const lado = rnd(-1, 1) * 46, subida = 70 + tam;
@@ -146,7 +150,7 @@
   function garanteCanvas() {
     if (cv && cv.isConnected) return;
     cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:8999';
+    cv.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${FX.Z}`;
     document.body.appendChild(cv); cx = cv.getContext('2d'); redim();
     addEventListener('resize', redim);
   }
@@ -221,13 +225,13 @@
     }
     return f;
   }
-  FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone } = {}) => {
+  FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone, z = FX.Z } = {}) => {
     if (!de || !de.isConnected) return Promise.resolve();
     const r0 = de.getBoundingClientRect();
     const p1 = para && para.nodeType ? centro(para) : para || { x: r0.left + r0.width / 2, y: r0.top - r0.height };
     const f = clone || copiaVisivel(de);
     f.removeAttribute && f.removeAttribute('id');
-    f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:8998;pointer-events:none;transform-origin:50% 50%;will-change:transform`;
+    f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:${z};pointer-events:none;transform-origin:50% 50%;will-change:transform`;
     document.body.appendChild(f);
     if (some) de.style.visibility = 'hidden';
     if (reduz()) { f.remove(); return Promise.resolve(); }
@@ -292,7 +296,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'fx-seta');
-    svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9001;overflow:visible';
+    svg.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${FX.Z + 1};overflow:visible`;
     const SEG = 14, segs = [], sombras = [];
     // cada chevron tem um contorno escuro por baixo: a seta fica legível sobre qualquer ilustração
     for (let i = 0; i < SEG; i++) { for (const lista of [sombras, segs]) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M-7,-5 L0,0 L-7,5'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.appendChild(p); lista.push(p); } }
@@ -411,7 +415,7 @@
     const vs = [];
     for (let i = 0; i < Math.min(n, 7); i++) {
       const b = document.createElement('i');
-      b.style.cssText = `position:fixed;left:${o.x}px;top:${o.y}px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;z-index:9002;pointer-events:none;background:radial-gradient(circle,#fffbe0 0 30%,#ffcf5a 60%,rgba(255,180,60,0) 72%);box-shadow:0 0 12px #ffcf5a`;
+      b.style.cssText = `position:fixed;left:${o.x}px;top:${o.y}px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;z-index:${FX.Z + 1};pointer-events:none;background:radial-gradient(circle,#fffbe0 0 30%,#ffcf5a 60%,rgba(255,180,60,0) 72%);box-shadow:0 0 12px #ffcf5a`;
       document.body.appendChild(b);
       const dx = alvo.x - o.x, dy = alvo.y - o.y, cxp = dx * .3 + rnd(-30, 30), cyp = Math.min(dy, 0) - 70 - i * 8;
       const q = []; for (let k = 0; k <= 8; k++) { const t = k / 8, u = 1 - t; q.push({ transform: `translate(${2 * u * t * cxp + t * t * dx}px,${2 * u * t * cyp + t * t * dy}px) scale(${1 - t * .4})` }); }
@@ -455,22 +459,23 @@
    * e assentando (Slay the Spire ~ 0,1 s entre cartas).
    * FX.descartar(cartas, pilha): a mão inteira voa para o descarte em sequência.
    * FX.embaralhar(descarte, monte, n): versos voam do descarte para o monte; o monte balança. */
-  FX.comprar = async (monte, cartas, { intervalo = 90 } = {}) => {
+  /* Compra: cada carta nova sai pequena da pilha de onde veio de fato e cresce até o lugar dela na mão,
+   * num arco curto. Nada passa por cima de mensagens: quem chama só deve chamar com a mesa livre. */
+  FX.comprar = async (monte, cartas, { intervalo = 80 } = {}) => {
     if (!monte || reduz()) return;
-    const m = monte.getBoundingClientRect();
-    for (const c of cartas) {
-      if (!c.isConnected) continue;
-      const r = c.getBoundingClientRect();
-      const base = getComputedStyle(c).transform; const fim = base && base !== 'none' ? base : 'none';
-      c.animate([{ transform: `translate(${m.left + m.width / 2 - (r.left + r.width / 2)}px,${m.top + m.height / 2 - (r.top + r.height / 2)}px) rotate(-35deg) scale(${m.width / r.width})`, opacity: .3 },
-        { transform: fim, opacity: 1 }], { duration: D(360), easing: EASE.sai });
-      monte.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: D(160) });
-      await espera(intervalo);
-    }
+    const m = monte.getBoundingClientRect(), mx = m.left + Math.min(m.width, 40) / 2, my = m.top + m.height / 2, vs = [];
+    cartas.filter(c => c.isConnected).forEach((c, i) => {   // todas começam escondidas e saem da pilha uma a uma
+      const r = c.getBoundingClientRect(), dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      vs.push(c.animate([{ translate: `${dx}px ${dy}px`, scale: '.22', rotate: '-14deg', opacity: 0 },
+        { translate: `${dx * .45}px ${dy * .45 - 30}px`, scale: '.6', opacity: 1, offset: .45 },
+        { translate: '0 0', scale: '1', rotate: '0deg', opacity: 1 }], { duration: D(380), delay: D(i * intervalo), easing: EASE.sai, composite: 'add', fill: 'backwards' }).finished.catch(() => {}));
+      setTimeout(() => monte.isConnected && monte.animate([{ scale: '1' }, { scale: '1.12' }, { scale: '1' }], { duration: D(160) }), D(i * intervalo));
+    });
+    await Promise.all(vs);
   };
-  FX.descartar = async (cartas, pilha, { intervalo = 45 } = {}) => {
+  FX.descartar = async (cartas, pilha, { intervalo = 45, z = 40 } = {}) => {
     const vs = [];
-    for (const c of cartas) { vs.push(FX.voar(c, pilha, { ms: 340, escalaFim: .45, altura: .12, giro: 14 })); await espera(intervalo); }
+    for (const c of cartas) { vs.push(FX.voar(c, pilha, { ms: 340, escalaFim: .2, altura: .12, giro: 10, z })); await espera(intervalo); }
     await Promise.all(vs);
     if (pilha && !reduz()) pilha.animate([{ scale: '1.12' }, { scale: '1' }], { duration: D(220), easing: EASE.salta, composite: 'add' });
   };
@@ -479,7 +484,7 @@
     const a = descarte.getBoundingClientRect(), b = monte.getBoundingClientRect(), vs = [];
     for (let i = 0; i < Math.min(n, 12); i++) {
       const f = document.createElement('div');
-      f.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${b.width}px;height:${b.height}px;border-radius:5px;z-index:8998;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.7);background:${verso ? `url(${verso}) center/cover` : '#3a2a40'}`;
+      f.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${b.width}px;height:${b.height}px;border-radius:5px;z-index:${FX.Z};pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.7);background:${verso ? `url(${verso}) center/cover` : '#3a2a40'}`;
       document.body.appendChild(f);
       const dx = b.left - a.left, dy = b.top - a.top, alto = -90 - rnd(0, 50);
       vs.push(f.animate([{ transform: 'rotate(0)' }, { transform: `translate(${dx / 2}px,${dy / 2 + alto}px) rotate(${rnd(-200, -160)}deg)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(-360deg)` }],
@@ -570,14 +575,14 @@
   FX.onda = (el, cor = '#ffcf5a') => {
     if (!el || reduz()) return;
     const c = centro(el), o = document.createElement('div'), t = Math.max(c.r.width, c.r.height) * 1.1;
-    o.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px;border-radius:50%;z-index:9000;pointer-events:none;border:6px solid ${cor};box-shadow:0 0 24px ${cor}, inset 0 0 24px ${cor}`;
+    o.style.cssText = `position:fixed;left:${c.x}px;top:${c.y}px;width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px;border-radius:50%;z-index:${FX.Z};pointer-events:none;border:6px solid ${cor};box-shadow:0 0 24px ${cor}, inset 0 0 24px ${cor}`;
     document.body.appendChild(o);
     o.animate([{ transform: 'scale(.2)', opacity: 1, borderWidth: '10px' }, { transform: 'scale(2.6)', opacity: 0, borderWidth: '1px' }], { duration: D(560), easing: EASE.sai }).finished.then(() => o.remove(), () => o.remove());
   };
   FX.vinheta = (ms = 700, forca = .55) => {
     if (reduz()) return;
     const v = document.createElement('div');
-    v.style.cssText = 'position:fixed;inset:0;z-index:8997;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%)';
+    v.style.cssText = `position:fixed;inset:0;z-index:${FX.Z - 1};pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.85) 100%)`;
     document.body.appendChild(v);
     v.animate([{ opacity: 0 }, { opacity: forca, offset: .3 }, { opacity: forca, offset: .7 }, { opacity: 0 }], { duration: D(ms), easing: 'ease-in-out' }).finished.then(() => v.remove(), () => v.remove());
   };
@@ -674,9 +679,10 @@
   /* ---------- 24. Dados que ensinam a regra ----------
    * FX.dadoConta(dado) mostra "+1" saltando sobre o dado que conta; FX.dadoFora(dado) acinzenta e encolhe
    * o que não conta. O jogador vê a regra (o que vale e o que não vale) sem ler. */
-  FX.dadoConta = (dado, txt = '+1') => {
+  FX.dadoConta = (dado, txt = '+1', ic) => {
     garanteCssAmbiente();
     const s = document.createElement('span'); s.className = 'fx-mais'; s.textContent = txt; dado.appendChild(s);
+    if (ic) { const im = document.createElement('img'); im.src = `img/ic_${ic}.png`; im.alt = ''; im.style.cssText = 'width:26px;height:26px;vertical-align:-5px;margin-left:2px;filter:drop-shadow(0 1px 1px #000)'; s.appendChild(im); }
     if (reduz()) return;
     s.animate([{ opacity: 0, translate: '-50% 14px', scale: '.4' }, { opacity: 1, translate: '-50% -18px', scale: '1.25', offset: .45 }, { opacity: 1, translate: '-50% -14px', scale: '1' }],
       { duration: D(520), easing: EASE.salta, fill: 'both' });
@@ -709,6 +715,132 @@
     if (!reduz()) f.animate([{ opacity: 0, scale: '1.15' }, { opacity: 1, scale: '1' }], { duration: D(260), easing: EASE.sai });
     focoT = setInterval(() => { if (!el.isConnected) FX.foco(null); }, 300);
     return f;
+  };
+
+  /* ---------- 27. Palavra: convencer, não ferir ----------
+   * A Palavra não dá dano: ela enche as trilhas de Confiança, Valor e Urgência do Vulto até ele virar aliado.
+   * FX.palavraSobe(vulto, { C, V, U }): cada ícone ganho sai do ponto onde a carta tocou o Vulto e voa até a
+   * sua trilha (.rq-C, .rq-V, .rq-U); o número da trilha sobe de 1 em 1 quando o ícone chega, a trilha pulsa
+   * na cor dela e, se encheu, acende com um anel. Sobre o Vulto sobe o nome do que cresceu ("+2 Confiança").
+   * O Vulto não treme: ele se inclina e clareia, como quem escuta (Griftlands e Slay the Spire separam o
+   * golpe do efeito de estado; aqui o efeito é de estado).
+   * FX.convencer(copiaDoVulto, destino): a sombra sai do Vulto, uma luz dourada o lava, aparece
+   * "Convencido! Agora é seu aliado" e a carta dele voa para a sua mão. */
+  const PAL = {
+    C: { nome: 'Confiança', cor: '#6db4ff', ic: 'confianca' },
+    V: { nome: 'Valor', cor: '#ffd36a', ic: 'valor' },
+    U: { nome: 'Urgência', cor: '#c99bff', ic: 'urgencia' }
+  };
+  FX.PAL = PAL;
+  let cssPal = false;
+  function garanteCssPal() {
+    if (cssPal) return; cssPal = true;
+    const st = document.createElement('style');
+    st.textContent = `
+.fx-pal-ic{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:46;pointer-events:none;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 2px #000)}
+.fx-pal-rot{position:fixed;z-index:47;pointer-events:none;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;
+  font:900 24px/1 var(--f-tit,Georgia,serif);letter-spacing:.02em;color:var(--c);
+  text-shadow:0 2px 0 #120a04,0 0 2px #120a04,0 0 12px color-mix(in srgb,var(--c) 70%,transparent)}
+.fx-pal-rot img{width:28px;height:28px;filter:drop-shadow(0 1px 1px #000)}
+.fx-conv{position:fixed;z-index:48;pointer-events:none;translate:-50% -50%;text-align:center;white-space:nowrap}
+.fx-conv b{display:block;font:900 30px/1.05 var(--f-tit,Georgia,serif);letter-spacing:.03em;
+  background:linear-gradient(#fff6d0,#ffd36a 55%,#c8902a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #1a0f04) drop-shadow(0 0 10px rgba(255,200,90,.6))}
+.fx-conv span{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:8px;font:700 17px/1.2 var(--f-txt,Georgia,serif);color:#3a2408;
+  background:linear-gradient(170deg,#f6ead0,#e2cfa2);box-shadow:0 0 0 1.5px #8a6a30,0 4px 12px rgba(0,0,0,.6)}`;
+    document.head.appendChild(st);
+  }
+  const jit = i => (i * 7) % 3;
+  /* mantém um letreiro centrado em x inteiro dentro da tela (com 8 px de folga) */
+  const prende = (el, x) => { const w = el.offsetWidth; el.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, x)) + 'px'; };
+  const ctr = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  function rotulo(x, y, k, n, atraso) {
+    const p = PAL[k], s = document.createElement('div'); s.className = 'fx-pal-rot'; s.style.setProperty('--c', p.cor);
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.innerHTML = `<img src="img/ic_${p.ic}.png" alt="">+${n} ${p.nome}`;
+    document.body.appendChild(s); prende(s, x);
+    const a = s.animate([{ opacity: 0, translate: '-50% -30%', scale: '.6' }, { opacity: 1, translate: '-50% -60%', scale: '1.08', offset: .18 },
+      { opacity: 1, translate: '-50% -90%', scale: '1', offset: .75 }, { opacity: 0, translate: '-50% -120%', scale: '1' }],
+      { duration: D(1600), delay: D(atraso), easing: 'ease-out', fill: 'both' });
+    a.finished.then(() => s.remove(), () => s.remove());
+  }
+  function numeroDaTrilha(chip) {
+    const w = document.createTreeWalker(chip, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (/\d+\s*\/\s*\d+/.test(n.nodeValue)) return n;
+    return null;
+  }
+  FX.palavraSobe = (vulto, ganhos = {}) => {
+    if (!vulto) return Promise.resolve();
+    garanteCssPal();
+    const R = vulto.getBoundingClientRect(), o = { x: R.left + R.width / 2, y: R.top + R.height * .38 };
+    const chaves = ['U', 'C', 'V'].filter(k => ganhos[k] > 0);
+    if (!reduz()) {
+      vulto.animate([{ filter: 'brightness(1)', rotate: '0deg', scale: '1' }, { filter: 'brightness(1.35) drop-shadow(0 0 14px #6db4ff)', rotate: '-1.5deg', scale: '1.04', offset: .3 },
+        { filter: 'brightness(1)', rotate: '0deg', scale: '1' }], { duration: D(900), easing: EASE.suave, composite: 'add' });
+      FX.particulas(o, 'palavra', { qtd: 14, dy: -1, espalha: Math.PI * 1.4 });
+    }
+    chaves.forEach((k, j) => rotulo(o.x, R.top + R.height * .22 - j * 30, k, ganhos[k], 120 + j * 140));
+    const voos = [];
+    let ordem = 0;
+    chaves.forEach(k => {
+      const chip = vulto.querySelector('.rq-' + k), p = PAL[k];
+      if (!chip) return;
+      const txt = numeroDaTrilha(chip), m = txt && txt.nodeValue.match(/(\d+)\s*\/\s*(\d+)/);
+      const novo = m ? +m[1] : 0, total = m ? +m[2] : 0, g = ganhos[k];
+      if (txt && !reduz()) txt.nodeValue = txt.nodeValue.replace(/\d+(\s*\/)/, `${Math.max(0, novo - g)}$1`);
+      for (let i = 0; i < g; i++) {
+        const atraso = D(260 + ordem++ * 170);
+        voos.push(new Promise(fim => setTimeout(() => {
+          const alvo = ctr(chip.getBoundingClientRect());
+          const chega = () => {
+            if (txt) txt.nodeValue = txt.nodeValue.replace(/\d+(\s*\/)/, `${Math.min(novo, novo - g + i + 1)}$1`);
+            chip.animate([{ scale: '1.45', filter: `drop-shadow(0 0 8px ${p.cor}) brightness(1.4)` }, { scale: '1', filter: 'none' }], { duration: D(320), easing: EASE.salta });
+            FX.particulas(alvo, k === 'V' ? 'ouro' : 'palavra', { qtd: 8 });
+            if (i === g - 1 && total && novo >= total) setTimeout(() => {
+              chip.animate([{ boxShadow: `0 0 0 0 ${p.cor}` }, { boxShadow: `0 0 0 10px transparent` }], { duration: D(520), easing: 'ease-out' });
+              FX.particulas(alvo, 'ouro', { qtd: 16 });
+            }, D(120));
+            fim();
+          };
+          if (reduz()) return chega();
+          const ic = document.createElement('img'); ic.className = 'fx-pal-ic'; ic.src = `img/ic_${p.ic}.png`; ic.alt = '';
+          ic.style.setProperty('--c', p.cor); ic.style.left = o.x + 'px'; ic.style.top = o.y + 'px';
+          document.body.appendChild(ic);
+          const dx = alvo.x - o.x, dy = alvo.y - o.y, ab = (i % 2 ? 1 : -1) * (24 + 10 * jit(i));
+          ic.animate([{ translate: '0 0', scale: '.3', opacity: 0 }, { translate: `${dx * .35 + ab}px ${dy * .2 - 40}px`, scale: '1.25', opacity: 1, offset: .4 },
+            { translate: `${dx}px ${dy}px`, scale: '.7', opacity: 1 }], { duration: D(460), easing: EASE.suave })
+            .finished.then(() => { ic.remove(); chega(); }, () => { ic.remove(); chega(); });
+        }, atraso)));
+      }
+    });
+    return Promise.all(voos);
+  };
+  FX.convencer = (copia, destino) => {
+    if (!copia) return Promise.resolve();
+    garanteCssPal();
+    const R = copia.getBoundingClientRect(), c = ctr(R);
+    if (reduz()) return copia.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished.catch(() => {});
+    FX.particulas(c, 'nevoa', { qtd: 30 });
+    const banner = document.createElement('div'); banner.className = 'fx-conv';
+    banner.style.left = c.x + 'px'; banner.style.top = Math.max(60, R.top + R.height * .3) + 'px';
+    banner.innerHTML = '<b>Convencido!</b><span>Agora é seu aliado: a carta vai para a sua mão</span>';
+    document.body.appendChild(banner); prende(banner, c.x);
+    banner.animate([{ opacity: 0, scale: '.6' }, { opacity: 1, scale: '1.08', offset: .12 }, { opacity: 1, scale: '1', offset: .8 }, { opacity: 0, scale: '1' }],
+      { duration: D(2200), easing: 'ease-out', fill: 'both' }).finished.then(() => banner.remove(), () => banner.remove());
+    setTimeout(() => { if (copia.isConnected) FX.onda(copia, '#ffd36a'); FX.particulas(c, 'ouro', { qtd: 34 }); }, D(260));
+    const lava = copia.animate([
+      { filter: 'brightness(1) saturate(1)', scale: '1' },
+      { filter: 'brightness(1.6) saturate(.6) drop-shadow(0 0 18px #ffd36a)', scale: '1.08', offset: .35 },
+      { filter: 'brightness(1.15) saturate(1.1) drop-shadow(0 0 12px #ffd36a)', scale: '1.04' }],
+      { duration: D(900), easing: EASE.suave, fill: 'forwards' }).finished.catch(() => {});
+    return lava.then(() => new Promise(r => setTimeout(r, D(350)))).then(() => {
+      if (!copia.isConnected) return;
+      const d = destino && destino.getBoundingClientRect ? ctr(destino.getBoundingClientRect()) : { x: c.x, y: innerHeight - 80 };
+      return copia.animate([{ translate: '0 0', scale: '1.04', opacity: 1 },
+        { translate: `${(d.x - c.x) * .4}px ${(d.y - c.y) * .2 - 60}px`, scale: '.8', opacity: 1, offset: .4 },
+        { translate: `${d.x - c.x}px ${d.y - c.y}px`, scale: '.3', opacity: .2 }], { duration: D(620), easing: EASE.suave, fill: 'forwards' })
+        .finished.then(() => { if (destino && destino.animate) destino.animate([{ scale: '1.04' }, { scale: '1' }], { duration: D(260), easing: EASE.salta, composite: 'add' }); FX.particulas(d, 'ouro', { qtd: 18 }); }, () => {});
+    });
   };
 
   global.FX = FX;
