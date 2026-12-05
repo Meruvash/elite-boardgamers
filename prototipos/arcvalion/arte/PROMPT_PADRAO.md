@@ -82,6 +82,7 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | Evento de lugar: porta_da_sua_rua | thick fog violet and warm kitchen yellow |
 | Evento de lugar: dados_das_ruas | ghostly guild green and bone dice |
 | Evento de lugar: vendedora_de_folego | misty sage and glass bottle glints |
+| Acampamento (tela do Acampamento) | índigo da noite e laranja de brasa, acentos verde-musgo e prata de lua |
 
 ## Colorização rica (pedido do autor, 03/12/2026)
 
