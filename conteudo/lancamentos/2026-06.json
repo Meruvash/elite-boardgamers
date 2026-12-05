@@ -2,7 +2,7 @@
  "mes": "2026-06",
  "label": "Junho de 2026",
  "titulo_previstos": "Previstos para junho",
- "total": 54,
+ "total": 55,
  "lancados": [
   {
    "id_jogo": 64409,
@@ -540,6 +540,27 @@
     "id": 9429,
     "nome": "Board Game Bureau",
     "url": "https://ludopedia.com.br/editora/9429/Board Game Bureau"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 90054,
+   "nome": "Eu Vi! Tubarão",
+   "url": "https://ludopedia.com.br/jogo/eu-vi-tubarao",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/90054_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 474,
+    "nome": "Copag",
+    "url": "https://ludopedia.com.br/editora/474/Copag"
    },
    "status": {
     "id": 1,

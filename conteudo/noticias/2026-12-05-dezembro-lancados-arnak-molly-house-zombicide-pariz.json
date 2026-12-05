@@ -1,0 +1,111 @@
+{
+ "slug": "dezembro-lancados-arnak-molly-house-zombicide-pariz",
+ "data": "2026-12-05",
+ "categoria": "Lançamento",
+ "jogo": "Molly House",
+ "editora": "Galápagos",
+ "titulo": "Dezembro chega às lojas com expansão de Arnak, Molly House e Zombicide: Pariz",
+ "titulo_seo": "Lançamentos de dezembro: Arnak, Molly House e Zombicide Pariz",
+ "selo": "Informativo",
+ "lide": "O nosso calendário de lançamentos marcava 23 títulos como lançados em dezembro até 5/12/2026. Entre eles estão Caminhos Tortuosos, expansão de As Ruínas Perdidas de Arnak, pela Devir Brasil; Molly House, de Cole Wehrle e Jo Kelly, pela Galápagos; e Zombicide (2ª Edição): Pariz, também pela Galápagos.",
+ "por_que_importa": "A expansão de Arnak estava prevista para novembro e chegou em dezembro, o que no calendário de lançamentos brasileiro conta como pontualidade. Molly House é a aposta mais estranha do mês: um jogo semicooperativo de Cole Wehrle sobre as tavernas clandestinas da Londres do século 18. Quem conhece Root e Oath sabe que o autor não faz jogo para quem quer relaxar depois do jantar.",
+ "numeros": [
+  [
+   "23",
+   "títulos marcados como lançados em dezembro até 05/12/2026",
+   "Ludopedia, calendário de lançamentos"
+  ],
+  [
+   "1 a 5",
+   "jogadores em Molly House, partidas de cerca de 90 minutos",
+   "Ludopedia"
+  ],
+  [
+   "1 a 6",
+   "jogadores em Zombicide (2ª Edição): Pariz, cooperativo com cenários",
+   "Ludopedia"
+  ],
+  [
+   "1 a 2",
+   "jogadores em Duel of Meloch, de Jamey Stegmaier",
+   "Ludopedia"
+  ]
+ ],
+ "corpo": [
+  "Caminhos Tortuosos traz um tabuleiro novo de dupla face para Arnak, com o Templo da Coruja e o Templo da Aranha, e exige o jogo base. Em 2 de novembro, a expansão já aparecia em pré-venda em lojas brasileiras. A Devir Brasil também tem Gaudí, de Dani Garcia, One Round? e Time Bomb entre os lançados do mês.",
+  "A Galápagos aparece com Molly House, que mistura coleção de cartas, dedução e papéis ocultos; Zombicide (2ª Edição): Pariz, cooperativo de 1 a 6 jogadores; Duel of Meloch, jogo para 1 ou 2 pessoas de Jamey Stegmaier; Fantasy Realms: Greek Legends e Ganso Guloso. A lista inclui ainda Koi, pela Jelly Monster, River Market, pela Ludofun, e oito títulos da Grok Games, como Colegas, Blind Jack e PAC-MAN Labirinto Frenético."
+ ],
+ "no_brasil": "Todos são edições nacionais, marcados como lançados em dezembro no nosso calendário de lançamentos em 05/12/2026. Não conferimos preços nesta nota; a disponibilidade pode variar de loja para loja nas primeiras semanas.",
+ "critica": [],
+ "para_quem": [
+  "Já jogou Arnak até gastar o templo e quer trilhas novas para pesquisar",
+  "Gosta de jogo em que todo mundo coopera até o momento exato de puxar o tapete do vizinho"
+ ],
+ "nao_e_para": [
+  "Quer presente de Natal para quem nunca jogou nada: Molly House e a expansão de Arnak pedem mesa experiente"
+ ],
+ "veredito": "Informativo. Para quem já tem Arnak, Caminhos Tortuosos é a compra mais segura da lista, porque ataca justamente a rejogabilidade que a gente apontou na resenha. Molly House é a mais curiosa, e Zombicide: Pariz é para quem já sabe que gosta de matar zumbi por cenário. O resto, olhe com calma antes que dezembro acabe com o cartão.",
+ "fontes": [
+  {
+   "nome": "Ludopedia: calendário de lançamentos de dezembro de 2026",
+   "url": "https://ludopedia.com.br/lancamentos?mes=2026-12",
+   "data": "05/12/2026"
+  },
+  {
+   "nome": "Ludopedia: Molly House",
+   "url": "https://ludopedia.com.br/jogo/molly-house",
+   "data": "05/12/2026"
+  },
+  {
+   "nome": "Ludopedia: Zombicide (2ª Edição): Pariz",
+   "url": "https://ludopedia.com.br/jogo/zombicide-2nd-edition-pariz",
+   "data": "05/12/2026"
+  },
+  {
+   "nome": "Devir Brasil: As Ruínas Perdidas de Arnak: Caminhos Tortuosos",
+   "url": "https://devir.com.br/as-ruinas-perdidas-de-arnak-caminhos-tortuosos-expansao/",
+   "data": "05/12/2026"
+  }
+ ],
+ "imagem": {
+  "arquivo": "capas/59130.jpg",
+  "credito": "Capa via Ludopedia"
+ },
+ "ids_ludopedia": [
+  59130,
+  81879,
+  77925,
+  86756
+ ],
+ "jogos": [
+  {
+   "nome": "As Ruínas Perdidas de Arnak",
+   "resenha": "arnak"
+  },
+  {
+   "nome": "Root",
+   "resenha": "root"
+  }
+ ],
+ "crivo": {
+  "pontos": 7,
+  "criterios": [
+   "Lançamentos confirmados no Brasil (4)",
+   "Jogo com resenha nossa: Arnak (3)"
+  ]
+ },
+ "verificacao_nacional": [
+  {
+   "jogo": "Molly House",
+   "resultado": "edição nacional",
+   "data": "05/12/2026",
+   "fontes": [
+    "https://ludopedia.com.br/jogo/molly-house",
+    "https://ludopedia.com.br/lancamentos?mes=2026-12"
+   ],
+   "obs": "Galápagos, marcado como lançado em dezembro de 2026"
+  }
+ ],
+ "manchete": true,
+ "publicado_em": "2026-12-05T09:50:37+00:00"
+}

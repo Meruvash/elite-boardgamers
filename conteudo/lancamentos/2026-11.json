@@ -2,7 +2,7 @@
  "mes": "2026-11",
  "label": "Novembro de 2026",
  "titulo_previstos": "Previstos para novembro",
- "total": 35,
+ "total": 34,
  "lancados": [
   {
    "id_jogo": 74779,
@@ -24,6 +24,27 @@
    "comentarios": 13,
    "url_topico": "https://ludopedia.com.br/topico/97494/-topico-oficial-sentando-a-pua",
    "pode_criar_topico": false
+  },
+  {
+   "id_jogo": 66588,
+   "nome": "BANG! Dice Explosion",
+   "url": "https://ludopedia.com.br/jogo/bang-dice-explosion",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/66588_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
   },
   {
    "id_jogo": 70028,
@@ -57,6 +78,27 @@
     "id": 11181,
     "nome": "MeepleHive 3D",
     "url": "https://ludopedia.com.br/editora/11181/MeepleHive 3D"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 84673,
+   "nome": "Coffee Rush: Inverno",
+   "url": "https://ludopedia.com.br/jogo/coffee-rush-winter",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/84673_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
    },
    "status": {
     "id": 1,
@@ -339,6 +381,27 @@
    "comentarios": 0,
    "url_topico": null,
    "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 90055,
+   "nome": "UNO Toy Story 5 - Metalizado",
+   "url": "https://ludopedia.com.br/jogo/uno-toy-story-5",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/90055_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 4094,
+    "nome": "Mattel Brasil",
+    "url": "https://ludopedia.com.br/editora/4094/Mattel Brasil"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
   }
  ],
  "previstos": [
@@ -427,27 +490,6 @@
    "pode_criar_topico": false
   },
   {
-   "id_jogo": 81879,
-   "nome": "As Ruínas Perdidas de Arnak: Caminhos Tortuosos",
-   "url": "https://ludopedia.com.br/jogo/lost-ruins-of-arnak-twisted-paths",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/81879_t.jpg",
-   "fl_jogo_base": 0,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 3525,
-    "nome": "Devir Brasil",
-    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
    "id_jogo": 87165,
    "nome": "Berlim 1960",
    "url": "https://ludopedia.com.br/jogo/berlin-1960",
@@ -511,27 +553,6 @@
    "pode_criar_topico": false
   },
   {
-   "id_jogo": 84673,
-   "nome": "Coffee Rush: Inverno",
-   "url": "https://ludopedia.com.br/jogo/coffee-rush-winter",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/84673_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 92,
-    "nome": "Asmodee (Galápagos)",
-    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
    "id_jogo": 66668,
    "nome": "Compile: Main1",
    "url": "https://ludopedia.com.br/jogo/compile-main1",
@@ -589,27 +610,6 @@
     "id": 3,
     "label": "Anunciado",
     "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 83431,
-   "nome": "Gaudí",
-   "url": "https://ludopedia.com.br/jogo/gaudi",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/83431_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 3525,
-    "nome": "Devir Brasil",
-    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
    },
    "comentarios": 0,
    "url_topico": null,
@@ -689,27 +689,6 @@
     "id": 11298,
     "nome": "Forjamundo Editora",
     "url": "https://ludopedia.com.br/editora/11298/Forjamundo Editora"
-   },
-   "status": {
-    "id": 3,
-    "label": "Anunciado",
-    "slug": "anunciado"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 38852,
-   "nome": "Time Bomb",
-   "url": "https://ludopedia.com.br/jogo/time-bomb",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/38852_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 3525,
-    "nome": "Devir Brasil",
-    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
    },
    "status": {
     "id": 3,

@@ -2,8 +2,29 @@
  "mes": "2026-12",
  "label": "Dezembro de 2026",
  "titulo_previstos": "Previstos para dezembro",
- "total": 29,
+ "total": 37,
  "lancados": [
+  {
+   "id_jogo": 81879,
+   "nome": "As Ruínas Perdidas de Arnak: Caminhos Tortuosos",
+   "url": "https://ludopedia.com.br/jogo/lost-ruins-of-arnak-twisted-paths",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/81879_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 3525,
+    "nome": "Devir Brasil",
+    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
   {
    "id_jogo": 79872,
    "nome": "Blind Jack",
@@ -57,6 +78,90 @@
     "id": 4541,
     "nome": "Grok Games",
     "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 86756,
+   "nome": "Duel of Meloch",
+   "url": "https://ludopedia.com.br/jogo/duel-of-meloch",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/86756_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 74420,
+   "nome": "Fantasy Realms: Greek Legends",
+   "url": "https://ludopedia.com.br/jogo/fantasy-realms-greek-legends",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/74420_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 87522,
+   "nome": "Ganso Guloso",
+   "url": "https://ludopedia.com.br/jogo/greedy-goose",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/87522_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 83431,
+   "nome": "Gaudí",
+   "url": "https://ludopedia.com.br/jogo/gaudi",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/83431_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 3525,
+    "nome": "Devir Brasil",
+    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
    },
    "status": {
     "id": 1,
@@ -131,6 +236,27 @@
    "pode_criar_topico": true
   },
   {
+   "id_jogo": 80261,
+   "nome": "Koi",
+   "url": "https://ludopedia.com.br/jogo/koi-ii",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/80261_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 8985,
+    "nome": "Jelly Monster",
+    "url": "https://ludopedia.com.br/editora/8985/Jelly Monster"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
    "id_jogo": 35662,
    "nome": "Match Perfeito",
    "url": "https://ludopedia.com.br/jogo/master-dater",
@@ -141,6 +267,27 @@
     "id": 4541,
     "nome": "Grok Games",
     "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 59130,
+   "nome": "Molly House",
+   "url": "https://ludopedia.com.br/jogo/molly-house",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/59130_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
    },
    "status": {
     "id": 1,
@@ -173,6 +320,27 @@
    "pode_criar_topico": true
   },
   {
+   "id_jogo": 86444,
+   "nome": "One Round?",
+   "url": "https://ludopedia.com.br/jogo/one-round",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/86444_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 3525,
+    "nome": "Devir Brasil",
+    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
    "id_jogo": 87239,
    "nome": "PAC-MAN Labirinto Frenético",
    "url": "https://ludopedia.com.br/jogo/pac-man-craze-maze",
@@ -183,6 +351,48 @@
     "id": 4541,
     "nome": "Grok Games",
     "url": "https://ludopedia.com.br/editora/4541/Grok Games"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 80541,
+   "nome": "River Market",
+   "url": "https://ludopedia.com.br/jogo/river-market",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/80541_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 6011,
+    "nome": "Ludofun",
+    "url": "https://ludopedia.com.br/editora/6011/Ludofun"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 38852,
+   "nome": "Time Bomb",
+   "url": "https://ludopedia.com.br/jogo/time-bomb",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/38852_t.jpg",
+   "fl_jogo_base": 1,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 3525,
+    "nome": "Devir Brasil",
+    "url": "https://ludopedia.com.br/editora/3525/Devir Brasil"
    },
    "status": {
     "id": 1,
@@ -246,6 +456,27 @@
     "id": 3289,
     "nome": "MeepleBR Jogos",
     "url": "https://ludopedia.com.br/editora/3289/MeepleBR Jogos"
+   },
+   "status": {
+    "id": 1,
+    "label": "Lançado",
+    "slug": "lancado"
+   },
+   "comentarios": 0,
+   "url_topico": null,
+   "pode_criar_topico": true
+  },
+  {
+   "id_jogo": 77925,
+   "nome": "Zombicide (2ª Edição): Pariz",
+   "url": "https://ludopedia.com.br/jogo/zombicide-2nd-edition-pariz",
+   "capa": "https://storage.googleapis.com/ludopedia-capas/77925_t.jpg",
+   "fl_jogo_base": 0,
+   "fl_tipo": 1,
+   "editora": {
+    "id": 92,
+    "nome": "Asmodee (Galápagos)",
+    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
    },
    "status": {
     "id": 1,
@@ -427,48 +658,6 @@
    "pode_criar_topico": true
   },
   {
-   "id_jogo": 74420,
-   "nome": "Fantasy Realms: Greek Legends",
-   "url": "https://ludopedia.com.br/jogo/fantasy-realms-greek-legends",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/74420_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 92,
-    "nome": "Asmodee (Galápagos)",
-    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 80261,
-   "nome": "Koi",
-   "url": "https://ludopedia.com.br/jogo/koi-ii",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/80261_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 8985,
-    "nome": "Jelly Monster",
-    "url": "https://ludopedia.com.br/editora/8985/Jelly Monster"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
    "id_jogo": 88508,
    "nome": "Mares de Pesca",
    "url": "https://ludopedia.com.br/jogo/mares-de-pesca",
@@ -505,27 +694,6 @@
     "id": 6,
     "label": "Em Desenvolvimento",
     "slug": "desenvolvimento"
-   },
-   "comentarios": 0,
-   "url_topico": null,
-   "pode_criar_topico": true
-  },
-  {
-   "id_jogo": 59130,
-   "nome": "Molly House",
-   "url": "https://ludopedia.com.br/jogo/molly-house",
-   "capa": "https://storage.googleapis.com/ludopedia-capas/59130_t.jpg",
-   "fl_jogo_base": 1,
-   "fl_tipo": 1,
-   "editora": {
-    "id": 92,
-    "nome": "Asmodee (Galápagos)",
-    "url": "https://ludopedia.com.br/editora/92/Asmodee (Galápagos)"
-   },
-   "status": {
-    "id": 4,
-    "label": "Em Pré Venda",
-    "slug": "pre-venda"
    },
    "comentarios": 0,
    "url_topico": null,

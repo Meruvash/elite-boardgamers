@@ -2,6 +2,12 @@
  "edicao": "2026-12-01",
  "em_alta": [
   {
+   "nome": "Molly House",
+   "motivo": "Chega às lojas pela Galápagos, entre os 23 lançamentos de dezembro",
+   "link": "noticias/dezembro-lancados-arnak-molly-house-zombicide-pariz/",
+   "id_ludopedia": 59130
+  },
+  {
    "nome": "Cocktail Games",
    "motivo": "Comprada pela Asmodee; é a editora de Bomb Busters, Trio e Top Ten",
    "link": "noticias/asmodee-compra-cocktail-games-bomb-busters-trio/",
@@ -24,12 +30,6 @@
    "motivo": "Volta ao Gamefound com jogo de cartas novo",
    "link": "noticias/the-thing-boardgame-cardgame-gamefound/",
    "id_ludopedia": "the-thing-boardgame-cardgame-gamefound"
-  },
-  {
-   "nome": "Arkham Horror Remastered",
-   "motivo": "Fecha no Gamefound e passa de US$ 5,7 milhões",
-   "link": "noticias/arkham-horror-remastered-fecha-gamefound-5-milhoes/",
-   "id_ludopedia": "arkham-horror-remastered-fecha-gamefound-5-milhoes"
   }
  ],
  "financiamentos": [

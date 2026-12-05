@@ -114,6 +114,9 @@ def checar_links(erros):
         if rel.parts[0] in FORA:
             continue
         html = pagina.read_text(encoding="utf-8")
+        # página escondida de propósito (protótipo ou versão de teste, noindex e nofollow) não entra na checagem
+        if re.search(r'<meta name="robots" content="noindex, ?nofollow', html):
+            continue
         for alvo in set(LINK.findall(html)):
             u = urlparse(alvo)
             # "${...}" e "'+variavel+'" são modelos de link montados pelo JavaScript da página, não endereço

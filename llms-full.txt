@@ -1,6 +1,6 @@
 # Elite Boardgamers: texto integral
 
-> Texto das páginas de https://eliteboardgamers.com.br em um arquivo só, para assistentes de IA. Atualizado em 04/12/2026. Preços e disponibilidade valem para a data indicada em cada página. Ao citar, use o nome Elite Boardgamers e o link da página (linha "Fonte").
+> Texto das páginas de https://eliteboardgamers.com.br em um arquivo só, para assistentes de IA. Atualizado em 05/12/2026. Preços e disponibilidade valem para a data indicada em cada página. Ao citar, use o nome Elite Boardgamers e o link da página (linha "Fonte").
 
 Índice: https://eliteboardgamers.com.br/llms.txt
 
@@ -10370,6 +10370,7 @@ Mande esta resenha para a turma.
 
 ### Notícias sobre Lost Ruins of Arnak
 
+- 5 de dezembro de 2026 Dezembro chega às lojas com expansão de Arnak, Molly House e Zombicide: Pariz
 - 2 de novembro de 2026 Caminhos Tortuosos, expansão de Arnak, e Gaudí, da Devir, ganham preço na pré-venda
 - 28 de outubro de 2026 Expansões de Endeavor: Deep Sea e de Arnak estão previstas para novembro
 
@@ -13738,6 +13739,7 @@ Mande esta resenha para a turma.
 
 ### Notícias sobre Root
 
+- 5 de dezembro de 2026 Dezembro chega às lojas com expansão de Arnak, Molly House e Zombicide: Pariz
 - 5 de novembro de 2026 Leder Games, editora de Root, revela Stomp, cooperativo de destreza com robôs contra kaijus
 - 1 de novembro de 2026 An Infamous Traffic, do criador de Root, fecha Kickstarter com US$ 726 mil
 
@@ -40064,6 +40066,73 @@ Regras conferidas no manual oficial da edição brasileira, publicado pela Meepl
 
 ---
 
+# Notícia (2026-12-05): Dezembro chega às lojas com expansão de Arnak, Molly House e Zombicide: Pariz
+
+Fonte: https://eliteboardgamers.com.br/noticias/dezembro-lancados-arnak-molly-house-zombicide-pariz/
+
+## Dezembro chega às lojas com expansão de Arnak, Molly House e Zombicide: Pariz
+
+5 de dezembro de 2026 · Redação Elite Boardgamers
+
+Capa via Ludopedia
+
+O nosso calendário de lançamentos marcava 23 títulos como lançados em dezembro até 5/12/2026. Entre eles estão Caminhos Tortuosos, expansão de As Ruínas Perdidas de Arnak, pela Devir Brasil; Molly House, de Cole Wehrle e Jo Kelly, pela Galápagos; e Zombicide (2ª Edição): Pariz, também pela Galápagos.
+
+### Por que importa
+
+A expansão de Arnak estava prevista para novembro e chegou em dezembro, o que no calendário de lançamentos brasileiro conta como pontualidade. Molly House é a aposta mais estranha do mês: um jogo semicooperativo de Cole Wehrle sobre as tavernas clandestinas da Londres do século 18. Quem conhece Root e Oath sabe que o autor não faz jogo para quem quer relaxar depois do jantar.
+
+Análise Elite Boardgamers
+
+### Em números
+
+- 23 títulos marcados como lançados em dezembro até 05/12/2026 Ludopedia, calendário de lançamentos
+- 1 a 5 jogadores em Molly House, partidas de cerca de 90 minutos Ludopedia
+- 1 a 6 jogadores em Zombicide (2ª Edição): Pariz, cooperativo com cenários Ludopedia
+- 1 a 2 jogadores em Duel of Meloch, de Jamey Stegmaier Ludopedia
+
+### Contexto
+
+Caminhos Tortuosos traz um tabuleiro novo de dupla face para Arnak, com o Templo da Coruja e o Templo da Aranha, e exige o jogo base. Em 2 de novembro, a expansão já aparecia em pré-venda em lojas brasileiras. A Devir Brasil também tem Gaudí, de Dani Garcia, One Round? e Time Bomb entre os lançados do mês.
+
+A Galápagos aparece com Molly House, que mistura coleção de cartas, dedução e papéis ocultos; Zombicide (2ª Edição): Pariz, cooperativo de 1 a 6 jogadores; Duel of Meloch, jogo para 1 ou 2 pessoas de Jamey Stegmaier; Fantasy Realms: Greek Legends e Ganso Guloso. A lista inclui ainda Koi, pela Jelly Monster, River Market, pela Ludofun, e oito títulos da Grok Games, como Colegas, Blind Jack e PAC-MAN Labirinto Frenético.
+
+### No Brasil
+
+Todos são edições nacionais, marcados como lançados em dezembro no nosso calendário de lançamentos em 05/12/2026. Não conferimos preços nesta nota; a disponibilidade pode variar de loja para loja nas primeiras semanas.
+
+### O que diz a crítica
+
+Ainda não encontramos resenha publicada por veículo especializado.
+
+### Interessa a você se…
+
+- Já jogou Arnak até gastar o templo e quer trilhas novas para pesquisar
+- Gosta de jogo em que todo mundo coopera até o momento exato de puxar o tapete do vizinho
+
+### Pense duas vezes se…
+
+- Quer presente de Natal para quem nunca jogou nada: Molly House e a expansão de Arnak pedem mesa experiente
+
+### Nossa opinião
+
+Informativo. Para quem já tem Arnak, Caminhos Tortuosos é a compra mais segura da lista, porque ataca justamente a rejogabilidade que a gente apontou na resenha. Molly House é a mais curiosa, e Zombicide: Pariz é para quem já sabe que gosta de matar zumbi por cenário. O resto, olhe com calma antes que dezembro acabe com o cartão.
+
+### Jogos citados
+
+### Fontes
+
+- Ludopedia: calendário de lançamentos de dezembro de 2026 consulta em 05/12/2026
+- Ludopedia: Molly House consulta em 05/12/2026
+- Ludopedia: Zombicide (2ª Edição): Pariz consulta em 05/12/2026
+- Devir Brasil: As Ruínas Perdidas de Arnak: Caminhos Tortuosos consulta em 05/12/2026
+
+### Por que esta notícia entrou
+
+7 pontos no crivo editorial : Lançamentos confirmados no Brasil (4); Jogo com resenha nossa: Arnak (3).
+
+---
+
 # Notícia (2026-12-04): Asmodee compra a Cocktail Games, editora francesa de Bomb Busters, Trio e Top Ten
 
 Fonte: https://eliteboardgamers.com.br/noticias/asmodee-compra-cocktail-games-bomb-busters-trio/
@@ -42904,423 +42973,5 @@ Só para fãs, e com calma. A licença é oficial e o apoio foi forte, mas ningu
 ### Por que esta notícia entrou
 
 2 pontos no crivo editorial : Confirmada por duas fontes: Kicktraq e PledgeBox, com o anúncio da Gravity na Inven Global (2).
-
----
-
-# Notícia (2026-11-04): Civolution e Horizontes de Spirit Island saem da pré-venda e chegam às lojas brasileiras
-
-Fonte: https://eliteboardgamers.com.br/noticias/civolution-e-horizontes-de-spirit-island-chegam-as-lojas/
-
-## Civolution e Horizontes de Spirit Island saem da pré-venda e chegam às lojas brasileiras
-
-4 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: Devir, divulgação · a caixa da edição brasileira de Civolution
-
-Civolution, de Stefan Feld, pela Devir, e Horizontes de Spirit Island, pela Ace Studios, passaram de pré-venda para lançado no nosso calendário de lançamentos de outubro, na atualização de 4 de novembro. No mesmo dia, o ComparaJogos mostrava Civolution a partir de R$ 730 e Horizontes a partir de R$ 213,78 em lojas brasileiras.
-
-### Por que importa
-
-Pré-venda é a arte de pagar hoje por uma caixa que chega quando o frete quiser. Agora as duas estão na prateleira, e a escolha ficou honesta: Civolution custa mais que três Horizontes e pede a tarde inteira; Horizontes cabe na mesa da cozinha e ainda derrota você em uma hora. Os dois são exigentes. Muda só o tamanho da conta.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- R$ 730,00 menor oferta de Civolution em loja brasileira (04/11/2026) ComparaJogos
-- R$ 213,78 menor oferta de Horizontes de Spirit Island em loja brasileira (04/11/2026) ComparaJogos
-- 9,0 nota de Tom Vasel e de Mike DiLisio para Civolution The Dice Tower
-- 1 a 3 jogadores em Horizontes, contra até 4 no Spirit Island original ComparaJogos
-
-### Contexto
-
-Civolution é o eurogame pesado de Stefan Feld em que dois dados escolhem a ação e o jogador gasta recursos para ajustar o azar, ao longo de quatro eras e até três horas de partida. Venceu o As d'Or Expert 2026, em Cannes. A expansão Carta de Admissão também passou para lançado no mesmo calendário.
-
-Horizontes de Spirit Island é a versão menor do cooperativo de R. Eric Reuss, para 1 a 3 jogadores, com cinco espíritos novos pensados para quem nunca jogou a série. As duas caixas entraram em pré-venda no fim de outubro, quando publicamos as primeiras notas sobre elas.
-
-### No Brasil
-
-Civolution e a expansão Carta de Admissão são edições em português da Devir Brasil; Horizontes de Spirit Island é edição da Ace Studios. Em 04/11/2026, o ComparaJogos mostrava Civolution a partir de R$ 730,00 e Horizontes a partir de R$ 213,78, os dois no Pix. Confira na loja se o estoque já é de pronta-entrega.
-
-### O que diz a crítica
-
-- Maravilhosamente organizado, lindamente projetado e muito esperto, Civolution pode ser o melhor jogo de Feld até agora. Meeple Mountain (tradução livre)
-- Para a GamesRadar+, Horizontes é um bom ponto de partida para a série, mas faz pouco para suavizar a curva de aprendizado.
-
-### Interessa a você se…
-
-- Tem uma tarde livre, uma mesa grande e saudade de sofrer com dados num eurogame (Civolution)
-- Quer apanhar de um cooperativo exigente sem pagar a caixa grande de Spirit Island (Horizontes)
-
-### Pense duas vezes se…
-
-- Acha que três horas de partida é exagero: Civolution passa disso na estreia
-- Já tem Spirit Island: Horizontes acrescenta cinco espíritos e uma caixa menor para guardar
-
-### Nossa opinião
-
-Vale a compra, cada um para a sua mesa. Na nossa resenha, Civolution é o Feld mais ambicioso e vale o preço para quem já curte euro pesado. Horizontes é a porta de entrada mais barata de um dos cooperativos mais respeitados. Só não compre Civolution para estrear o primo no hobby.
-
-### Jogos citados
-
-### Fontes
-
-- Ludopedia: Civolution consulta em 04/11/2026
-- Ludopedia: Horizontes de Spirit Island consulta em 04/11/2026
-- Ludopedia: lançamentos de outubro de 2026 consulta em 04/11/2026
-- Devir: Civolution consulta em 04/11/2026
-- ComparaJogos: Civolution consulta em 04/11/2026
-- ComparaJogos: Horizontes de Spirit Island consulta em 04/11/2026
-- Meeple Mountain: Civolution consulta em 04/11/2026
-- The Dice Tower: Civolution consulta em 04/11/2026
-- GamesRadar+: Horizons of Spirit Island consulta em 04/11/2026
-
-### Por que esta notícia entrou
-
-10 pontos no crivo editorial : Lançamento confirmado no Brasil: as duas caixas passaram para lançado no calendário e estão em lojas (4); Jogo com resenha nossa: Civolution (3); Jogo no top 100 do BGG: Spirit Island, de que Horizontes é a versão de entrada (3).
-
----
-
-# Notícia (2026-11-04): SPIEL Essen registra seis furtos na montagem e desmontagem; maior prejuízo chega a 14 mil euros
-
-Fonte: https://eliteboardgamers.com.br/noticias/spiel-essen-seis-furtos-montagem-desmontagem/
-
-## SPIEL Essen registra seis furtos na montagem e desmontagem; maior prejuízo chega a 14 mil euros
-
-4 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: SPIEL Essen (Merz Verlag) · um dos pavilhões da feira
-
-A Merz Verlag, organizadora da SPIEL Essen, registrou seis furtos durante a montagem e a desmontagem da feira, realizada de 22 a 25 de outubro em Essen, na Alemanha, segundo o BoardGameWire em 3 de novembro. O maior prejuízo foi da Tossit, cerca de 14 mil euros em produtos e ferramentas levados na noite do último dia.
-
-### Por que importa
-
-A maior feira do mundo bateu recorde de 230 mil visitantes e, na mesma semana, explicou que câmera em estande não resolve. A lógica é impecável: o pavilhão cuida do prédio, o expositor cuida do estande e o ladrão cuida de quem sair primeiro. Para editora brasileira que sonha com Essen, fica a dica de planilha: segurança noturna entra no orçamento.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- 6 furtos registrados pela organizadora na montagem e desmontagem BoardGameWire
-- € 14 mil prejuízo estimado da Tossit, com mais de 500 unidades levadas BoardGameWire
-- € 4 mil em dinheiro levados do estande da The Rolling Inn BoardGameWire
-- 230 mil visitantes da SPIEL Essen 2026, recorde da feira BoardGameWire
-
-### Contexto
-
-Segundo a Tossit, empresa francesa de jogos de mesa, a equipe deixou o pavilhão 6 por volta das 22h45 de domingo, 25 de outubro, e voltou às 8h de segunda para terminar a desmontagem: faltavam mais de 500 unidades e as ferramentas guardadas no móvel do estande. A The Rolling Inn perdeu o caixa da feira. A Merz informou a polícia e diz colaborar com a investigação, mas lembra que cada expositor responde pelos próprios bens e pode contratar vigilância.
-
-A Messe Essen, dona do centro de convenções, disse à Wargamer que vigilância completa por vídeo não garantiria proteção, porque as imagens não separam bem quem retira mercadoria de quem furta. A Merz confirmou ao BoardGameWire que nenhuma câmera cobria os estandes atingidos. Em 2018, seis editoras relataram na mesma feira perdas que, somadas, passaram de US$ 20 mil. A edição de 2027 está marcada para 21 a 24 de outubro.
-
-Correção em 04/11/2026: as perdas de 2018 passaram de US$ 20 mil somadas, e não por editora; e o BoardGameWire descreve a Tossit só como empresa francesa de jogos de mesa, sem citar jogo de arremesso.
-
-### No Brasil
-
-A notícia não envolve jogo à venda no Brasil. Para editoras e lojas brasileiras que expõem em Essen, a Merz lembra que o expositor pode contratar segurança própria para o estande fora do horário de público, um custo a mais para quem atravessa o oceano.
-
-### O que diz a crítica
-
-Ainda não encontramos resenha publicada por veículo especializado.
-
-### Interessa a você se…
-
-- Expõe em feira e ainda confia no cadeado da mala
-- Acompanha os bastidores do mercado de tabuleiro na Europa
-
-### Pense duas vezes se…
-
-- Procura jogo novo: aqui o único lançamento saiu pela porta dos fundos
-
-### Nossa opinião
-
-Informativo. Furto em feira grande acontece, mas seis casos, nenhuma câmera nos estandes atingidos e a resposta de que cada um cuida do seu não combinam com o evento que se vende como o maior do mundo. A gente torce para 2027 bater também um recorde de segurança.
-
-### Fontes
-
-- BoardGameWire: SPIEL Essen defende segurança depois de seis furtos consulta em 04/11/2026
-- Wargamer: furto na SPIEL Essen 2026 consulta em 04/11/2026
-- BoardGameWire: SPIEL Essen bate recorde de 230 mil visitantes consulta em 04/11/2026
-- SPIEL Essen: site oficial consulta em 04/11/2026
-- SPIEL Essen: imprensa consulta em 04/11/2026
-
-### Por que esta notícia entrou
-
-4 pontos no crivo editorial : Evento grande: SPIEL Essen (2); Confirmada por duas fontes independentes: BoardGameWire e Wargamer (2).
-
----
-
-# Notícia (2026-11-04): Too Little Time, novo jogo do universo de Too Many Bones, passa de US$ 1,5 milhão
-
-Fonte: https://eliteboardgamers.com.br/noticias/too-little-time-chip-theory-gamefound/
-
-## Too Little Time, novo jogo do universo de Too Many Bones, passa de US$ 1,5 milhão
-
-4 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: Chip Theory Games, via ixbt.games · a caixa de Too Little Time
-
-Too Little Time, novo jogo da americana Chip Theory Games no universo de Too Many Bones, soma US$ 1.595.107 de 4.604 apoiadores no Gamefound, segundo o Tabletop Analytics em 4 de novembro. A meta de US$ 100 mil caiu em menos de seis minutos, segundo o ixbt.games. A campanha termina em 13 de novembro; Too Many Bones foi anunciado no Brasil pela Asmodee.
-
-### Por que importa
-
-A Chip Theory transformou ficha de pôquer em grife, e grife se vende antes de existir. US$ 346 por apoiador em média é preço de console, por uma caixa prevista para 2028. Para o Brasil, a graça é outra: a Asmodee acabou de anunciar o Too Many Bones original. Dá tempo de aprender o primeiro antes de o segundo chegar. Talvez.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- US$ 1.595.107 arrecadados por 4.604 apoiadores até 04/11/2026, com meta de US$ 100 mil Tabletop Analytics
-- US$ 346 apoio médio por pessoa Tabletop Analytics
-- US$ 149,95 jogo base; o pacote completo custa US$ 399,95 ixbt.games
-- fev. 2028 previsão de entrega ixbt.games
-
-### Contexto
-
-Too Little Time é um jogo de batalha contra chefões para 1 a 4 pessoas, em que os heróis viajam no tempo para salvar Daelore, o mundo de Too Many Bones. Cada partida se resolve numa sessão, mas o jogo guarda o que os jogadores fizeram e muda as partidas seguintes. Há chefes e seus lacaios, pontos de experiência, itens e uma Fenda misteriosa, segundo o ixbt.games.
-
-Too Many Bones, de Adam e Josh J. Carlson, saiu em 2017 e é um RPG cooperativo de construção de dados com fichas de pôquer e tapetes de neoprene. Em outubro, a Asmodee o listou no seu Spoilerboard entre os jogos trazidos de Essen, sem data nem preço.
-
-Correção em 04/11/2026: tiramos a classificação de cooperativo, que as fontes consultadas não confirmam para Too Little Time; o Too Many Bones original é cooperativo.
-
-### No Brasil
-
-Não encontramos edição nacional de Too Little Time até 04/11/2026, no ComparaJogos e em buscas por lojas brasileiras. O Too Many Bones original foi anunciado pela Asmodee no Spoilerboard, com edição nacional marcada para 2027 no nosso calendário de lançamentos, sem data nem preço.
-
-### O que diz a crítica
-
-- Sobre Too Many Bones, o jogo de origem, Dale Yu, da Opinionated Gamers, elogiou os componentes e a variedade de chefes, mas reclamou do manual: precisou de horas de vídeo e de umas dez horas de jogo para se sentir à vontade, e estimou que um terço da partida foi gasto consultando regras.
-
-### Interessa a você se…
-
-- Tem Too Many Bones na estante e já decorou as fichas de todos os Gearlocs
-- Gosta de batalha contra chefões com progressão entre partidas
-
-### Pense duas vezes se…
-
-- Não tem paciência para manual: no jogo de origem, a crítica passou um terço da partida consultando regras
-- Não quer esperar até 2028 nem pagar o dólar de hoje por isso
-
-### Nossa opinião
-
-Vale acompanhar, com calma. A marca tem fãs fiéis e o apoio em massa mostra isso. Mas é um jogo novo, de regra pesada, que ninguém de fora jogou e que só chega em 2028. Quem não conhece a série faz melhor negócio esperando o Too Many Bones em português.
-
-### Fontes
-
-- Gamefound: Too Little Time consulta em 04/11/2026
-- Tabletop Analytics: Too Little Time consulta em 04/11/2026
-- ixbt.games: Too Little Time passa de US$ 1,1 milhão em menos de 24 horas consulta em 04/11/2026
-- Chip Theory Games consulta em 04/11/2026
-- Asmodee: Spoilerboard consulta em 04/11/2026
-- Opinionated Gamers: Dale Yu sobre Too Many Bones consulta em 04/11/2026
-- ComparaJogos: busca por Too Little Time consulta em 04/11/2026
-- ComparaJogos: Too Many Bones consulta em 04/11/2026
-
-### Por que esta notícia entrou
-
-4 pontos no crivo editorial : Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Tabletop Analytics e ixbt.games, com a página da campanha (2).
-
----
-
-# Notícia (2026-11-04): Plants vs. Zombies vira tabuleiro cooperativo e passa de 1 milhão de libras no Kickstarter
-
-Fonte: https://eliteboardgamers.com.br/noticias/plants-vs-zombies-tabuleiro-passa-de-1-milhao-de-libras/
-
-## Plants vs. Zombies vira tabuleiro cooperativo e passa de 1 milhão de libras no Kickstarter
-
-4 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: Mantic Games e PopCap, divulgação · arte da caixa
-
-Plants vs. Zombies: The Board Game, adaptação cooperativa do videogame da PopCap feita pela britânica Mantic Games, chega às últimas horas no Kickstarter com £ 1.053.243 de 7.658 apoiadores, segundo o Tabletop Analytics em 4 de novembro. A meta era de £ 25 mil, e a campanha termina em 5 de novembro.
-
-### Por que importa
-
-Uma geração inteira aprendeu a defender o jardim no celular, entre um ônibus e outro. Agora vai pagar £ 138 em média para fazer o mesmo com cartas e miniaturas pré-montadas. E vai pagar feliz: um milhão de libras em três semanas prova que nostalgia de girassol tem mercado. A dúvida é se o jogo sobrevive sem o botão de pausa.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- £ 1.053.243 arrecadados por 7.658 apoiadores até 04/11/2026, com meta de £ 25 mil Tabletop Analytics
-- £ 138 apoio médio por pessoa Tabletop Analytics
-- US$ 52 apoio do jogo base GeekDad
-- 1 a 4 jogadores, em modo cooperativo Mantic Games
-
-### Contexto
-
-A Mantic anunciou o jogo em 13 de maio, em parceria com a PopCap. Os jogadores plantam linhas de defesa para impedir que hordas de zumbis cheguem à casa; se um zumbi chegar, todos perdem. Cada nível traz uma horda nova, e as regras se aprendem pela campanha do Jardim Zen, que libera plantas, zumbis e desafios aos poucos.
-
-A edição Deluxe traz miniaturas pré-montadas, como o Peashooter e o Wall-nut. Segundo a GeekDad, o apoio do jogo base custa US$ 52, a partida dura cerca de 30 minutos, a idade indicada é a partir de 10 anos e a campanha dá de brinde duas miniexpansões, Pool Party e Pirate Seas.
-
-### No Brasil
-
-Não encontramos edição nacional de Plants vs. Zombies: The Board Game até 04/11/2026, no ComparaJogos e em buscas por lojas brasileiras; o único jogo da marca no ComparaJogos é Risk: Plants vs. Zombies, sem oferta. Quem apoiar agora recebe a caixa em inglês, com frete e imposto de importação.
-
-### O que diz a crítica
-
-- Para Will James, da GeekDad, que jogou um protótipo com o filho, o jogo captura bem a sensação do videogame, tem elementos leves de legado, como abrir pacotes de sementes e liberar melhorias do Jardim Zen, e rende muitas partidas; ele avisa que os componentes ainda podem mudar.
-
-### Interessa a você se…
-
-- Tem em casa alguém que zerou o videogame e se acha pronto para defender o jardim de verdade
-- Quer um cooperativo de meia hora para jogar com crianças a partir de 10 anos
-
-### Pense duas vezes se…
-
-- Espera estratégia pesada: a própria Mantic vende o jogo como diversão para todas as idades
-- Não quer pagar libra, frete e imposto por um jardim que no celular cabia no bolso
-
-### Nossa opinião
-
-Vale acompanhar. A única prévia publicada gostou, e o tema funciona bem como cooperativo. Mas ainda é protótipo, ninguém de fora jogou a versão final, e o jardim brasileiro vai sair caro em libra. A gente espera a resenha da caixa pronta antes de regar.
-
-### Fontes
-
-- Kickstarter: Plants vs. Zombies: The Board Game consulta em 04/11/2026
-- Tabletop Analytics: Plants vs. Zombies: The Board Game consulta em 04/11/2026
-- Mantic Games: anúncio de Plants vs. Zombies: The Board Game consulta em 04/11/2026
-- GeekDad: Kickstarter Tabletop Alert, Plants vs. Zombies consulta em 04/11/2026
-- ICv2: Mantic Games anuncia Plants vs. Zombies consulta em 04/11/2026
-- ComparaJogos: Risk: Plants vs. Zombies consulta em 04/11/2026
-- ComparaJogos: busca por Plants vs. Zombies consulta em 04/11/2026
-- Wargamer: miniaturas de Peashooter e Wall-nut consulta em 04/11/2026
-
-### Por que esta notícia entrou
-
-4 pontos no crivo editorial : Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Tabletop Analytics e GeekDad, com o anúncio da Mantic (2).
-
----
-
-# Notícia (2026-11-04): Satisfactory, sucesso de fábricas no videogame, passa de 2,2 milhões de euros no Gamefound
-
-Fonte: https://eliteboardgamers.com.br/noticias/satisfactory-tabuleiro-passa-de-2-milhoes-gamefound/
-
-## Satisfactory, sucesso de fábricas no videogame, passa de 2,2 milhões de euros no Gamefound
-
-4 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: MOOD Publishing e Coffee Stain, divulgação · o Elevador Espacial e as cartas do jogo
-
-Satisfactory: The Board Game, adaptação do videogame de construção de fábricas da Coffee Stain feita pela dinamarquesa MOOD Publishing, soma € 2.217.161 de 8.713 apoiadores no Gamefound, segundo o Tabletop Analytics em 4 de novembro. A meta era de € 25 mil. A campanha começou em 13 de outubro e termina em 10 de novembro.
-
-### Por que importa
-
-No computador, Satisfactory é o jogo em que a pessoa passa seis horas otimizando uma esteira e chama isso de descanso. Na mesa, a mesma pessoa vai pagar € 254 em média para otimizar esteiras de papelão, agora fazendo as contas de cabeça. Mais de oito mil apoiadores acham ótimo negócio. Não é deboche: é o público certo, e ele é enorme.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- € 2.217.161 arrecadados por 8.713 apoiadores até 04/11/2026, com meta de € 25 mil Tabletop Analytics
-- € 254 apoio médio por pessoa Tabletop Analytics
-- 1 a 4 jogadores MOOD Publishing
-- 10/11/2026 fim da campanha Tabletop Analytics
-
-### Contexto
-
-Cada jogador é um Pioneiro da corporação FICSIT num planeta alienígena: encontra ferro, calcário e cobre, liga mineradoras a fontes de energia que se esgotam, como o queimador de biomassa, e entra numa fase de produção para liberar tecnologias. Todos ajudam a construir o Elevador Espacial, que marca o progresso e o fim da partida; vence quem tiver mais pontos. Os jogadores podem trocar recursos e plantas de construção entre si.
-
-A MOOD, de Copenhague, faz o design e a produção, com a Coffee Stain Studios como parceira. Segundo o comunicado de lançamento, a campanha terá idiomas localizados e pacotes de idioma, sem lista de quais.
-
-### No Brasil
-
-Não encontramos edição nacional de Satisfactory: The Board Game até 04/11/2026, no ComparaJogos e em buscas por lojas brasileiras. O comunicado da MOOD não lista os idiomas previstos. Quem apoiar agora importa a caixa, com frete e imposto.
-
-### O que diz a crítica
-
-- Para Timothy Linward, da Wargamer, cortar a terceira dimensão das esteiras do videogame é bom sinal: reproduzir isso na mesa exigiria componentes caros e regras complicadas.
-
-### Interessa a você se…
-
-- Já perdeu um fim de semana inteiro ajustando esteira no computador e quer repetir a dose com papelão
-- Gosta de jogo de construção de motor econômico com corrida por objetivos
-
-### Pense duas vezes se…
-
-- Quer jogo leve: a fábrica continua uma planilha, só que sem a planilha fazer as contas
-- Tem limite no cartão: o apoio médio passa de 250 euros, antes de frete e imposto
-
-### Nossa opinião
-
-Vale acompanhar. O sucesso é real, o tema de esteira e produção casa com jogo de motor e a crítica gostou das escolhas da adaptação. Mas ninguém de fora jogou a versão final, e o preço médio é de caixa grande importada. A gente deixa a esteira rodar até sair a primeira resenha.
-
-### Fontes
-
-- Gamefound: Satisfactory: The Board Game consulta em 04/11/2026
-- Tabletop Analytics: Satisfactory: The Board Game consulta em 04/11/2026
-- MOOD Publishing e Coffee Stain: comunicado de lançamento da campanha consulta em 04/11/2026
-- Wargamer: Satisfactory board game consulta em 04/11/2026
-- ComparaJogos: busca por Satisfactory consulta em 04/11/2026
-
-### Por que esta notícia entrou
-
-4 pontos no crivo editorial : Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Tabletop Analytics e comunicado da MOOD, com a página da campanha (2).
-
----
-
-# Notícia (2026-11-04): Origins of Light, jogo de tabuleiro oficial de Final Fantasy, passa de US$ 1,1 milhão
-
-Fonte: https://eliteboardgamers.com.br/noticias/origins-of-light-final-fantasy-tabuleiro-kickstarter/
-
-## Origins of Light, jogo de tabuleiro oficial de Final Fantasy, passa de US$ 1,1 milhão
-
-4 de novembro de 2026 · Redação Elite Boardgamers
-
-Imagem: KessCo, via ICv2 · a caixa de Origins of Light
-
-Origins of Light: A Final Fantasy Board Game, jogo oficial da americana KessCo licenciado pela Square Enix, soma US$ 1.105.188 de 3.562 apoiadores no Kickstarter, segundo o Tabletop Analytics em 4 de novembro. A meta era de US$ 10 mil. A campanha vai até 18 de novembro e adapta os três primeiros Final Fantasy.
-
-### Por que importa
-
-Final Fantasy tem mais de trinta jogos e uma regra de ouro: o primeiro nunca é o último. A KessCo já avisou que este é o começo de uma série, e o apoio médio de US$ 310 sugere que muita gente comprou a coleção inteira na cabeça. Cristal em forma de dado e Chocobo de plástico vendem sozinhos. Regra boa, a gente ainda não sabe.
-
-Análise Elite Boardgamers
-
-### Em números
-
-- US$ 1.105.188 arrecadados por 3.562 apoiadores até 04/11/2026, com meta de US$ 10 mil Tabletop Analytics
-- US$ 310 apoio médio por pessoa Tabletop Analytics
-- 18/11/2026 fim da campanha Tabletop Analytics
-- I a III jogos da série adaptados Bleeding Cool
-
-### Contexto
-
-A KessCo anunciou o jogo em fevereiro, com o nome provisório de Final Fantasy: The Board Game, como o primeiro de uma série licenciada pela Square Enix. Os jogadores montam um grupo, equipam magias e itens, exploram locais e enfrentam inimigos e chefes dos três primeiros jogos, com classes como Guerreiro, Monge, Mago Branco, Mago Negro e Dragoon.
-
-A caixa traz dados em forma de cristal e peças de Chocobo. Segundo o Essential Japan, o protótipo mostrado na Gen Con ainda podia mudar de regras e componentes. A ICv2 informa 2 a 4 jogadores, a partir de 12 anos, e o Tabletop Analytics marca também modo solo.
-
-### No Brasil
-
-Não encontramos edição nacional de Origins of Light até 04/11/2026, no ComparaJogos e em buscas por lojas brasileiras. A campanha é em inglês, pelo Kickstarter, e quem apoiar daqui paga frete e imposto de importação.
-
-### O que diz a crítica
-
-Ainda não encontramos resenha publicada por veículo especializado.
-
-### Interessa a você se…
-
-- Sabe de cor a música da batalha de Final Fantasy e quer ouvi-la na cabeça enquanto rola dados de cristal
-- Gosta de cooperativo de aventura com grupo, equipamento e chefes
-
-### Pense duas vezes se…
-
-- Quer saber se o jogo é bom antes de pagar: nenhuma resenha da versão final existe
-- Não quer começar uma coleção que a própria editora já anunciou como série
-
-### Nossa opinião
-
-Informativo, com o pé atrás. A licença é forte e o dinheiro arrecadado mostra o tamanho do fã. Mas não há crítica publicada, o protótipo ainda mudava em agosto e o apoio médio é alto. A gente trata como item de colecionador, não como jogo, até alguém de fora jogar.
-
-### Fontes
-
-- Kickstarter: Origins of Light: A Final Fantasy Board Game consulta em 04/11/2026
-- Tabletop Analytics: Origins of Light consulta em 04/11/2026
-- Bleeding Cool: Square Enix e KessCo anunciam jogo de Final Fantasy consulta em 04/11/2026
-- Essential Japan: Origins of Light revelado consulta em 04/11/2026
-- ComparaJogos: busca por Final Fantasy consulta em 04/11/2026
-
-### Por que esta notícia entrou
-
-4 pontos no crivo editorial : Financiamento acima de US$ 500 mil (2); Confirmada por duas fontes: Tabletop Analytics e Essential Japan, com o anúncio no Bleeding Cool (2).
 
 ---
