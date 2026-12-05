@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#120d16">
+<meta name="description" content="Desça na Névoa e vença os Vultos com a Espada ou com a Palavra. Jogo de cartas para jogar no celular.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elite Boardgamers">
+<meta property="og:title" content="Arcvalion: desça na Névoa">
+<meta property="og:description" content="Vença os Vultos com a Espada ou com a Palavra. Jogo de cartas para jogar no celular.">
+<meta property="og:url" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/">
+<meta property="og:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Um mercador olha a cidade de Arcvalion acima da névoa, com o nome do jogo.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
+<script>(function(){var v="20261205-065501",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<title>Arcvalion: desça na Névoa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style id="fx-resultado">
+.toast.fx-res { top: auto; bottom: auto; left: 12px; right: 12px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
+.fx-res .fr { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; align-items: center; padding: 9px 12px 9px 10px; border-radius: 12px;
+  background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
+  box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 4px rgba(40,24,8,.55), 0 0 0 5.5px rgba(214,178,98,.75), 0 12px 28px rgba(0,0,0,.7);
+  animation: frEntra .26s cubic-bezier(.2,.9,.3,1.25) both; }
+@keyframes frEntra { from { opacity: 0; translate: 0 24px; scale: .94; } }
+.fx-res .fr::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--fr-cor); }
+.fx-res .fr-med { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 32%, #fff8e4, #e6d3a6 60%, #c9ad74); box-shadow: 0 0 0 3px var(--fr-cor), 0 0 14px color-mix(in srgb, var(--fr-cor) 55%, transparent), inset 0 -3px 6px rgba(0,0,0,.18); }
+.fx-res .fr-med img { width: 30px; height: 30px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.fx-res .fr-tit { font: 900 20px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
+.fx-res .fr-sub { font: 600 15px/1.25 var(--f-txt); color: var(--tinta, #3b2a17); }
+.fx-res .fr-sub img { width: 1.25em; height: 1.25em; vertical-align: -.28em; }
+.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 5px; border-radius: 99px; font: 800 14px/1.2 var(--f-ui); font-style: normal;
+  background: rgba(255,250,235,.7); box-shadow: 0 0 0 1.5px var(--c, #8a6a32); color: #2a1a08; }
+.fx-res .fr-chips i img { width: 18px; height: 18px; }
+.fx-res .fr-chips i.ganha { --c: #2f8a5a; } .fx-res .fr-chips i.perde { --c: #a3241a; color: #7a1a10; } .fx-res .fr-chips i.bonus { --c: #c8902a; }
+.fx-res.r-pal { --fr-cor: #1f56b3; --fr-tinta: #1a3f86; } .fx-res.r-esp { --fr-cor: #a3241a; --fr-tinta: #7a1a10; }
+.fx-res.r-vence { --fr-cor: #2f8a5a; --fr-tinta: #1f6b45; } .fx-res.r-falha { --fr-cor: #6b5a72; --fr-tinta: #4a3a50; }
+@media (prefers-reduced-motion: reduce) { .fx-res .fr { animation: none; } }
+</style>
+</head>
+<body>
+
+<style id="fx-cartas">
+.mao .cm { rotate: var(--leque-r, 0deg); translate: 0 var(--leque-y, 0px); transition: transform .18s ease-out, filter .18s, margin .18s, rotate .22s cubic-bezier(.2,.9,.3,1.2), translate .22s cubic-bezier(.2,.9,.3,1.2); }
+.mao .cm.inclina { rotate: 0deg; translate: 0 -18px; }
+.mao .cm.mirando { rotate: 0deg; translate: 0 0; }
+.hp { position: relative; } .hp .fx-fantasma { position: absolute; left: 0; top: 0; bottom: 0; background: #fff2d6; border-radius: inherit; }
+.hp i:not(.fx-fantasma) { position: relative; z-index: 1; }
+</style>
+<div class="app" id="app"></div>
+<script src="dados_kit.js"></script>
+<script src="motor_mesa.js"></script>
+<script src="jornada.js"></script>
+<script src="audiencia.js"></script>
+<script src="legado.js"></script>
+<script src="descida.js"></script>
+<script src="fx.js"></script>
+<script src="tabuleiro.js"></script>
+<script src="vendor/zzfx.micro.min.js"></script>
+<script src="vendor/howler.core.min.js"></script>
+<script src="tela_base.js"></script>
+<script src="tela_luta.js"></script>
+<script src="tela_explica.js"></script>
+<script src="tela_treino.js"></script>
+<script src="tela_som.js"></script>
+<script src="tela_folhas.js"></script>
+<script src="tela_acampamento.js"></script>
+<script src="tela_descida.js"></script>
+<script src="tela_jornada.js"></script>
+
+</body>
+</html>

@@ -580,6 +580,7 @@
       const dano = d.caido ? 0 : Math.max(0, soma - def) + (soma > def && op.carta.id === 'fome_no_celeiro' ? 1 : 0);
       out.portao = { tipo: 'devasta', dist: op.dist, distNome: d.nome, ataque: soma, defesa: def, dano, cai: !d.caido && dano >= d.integ, mercAqui: P.merc === op.dist && dano > 0 };
     }
+    if (P.ritmo) out.acamp = P.dist.map((d, di) => { if (!d.acamp.length || (op && op.vultos.length && op.dist === di)) return null; const at = acampAtaque(P, d), def = escudoBairro(d), dano = d.caido ? at : Math.max(0, at - def); return { dist: di, distNome: d.nome, ataque: at, dano, emVoce: !!d.caido, cai: !d.caido && dano >= d.integ }; });
     if (P.estrada.muralha && P.estrada.muralha.vultos.length) out.muralha = { tipo: 'fortifica', dist: P.estrada.muralha.dist, distNome: P.dist[P.estrada.muralha.dist].nome };
     if (P.estrada.campo && P.estrada.campo.vultos.length) out.campo = { tipo: 'avanca', dist: P.estrada.campo.dist, distNome: P.dist[P.estrada.campo.dist].nome };
     if (P.rei) { const vivos = P.dist.map((d, i) => i).filter(i => !P.dist[i].caido); if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0], d = P.dist[di]; const def = escudoBairro(d); const md = atkReiMod(P), at = Math.max(0, P.rei.atk + md.n); if (!md.pula) out.rei = { dist: di, distNome: d.nome, ataque: at, defesa: def, dano: Math.max(0, at - def) }; } }
@@ -976,6 +977,7 @@
     if (P.rodadaF.espinhos && !revide && P.rei && P.rei.prog.E < P.rei.vida - 1) { const e = Math.min(P.rodadaF.espinhos, P.rei.vida - 1 - P.rei.prog.E); P.rei.prog.E += e; pas.push({ t: 'efeito', txt: `Espinhos: ${nome} perde ${e} de Vida.` }); }
     pas.push({ t: revide ? 'revide' : 'chefe', nome, dano: resto, guarda: g, txt: `${nome} ${revide ? 'revida' : 'ataca você'}: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
   }
+  const acampAtaque = (P, d) => d.acamp.filter(v => !P.rodadaF.naoDevasta.has(v.uid)).reduce((s, v) => s + atkV(v), 0);
   function golpearMercador(P, dano, nome, pas, tipo = 'revide', v = null) {
     if (P.rodadaF.espinhos && v && v.prog) { const e = Math.max(0, Math.min(P.rodadaF.espinhos, vidaV(v) - 1 - v.prog.E)); if (e) { v.prog.E += e; pas.push({ t: 'efeito', txt: `Espinhos: ${nome} perde ${e} de Vida.` }); } }
     const g = Math.min(P.rodadaF.guarda || 0, dano); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
@@ -1009,11 +1011,21 @@
     });
     // 2. Devastar (onda no Portão + Acampados do Distrito)
     const op = P.estrada.portao;
+    // ACAMPADOS ATACAM TODO TURNO (defeito achado pelo autor, 05/12/2026: "quando o inimigo acampa no Mercado e não vem outro
+    // inimigo ao Portão, ele para de causar dano"). No jogo digital, os acampados de um bairro atacam o bairro no fim de todo
+    // turno, mesmo sem onda no Portão; se o bairro já caiu, atacam você. (No Portão com onda, eles atacam junto, como antes.)
+    if (P.ritmo) P.dist.forEach((d, di) => {
+      if (!d.acamp.length || (op && op.vultos.length && op.dist === di)) return;
+      const soma = acampAtaque(P, d); if (!soma) return;
+      if (!d.caido) devastar(P, di, soma, pas, 0, `Os acampados atacam o ${d.nome}`);
+      else golpearMercador(P, soma, `Os acampados do ${d.nome}`, pas, 'ataque');
+    });
     if (op) {
       const di = op.dist, d = P.dist[di];
       // a Pessoa que chega ao Portão sem ser atendida cai (vira Caído)
       op.vultos.forEach(v => { if (v.fam === 'pessoa' && !v.caido) { v.caido = true; v.caminho = 'E'; v.prog = { E: 0, C: 0, V: 0, U: 0 }; pas.push({ t: 'caido', txt: `${v.nome} chegou ao Portão sem ser atendido e caiu: agora é ${v.caidoNome} (só Espada).` }); } });
       const atac = op.vultos.filter(v => !P.rodadaF.naoDevasta.has(v.uid)).concat(d.acamp);
+      if (d.caido && P.ritmo && atac.length) golpearMercador(P, atac.reduce((s, v) => s + atkV(v), 0), `Os Vultos no ${d.nome} caído`, pas, 'ataque');
       if (!d.caido) {
         const ar = op.carta.id === 'ariete_na_muralha' ? op.vultos.length : 0;
         const soma = atac.reduce((s, v) => s + atkV(v), 0) + ar;
@@ -1027,7 +1039,7 @@
       if (P.estrada.portao === op) d.acamp.push(...op.vultos);
       if (op.vultos.length && P.estrada.portao === op) pas.push({ t: 'acampa', distNome: d.nome, nomes: op.vultos.map(v => v.nome), txt: `${op.vultos.map(v => v.nome).join(', ')} acampa(m) no ${d.nome}.` });
     }
-    // Acampados em Distritos sem onda também atacam? INTERPRETAÇÃO: só no Devastar daquele Distrito (texto: "atacam em todo Devastar daquele Distrito").
+    // Acampados sem onda no Portão: no modo antigo (kit da mesa), só atacam no Devastar daquele Distrito; no digital, atacam todo turno (acima).
     // 3. Construir (onda na Muralha ganha Fortificação)
     if (P.estrada.muralha) P.estrada.muralha.vultos.forEach(v => { v.fort++; pas.push({ t: 'fort', nome: v.nome, ganha: true, txt: `${v.nome} ganha 1 Fortificação.` }); });
     // 4. Explorar (para quando o Rei-Cinza entra)
