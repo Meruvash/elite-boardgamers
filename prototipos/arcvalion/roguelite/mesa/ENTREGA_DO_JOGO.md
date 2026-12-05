@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-065501 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-070458 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -38,6 +38,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-063150 | Decisões do autor: Atordoado único (no lugar de Desnorteado, Atordoado e Apavorado; `atordoar()` no motor); bairro com um número só (Defesa fixa entra na vida, ataque tira losangos igual ao Ataque, Defesa das cartas vira losangos dourados `.integ i.ouro`; `escudoBairro`); lutas mais longas (+2 ondas, de 2,6 para 3,8 turnos); 1º chefe +12 de Vida (jogador novo vence 40%); chefes +3 por Profundeza (era 5; tudo no máximo 36%) |
 | 20261205-064119 | Código organizado: o `index.html` (2.539 linhas) virou 56 linhas, mais `estilo.css` e nove `tela_*.js` por assunto (base, luta, explica, treino, som, folhas, acampamento, descida, jornada). Nenhuma linha de lógica mudou (remontar os arquivos dá o original). Os blocos `#fx-resultado` e `#fx-cartas` seguem no `index.html` |
 | 20261205-065501 | Defeito achado pelo autor: os acampados paravam de atacar quando não vinha onda ao Portão. Agora atacam o bairro deles todo fim de turno (passo `devastar` com o texto "Os acampados atacam o X"); se o bairro já caiu, atacam o jogador (`golpearMercador`, tipo `ataque`). `intencao(P).acamp` traz o dano previsto, e o aviso embaixo dos acampados (`.acint`) mostra "No fim do turno, atacam o X: −N". Teste novo `teste_acampados.js` |
+| 20261205-070458 | Bairros sem a caixa de Defesa (arte da sessão de arte, 061be5c, tamanho `mao`). `tabuleiro.js` da main 0e1688c (ritmo .72 e +450 ms por frase, artigo dos bairros, letra de 14 px no mínimo, defesa em dourado) e `prot: d.defTemp || 0` na `fxFoto()` (tela_som.js). **Ganchos `window.ARC_GANCHOS`** (tela_base.js, função `gancho()`): `depoisDoRender` (começo do `fxDepois`), `antesDoFimDoTurno` (antes do `M.fimDoTurno`), `fimDoTurno(ctx, passos)` (começo do `abrirResumo`; se algum devolver Promise, o jogo espera, não abre o resumo e faz o mesmo que o fecharInvasao), `antesDoVoo(ctx, cartaEl, alvoEl)` (no `jogar`), `noImpacto(ctx, {flutua, el})` (começo do `fxImpacto`), `aoVencer(ctx, vulto ou 'rei', 'espada'/'palavra'/'rendicao')` (começo do `posTentativa`). ctx = { P, M, U, Som, render }; cada gancho roda em try/catch. As trocas antigas seguem no lugar até a sessão de gráficos migrar |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
