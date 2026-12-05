@@ -340,8 +340,17 @@
     U.toast = t; clearTimeout(timerToast);
     timerToast = setTimeout(() => { U.toast = null; if (P && !U.folha && !U.invasao) render(); }, t.tentativa ? 2600 : 1900);
   }
+  // A QUEDA DO CHEFE (cena do tabuleiro, aprovada pelo autor em 05/12/2026): a tela de fim espera a cena aparecer e acabar.
+  // Se a cena não aparecer em 3 s (ou passar de 14 s), abre assim mesmo: nunca trava.
+  function esperarCenaDoChefe(fn) {
+    if (!window.TAB || P.treino || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
+    U.esperaCena = true; render(); const t0 = Date.now(); let viu = false;
+    const iv = setInterval(() => { const c = document.querySelector('.tab-cena'); if (c) viu = true;
+      if ((viu && !c) || (!viu && Date.now() - t0 > 3000) || Date.now() - t0 > 14000) { clearInterval(iv); U.esperaCena = false; fn(); } }, 150);
+  }
   function depoisDaJogada() {
-    if (P.fim) { Som.toca(P.fim === 'vitoria' ? 'vitoria' : 'derrota'); U.folha = P.fim === 'vitoria' && P.baus.length ? 'bau' : 'fim'; return render(); }
+    if (P.fim) { const abre = () => { Som.toca(P.fim === 'vitoria' ? 'vitoria' : 'derrota'); U.folha = P.fim === 'vitoria' && P.baus.length ? 'bau' : 'fim'; render(); };
+      if (P.fim === 'vitoria' && P.encontro && P.encontro.chefe && !U.esperaCena) return esperarCenaDoChefe(abre); return abre(); }
     if (P.recompensa) { U.folha = 'recompensa'; U.rec = null; return render(); }
     if (P.loja) { U.folha = 'loja'; return render(); }
     if (P.audiencia && P.audiencia.aberta && U.folha !== 'audiencia') { clearTimeout(timerFim); U.aud = { i: -1, notas: [], res: [], txt: '' }; U.folha = 'audiencia'; Som.toca('reiEntra'); return render(); }
