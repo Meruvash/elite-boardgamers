@@ -283,11 +283,28 @@
       if (P.fase === 'crescimento') {
         const d = P.dist[P.merc];
         if (d.id === 'celeiro' && !d.caido && P.vida < REGRAS.vida) { P.vida++; registrar(P, 'Celeiro: +1 Vida.'); }
-        P.rodadaF.cresceu = true; P.fase = 'rapidas'; inicioDoTurnoChefe(P); break;
+        P.rodadaF.cresceu = true; P.fase = 'rapidas'; inicioDoTurnoChefe(P); estradaNuncaVazia(P, passos); break;
       }
       passos.push(...avancar(P));
     }
     return passos;
+  }
+  // ESTRADA NUNCA VAZIA (defeito achado pelo autor, 05/12/2026: "não apareceu nenhum monstro e eu tive que passar o turno").
+  // Os Vultos saem do mesmo monte das cartas; com o monte vazio na Invasão, a onda chegava sem ninguém. Agora, se o turno do
+  // jogador começa sem Vulto nenhum e sem chefe, a próxima onda chega na hora. Sem cartas para virar Vulto, as ondas acabam:
+  // entra o chefe (se houver) ou a luta termina em vitória.
+  function estradaNuncaVazia(P, pas) {
+    if (!P.encontro || P.fim || P.treino || P.rei || vultosNaMesa(P).length) return;
+    for (let g = 0; g < 3 && P.ondasRest > 0 && !vultosNaMesa(P).length; g++) {
+      P.ondasRest--;
+      if (!P.invasao.length) P.invasao = embaralhar(P.invasaoDesc.splice(0), P.r);
+      const ci = P.invasao.shift() || P.invasaoDesc[0]; if (ci) P.invasaoDesc.push(ci);
+      const c = tirarDasBrumas(P, pas); if (!c) { P.ondasRest = 0; break; }
+      const v = marcarBrasa(P, vultoDaCarta(c)); if (P.encontro.elite) v.fort++;
+      P.estrada.campo = { carta: ci, dist: ci ? P.dist.findIndex(d => d.nome === ci.distrito) : P.merc, vultos: [v] };
+      pas.push({ t: 'explorar', rumo: ci ? ci.distrito : '', nomes: [v.nome], efeito: '', txt: `A estrada estava vazia: ${v.nome} sai da Névoa agora.` });
+    }
+    if (!vultosNaMesa(P).length && P.ondasRest <= 0) { if (P.encontro.chefe && !P.rei) entraChefe(P, pas); else checar(P); }
   }
   // começa a partida já no turno de jogar cartas
   // na Descida o chefe (ou a Elite) já está na mesa desde o 1º turno; as ondas de Vultos vêm junto

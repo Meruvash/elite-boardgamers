@@ -349,6 +349,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
+/* as imagens de fim são verticais (1170x2532): o recorte fica na cabeça do mercador na vitória e no portão na derrota, até chegar a arte larga pedida à sessão de arte (05/12/2026) */
+img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="derrota.webp"] { object-position: 50% 45%; }
 /* clareza: intenção, frente, prévia, seleção, 3D */
 .int { display: block; margin: 0 0 5px; padding: 4px 7px 4px; border-radius: 7px; font: 900 15px/1.1 var(--f-tit); letter-spacing: .01em; } .int .ic { width: 1.15em; height: 1.15em; vertical-align: -3px; margin-right: 3px; }
 .int small { display: block; font: 600 14px/1.2 var(--f-txt); color: var(--tinta); letter-spacing: 0; }

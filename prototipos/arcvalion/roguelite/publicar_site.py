@@ -13,7 +13,7 @@ ORIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesa')
 # Trava (pedido do autor, 04/12/2026): só publica se TODO chefe e Elite bater na cidade e no mercador em todo turno.
 import subprocess
 _aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mesa')
-for _nome in ('teste_chefes.js', 'teste_chefes_jogando.js', 'teste_treino.js', 'teste_cartas_novas.js', 'teste_lore_espolios.js', 'teste_etapa3.js', 'teste_custo_alto.js', 'teste_favor.js', 'teste_rendicao.js', 'teste_premio.mjs'):
+for _nome in ('teste_chefes.js', 'teste_chefes_jogando.js', 'teste_treino.js', 'teste_cartas_novas.js', 'teste_lore_espolios.js', 'teste_etapa3.js', 'teste_custo_alto.js', 'teste_favor.js', 'teste_rendicao.js', 'teste_estrada.js', 'teste_premio.mjs'):
     _t = subprocess.run(['node', _nome], cwd=_aqui, capture_output=True, text=True)
     if _t.returncode != 0:
         sys.exit('PUBLICAÇÃO CANCELADA: ' + _nome + ' falhou.\n' + _t.stdout[-3000:] + _t.stderr[-1000:])

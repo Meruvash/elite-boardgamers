@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-052735 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-053428 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -32,6 +32,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-050730 | O rodapé do título diz se os efeitos ligaram no aparelho (ou se o "Reduzir movimento" os desligou, ou se não carregaram) |
 | 20261205-051537 | A prévia inteira no jogo: `aplicar_fx.py` e `lab/fx.js` da main c99fc12 rodados sobre a base 043231 (30 trocas; as 2 de estilo, que se encaixam no `<style id="fx-clareza">`, foram postas depois do estilo principal). Entram os itens 12 a 18: trilhas da Palavra subindo, Vulto convencido com letreiro, dados da Palavra com ícone, faixa de resultado nova (`fxResultadoHTML`), camadas do fx.js abaixo das mensagens (`FX.Z = 45`), faixa fechando ao encerrar e compra saindo da pilha certa. Reaplicados por cima: `!P.treino` no descarte e o diagnóstico de efeitos no título |
 | 20261205-052735 | Rede de proteção do `fx.js` (main ec92872, seção 2e): um efeito que falhe no aparelho some sozinho sem travar a jogada. Os dois `animate` diretos do `index.html` (voo antigo e rastro da barra de vida) também ficaram dentro de try/catch |
+| 20261205-053428 | Estrada nunca vazia: se o turno começa sem Vulto e sem chefe, a próxima onda chega na hora (`estradaNuncaVazia` no motor, passo `explorar`); sem cartas para virar Vulto, entra o chefe ou a luta termina. Imagem de vitória e de derrota recortada na cabeça e no portão (`img.fimimg[src$=...]`), até chegar a arte larga pedida à sessão de arte |
 
 ## Estado dos itens da prévia (do `ENTREGA_AO_JOGO.md`)
 
