@@ -267,3 +267,6 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (sobre a 123205). Arquivo
 - **Com "Reduzir movimento"** (ou `FX.semMovimento`): imagens paradas, sem partículas, texto inteiro de uma vez.
 - **Testado** em 390×844, 390×600 e 1280×800, também com "Reduzir movimento"; sem erro no console.
 - **Arte do Acampamento.** Chegou a arte exclusiva da sessão de arte (05/12/2026, commit dfbe608 da branch dela): `prototipos/arcvalion/roguelite/kit_web/acampamento/acampamento.webp`, 1600×900. A cópia do laboratório está em `lab/img/acampamento.webp` e já é usada na prévia. As chamas pintadas ficam em x 49,5% e y 64%; o fogo animado nasce em 49,4% × 70%, e o recorte usa `object-position: 50% 55%`. Ao integrar, a imagem vai para `img/` do jogo e o `ARTE_FOGO.src` passa a apontar para lá. (Regra do autor: arte exclusiva se pede à sessão de arte, direto ou pela sessão do jogo.)
+
+## Conferência no ar: 20261205-130315 (05/12/2026)
+A 2m (etapa 2: transicao.js e dado.css) e a 2n (2ª revisão da etapa 1) estão no jogo, e conferi as duas no ar. A troca de telas e a laje que vira sala funcionam, e não sobra `.trans-foto`. Em 390×600 a cidade3 aparece inteira (342–403), sem erro no console. A prévia passou a usar o `transicao.js` e o `tabuleiro.js` do próprio jogo. Do laboratório, carrega só a etapa 3 (cenas.css e cenas.js).
