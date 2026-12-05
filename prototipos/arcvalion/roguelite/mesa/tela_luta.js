@@ -155,6 +155,7 @@
   ['pointerup', 'pointercancel', 'blur', 'pagehide'].forEach(t => addEventListener(t, () => setTimeout(soltarArrasto, 0)));
   document.addEventListener('visibilitychange', soltarArrasto); document.addEventListener('lostpointercapture', () => setTimeout(soltarArrasto, 0), true);
   const SEGURAR_MS = 700, SEGURAR_TOL = 10;
+  window.ARC_SEGURAR = { ms: SEGURAR_MS, tol: SEGURAR_TOL };   // o selo "Ver carta" da sessão de gráficos lê daqui
   addEventListener('pointerdown', e => { if (!e.isPrimary) document.querySelectorAll('.mao .cm').forEach(c => c.dispatchEvent(new Event('segurar-cancela'))); }, true);
   function ligarTilt(el) {
     let t0 = 0, timer = null, ini = null, voa = null, alvos = null, uid = 0;
