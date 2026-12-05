@@ -6175,6 +6175,557 @@
     ]
    },
    "frente": "o_monge_estudioso"
+  },
+  "brado_da_muralha": {
+   "nome": "Brado da Muralha",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "brado_da_muralha_vulto"
+  },
+  "brado_da_muralha_vulto": {
+   "nome": "Torre de Fuligem",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "brado_da_muralha"
+  },
+  "assembleia_no_mercado": {
+   "nome": "Assembleia no Mercado",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "assembleia_no_mercado_vulto"
+  },
+  "assembleia_no_mercado_vulto": {
+   "nome": "Pregoeira dos Lenmark",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 12,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "assembleia_no_mercado"
+  },
+  "malho_do_mestre_ferreiro": {
+   "nome": "Malho do Mestre-Ferreiro",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "malho_do_mestre_ferreiro_vulto"
+  },
+  "malho_do_mestre_ferreiro_vulto": {
+   "nome": "Bigorna Viva",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "malho_do_mestre_ferreiro"
+  },
+  "promessa_diante_de_todos": {
+   "nome": "Promessa Diante de Todos",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "promessa_diante_de_todos_vulto"
+  },
+  "promessa_diante_de_todos_vulto": {
+   "nome": "Juíza dos Druvar",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 12,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "promessa_diante_de_todos"
+  },
+  "carga_dos_lanceiros": {
+   "nome": "Carga dos Lanceiros",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "carga_dos_lanceiros_vulto"
+  },
+  "carga_dos_lanceiros_vulto": {
+   "nome": "Capitão das Lanças",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 13,
+   "ataque_base": 4,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.6132,
+     0.8491,
+     0.6559,
+     0.8774
+    ],
+    "U": [
+     0.689,
+     0.8491,
+     0.7316,
+     0.8774
+    ]
+   },
+   "frente": "carga_dos_lanceiros"
+  },
+  "palavra_do_conselho": {
+   "nome": "Palavra do Conselho",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "palavra_do_conselho_vulto"
+  },
+  "palavra_do_conselho_vulto": {
+   "nome": "Conselheira dos Vhalden",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 13,
+   "ataque_base": 4,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.6132,
+     0.8491,
+     0.6559,
+     0.8774
+    ],
+    "U": [
+     0.689,
+     0.8491,
+     0.7316,
+     0.8774
+    ]
+   },
+   "frente": "palavra_do_conselho"
+  },
+  "golpe_decisivo": {
+   "nome": "Golpe Decisivo",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "golpe_decisivo_vulto"
+  },
+  "golpe_decisivo_vulto": {
+   "nome": "Colosso de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 12,
+   "ataque_base": 5,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "golpe_decisivo"
+  },
+  "o_grande_acordo": {
+   "nome": "O Grande Acordo",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "o_grande_acordo_vulto"
+  },
+  "o_grande_acordo_vulto": {
+   "nome": "Tesoureiro da Guilda",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 13,
+   "ataque_base": 4,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.6132,
+     0.8491,
+     0.6559,
+     0.8774
+    ],
+    "U": [
+     0.689,
+     0.8491,
+     0.7316,
+     0.8774
+    ]
+   },
+   "frente": "o_grande_acordo"
   }
  },
  "melhorias": {

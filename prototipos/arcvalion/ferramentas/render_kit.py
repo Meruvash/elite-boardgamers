@@ -11,7 +11,8 @@ sys.path.insert(0, MOLDE); sys.path.insert(0, os.path.join(RAIZ, 'kit'))
 import cartas as K
 from cartas_expansao import EXPANSAO   # expansão "Degraus e Muralhas" (04/12/2026), mesma oferta
 from cartas_etapa3 import ETAPA3   # Etapa 3 "Sangue Frio e Língua Afiada" (04/12/2026), mesma oferta
-OFERTA = K.OFERTA + EXPANSAO + ETAPA3
+from cartas_custo_alto import CUSTO_ALTO   # custo 4 a 7 (05/12/2026), energia que cresce
+OFERTA = K.OFERTA + EXPANSAO + ETAPA3 + CUSTO_ALTO
 from cartas_exclusivas import EXCLUSIVAS   # dadas por conquista (05/12/2026), fora da oferta
 from encaixes import recortar, SLOTS, D as FUNDO_ENTALHE
 from render_roguelite import comp
@@ -35,7 +36,7 @@ TIPO_OBJ = {'Preço': 'Preço', 'Confiança': 'Confiança', 'Autoridade': 'Autor
 def arte(nome):
     p = os.path.join(ILU, nome + '.png')
     if os.path.exists(p): return p
-    for pasta in ('kit', 'oferta', 'expansao', 'etapa3', 'exclusivas'):
+    for pasta in ('kit', 'oferta', 'expansao', 'etapa3', 'exclusivas', 'custo_alto'):
         p = os.path.join(ILU, pasta, nome + '.png')
         if os.path.exists(p): return p
     return p   # ainda não gerada: só falha se a carta for renderizada
