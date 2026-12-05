@@ -21,7 +21,7 @@ Como integrar o que está na prévia, sem duplicar nada:
 3. Ele pula sozinho as 13 trocas das Etapas 1 e 2 (a versão já tem `fxDepois`) e aplica só as de `TROCAS_BELEZA`.
 4. Se algum trecho do jogo tiver mudado, ele avisa qual em vez de gerar código quebrado.
 
-## 1. No jogo (Etapas 1 e 2, integradas pela sessão do jogo na 20261205-041704)
+## 1. No jogo (Etapas 1 e 2, integradas pela sessão do jogo na 20261205-041704; itens 1 a 8 da seção 2 na 050730, faltando as correções da 2d)
 
 | Melhoria | O que o jogador vê |
 |---|---|
@@ -76,6 +76,25 @@ Também no `fx.js`: o `FX.voar` copia só a imagem à mostra, o que corrige a ca
 | 16 | Camada dos efeitos abaixo das mensagens | `FX.Z = 45` no fx.js. Números, partículas, seta, voos, onda, vinheta e os letreiros da Palavra ficam acima da mesa e da mão, mas abaixo da faixa de resultado (50), do resumo do turno (55) e das folhas (60). Antes ficavam em 9000 e cobriam o resumo do turno quando o jogador encerrava logo depois de jogar. Só o zoom da leitura e o foco do "O que é?" ficam acima. O Vulto vencido que se desfaz também desceu de 70 para 45 (troca nova no `posTentativa`) |
 | 17 | Encerrar com mensagem aberta | Ao encerrar, a faixa de resultado fecha na hora, antes de a mão voar para o Descarte. As cartas voam pequenas (até 20%), na camada 40 |
 | 18 | Compra de onde veio de fato | Pela regra (`fonte: 'descarte'`), a compra sai do Descarte, e a animação tirava das Brumas, no canto, com as cartas em tamanho cheio. Agora as cartas saem pequenas da pilha que de fato diminuiu e crescem uma a uma até a mão. Todas começam escondidas, e a animação só roda com a mesa livre (sem faixa, folha, resumo, rolagem ou golpe do chefe aberto) |
+
+### 2d. O problema do encerramento na 20261205-050730 (relato do autor: "é no encerramento do turno que acontece o problema")
+
+A 050730 integrou os itens 1 a 8, mas numa forma anterior às correções 16 a 18. Gravei o encerramento quadro a quadro no jogo no ar: com a caixa de resultado aberta, o jogador toca em Encerrar turno e as cartas da mão voam **por cima** da caixa, porque:
+
+1. o `encerrarTurno()` da 050730 não fecha a mensagem aberta antes do descarte;
+2. o `fx.js` da 050730 ainda é o antigo: o `FX.voar` põe as cópias na camada 8998, acima de tudo;
+3. a compra do turno novo sai sempre das Brumas (`$.querySelector('.pilhas span')`) e não espera as mensagens fecharem.
+
+O que a sessão do jogo precisa fazer (3 linhas e 1 arquivo; o `aplicar_fx.py` já faz isso sozinho quando acha `FX.descartar(cs, pd)` na versão, sem duplicar o que já entrou):
+
+| Onde | Trocar | Por |
+|---|---|---|
+| `fx.js` | o arquivo inteiro | `prototipos/arcvalion/graficos/lab/fx.js` (traz `FX.Z = 45`, `FX.descartar` na camada 40 e o `FX.comprar` novo) |
+| `encerrarTurno()`, linha do `FX.descartar(cs, pd)` | `U.fxDescartando = true; U.ocupado = true; FX.descartar(...)` | antes do `FX.descartar`: `if (U.toast) { U.toast = null; clearTimeout(timerToast); const tt = $.querySelector('#toast'); if (tt) tt.remove(); }`; no `.then`: `U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length };` antes de `encerrarTurno()` |
+| `fxDepois()`, linha do `FX.comprar` | `if (U.fxTurnoNovo && !U.invasao && !U.folha && maoEl) { const pb = ...` | `if (U.fxTurnoNovo && !U.invasao && !U.folha && !U.toast && maoEl && !document.querySelector('.veu, .toast, .golpe-chefe, .tut-foco, .rolagem')) { const [pb, pd] = $.querySelectorAll('.pilhas span'), de = U.fxPilhas && U.fxPilhas.d > P.descarte.length ? pd : pb; if (de) FX.comprar(de, [...]); }` |
+| `rolarDados`, `FX.dadoConta(e)` | `FX.dadoConta(e)` | `FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' \|\| !FX.PAL[x.f] ? null : FX.PAL[x.f].ic)` (item 14) |
+
+Conferido na prévia (já sobre a 050730): a caixa fecha, as cartas descem pequenas até o Descarte por baixo de tudo e só então abre o "Fim do turno". Nenhuma cópia de carta acima da camada 40 durante o encerramento.
 
 ## 3. Só no laboratório (ainda não ligado)
 
