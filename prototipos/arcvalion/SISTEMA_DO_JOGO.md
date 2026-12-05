@@ -511,10 +511,11 @@ O jogo tem as peças de um tower defense (estrada, ondas, torres, o que escapa e
 **A fase de Invasão, em ordem:**
 
 1. **As torres disparam.** Cada torre atira sozinha nos Vultos das ondas que vão para o Distrito dela, nos espaços que ela alcança.
-2. **Devastar (onda no Portão).** Os Vultos dessa onda, mais os Acampados que já estão no Distrito, somam o Ataque e tiram esse tanto de losangos do Distrito, sem descontar defesa nenhuma (os losangos dourados de "+N Defesa" apanham primeiro). Cada mercador ali toma 1 de dano. Cada Vulto aplica o próprio texto de Devastar. Os Vultos que sobraram **entram no Distrito como Acampados**: ficam ali, atacam em todo Devastar daquele Distrito e formam a guarda do Rei-Cinza. Um Distrito sem losangos cai: perde o bônus e os Bastiões, e 1 de **Cinza** vai para o Rei-Cinza.
+2. **Devastar (onda no Portão).** Os Vultos dessa onda, mais os Acampados que já estão no Distrito, somam o Ataque e tiram esse tanto de losangos do Distrito, sem descontar defesa nenhuma (os losangos dourados de "+N Defesa" apanham primeiro). Cada mercador ali toma 1 de dano. Cada Vulto aplica o próprio texto de Devastar. Os Vultos que sobraram **entram no Distrito como Acampados**: ficam ali e formam a guarda do Rei-Cinza. Um Distrito sem losangos cai: perde o bônus e os Bastiões, e 1 de **Cinza** vai para o Rei-Cinza.
 3. **Construir (onda na Muralha).** Cada Vulto dessa onda recebe 1 **Fortificação**: +2 de Vida, +1 de Ataque e +1 ícone na Palavra. É a onda se entrincheirando. Derrubar Vultos ainda no Campo é o jeito de evitar isso.
 4. **Explorar (onda nova no Campo).** Revele a carta do topo do baralho de Invasão. Chegam nela 1 Vulto, mais 1 a cada 2 jogadores, tirados do topo das Brumas dos jogadores em rodízio (o marcador de Vigia passa à esquerda). O exército inimigo é feito das cartas que vocês ainda não conquistaram.
-5. **A estrada anda.** A onda que devastou sai; as outras avançam um espaço.
+5. **Os Acampados atacam** (decisão do autor, 05/12/2026). No fim de toda rodada, mesmo sem onda no Portão, os Acampados de cada Distrito somam o Ataque e tiram esse tanto de losangos dele, como um ataque comum. Se o Distrito já caiu, cada mercador ali perde Vida igual à soma. Quando há onda no Portão daquele Distrito, eles atacam junto com ela, no Devastar, e não de novo.
+6. **A estrada anda.** A onda que devastou sai; as outras avançam um espaço.
 
 **As torres (Defesas).** Construídas na fase de Mercado num Bastião livre, pagas só em Crédito. Ficam até o Distrito cair. São três, uma para cada jeito de defender a cidade:
 
