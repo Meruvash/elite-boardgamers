@@ -112,7 +112,7 @@ Jogo no ar (050730) aberto no WebKit do Playwright emulando iPhone 13: `window.F
 | Teste | Simulei um aparelho que recusa `Element.animate` no meio da luta. Na 051537 sem a rede, a jogada trava (a carta não sai da mão). Com a rede, a carta é jogada, o turno encerra e o resumo abre. Sobra 1 erro que vem de um `animate` direto do index.html, fora do fx.js; ele não trava o jogo. Jogo normal sem mudança: encerramento, Palavra e WebKit conferidos |
 | Âncora do miolo | O `aplicar_fx.py` aceita o fonte `roguelite/mesa/index.html`, que não tem `</head>`: os blocos de estilo entram logo depois do primeiro `</style>`. Correções que já entraram noutra ordem de linhas são reconhecidas e não duplicam. Sobre a 051537 e sobre o miolo: tudo já presente, nenhuma troca |
 
-### 2f. Cenas do tabuleiro hexagonal (APROVADO pelo autor em 05/12/2026; No jogo na 20261205-061713 com o tabuleiro.js da 3a721c8, ainda no ritmo antigo; falta copiar o tabuleiro.js atual, com o ritmo mais lento e o artigo dos bairros)
+### 2f. Cenas do tabuleiro hexagonal (APROVADO pelo autor em 05/12/2026; No jogo na 20261205-061713 com o tabuleiro.js da 3a721c8, ainda no ritmo antigo; falta copiar o tabuleiro.js atual: ritmo mais lento, artigo dos bairros, letra de 14 px no mínimo e quadradinhos dourados de defesa)
 
 Autor: "A animação deve aparecer sempre que houver uma mudança relevante no jogo. E se a animação ficar bem feita, talvez nem precise daquela tela do fim do turno explicando o que aconteceu. Faz só esse pequeno ajuste e está aprovado. Pode mandar para o jogo."
 
@@ -135,6 +135,8 @@ Integração: copiar `lab/tabuleiro.js` para a pasta da versão (ao lado do fx.j
 Ritmo (ajuste do autor, 05/12/2026: "o tempo da animação tem que ser um pouquinho maior para dar tempo da pessoa realmente entender o que aconteceu só olhando"): `TAB.velocidade = .72` e cada frase fica 450 ms a mais. Medido: Vulto vencido em 5,5 s; fim do turno de 9 a 15 s, conforme o que aconteceu (ex.: "Saqueador de Celeiro revida: −1 de Vida → fica mais forte → A estrada anda → Da Névoa desce: Mercenário sem Soldo → Turno novo: energia sobe para 4 → Próximo alvo: Forja"). Tocar pula a qualquer momento.
 
 Testado na prévia sobre a 053640: 3 turnos, 6 cenas no meio do turno e 3 no fim do turno. O resumo não abre, o turno avança, os botões voltam e não há erro no console.
+
+Ajuste para as regras da 063150 (pedido do construtor): os rótulos da cena passam a ter no mínimo 14 px na tela (medido em 390 px: Névoa 17, Campo 20, Muralha 23, Portão 26, bairros 24 e 25, "Você" 29). Os quadradinhos do bairro leem `integ/integMax` (até 8 ou 9, em pinos de 7 por 9 px) e a defesa do turno (`d.defTemp`) aparece como quadradinhos dourados ao lado. Para isso, a `fxFoto()` ganha `prot: d.defTemp || 0` na linha dos bairros. Se a fxFoto já está no jogo, o `aplicar_fx.py` só troca `max: d.integMax, caido: d.caido })),` por `max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),`. Testado na prévia sobre a 063150: as cenas rodam, sem erro no console.
 
 ## 3. Só no laboratório (ainda não ligado)
 
