@@ -222,8 +222,7 @@ A segunda tentativa quase sempre fecha, mas custa outra carta e outra ação. O 
 | Vida do mercador | 10 (também no Modo Honra) |
 | Falhar na Espada | Você toma o Ataque do Vulto menos a sua Defesa |
 | Falhar na Palavra | +1 Suspeita |
-| Integridade de cada Distrito | 2 + número de jogadores |
-| Defesa base de cada Distrito | 1 |
+| Vida de cada Distrito | 6 losangos; a Muralha, 8 (decisão do autor, 05/12/2026: a antiga Defesa entrou na Vida, 2 losangos por ponto) |
 | Vida do Rei-Cinza | 12 por jogador, +2 por Cinza, +2 por degrau de Vigília acima de Sentinela de cada mercador |
 | Ataque do Rei-Cinza | 4, +1 por Cinza |
 | Rendição do Rei-Cinza | Confiança 3, Valor 4 e Urgência 4 por jogador (o limiar do Guia) |
@@ -364,20 +363,26 @@ Pedido do autor: "usar a palavra precisa servir pra algo quando o inimigo já ti
 **Confundir.** Carta de Palavra num Vulto que já tem dano: o dano fica e a Palavra não avança. O Vulto fica Confuso: ponha sobre ele o marcador "Confuso +N", com +1 para cada 2 ícones de Palavra obtidos (fixos e dados, arredondando para cima, mínimo +1).
 
 - **Em sequência, sem teto.** Cada Confundir no mesmo alvo, no mesmo turno, soma +1 a mais que o anterior: o 2º dá +1 extra, o 3º dá +2 extra.
-- A próxima carta de Espada nesse alvo gasta todo o Confuso como bônus de Espada. Se gastou 3 ou mais, o alvo fica **Desnorteado**: não revida (o Vulto, neste turno; o chefe, esse golpe). Se gastou 5 ou mais, ele fica **Atordoado**: você ganha +1 de energia.
+- A próxima carta de Espada nesse alvo gasta todo o Confuso como bônus de Espada. Se gastou 3 ou mais, o alvo fica **Atordoado** (veja abaixo).
 
 **Ameaçar.** Carta de Espada num Vulto que já tem progresso de Palavra: não fere e não zera. Cada 2 de dano que a carta daria viram +1 Urgência (arredondando para cima, mínimo +1). Se isso completar a Palavra, ele é convencido.
 
 - Só a 1ª Ameaça do turno em cada alvo tira 1 de Confiança.
 - Da 2ª Ameaça em diante, a Urgência que sobra vira Valor (o portão de fase já está aberto).
-- Na 3ª Ameaça, o Vulto fica **Apavorado**: não ataca, não anda e não revida neste turno. Contra chefe, você ganha 2 de Guarda.
+- Na 3ª Ameaça seguida no mesmo alvo, ele fica **Atordoado**.
+
+**Atordoado** (decisão do autor, 05/12/2026: Desnorteado, Atordoado e Apavorado viraram um estado só). Ganha-se com uma Espada que gasta 3 ou mais de Confuso ou com a 3ª Ameaça seguida no mesmo alvo.
+
+- **Vulto:** neste turno, não revida, não ataca e não anda.
+- **Chefe:** não revida esse golpe, e você ganha 2 de Guarda.
+- O antigo "+1 de energia com 5 de Confuso" saiu do jogo.
 
 **Rendição pelo medo** (decisão do autor, 05/12/2026: "a ameaça no jogo tem que ter uma possibilidade de convencer o inimigo [...] A chance tem que ser pequena, mas tem que existir"; revisada no mesmo dia para 20% fixos). Toda Ameaça num Vulto que não fecha o acordo pode fazê-lo se render: role 1d20 logo depois dela e, com **17 ou mais** (20%), ele se rende.
 
 - Rendido, conta como convencido pela Palavra: as barras se completam, o Vulto vira Aliado e deixa a carta, com a recompensa social de uma conversa bem-sucedida.
 - **Chefes nunca se rendem.**
 
-**O que não muda.** Nenhuma das duas pune por "não vencer". O Vulto atingido e de pé revida no fim do turno, como sempre (salvo Desnorteado ou Apavorado). Vulto sem progresso nenhum: a carta só define o caminho. Trégua Armada e Duas Línguas continuam convertendo o progresso.
+**O que não muda.** Nenhuma das duas pune por "não vencer". O Vulto atingido e de pé revida no fim do turno, como sempre (salvo Atordoado). Vulto sem progresso nenhum: a carta só define o caminho. Trégua Armada e Duas Línguas continuam convertendo o progresso.
 
 **Chefes: BATALHA ou AUDIÊNCIA** (decisão do autor, 05/12/2026). Pedido do autor: "caso alguém queira mudar a opção inicial, que era usar a espada contra o chefe e lutar, e passar a usar a palavra para ter uma audiência, essa pessoa precisa gastar 4 cartas consecutivas. Aí ninguém faz isso sem querer."
 
@@ -497,14 +502,16 @@ As alegorias continuam veladas: o Gigante que o menor derruba, o cobrador que mu
 
 O jogo tem as peças de um tower defense (estrada, ondas, torres, o que escapa e uma base que aguenta pouco), mas tudo cabe em cartas na mesa, como no Kinfire Delve.
 
-**A mesa.** O Rei-Cinza fica no centro, com 4 cartas de **Distrito** ao redor, em anel; cada Distrito é vizinho dos dois ao lado. Os 4 são sorteados entre 8 a cada partida (Celeiro, Mercado, Forja, Muralha, Porto, Templo, Cais, Banco). Cada um tem 3 de Integridade, uma Defesa, um bônus e **2 Bastiões**, as vagas para torres. O seu mercador fica marcado no Distrito onde está. Na caixa Deluxe, os Distritos viram hexágonos com miniaturas, e a regra não muda.
+**A mesa.** O Rei-Cinza fica no centro, com 4 cartas de **Distrito** ao redor, em anel; cada Distrito é vizinho dos dois ao lado. Os 4 são sorteados entre 8 a cada partida (Celeiro, Mercado, Forja, Muralha, Porto, Templo, Cais, Banco). Cada um tem um número só, a **Vida** em losangos (6; a Muralha, 8), um bônus e **2 Bastiões**, as vagas para torres. O seu mercador fica marcado no Distrito onde está. Na caixa Deluxe, os Distritos viram hexágonos com miniaturas, e a regra não muda.
+
+**"+N Defesa" nos Distritos.** O texto impresso das cartas ("+2 Defesa neste turno") continua valendo: dá N losangos dourados extras, que apanham primeiro e somem no fim do turno. Defesa permanente (Sargento Druvar, Muralha Reforçada) vira +1 losango de verdade por ponto.
 
 **A estrada.** Acima do Rei-Cinza ficam três espaços em linha: **Campo, Muralha e Portão**. São o Explorar, o Construir e o Devastar do Spirit Island. Cada carta de Invasão é uma **onda**: ela nomeia o Distrito que vai atacar e traz Vultos em cima dela. A cada rodada, toda onda anda um espaço rumo ao Portão. O jogador vê cada ataque chegando duas rodadas antes.
 
 **A fase de Invasão, em ordem:**
 
 1. **As torres disparam.** Cada torre atira sozinha nos Vultos das ondas que vão para o Distrito dela, nos espaços que ela alcança.
-2. **Devastar (onda no Portão).** Os Vultos dessa onda, mais os Acampados que já estão no Distrito, somam o Ataque e tiram a Defesa do Distrito. O que passar sai da Integridade, e cada mercador ali toma 1 de dano. Cada Vulto aplica o próprio texto de Devastar. Os Vultos que sobraram **entram no Distrito como Acampados**: ficam ali, atacam em todo Devastar daquele Distrito e formam a guarda do Rei-Cinza. Um Distrito com Integridade 0 cai: perde o bônus e os Bastiões, e 1 de **Cinza** vai para o Rei-Cinza.
+2. **Devastar (onda no Portão).** Os Vultos dessa onda, mais os Acampados que já estão no Distrito, somam o Ataque e tiram esse tanto de losangos do Distrito, sem descontar defesa nenhuma (os losangos dourados de "+N Defesa" apanham primeiro). Cada mercador ali toma 1 de dano. Cada Vulto aplica o próprio texto de Devastar. Os Vultos que sobraram **entram no Distrito como Acampados**: ficam ali, atacam em todo Devastar daquele Distrito e formam a guarda do Rei-Cinza. Um Distrito sem losangos cai: perde o bônus e os Bastiões, e 1 de **Cinza** vai para o Rei-Cinza.
 3. **Construir (onda na Muralha).** Cada Vulto dessa onda recebe 1 **Fortificação**: +2 de Vida, +1 de Ataque e +1 ícone na Palavra. É a onda se entrincheirando. Derrubar Vultos ainda no Campo é o jeito de evitar isso.
 4. **Explorar (onda nova no Campo).** Revele a carta do topo do baralho de Invasão. Chegam nela 1 Vulto, mais 1 a cada 2 jogadores, tirados do topo das Brumas dos jogadores em rodízio (o marcador de Vigia passa à esquerda). O exército inimigo é feito das cartas que vocês ainda não conquistaram.
 5. **A estrada anda.** A onda que devastou sai; as outras avançam um espaço.
@@ -521,7 +528,7 @@ As torres só enfraquecem: quem dá o golpe final num Vulto é sempre um mercado
 
 **Enfrentar Vultos na estrada.** O alcance da carta diz até onde ela chega. **Aqui:** as ondas que vão para o Distrito onde você está e os Acampados dele. **Vizinho:** também os dois Distritos ao lado. **Qualquer:** a cidade toda. Quem derruba um Vulto leva a recompensa do caminho e 1 de Prestígio, e a carta volta para a mão do **dono** (a cor do sleeve).
 
-**Esperança** (o medo do Spirit Island, do lado dos jogadores). Vencer pela Palavra dá 2 de Esperança; pela Espada, 1; um Distrito que passa por um Devastar sem perder Integridade dá 1. A cada 4, revele uma carta de Esperança: pular um Explorar, tirar Fortificações, recuperar Integridade. **A corrida:** a Esperança corre contra o Relógio de Guerra. Se chegar a 12 antes de o Relógio encher, o Rei-Cinza entra sem Fortificação e a rendição pela Palavra pede 1 ícone a menos de cada tipo.
+**Esperança** (o medo do Spirit Island, do lado dos jogadores). Vencer pela Palavra dá 2 de Esperança; pela Espada, 1; um Distrito que passa por um Devastar sem perder losango dá 1. A cada 4, revele uma carta de Esperança: pular um Explorar, tirar Fortificações, recuperar losangos. **A corrida:** a Esperança corre contra o Relógio de Guerra. Se chegar a 12 antes de o Relógio encher, o Rei-Cinza entra sem Fortificação e a rendição pela Palavra pede 1 ícone a menos de cada tipo.
 
 **As ondas crescem.** O Relógio de Guerra avança 1 por rodada e tem 8 segmentos. Nos 2 últimos (a zona vermelha), cada Explorar traz 1 Vulto a mais.
 
@@ -529,7 +536,7 @@ As torres só enfraquecem: quem dá o golpe final num Vulto é sempre um mercado
 
 - **Vida:** 12 por jogador, mais 2 por Cinza, mais 2 por degrau de Vigília acima de Sentinela de cada mercador. Ficar forte deixa o chefe mais forte.
 - **Guarda:** enquanto houver Vulto Acampado em qualquer Distrito ou onda na estrada, ele não pode ser atacado.
-- **Ação:** depois de cada Invasão, ele Devasta o Distrito com mais Integridade.
+- **Ação:** depois de cada Invasão, ele Devasta o Distrito com mais losangos.
 - **Dois caminhos:** cai pela Espada, ou se rende pela Palavra (Confiança 3, Valor 4 e Urgência 4 por jogador, o limiar do Guia do Jogador, somados ao longo de várias rodadas). Quem conseguir a rendição ganha 5 de Prestígio.
 
 **Fim de jogo:**
@@ -795,7 +802,7 @@ O jogo usa poucos recursos, e cada um tem uma função só. Onde dava, o que era
 | Mesa | **Esperança** | A cada 4, uma carta de Esperança | Trilha compartilhada |
 | Mesa | **Relógio de Guerra** | Marca as rodadas até o Rei-Cinza | Trilha de 8 com marcador |
 | Mesa | **Cinza** | O estrago da invasão; fortalece o Rei-Cinza | Fichas na reserva e nos Distritos |
-| Mesa | **Integridade** | A vida de cada Distrito | Marcador na carta do Distrito |
+| Mesa | **Vida do Distrito** | Losangos (6; a Muralha, 8) | Marcador na carta do Distrito |
 | Mesa | **Fortificação** | +2 Vida, +1 Ataque, +1 ícone num Vulto | Fichas sobre a carta do Vulto |
 | Mesa | **Progresso** | Quanto falta para vencer um Vulto: Espada, Confiança, Valor, Urgência | Cubos em 4 cores sobre a carta |
 | Mesa | **Torres e Defesa** | 3 tipos de torre nos Bastiões; Defesa extra por cartas como Carroças | Peças de torre e fichas de +1 e +2 Defesa |
@@ -834,7 +841,7 @@ A tradução para Valderren usa a estrutura, não as regras nem os nomes:
 | Casa | Matéria-prima | Papel | Uso |
 | --- | --- | --- | --- |
 | Therion | Ferro | Desconto (como o aço) | Vale 2 Crédito ao pagar Espólios e a torre Balestra |
-| Druvar | Madeira | Desconto (como o aço) | Vale 2 Crédito ao pagar torres; 2 Madeira: um Distrito recupera 1 de Integridade |
+| Druvar | Madeira | Desconto (como o aço) | Vale 2 Crédito ao pagar torres; 2 Madeira: um Distrito recupera 1 losango |
 | Lenmark | Pergaminho | Desconto forte (como o titânio) | Vale 3 Crédito ao pagar Preceitos e ao recrutar Ofícios |
 | Vhalden | Grão | Acumular (como as plantas) | Banquete, 5 Grão: +1 Esperança e cada mercador no Distrito escolhido recupera 3 de Vida |
 | Sevrin | Cera | Acumular (como o calor) | Vigília, 5 Cera: +2 Esperança, ou tire 2 de Suspeita |
@@ -864,7 +871,7 @@ A tradução para Valderren usa a estrutura, não as regras nem os nomes:
 | Cubos de Progresso | 60 (15 de cada cor: vermelho, azul, dourado, roxo) | Cubo de 8 mm |
 | Fichas de Cinza | 14 | Ficha cinza-escura |
 | Fichas de Fortificação | 20 | Ficha com muralha |
-| Marcadores de Integridade | 4 | Cubo preto |
+| Marcadores de Vida do Distrito | 4 | Cubo preto |
 | Marcadores de Esperança e do Relógio | 2 | Disco grande |
 | Torres | 8 (2 por Distrito) | Peça de madeira ou miniatura (Deluxe) |
 | Fichas de Defesa | 8 (4 de +1 e 4 de +2) | Ficha com escudo |

@@ -12,7 +12,7 @@ import cartas as K
 
 slug = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('-', ' ')) if c.isalnum() or c == ' ').replace(' ', '_')
 art = lambda i: 'file://' + os.path.join(ART, i + '.png')
-DIST_S = {'integridade': [56, 230, 266, 520], 'defesa': [56, 560, 266, 800], 'bastiao1': [1270, 230, 1480, 500], 'bastiao2': [1270, 540, 1480, 800]}
+DIST_S = {'vida': [56, 230, 266, 800], 'bastiao1': [1270, 230, 1480, 500], 'bastiao2': [1270, 540, 1480, 800]}
 
 
 def pecas():
@@ -29,7 +29,7 @@ def pecas():
     for nome, ef, defesa, no_teste in K.DISTRITOS:
         if not no_teste: continue
         i = 'distrito_' + slug(nome)
-        L.append(dict(kind='distrito', id=i, nome=nome, arte=art(i), texto=ef, defesa=defesa, S=DIST_S, w=1536, h=1024, grupo='distrito'))
+        L.append(dict(kind='distrito', id=i, nome=nome, arte=art(i), texto=ef, defesa=defesa, vida=4 + 2 * defesa, S=DIST_S, w=1536, h=1024, grupo='distrito'))
     return L
 
 
@@ -86,7 +86,7 @@ await b.close();})();""")
         img = Image.open(c['png'])
         if c['grupo'] == 'distrito':
             img = cantos(img, 40); salvar(img, c['id'], (('alta', 1536), ('jogo', 768), ('mao', 384)))
-            man['distrito'][c['id']] = {'nome': c['nome'], 'defesa': c['defesa'], 'proporcao': '1536×1024', **{k: fr(b, 1536, 1024) for k, b in DIST_S.items()}}
+            man['distrito'][c['id']] = {'nome': c['nome'], 'vida': c['vida'], 'proporcao': '1536×1024', **{k: fr(b, 1536, 1024) for k, b in DIST_S.items()}}
         else:
             img = cantos(img, 72); salvar(img, c['id'], (('alta', 1360), ('jogo', 680), ('mao', 340)))
             man[c['grupo']][c['id']] = {'nome': c['nome']} | ({'distrito': c['distrito']} if c.get('distrito') else {})
@@ -101,7 +101,7 @@ await b.close();})();""")
         man['tela'][i] = {'arquivo': f'tela/{i}.webp (1170×2532) e jogo/{i}.webp (585)'}
     man['tela']['tabuleiro']['zonas'] = {'nota': 'A estrada fica no terço de cima (Campo, Muralha, Portão de cima para baixo), Valderren no quarto de baixo; o meio é escuro e livre para as peças.'}
     man['nota'] = ('Cartas 1360×2048 (alta, jogo 680, mao 340) com cantos transparentes. Distritos deitados, 1536×1024 (alta, jogo 768, mao 384), '
-                   'com as caixas livres em fração [x0,y0,x1,y1]: integridade, defesa (o número impresso é a Defesa do kit), bastiao1 e bastiao2. '
+                   'com as caixas livres em fração [x0,y0,x1,y1]: vida (losangos: Integridade 4 + 2 por ponto de Defesa; 6, ou 8 na Muralha; regra de 05/12/2026), bastiao1 e bastiao2. '
                    'Torres e medalhões: redondos, fundo transparente, 512 e 256 px. Telas em pé 1170×2532, sem texto: o jogo escreve por cima.')
     json.dump(man, open(os.path.join(SAIDA, 'manifesto_mesa.json'), 'w'), ensure_ascii=False, indent=1)
     print('ok', len(L))

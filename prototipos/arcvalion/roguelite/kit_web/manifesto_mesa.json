@@ -64,19 +64,13 @@
  "distrito": {
   "distrito_celeiro": {
    "nome": "Celeiro",
-   "defesa": [
+   "vida": [
     0.0365,
-    0.5469,
+    0.2246,
     0.1732,
     0.7812
    ],
    "proporcao": "1536×1024",
-   "integridade": [
-    0.0365,
-    0.2246,
-    0.1732,
-    0.5078
-   ],
    "bastiao1": [
     0.8268,
     0.2246,
@@ -92,19 +86,13 @@
   },
   "distrito_mercado": {
    "nome": "Mercado",
-   "defesa": [
+   "vida": [
     0.0365,
-    0.5469,
+    0.2246,
     0.1732,
     0.7812
    ],
    "proporcao": "1536×1024",
-   "integridade": [
-    0.0365,
-    0.2246,
-    0.1732,
-    0.5078
-   ],
    "bastiao1": [
     0.8268,
     0.2246,
@@ -120,19 +108,13 @@
   },
   "distrito_forja": {
    "nome": "Forja",
-   "defesa": [
+   "vida": [
     0.0365,
-    0.5469,
+    0.2246,
     0.1732,
     0.7812
    ],
    "proporcao": "1536×1024",
-   "integridade": [
-    0.0365,
-    0.2246,
-    0.1732,
-    0.5078
-   ],
    "bastiao1": [
     0.8268,
     0.2246,
@@ -148,19 +130,13 @@
   },
   "distrito_muralha": {
    "nome": "Muralha",
-   "defesa": [
+   "vida": [
     0.0365,
-    0.5469,
+    0.2246,
     0.1732,
     0.7812
    ],
    "proporcao": "1536×1024",
-   "integridade": [
-    0.0365,
-    0.2246,
-    0.1732,
-    0.5078
-   ],
    "bastiao1": [
     0.8268,
     0.2246,
@@ -220,5 +196,5 @@
    "arquivo": "tela/derrota.webp (1170×2532) e jogo/derrota.webp (585)"
   }
  },
- "nota": "Cartas 1360×2048 (alta, jogo 680, mao 340) com cantos transparentes. Distritos deitados, 1536×1024 (alta, jogo 768, mao 384), com as caixas livres em fração [x0,y0,x1,y1]: integridade, defesa (o número impresso é a Defesa do kit), bastiao1 e bastiao2. Torres e medalhões: redondos, fundo transparente, 512 e 256 px. Telas em pé 1170×2532, sem texto: o jogo escreve por cima."
+ "nota": "Cartas 1360×2048 (alta, jogo 680, mao 340) com cantos transparentes. Distritos deitados, 1536×1024 (alta, jogo 768, mao 384), com as caixas livres em fração [x0,y0,x1,y1]: vida (losangos: Integridade 4 + 2 por ponto de Defesa; 6, ou 8 na Muralha; regra de 05/12/2026), bastiao1 e bastiao2. Torres e medalhões: redondos, fundo transparente, 512 e 256 px. Telas em pé 1170×2532, sem texto: o jogo escreve por cima."
 }

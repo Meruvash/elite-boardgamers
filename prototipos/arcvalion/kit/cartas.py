@@ -191,7 +191,7 @@ DISTRITOS=[
  ('Celeiro','Quem começa a rodada aqui recupera 1 de Vida no Crescimento.',1,True),
  ('Mercado','Uma vez por rodada, a melhoria comprada por quem está aqui custa 1 Crédito a menos.',1,True),
  ('Forja','A primeira tentativa de Espada da rodada feita aqui ganha +1 Espada.',1,True),
- ('Muralha','Defesa 2 em vez de 1.',2,True),
+ ('Muralha','Vida 8 em vez de 6.',2,True),
  ('Porto','Quem está aqui e escolhe Investir ganha 3 Crédito em vez de 2.',1,False),
  ('Templo','Uma vez por rodada, vencer um Vulto pela Palavra aqui dá +1 Esperança.',1,False),
  ('Cais','Quem está aqui pode olhar a próxima carta de Invasão a qualquer momento.',1,False),

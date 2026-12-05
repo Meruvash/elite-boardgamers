@@ -22,6 +22,8 @@
 .dist .nome{position:absolute;left:50%;transform:translateX(-50%);top:36px;padding:14px 60px;border-radius:14px;background:linear-gradient(#efe2c0,#d9c595);box-shadow:0 0 0 5px #0b0d12,0 0 0 10px #c9a048,0 8px 20px rgba(0,0,0,.6);font:700 70px/1 "Barlow Condensed";color:#2a1d10}
 .dist .reg{position:absolute;left:290px;right:290px;bottom:40px;min-height:120px;padding:20px 36px;border-radius:14px;background:rgba(243,232,204,.94);box-shadow:0 0 0 5px #0b0d12,0 0 0 10px #c9a048;font:400 38px/1.22 "Source Serif 4";text-align:center;display:flex;align-items:center;justify-content:center}
 .slot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;border-radius:24px;background:rgba(10,12,18,.62);box-shadow:0 0 0 5px #c9a048,inset 0 0 20px rgba(0,0,0,.7);font:800 26px "Barlow Semi Condensed";letter-spacing:.14em;text-transform:uppercase;color:#e6c97a}
+.slot .los{position:absolute;top:22px;left:0;right:0;bottom:56px;display:grid;grid-template-columns:repeat(2,56px);align-content:center;justify-content:center;gap:34px 44px}
+.slot .los i{display:block;width:56px;height:56px;transform:rotate(45deg) scale(.82);background:linear-gradient(135deg,#ff8a6a,#b3261e);box-shadow:0 0 0 5px #0b0d12,0 0 0 8px #e6c97a}
 .slot .n{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);font:800 96px/1 "Barlow Condensed";color:#fff4dc;text-shadow:0 3px 0 #000}
 </style></head><body><div id="c"></div>
 <script>
@@ -38,7 +40,7 @@ window.montar=function(D){
   } else {
     c.className='dist';c.style.backgroundImage=`url(${D.arte})`;
     const S=D.S;const s=(k,l,n)=>{const[x0,y0,x1,y1]=S[k];return `<div class="slot" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px">${n!==undefined?'<span class="n">'+n+'</span>':''}${l}</div>`};
-    h=`<div class="nome">${D.nome}</div><div class="reg">${D.texto}</div>`+s('integridade','Integridade')+s('defesa','Defesa',D.defesa)+s('bastiao1','Bastião')+s('bastiao2','Bastião');
+    h=`<div class="nome">${D.nome}</div><div class="reg">${D.texto}</div>`+`<div class="slot" style="left:${S.vida[0]}px;top:${S.vida[1]}px;width:${S.vida[2]-S.vida[0]}px;height:${S.vida[3]-S.vida[1]}px"><div class="los">${'<i></i>'.repeat(D.vida)}</div>Vida ${D.vida}</div>`+s('bastiao1','Bastião')+s('bastiao2','Bastião');
   }
   c.innerHTML=h+'<div class="grao"></div>';
   return document.fonts.ready.then(()=>{document.querySelectorAll('.faixa,.tx,.reg,.nome').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);
