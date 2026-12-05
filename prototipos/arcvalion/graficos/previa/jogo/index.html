@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<base href="/jogar/arcvalion-553aded5/r/20261205-041704/">
-<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-041704 do jogo publicado -->
+<base href="/jogar/arcvalion-553aded5/r/20261205-042202/">
+<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-042202 do jogo publicado -->
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-041704",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-042202",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -810,11 +810,26 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   /* ---------- 7. Carta voando em arco (jogar, comprar, descartar) ----------
    * Clona a carta, esconde a original e voa por uma curva (Bézier quadrática) com antecipação,
    * girando na direção do voo. Funciona entre quaisquer dois elementos ou pontos. */
+  /* Cópia para voar: se a peça tem várias imagens empilhadas (ex.: a carta escolhida, com a imagem de leitura
+   * por cima), a cópia leva só a que está à mostra, ocupando a peça inteira. Fora do contêiner original, o CSS
+   * que empilhava as imagens não vale mais, e sem isso voariam duas cartas. */
+  function copiaVisivel(de) {
+    const f = de.cloneNode(true), imgs = [...de.querySelectorAll(':scope > img')];
+    if (imgs.length > 1) {
+      const vis = imgs.filter(im => { const s = getComputedStyle(im); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > .05; });
+      const fica = vis[vis.length - 1] || imgs[0], k = imgs.indexOf(fica);
+      [...f.querySelectorAll(':scope > img')].forEach((im, i) => {
+        if (i !== k) im.remove();
+        else im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:none;border-radius:inherit';
+      });
+    }
+    return f;
+  }
   FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone } = {}) => {
     if (!de || !de.isConnected) return Promise.resolve();
     const r0 = de.getBoundingClientRect();
     const p1 = para && para.nodeType ? centro(para) : para || { x: r0.left + r0.width / 2, y: r0.top - r0.height };
-    const f = clone || de.cloneNode(true);
+    const f = clone || copiaVisivel(de);
     f.removeAttribute && f.removeAttribute('id');
     f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:8998;pointer-events:none;transform-origin:50% 50%;will-change:transform`;
     document.body.appendChild(f);
@@ -2179,7 +2194,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     }
   }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function voar(cardEl, alvoEl) { if (window.FX) return FX.voar(cardEl, alvoEl, { ms: U.fxClimax ? 520 : 380, escalaFim: .45 }); return voarVelho(cardEl, alvoEl); }
+  function voar(cardEl, alvoEl) {
+    if (window.FX && cardEl) {
+      // a carta escolhida tem duas imagens (a normal e a de leitura por cima); fora da mão o CSS não as empilha, e voavam duas cartas.
+      // A cópia que voa leva uma imagem só: a de leitura, se estiver à mostra; senão, a normal.
+      const cl = cardEl.cloneNode(true), lei = cl.querySelector('.leitura-img');
+      if (lei) { const mostra = getComputedStyle(cardEl.querySelector('.leitura-img')).display !== 'none'; if (mostra) { cl.querySelectorAll('img:not(.leitura-img)').forEach(i => i.remove()); lei.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'; } else lei.remove(); }
+      return FX.voar(cardEl, alvoEl, { ms: U.fxClimax ? 520 : 380, escalaFim: .45, clone: cl });
+    }
+    return voarVelho(cardEl, alvoEl);
+  }
   function voarVelho(cardEl, alvoEl) {
     if (!cardEl || SEM_MOV || !cardEl.animate) return Promise.resolve();
     const r0 = cardEl.getBoundingClientRect(), app = $.getBoundingClientRect();
