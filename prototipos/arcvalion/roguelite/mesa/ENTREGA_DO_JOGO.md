@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-141001 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-141331 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -57,6 +57,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-134508 | Pedido do autor (fluidez para quem tem pressa): **modo rápido** (`PRESSA` em tela_base.js). Um `pointerdown` em `#mao`/`.mao`/`.tab-cena`/`.rolagem`/`.golpe-chefe` enquanto há animação (`.tab-cena, .rolagem, .golpe-chefe, .cm-voa, .voando, .fx-voo`) liga `U.pressa`: `FX.velocidade` e `TAB.velocidade` × 2,2, e os dados rolam em 380 ms (eram 900). Desliga no `fxDepois` quando a rodada muda e a tela está livre (depois da cena do fim do turno) ou numa luta nova. Fora do treino |
 | 20261205-140410 | Aprovados pelo autor ("aprovei tudo"): **animação do chefe** (seção 2q; `tabuleiro.js` da main d261b17: peça grande, entrada, ataque, queda) e **selo "Ver carta"** (seção 2r; `segurar.js` depois do cenas.js, com `SEGURAR.ligar()`, e `segurar.css` no fim do `estilo.css`). No jogo: `esperarCenaDoChefe` em tela_luta.js. Na vitória sobre o chefe no meio do turno, a tela de fim espera a `.tab-cena` aparecer e sumir (até 3 s para aparecer, 14 s no máximo). Existe `window.ARC_SEGURAR = { ms, tol }` |
 | 20261205-141001 | Fluidez (seção 2s): `tabuleiro.js` da main 630540d, que decodifica as artes antes da cena e baixa a barra de Vida do chefe por scaleX |
+| 20261205-141331 | Correção: a 141001 levou por engano o `tabuleiro.js` 630540d, que já trazia os marcos da Névoa (2t, ainda sem aprovação) sem a pasta img/marcos. Agora vai a 4623dc5: chefe e fluidez, sem marcos |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
