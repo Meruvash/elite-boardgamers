@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-134508 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-140410 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -55,6 +55,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-132439 | Etapa 3 da auditoria (seção 2o, aprovada pelo autor): `cenas.js` depois do transicao.js, com `CENAS.ligar()`; `cenas.css` no fim do `estilo.css`; `img/acampamento/acampamento.webp`. No motor, os passos do chefe saem marcados para a cena do tabuleiro: o devastar do chefe e o golpe/revide em você levam `deChefe: true, img, nome` (`devastarChefe` no motor_mesa.js). Pedido do autor: a animação do chefe no tabuleiro, encaminhada à sessão de gráficos |
 | 20261205-133559 | Pedido do autor ("a carta abre sem querer"): em `ligarTilt` (tela_luta.js), abrir a carta inteira agora exige segurar parado `SEGURAR_MS = 700` ms (era 450). Mexer o dedo mais de `SEGURAR_TOL = 10` px, um segundo dedo (evento `segurar-cancela`) ou `U.ocupado` cancelam. O toque rápido continua escolhendo a carta |
 | 20261205-134508 | Pedido do autor (fluidez para quem tem pressa): **modo rápido** (`PRESSA` em tela_base.js). Um `pointerdown` em `#mao`/`.mao`/`.tab-cena`/`.rolagem`/`.golpe-chefe` enquanto há animação (`.tab-cena, .rolagem, .golpe-chefe, .cm-voa, .voando, .fx-voo`) liga `U.pressa`: `FX.velocidade` e `TAB.velocidade` × 2,2, e os dados rolam em 380 ms (eram 900). Desliga no `fxDepois` quando a rodada muda e a tela está livre (depois da cena do fim do turno) ou numa luta nova. Fora do treino |
+| 20261205-140410 | Aprovados pelo autor ("aprovei tudo"): **animação do chefe** (seção 2q; `tabuleiro.js` da main d261b17: peça grande, entrada, ataque, queda) e **selo "Ver carta"** (seção 2r; `segurar.js` depois do cenas.js, com `SEGURAR.ligar()`, e `segurar.css` no fim do `estilo.css`). No jogo: `esperarCenaDoChefe` em tela_luta.js. Na vitória sobre o chefe no meio do turno, a tela de fim espera a `.tab-cena` aparecer e sumir (até 3 s para aparecer, 14 s no máximo). Existe `window.ARC_SEGURAR = { ms, tol }` |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
