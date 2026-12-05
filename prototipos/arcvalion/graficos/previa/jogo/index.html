@@ -1165,6 +1165,107 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     FX.trauma(palavra ? .3 : .45);
   };
 
+
+  /* ---------- 23. Ambiente da mesa: luz que segura a Névoa ----------
+   * FX.ambiente(mesa, { luzes: [elemento, ...], seres: '.vc' })
+   * Põe na mesa, atrás das cartas: duas camadas de névoa roxa que derivam devagar (só gradientes, sem blur
+   * ao vivo nem textura), a luz quente de cada braseiro ou lanterna tremulando (radial-gradient + screen,
+   * animando só opacity e scale) e uma vinheta roxa fixa nas bordas. Os Vultos respiram e balançam em ritmos
+   * diferentes (propriedades scale e rotate, que não brigam com o transform do jogo).
+   * Como o jogo redesenha a tela inteira, a função pode ser chamada a cada render: ela reaproveita a fase
+   * das animações pelo relógio, para nada "pular" quando a mesa é refeita. */
+  let cssAmb = false;
+  function garanteCssAmbiente() {
+    if (cssAmb) return; cssAmb = true;
+    const st = document.createElement('style');
+    st.textContent = `
+.fx-amb{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.fx-amb-sobre{z-index:6}
+.playmat>.arena,.playmat>.cidade3{position:relative;z-index:1}
+.fx-nev{position:absolute;inset:-25% -60%;opacity:.55;will-change:transform;
+  background:radial-gradient(40% 22% at 22% 30%,rgba(120,80,170,.32),transparent 70%),radial-gradient(35% 18% at 70% 62%,rgba(95,60,150,.28),transparent 70%),radial-gradient(30% 16% at 40% 88%,rgba(140,100,190,.22),transparent 70%);
+  animation:fx-deriva 60s linear infinite alternate}
+.fx-nev.b{opacity:.4;animation-duration:38s;animation-direction:alternate-reverse;
+  background:radial-gradient(28% 14% at 60% 20%,rgba(150,110,200,.26),transparent 70%),radial-gradient(34% 20% at 15% 70%,rgba(100,70,160,.24),transparent 70%)}
+@keyframes fx-deriva{from{transform:translate3d(-12%,0,0)}to{transform:translate3d(12%,-3%,0)}}
+.fx-luz{position:absolute;width:var(--r,190px);height:var(--r,190px);margin:calc(var(--r,190px)/-2) 0 0 calc(var(--r,190px)/-2);border-radius:50%;
+  mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,190,90,.55),rgba(255,130,40,.22) 38%,rgba(255,110,30,0) 70%);
+  animation:fx-chama 2.3s ease-in-out infinite alternate,fx-chama2 .37s steps(2,jump-none) infinite alternate}
+.fx-luz.fraca{background:radial-gradient(circle,rgba(255,190,100,.28),rgba(255,140,50,.1) 40%,rgba(255,110,30,0) 70%);animation-duration:3.1s,.53s}
+@keyframes fx-chama{0%{opacity:.75;scale:1}35%{opacity:1;scale:1.06}60%{opacity:.82;scale:.97}100%{opacity:.95;scale:1.03}}
+@keyframes fx-chama2{from{translate:0 0}to{translate:.6px -1px}}
+.fx-vinheta{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 38px 8px rgba(40,10,70,.55),inset 0 0 90px 10px rgba(30,8,50,.35)}
+.fx-vivo{animation:fx-respira 4.6s ease-in-out infinite alternate,fx-balanca 6.8s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes fx-respira{from{scale:1}to{scale:1.018}}
+@keyframes fx-balanca{from{rotate:-.6deg}to{rotate:.6deg}}
+.mao .cm.pode::before{content:"";position:absolute;inset:-2px;border-radius:8px;pointer-events:none;z-index:3;
+  box-shadow:0 0 0 2px rgba(255,205,110,.75),0 0 14px 3px rgba(255,170,60,.55);opacity:.35;animation:fx-pode 1.6s ease-in-out infinite alternate}
+@keyframes fx-pode{to{opacity:1}}
+.btn,.encerrar,.dt,.brinq{transition:scale .28s cubic-bezier(.34,1.8,.64,1)}
+.btn:active,.encerrar:active,.dt:active,.brinq:active{scale:.94;transition-duration:.06s}
+.d20g{transition:scale .25s,opacity .25s}
+.d20g.fx-fora{scale:.84;opacity:.55}
+.d20g.fx-fora .dimg{filter:grayscale(1) brightness(.55)!important}
+.fx-mais{position:absolute;left:50%;top:-6px;translate:-50% 0;font:900 26px/1 var(--f-tit,serif);color:#fff;pointer-events:none;
+  text-shadow:0 0 10px var(--cor,#ffcf5a),0 2px 0 #000,0 0 3px #000}
+@media (prefers-reduced-motion:reduce){.fx-nev,.fx-luz,.fx-vivo,.mao .cm.pode::before{animation:none}}`;
+    document.head.appendChild(st);
+  }
+  const fase = (el, ms) => { el.style.animationDelay = `-${Math.round(performance.now() % ms)}ms`; };
+  FX.ambiente = (mesa, { luzes = [], seres = '.vc', fracas = [] } = {}) => {
+    if (!mesa) return;
+    garanteCssAmbiente();
+    if (getComputedStyle(mesa).position === 'static') mesa.style.position = 'relative';
+    let fundo = mesa.querySelector(':scope > .fx-amb:not(.fx-amb-sobre)');
+    if (!fundo) {
+      fundo = document.createElement('div'); fundo.className = 'fx-amb'; fundo.setAttribute('aria-hidden', 'true');
+      fundo.innerHTML = '<i class="fx-nev"></i><i class="fx-nev b"></i>';
+      mesa.prepend(fundo);
+      const [a, b] = fundo.children; fase(a, 120000); fase(b, 76000);
+      const sobre = document.createElement('div'); sobre.className = 'fx-amb fx-amb-sobre'; sobre.setAttribute('aria-hidden', 'true');
+      sobre.innerHTML = '<i class="fx-vinheta"></i>'; mesa.appendChild(sobre);
+    }
+    const sobre = mesa.querySelector(':scope > .fx-amb-sobre');
+    sobre.querySelectorAll('.fx-luz').forEach(l => l.remove());
+    const m = mesa.getBoundingClientRect();
+    const poe = (alvo, fraca) => {
+      const r = alvo.getBoundingClientRect ? alvo.getBoundingClientRect() : { left: alvo.x, top: alvo.y, width: 0, height: 0 };
+      const l = document.createElement('i'); l.className = 'fx-luz' + (fraca ? ' fraca' : '');
+      l.style.left = (r.left - m.left + r.width / 2 + mesa.scrollLeft) + 'px'; l.style.top = (r.top - m.top + r.height / 2 + mesa.scrollTop) + 'px';
+      if (alvo.r) l.style.setProperty('--r', alvo.r + 'px');
+      sobre.appendChild(l); fase(l, 4600);
+    };
+    luzes.filter(Boolean).forEach(a => poe(a, false));
+    fracas.filter(Boolean).forEach(a => poe(a, true));
+    if (!reduz()) mesa.querySelectorAll(seres).forEach((v, i) => {
+      if (v.classList.contains('fx-vivo')) return;
+      v.classList.add('fx-vivo');
+      v.style.animationDelay = `-${Math.round((performance.now() + i * 1700) % 9200)}ms, -${Math.round((performance.now() + i * 2900) % 13600)}ms`;
+    });
+  };
+
+  /* ---------- 24. Dados que ensinam a regra ----------
+   * FX.dadoConta(dado) mostra "+1" saltando sobre o dado que conta; FX.dadoFora(dado) acinzenta e encolhe
+   * o que não conta. O jogador vê a regra (o que vale e o que não vale) sem ler. */
+  FX.dadoConta = (dado, txt = '+1') => {
+    garanteCssAmbiente();
+    const s = document.createElement('span'); s.className = 'fx-mais'; s.textContent = txt; dado.appendChild(s);
+    if (reduz()) return;
+    s.animate([{ opacity: 0, translate: '-50% 14px', scale: '.4' }, { opacity: 1, translate: '-50% -18px', scale: '1.25', offset: .45 }, { opacity: 1, translate: '-50% -14px', scale: '1' }],
+      { duration: D(520), easing: EASE.salta, fill: 'both' });
+    FX.juice(dado, .35);
+  };
+  FX.dadoFora = dado => { garanteCssAmbiente(); dado.classList.add('fx-fora'); };
+
+  /* ---------- 25. Vulto novo sobe da Névoa ----------
+   * FX.surgir(el): o Vulto que acabou de chegar sobe 40 px saindo do escuro, com um sopro de névoa. */
+  FX.surgir = (el, atraso = 0) => {
+    if (!el || reduz()) return;
+    el.animate([{ opacity: 0, translate: '0 40px', filter: 'brightness(.15)' }, { opacity: 1, translate: '0 0', filter: 'brightness(1)' }],
+      { duration: D(720), delay: D(atraso), easing: EASE.sai, fill: 'backwards' });
+    setTimeout(() => el.isConnected && FX.particulas(el, 'nevoa', { qtd: 22 }), D(atraso));
+  };
+
   global.FX = FX;
 })(window);
 
@@ -1264,12 +1365,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function render() {
     if (!window.FX || !P) return renderBase();
     const f1 = FX.flipAntes($, '.mao .cm[data-uid]'), f2 = FX.flipAntes($, '.mesa .vc[data-v]', 'v'), f3 = FX.numerosAntes($, ['.orbe b', '.pilhas b']);
+    const vA = U.fxVBase || new Set([...$.querySelectorAll('.mesa .vc[data-v]')].map(e => e.dataset.v));
     const r = renderBase();
-    try { f1({ entrada: true }); f2({ entrada: false }); f3(); fxDepois(); } catch (e) { console.warn('fx', e); }
+    try { f1({ entrada: true }); f2({ entrada: false }); f3();
+      if (U.invasao) U.fxVBase = vA; else { U.fxVBase = null; let k = 0; if (vA.size) $.querySelectorAll('.mesa .vc[data-v]').forEach(e => { if (!vA.has(e.dataset.v)) FX.surgir(e, 150 * k++); }); }
+      fxDepois(); } catch (e) { console.warn('fx', e); }
     return r;
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    const mesa = $.querySelector('.mesa.playmat');
+    if (mesa) FX.ambiente(mesa, { luzes: [mesa.querySelector('#braseiro')], fracas: [...mesa.querySelectorAll('.cidade3 .dt')].filter((_, i, a) => i === 0 || i === a.length - 1) });
     $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
       if (rar === 'rara') FX.brilho(b, 'rara'); else if (rar === 'exclusiva') FX.brilho(b, 'exclusiva', { medalhao: [.84, .42, .105] }); });
     if (U.folha === 'inspecionar' && U.fxDe) { const img = $.querySelector('.zoom img'); if (img) FX.ampliar(U.fxDe, img); U.fxDe = null; }
@@ -1568,7 +1674,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
     let q = 0; const giro = setInterval(() => { q = q % 4 + 1; els.forEach(e => { if (!e.classList.contains('parou')) { e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); e.querySelector('.dimg').src = `img/dados/d20_giro_${q}.webp`; } }); }, 70);
     els.forEach((e, i) => setTimeout(() => {
-      const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) e.classList.add('conta'); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
+      const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e); } else if (window.FX) FX.dadoFora(e); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;
       e.querySelector('b').textContent = x.n; e.querySelector('small').textContent = M.NOME_IC[x.f].split(' ')[0]; Som.toca('dado_cai');
       if (i === els.length - 1) { clearInterval(giro); const n = d.rol.filter(conta).length;
         const cont = k => d.rol.filter(x => x.f === k).length, partes = ['C', 'V', 'U', 'X'].filter(k => cont(k)).map(k => `${cont(k)} ${k === 'X' ? 'Estrela (vale qualquer um)' : M.NOME_IC[k]}`);
