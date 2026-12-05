@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-141331 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-142852 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -58,6 +58,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-140410 | Aprovados pelo autor ("aprovei tudo"): **animação do chefe** (seção 2q; `tabuleiro.js` da main d261b17: peça grande, entrada, ataque, queda) e **selo "Ver carta"** (seção 2r; `segurar.js` depois do cenas.js, com `SEGURAR.ligar()`, e `segurar.css` no fim do `estilo.css`). No jogo: `esperarCenaDoChefe` em tela_luta.js. Na vitória sobre o chefe no meio do turno, a tela de fim espera a `.tab-cena` aparecer e sumir (até 3 s para aparecer, 14 s no máximo). Existe `window.ARC_SEGURAR = { ms, tol }` |
 | 20261205-141001 | Fluidez (seção 2s): `tabuleiro.js` da main 630540d, que decodifica as artes antes da cena e baixa a barra de Vida do chefe por scaleX |
 | 20261205-141331 | Correção: a 141001 levou por engano o `tabuleiro.js` 630540d, que já trazia os marcos da Névoa (2t, ainda sem aprovação) sem a pasta img/marcos. Agora vai a 4623dc5: chefe e fluidez, sem marcos |
+| 20261205-142852 | Aprovados pelo autor (repassado pela sessão de gráficos): **etapa 4 parte 1** (2p). As fontes vêm do próprio site, em `fontes/` com as licenças OFL; o link do Google Fonts saiu e entraram 2 preloads e `fontes/fontes.css`. Também entraram o `vibra.js`, com `VIBRA.ligar()` depois do SEGURAR, e o `acabamento.css` no fim do `estilo.css`. **Marcos da Névoa** (2t): `img/marcos/`. O `tabuleiro.js` e o `segurar.js` vêm da main 3fe743f (2q a 2v). A queda do chefe agora espera com `TAB.esperar()` (no máximo 14 s), e o observador antigo fica de reserva. Nenhum pedido sai do site |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
