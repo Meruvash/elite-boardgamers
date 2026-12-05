@@ -355,7 +355,7 @@ A 141001 copiou o `tabuleiro.js` com o código dos marcos (2t), mas sem `img/mar
 
 O que ainda espera o autor, quando mora num arquivo que já está no jogo (como o `tabuleiro.js`), vai atrás de uma chave desligada (`global.TAB_<COISA>_LIGADO` ou equivalente) ou num arquivo à parte. Assim o construtor sempre pode copiar o arquivo mais novo do laboratório sem levar o que não foi aprovado. Ele liga a chave quando o autor aprovar.
 
-## 2w. Placa nova do Vulto, molde "vulto2" (item 9; amostras da sessão de arte, commit c68138a; ADIADO pelo autor em 05/12/2026: "o custo de tempo é alto para algo que já funciona"; fica para o futuro, NÃO gerar as cartas agora)
+## 2w. Placa nova do Vulto, molde "vulto2" (item 9; amostras da sessão de arte, commit c68138a; ADIADO pelo autor em 05/12/2026; depois APROVADO pelo autor em 05/12/2026: "eu aprovei porque as cartas já iam ser regeradas mesmo, então era conveniente já fazer agora". Entra junto com a regeneração das cartas, pelas sessões de arte e do jogo)
 
 Prévia à parte: `/prototipos/arcvalion/graficos/previa/vulto2/`. É a mesma prévia do jogo, mas todo Vulto em jogo vira, em rodízio, uma das 3 amostras (Cavaleiro Sem Rosto, O Vigia dos Mil Olhos, Arauto Banido). Isso é só da prévia, feito com `lab/amostra_vulto2.js`; a Palavra e os ícones embaixo da carta continuam os do Vulto original, então podem não bater com o texto.
 - **O que muda na placa**: a ilustração ganha cerca de 20% de altura; o escudo da Vida e a moeda do Ataque descem para a borda de baixo da arte; a caixa de texto fica mais baixa. As caixas do manifesto acompanham (Vida [0.0706, 0.5205, 0.1882, 0.6167], Ataque [0.7926, 0.519, 0.9324, 0.612], marcas [0.2132, 0.5327, 0.7794, 0.6108]).
@@ -378,7 +378,7 @@ Aberta no site, na emulação de um Pixel 7: as fontes carregam do próprio site
 - Conferido em 390x844 e 390x600, sem erros. Vitrine: `previa/?` → "Dados que ensinam a regra" (`previa/jogo/?demo=dados`).
 - Integração depois da aprovação: carregar `dados_ensina.js` depois do `tela_luta.js`. Não há chamada `ligar()` a fazer: o arquivo se liga ao carregar.
 
-## 2y. Etapa 5, parte 1: a carta explica o que faz (ESPERANDO O AUTOR; arquivo separado `lab/explica.js`, só na prévia)
+## 2y. Etapa 5, parte 1: a carta explica o que faz (APROVADO pelo autor em 05/12/2026: "aprovei a carta, explica o que faz"; pode ir para o jogo; arquivo separado `lab/explica.js`, só na prévia)
 - Na carta ampliada (folha "inspecionar", aberta pelo selo "Ver carta"), aparece logo abaixo da carta um painel "O que esta carta faz" com uma cena curta em laço:
   - **Espada**: as Espadas da carta (`EF.E`) voam até um Vulto da mesa e cada uma apaga 1 quadradinho de Vida, com "−1"; depois um d20 cai em 5 e tira mais 1.
   - **Palavra**: os ícones da carta (`EF.ic`; "CU" alterna Confiança e Urgência, "T" vale qualquer) voam para os ícones que a Pessoa pede e os acendem; depois um d20 cai em 14 e acende mais um.
@@ -391,3 +391,10 @@ Aberta no site, na emulação de um Pixel 7: as fontes carregam do próprio site
   - Essa área vale para toda carta da mão, mesmo as que não têm Espada nem Palavra. A lista antiga de termos da folha some, e fica só a linha do "Verso".
   - Na Palavra, a cena segue a regra nova: os ícones pedidos aparecem na ordem Urgência, Confiança, Valor. O Valor começa com um cadeado, que cai quando a Urgência enche.
 - Integração depois da aprovação: carregar `explica.js` depois do `tela_folhas.js`. Se a sessão do jogo mudar a estrutura do `.zoom` (plano de textos curtos e carta ampliada com explicação), basta que a carta ampliada continue num `.zoom`.
+
+## Prévia direta: luta começa pelo motor (05/12/2026)
+- O autor abriu um botão da vitrine e caiu na capa do jogo, sem a cena: "eu tive que entrar no jogo, não me apareceu a cena direto". A causa provável é o progresso salvo no aparelho, que muda a capa, ou uma cópia antiga da página guardada no aparelho.
+- Correção no `lab/demo.js`: a luta começa direto pelo motor (`MESA.novaPartida` e `render()`), sem clicar na capa. O botão da capa fica só como reserva.
+- Se a cena pedida não existir (página antiga no aparelho), a faixa avisa e oferece "Ver de novo".
+- Os arquivos da prévia e os links da vitrine levam `?v=` com a versão, para o aparelho não usar cópia antiga.
+- Conferido como jogador que já começou uma descida: abre direto na cena.

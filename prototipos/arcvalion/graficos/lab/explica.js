@@ -1,4 +1,4 @@
-/* explica.js: Etapa 5, parte 1 (sessão de gráficos, 05/12/2026). ESPERANDO O AUTOR: arquivo separado, só na prévia.
+/* explica.js: Etapa 5, parte 1 (sessão de gráficos, 05/12/2026). APROVADO pelo autor em 05/12/2026: pode ir para o jogo (carregar depois do tela_folhas.js e do glossario.js).
  * A carta explica o próprio efeito. Na carta ampliada (folha "inspecionar"), uma cena curta em laço mostra o que ela faz:
  *  - Espada: as Espadas da carta voam até um Vulto e cada uma tira 1 de Vida; depois um dado cai de 1 a 7 e tira mais 1.
  *  - Palavra: os ícones da carta voam para os ícones que a Pessoa pede; depois um dado de 8 a 20 dá mais um ícone.

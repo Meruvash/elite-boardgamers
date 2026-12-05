@@ -13,9 +13,13 @@
   const botao = txt => [...document.querySelectorAll('button')].find(b => b.offsetParent && b.textContent.trim().startsWith(txt));
   const ctx = () => ({ P: global.MESA_DEBUG && global.MESA_DEBUG(), M: global.MESA });
   // começa uma luta avulsa, sem o treino
+  // Começa a luta DIRETO pelo motor, sem passar pela capa: quem já jogou neste aparelho tem progresso salvo e a capa
+  // muda (pedido do autor, 05/12/2026: "não me apareceu a cena direto"). O botão da capa fica só de reserva.
   async function luta() {
-    try { localStorage.setItem('arc_treino_visto', '1'); } catch (e) {}
-    clica(await ate(() => document.getElementById('jogar')));
+    await ate(() => global.MESA && typeof global.MESA.novaPartida === 'function' && document.body.children.length, 8000);
+    await dorme(300);
+    try { (0, eval)("P = MESA.novaPartida({ ritmo: true, nivel: 'normal' }); MESA.comecarTurnoDireto(P); U.folha = null; U.insp = null; render();"); }
+    catch (e) { console.warn('demo: luta direta falhou, uso a capa', e); clica(await ate(() => document.getElementById('jogar'))); }
     await ate(() => document.querySelector('.mao .cm'), 10000);
     for (const t of ['Entendi', 'Pular', 'Pular mesmo']) { const b = botao(t); if (b) { clica(b); await dorme(400); } }
     await dorme(600);
@@ -70,7 +74,7 @@
   }
 
   addEventListener('load', async () => {
-    const c = CENAS[ID]; if (!c) return;
+    const c = CENAS[ID] || { titulo: 'Cena não encontrada', olhar: 'Esta página está numa versão antiga guardada no aparelho. Toque em "Ver de novo" para recarregar.', async roda() {} };
     faixa(c);
     try { await luta(); await c.roda(ctx()); } catch (e) { console.warn('demo', e); }
   });
