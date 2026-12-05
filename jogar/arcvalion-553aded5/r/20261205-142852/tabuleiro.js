@@ -128,11 +128,11 @@
   }
 
   // monta a cena com a foto dada; devolve { el, tab, pecas, mostra(foto), peca(uid) }
-  function montar(foto, texto, livre = 0) {
+  function montar(foto, texto, livre = 0, acabou = false) {
     estilo();
     const el = document.createElement('div'); el.className = 'tab-cena'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', texto);
     if (livre) { el.classList.add('meio'); el.style.setProperty('--livre', livre + 'px'); }
-    el.innerHTML = `<div class="faixa">${texto}</div><div class="pula">${livre ? 'toque numa carta para jogar' : 'toque para pular'}</div><div class="tab"><div class="chao"></div><svg width="${LARG}" height="${ALT}"></svg><div class="pecas"></div></div>`;
+    el.innerHTML = `<div class="faixa">${texto}</div><div class="pula">${livre && !acabou ? 'toque numa carta para jogar' : 'toque para pular'}</div><div class="tab"><div class="chao"></div><svg width="${LARG}" height="${ALT}"></svg><div class="pecas"></div></div>`;
     document.body.appendChild(el);
     const tab = el.querySelector('.tab'), svg = el.querySelector('svg'), pecas = el.querySelector('.pecas');
     if (TAB.lugar && global.AMB) { const am = global.AMB.ligar(tab, TAB.lugar, { forca: .85 }); if (am) tab.insertBefore(am.el, svg); }   // o ar do lugar da Descida, sobre o chão
@@ -158,10 +158,12 @@
     svg.innerHTML = g;
     const add = (cls, x, y, html) => { const e = document.createElement('div'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = html; pecas.appendChild(e); return e; };
     const n = centro(...NEVOA), MK = foto.marco, mdir = global.TAB_MARCOS || `${TAB.base}img/marcos/`;
-    if (MK) add('empe mnevoa ' + MK, n.x, n.y + 19, MK === 'coracao'
+    if (MK) { const mk = add('empe mnevoa ' + MK, n.x, n.y + 19, MK === 'coracao'
       ? `<img src="${mdir}marco_coracao_base.webp" alt="" draggable="false"><img class="pulsa" src="${mdir}marco_coracao.webp" alt="" draggable="false">`
       : `<img src="${mdir}marco_${MK}.webp" alt="" draggable="false">`);
-    add('bruma', n.x, n.y, ''); add('empe rot n', MK ? n.x - 104 : n.x, MK ? n.y - 4 : n.y - 26, 'Névoa');
+      mk.querySelectorAll('img').forEach(i => i.addEventListener('error', () => mk.remove(), { once: true })); }   // sem a arte (pasta img/marcos ausente), a Névoa fica como antes
+    add('bruma', n.x, n.y, ''); const rotN = add('empe rot n', MK ? n.x - 104 : n.x, MK ? n.y - 4 : n.y - 26, 'Névoa');
+    if (MK) pecas.querySelectorAll('.mnevoa img').forEach(i => i.addEventListener('error', () => { rotN.style.left = n.x + 'px'; rotN.style.top = (n.y - 26) + 'px'; }, { once: true }));
     ORDEM.forEach(z => { const q = centro(...ZONAS[z]), lado = z === 'campo' ? -1 : 1; add('empe rot', q.x + lado * 84, q.y - 8, NOME[z]); });
     const B = foto.bairros.slice(0, 4).map((b, i) => { const q = centro(...HEX_B[i]);
       const bx = add('bairro' + (b.caido ? ' caido' : ''), q.x, q.y, ''); bx.style.backgroundImage = `url("${TAB.base}img/mesa/distrito_${b.id}.webp")`;
@@ -230,7 +232,14 @@
 
   // as cenas entram em fila: se o turno se encerra sozinho enquanto a cena da vitória roda, a invasão espera ela acabar
   let fila = Promise.resolve();
-  const naFila = fn => { const r = fila.then(fn); fila = r.catch(() => {}); return r; };
+  // TAB.ocupado: a promessa da fila de cenas enquanto houver cena rodando ou esperando, senão null.
+  // O jogo espera por ela antes de abrir a tela de fim ou a Audiência (a queda do chefe acaba antes de a folha cobrir a mesa).
+  let pendentes = 0;
+  const naFila = fn => { pendentes++; const r = fila.then(fn); fila = r.catch(() => {}).then(() => { if (--pendentes === 0) TAB.ocupado = null; }); TAB.ocupado = fila; return r; };
+  TAB.ocupado = null;
+  // TAB.esperar(): resolve quando nenhuma cena roda nem espera. Dá antes a vez ao gancho depoisDoRender (setTimeout 0),
+  // para a cena que um redesenho acabou de disparar já estar na fila. Uso: await TAB.esperar(); antes de abrir a folha de fim.
+  TAB.esperar = async () => { await new Promise(r => setTimeout(r, 30)); while (TAB.ocupado) await TAB.ocupado; };
   // a cena roda até o fim ou até o toque; sai com um esmaecer
   function rodar(cena, roteiro) {
     return new Promise(fim => {
@@ -288,7 +297,7 @@
     // (decisão do autor, 05/12/2026). No fim do turno, a cena ocupa a tela toda.
     const mao = !o.fim && document.getElementById('mao'), rm = mao && mao.getBoundingClientRect();
     const livre = rm && rm.height && rm.top > innerHeight * .45 ? Math.round(innerHeight - rm.top + 6) : 0;
-    const cena = montar(antes, o.titulo || 'No tabuleiro', livre);
+    const cena = montar(antes, o.titulo || 'No tabuleiro', livre, !!(depois && depois.acabou));   // luta acabada: nada de "toque numa carta"
     const A = lugarDe(antes), B2 = lugarDe(depois), som = n => { try { o.som && o.som(n); } catch (e) {} };
     const pas = o.passos || [];
     const RA = antes.rei || null, RD = depois.rei || null;
@@ -519,7 +528,7 @@
       fora: R.fora != null && R.fora >= P.rodada, alvo: INT.rei ? INT.rei.dist : -1,
       vencido: P.fim === 'vitoria' || !!P.audiencia, palavra: R.caminho === 'P' || !!R.rendeu || !!P.audiencia } : null;
     return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
-      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei, marco: marcoDe(P) };
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei, marco: marcoDe(P), acabou: !!P.fim };
   };
   const H = global.ARC_GANCHOS = global.ARC_GANCHOS || {};
   const pendura = (nome, f) => (H[nome] = H[nome] || []).push(f);
