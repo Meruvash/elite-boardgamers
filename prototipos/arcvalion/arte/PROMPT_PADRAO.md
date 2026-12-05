@@ -45,6 +45,8 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | Twrch Trwyth (bestiário) | roxo de urze e marrom de turfa, prata |
 | Zmei (bestiário) | jade esfumaçado e aço frio |
 | Nuckelavee (bestiário) | verde-mar doentio e preto, veias amarelas |
+| Vitória larga (tela de fim) | rosa e ouro de aurora, sombra turquesa |
+| Derrota larga (tela de fim) | azul-ardósia frio e cinza-verde de geada, brasa morta |
 
 ## Colorização rica (pedido do autor, 03/12/2026)
 
