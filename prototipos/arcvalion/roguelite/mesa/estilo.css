@@ -823,3 +823,14 @@ img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
 @keyframes segFio { to { stroke-dashoffset: 0; } }
 @keyframes segSai { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .seg-ver { animation: none; } }
+
+/* Opções da capa mais legíveis (sessão de gráficos, etapa 4 parte 1, seção 2p; aprovado pelo autor em 05/12/2026) */
+/* acabamento.css: Etapa 4 da auditoria gráfica (05/12/2026). Licença MIT. Nenhuma letra abaixo de 14 px.
+ * Capa: a linha da versão e as Opções ficavam por cima da parte clara da arte (a lanterna e a névoa) e quase sumiam
+ * (visto no Pixel 7 com as Opções abertas). Agora o "Opções" é uma pílula escura com borda de latão, como o título da rolagem
+ * dos dados; aberto, ganha um painel escuro; a versão ganha sombra e um tom mais claro. */
+.titulo.capa .versao { color: #c4b49a; text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .85); }
+.titulo.capa .opcoes summary { width: fit-content; margin: 0 auto; padding: 6px 18px; border-radius: 99px; background: rgba(12, 7, 12, .74);
+  box-shadow: 0 0 0 1px rgba(233, 196, 106, .45), 0 2px 8px rgba(0, 0, 0, .5); }
+.titulo.capa .opcoes[open] { margin-top: 6px; padding: 6px 10px 10px; border-radius: 16px; background: rgba(12, 7, 12, .8); box-shadow: 0 0 0 1px rgba(184, 148, 90, .35), 0 4px 18px rgba(0, 0, 0, .6); }
+.titulo.capa .opcoes .rot { text-shadow: 0 1px 3px #000; }

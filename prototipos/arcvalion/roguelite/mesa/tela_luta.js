@@ -344,7 +344,11 @@
   // Se a cena não aparecer em 3 s (ou passar de 14 s), abre assim mesmo: nunca trava.
   function esperarCenaDoChefe(fn) {
     if (!window.TAB || P.treino || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
-    U.esperaCena = true; render(); const t0 = Date.now(); let viu = false;
+    U.esperaCena = true; render();
+    if (typeof TAB.esperar === 'function') {   // a fila de cenas do tabuleiro.js (seção 2u): resolve quando a cena da queda acaba; 14 s no máximo
+      let feito = false; const vai = () => { if (feito) return; feito = true; U.esperaCena = false; fn(); };
+      Promise.resolve().then(() => TAB.esperar()).then(vai, vai); setTimeout(vai, 14000); return; }
+    const t0 = Date.now(); let viu = false;
     const iv = setInterval(() => { const c = document.querySelector('.tab-cena'); if (c) viu = true;
       if ((viu && !c) || (!viu && Date.now() - t0 > 3000) || Date.now() - t0 > 14000) { clearInterval(iv); U.esperaCena = false; fn(); } }, 150);
   }
