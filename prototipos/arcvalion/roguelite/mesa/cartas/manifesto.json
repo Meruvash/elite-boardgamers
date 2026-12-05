@@ -4940,6 +4940,1165 @@
     ]
    },
    "frente": "juramento_publico"
+  },
+  "isca": {
+   "nome": "Isca",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "isca_vulto"
+  },
+  "isca_vulto": {
+   "nome": "Peixeira dos Corwen",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6801,
+     0.8491,
+     0.7228,
+     0.8774
+    ]
+   },
+   "frente": "isca"
+  },
+  "punho_na_mesa": {
+   "nome": "Punho na Mesa",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "punho_na_mesa_vulto"
+  },
+  "punho_na_mesa_vulto": {
+   "nome": "Capataz dos Vhalden",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6868,
+     0.8491,
+     0.7294,
+     0.8774
+    ]
+   },
+   "frente": "punho_na_mesa"
+  },
+  "avanco_em_linha": {
+   "nome": "Avanço em Linha",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "avanco_em_linha_vulto"
+  },
+  "avanco_em_linha_vulto": {
+   "nome": "Javali do Aterro",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "avanco_em_linha"
+  },
+  "mao_firme": {
+   "nome": "Mão Firme",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "mao_firme_vulto"
+  },
+  "mao_firme_vulto": {
+   "nome": "Vespa de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "mao_firme"
+  },
+  "palavra_pesada": {
+   "nome": "Palavra Pesada",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "palavra_pesada_vulto"
+  },
+  "palavra_pesada_vulto": {
+   "nome": "Cereira dos Sevrin",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6868,
+     0.8491,
+     0.7294,
+     0.8774
+    ]
+   },
+   "frente": "palavra_pesada"
+  },
+  "meias_verdades": {
+   "nome": "Meias Verdades",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "meias_verdades_vulto"
+  },
+  "meias_verdades_vulto": {
+   "nome": "Escrivão dos Lenmark",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "meias_verdades"
+  },
+  "golpe_certeiro": {
+   "nome": "Golpe Certeiro",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "golpe_certeiro_vulto"
+  },
+  "golpe_certeiro_vulto": {
+   "nome": "Coruja de Fuligem",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "golpe_certeiro"
+  },
+  "ultimato": {
+   "nome": "Ultimato",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "ultimato_vulto"
+  },
+  "ultimato_vulto": {
+   "nome": "Lanceira dos Druvar",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "ultimato"
+  },
+  "elo_final": {
+   "nome": "Elo Final",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "elo_final_vulto"
+  },
+  "elo_final_vulto": {
+   "nome": "Cão de Guarda Perdido",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 9,
+   "ataque_base": 3,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "elo_final"
+  },
+  "trato_fechado": {
+   "nome": "Trato Fechado",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "trato_fechado_vulto"
+  },
+  "trato_fechado_vulto": {
+   "nome": "Feitor do Cais",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6868,
+     0.8491,
+     0.7294,
+     0.8774
+    ]
+   },
+   "frente": "trato_fechado"
+  },
+  "cerco_paciente": {
+   "nome": "Cerco Paciente",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "cerco_paciente_vulto"
+  },
+  "cerco_paciente_vulto": {
+   "nome": "Golem de Escora",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 11,
+   "ataque_base": 4,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "cerco_paciente"
+  },
+  "discurso_na_praca": {
+   "nome": "Discurso na Praça",
+   "lado": "frente",
+   "raridade": "rara",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "discurso_na_praca_vulto"
+  },
+  "discurso_na_praca_vulto": {
+   "nome": "Ferreira dos Therion",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 12,
+   "ataque_base": 3,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "discurso_na_praca"
+  },
+  "cumprimento": {
+   "nome": "Cumprimento",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "cumprimento_vulto"
+  },
+  "cumprimento_vulto": {
+   "nome": "Menino de Recados",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6801,
+     0.8491,
+     0.7228,
+     0.8774
+    ]
+   },
+   "frente": "cumprimento"
+  },
+  "deixa_no_ar": {
+   "nome": "Deixa no Ar",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "deixa_no_ar_vulto"
+  },
+  "deixa_no_ar_vulto": {
+   "nome": "Aguadeira dos Corwen",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 8,
+   "ataque_base": 1,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6801,
+     0.8491,
+     0.7228,
+     0.8774
+    ]
+   },
+   "frente": "deixa_no_ar"
+  },
+  "empurrao": {
+   "nome": "Empurrão",
+   "lado": "frente",
+   "raridade": "comum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "empurrao_vulto"
+  },
+  "empurrao_vulto": {
+   "nome": "Bode de Cinza",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "empurrao"
+  },
+  "carta_na_manga": {
+   "nome": "Carta na Manga",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "carta_na_manga_vulto"
+  },
+  "carta_na_manga_vulto": {
+   "nome": "Jogador de Dados",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.6868,
+     0.8491,
+     0.7294,
+     0.8774
+    ]
+   },
+   "frente": "carta_na_manga"
+  },
+  "provocacao": {
+   "nome": "Provocação",
+   "lado": "frente",
+   "raridade": "incomum",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "provocacao_vulto"
+  },
+  "provocacao_vulto": {
+   "nome": "Gralha de Fuligem",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 7,
+   "ataque_base": 2,
+   "familia": "Criatura da Cinza",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {},
+   "frente": "provocacao"
   }
  },
  "melhorias": {

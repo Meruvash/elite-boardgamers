@@ -2763,8 +2763,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Meias Verdades",
@@ -2814,8 +2814,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Golpe Certeiro",
@@ -2854,8 +2854,8 @@
     "habil": "",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Punho na Mesa",
@@ -2903,8 +2903,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Ultimato",
@@ -2953,8 +2953,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Cerco Paciente",
@@ -2993,8 +2993,8 @@
     "habil": "",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Elo Final",
@@ -3034,8 +3034,8 @@
     "habil": "",
     "esp": "+2 Crédito e 1 Espólio"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Avanço em Linha",
@@ -3075,8 +3075,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Mão Firme",
@@ -3115,8 +3115,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Palavra Pesada",
@@ -3166,8 +3166,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Trato Fechado",
@@ -3218,8 +3218,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Discurso na Praça",
@@ -3270,8 +3270,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Cumprimento",
@@ -3321,8 +3321,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Deixa no Ar",
@@ -3372,8 +3372,8 @@
     "caido_atk": 2,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Carta na Manga",
@@ -3423,8 +3423,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Empurrão",
@@ -3463,8 +3463,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Provocação",
@@ -3503,8 +3503,8 @@
     "habil": "",
     "esp": "+1 Crédito e 1 Espólio"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   }
  ],
  "reserva": [],
