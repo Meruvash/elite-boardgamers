@@ -19,10 +19,16 @@ A rodada de 6 fases saiu: um turno agora é jogar cartas até acabarem as açõe
 
 **O turno, em 4 passos:**
 
-1. **Começo:** complete a mão até 5 cartas (do descarte; com as Brumas vazias, suba a Vigília). Você tem 3 ações.
+1. **Começo:** complete a mão até 5 cartas (do descarte; com as Brumas vazias, suba a Vigília). Receba a energia do turno (tabela abaixo).
 2. **Jogue:** escolha uma carta e o Vulto alvo, e role os d20. Carta de Espada luta, carta de Palavra negocia; o caminho é o da carta.
 3. **Combo:** cada carta já jogada no turno dá +1 na próxima tentativa, até +2.
-4. **Fim:** acabaram as ações, ou nenhuma carta da mão pode ser paga, e a Invasão roda (torres, Devastar, Construir, Explorar, a estrada anda). Próximo turno.
+4. **Fim:** acabou a energia, ou nenhuma carta da mão pode ser paga, e a Invasão roda (torres, Devastar, Construir, Explorar, a estrada anda). Próximo turno.
+
+**Energia que cresce** (decisão do autor, 05/12/2026: "Energias pros custos mais elevados aumenta a cada turno"). A energia paga o custo das cartas. Ela começa em 3 no 1º turno de cada luta e sobe 1 por turno, até 7. Energia que sobra não passa para o turno seguinte. É ela que abre espaço para as cartas de custo 4 a 7.
+
+| Turno da luta | 1 | 2 | 3 | 4 | 5 em diante |
+| --- | --- | --- | --- | --- | --- |
+| Energia | 3 | 4 | 5 | 6 | 7 |
 
 **O que saiu da luta:**
 
