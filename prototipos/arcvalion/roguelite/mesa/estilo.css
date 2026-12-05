@@ -568,3 +568,22 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
   background: inherit; box-shadow: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .explica-bolha.fx-cauda.de-cima::before { top: -9px; }
 .explica-bolha.fx-cauda.de-baixo::before { bottom: -9px; rotate: 225deg; }
+
+/* Fundo da luta por lugar (sessão de gráficos, main 9514e1a, ENTREGA_AO_JOGO.md 2i) */
+/* mesa_lugar.css: o mapa de cada lugar da Descida no fundo da luta (05/12/2026). Licença MIT.
+ * Os mapas (img/descida/mesa_<lugar>.webp, 1170x2532) são verticais: o tema fica no alto e no pé, e o centro é escuro
+ * de propósito, para as cartas. A mesa é mais larga (uns 350x440), então "cover" mostrava só o centro escuro.
+ * Aqui o mapa entra em duas partes: o alto, na largura da mesa e preso em cima (no fundo da .mesa), e o pé, preso
+ * embaixo (no ::after, que se funde por cima com degradê). O jogo só passa a imagem: style="--mapa:url(img/descida/mesa_<lugar>.webp)".
+ * A névoa roxa do fx.js e a vinheta ficam mais fracas aqui, para o lugar aparecer. */
+.mesa.playmat.masmorra[data-lugar] { isolation: isolate;
+  background: radial-gradient(120% 50% at 50% 100%, rgba(255, 150, 60, .10), transparent 60%),
+    linear-gradient(rgba(10, 7, 12, 0), rgba(10, 7, 12, .3) 34%, rgba(10, 7, 12, .3) 72%, rgba(10, 7, 12, 0)),
+    var(--mapa, none) center top / 100% auto no-repeat, #0e0b10;
+  background-attachment: local; }
+.mesa.playmat.masmorra[data-lugar]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(10, 7, 12, .4), rgba(10, 7, 12, .12) 70%), var(--mapa, none) center bottom / 100% auto no-repeat;   /* um véu leve: os textos da mesa seguem legíveis */
+  -webkit-mask: linear-gradient(transparent, #000 42%); mask: linear-gradient(transparent, #000 42%); }
+.mesa.playmat.masmorra[data-lugar] .fx-nev { opacity: .22; }
+.mesa.playmat.masmorra[data-lugar] .fx-nev.b { opacity: .16; }
+.mesa.playmat.masmorra[data-lugar] .fx-vinheta { opacity: .45; }
