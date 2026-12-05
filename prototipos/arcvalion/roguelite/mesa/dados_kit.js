@@ -3552,8 +3552,8 @@
     "caido_atk": 3,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   }
  ],
  "reserva": [],

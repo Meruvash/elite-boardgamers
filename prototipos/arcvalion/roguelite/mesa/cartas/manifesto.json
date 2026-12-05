@@ -6099,6 +6099,82 @@
    ],
    "palavra": {},
    "frente": "provocacao"
+  },
+  "o_monge_estudioso": {
+   "nome": "O Monge Estudioso",
+   "lado": "frente",
+   "raridade": "exclusiva",
+   "encaixe_sup": [
+    0.8713,
+    0.2539,
+    1.0,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.8713,
+    0.6055,
+    1.0,
+    0.7227
+   ],
+   "vulto": "o_monge_estudioso_vulto"
+  },
+  "o_monge_estudioso_vulto": {
+   "nome": "Noviço que Largou os Livros",
+   "lado": "vulto",
+   "encaixe_sup": [
+    0.0,
+    0.2539,
+    0.1287,
+    0.3711
+   ],
+   "encaixe_inf": [
+    0.0,
+    0.6055,
+    0.1287,
+    0.7227
+   ],
+   "vida_base": 10,
+   "ataque_base": 2,
+   "familia": "Pessoa",
+   "vida": [
+    0.0706,
+    0.4468,
+    0.1882,
+    0.543
+   ],
+   "ataque": [
+    0.7926,
+    0.4453,
+    0.9324,
+    0.5381
+   ],
+   "marcas": [
+    0.2132,
+    0.459,
+    0.7794,
+    0.5371
+   ],
+   "palavra": {
+    "C": [
+     0.536,
+     0.8491,
+     0.5787,
+     0.8774
+    ],
+    "V": [
+     0.611,
+     0.8491,
+     0.6537,
+     0.8774
+    ],
+    "U": [
+     0.686,
+     0.8491,
+     0.7287,
+     0.8774
+    ]
+   },
+   "frente": "o_monge_estudioso"
   }
  },
  "melhorias": {
