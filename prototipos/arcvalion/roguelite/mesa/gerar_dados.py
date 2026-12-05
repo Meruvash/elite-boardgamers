@@ -36,7 +36,12 @@ try:
     EXP = EXP + [(dict(f, expansao=True, etapa3=True), v) for f, v in K3.ETAPA3 if slug(f['nome']) not in _ja3]
 except ImportError:
     pass
-for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor'), (getattr(K, 'OFERTA', []), 'oferta'), (EXP, 'oferta')):
+try:
+    import cartas_exclusivas as KXC  # cartas dadas por conquista (kit/cartas_exclusivas.py); nunca entram em oferta
+    EXC = [(dict(f, exclusiva=True), v) for f, v in KXC.EXCLUSIVAS]
+except ImportError:
+    EXC = []
+for lista, origem in ((K.INICIAIS, 'inicial'), (K.GUARDIAO, 'guardiao'), (K.VIGIAMOR, 'vigiamor'), (getattr(K, 'OFERTA', []), 'oferta'), (EXP, 'oferta'), (EXC, 'exclusiva')):
     for f, v in lista:
         c = frente(f, origem); c['vulto'] = v
         # arte já renderizada e copiada para a mesa? (sem ela, o jogo mostra a carta em texto)

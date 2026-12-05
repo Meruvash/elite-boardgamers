@@ -71,3 +71,15 @@ Números (robô, 844 de altura): o treino básico tinha cerca de 55 balões e ho
 No motor: `TREINO[6]` é o turno livre do fim do básico. No jogo: `TR_AULAS` (básico, combos, misturar, chefe) em `index.html`. O presente de 10 Memórias continua sendo do treino básico. As aulas feitas ficam marcadas no aparelho.
 
 O que não segui do padrão, e por quê: a voz do Como Jogar é neutra; aqui o Corvo continua com a voz dele, só mais curta, porque o pedido foi linguagem amigável. Figuras do manual e vídeo não se aplicam: o treino é jogado na própria mesa.
+
+## Recompensas do treino e a carta exclusiva (05/12/2026)
+
+Pedido do autor: "Adiciona também recompensas para todo mundo que completar o tutorial e uma carta exclusiva chamada O Monge Estudioso, que é dada somente aos 7 primeiros que completarem todo o tutorial. A carta precisa ser muito forte."
+
+- **Treino básico:** 10 Memórias (já existia).
+- **Treino completo** (o básico e as três aulas extras): mais 40 Memórias, 6 Pedras da Névoa e 2 Chaves de Ferro, uma vez por aparelho. É perto de metade do que uma Descida de começo rende.
+- **O Monge Estudioso** (`kit/cartas_exclusivas.py`): custo 0, Rápida, com os quatro ícones. "Escolha: Espada +3 ou Palavra: +3 ícones à escolha em 1 Vulto. Compre 1 carta." Por ter os quatro ícones, faz Elo com qualquer carta. Não entra em oferta, prêmio nem Mascate. Quem tem começa toda Descida com ela no baralho (`legado.exclusivas`, lido em `DS.nova`).
+- **Os 7 primeiros.** Quem conta é o servidor do site: `functions/jogar/arcvalion-premio.js`, uma função do Cloudflare Pages que entra no ar junto com o site. Ela guarda um arquivo pequeno por ganhador no bucket R2 que o site já usa (pasta `arcvalion/monge/`), com o identificador aleatório do aparelho, a data e um resumo do IP que muda todo dia. Não guarda nome, e-mail nem IP. Teste: `teste_premio.mjs`.
+- **Limites, ditos com clareza:** o servidor não tem como conferir se o treino foi mesmo completado (quem confere é o jogo, no aparelho), e "pessoa" aqui é "aparelho": quem limpar os dados do navegador é um aparelho novo. A mesma rede não leva duas cartas no mesmo dia.
+- **Sem internet:** as Memórias, Pedras e Chaves são dadas na hora. A carta fica pendente, e o jogo tenta de novo toda vez que abrir.
+- **Arte:** a carta só aparece no jogo e no baralho quando a ilustração chegar. Até lá, a vaga do ganhador fica guardada.

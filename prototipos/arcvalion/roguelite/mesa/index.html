@@ -227,6 +227,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .tr-pag { padding: 12px 14px; border-radius: 14px; background: rgba(18,11,22,.82); box-shadow: inset 0 0 0 1px #6b5a72; } .tr-pag p:last-child { margin-bottom: 0; }
 .tr-pag p, .tr-fim > p { font: 500 19px/1.42 var(--f-txt); color: #e6dac4; }
 .tr-lista { margin: 0 0 8px; padding-left: 20px; font: 500 19px/1.42 var(--f-txt); color: #e6dac4; } .tr-lista li { margin-bottom: 9px; } .tr-lista b, .tr-pag p b { color: #ffe9ad; }
+.tr-ganhou { padding: 10px 12px; border-radius: 12px; background: rgba(60,40,10,.7); box-shadow: inset 0 0 0 1.5px var(--ouro); color: #ffe9ad !important; } .tr-monge { display: grid; justify-items: center; margin: 4px 0 10px; } .tr-monge img { width: min(72%, 260px); height: auto; border-radius: 12px; box-shadow: 0 0 0 2px var(--ouro), 0 8px 22px rgba(0,0,0,.6); }
 .tr-h { margin: 14px 0 6px; font: 900 19px var(--f-tit); color: var(--ouro); } .tr-aulas { display: grid; gap: 8px; margin: 0 0 10px; } .tr-aulas button { display: block; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; border-radius: 12px; background: linear-gradient(#3a2a40, #24182a); box-shadow: inset 0 0 0 1.5px #a07c3e; color: var(--creme); text-align: left; cursor: pointer; } .tr-aulas b { display: block; font: 800 18px var(--f-ui); color: #ffe9ad; } .tr-aulas small { font: 600 15px var(--f-ui); color: #d9cbb0; }
 .tr-niveis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; } .tr-niveis span { padding: 8px 2px; border-radius: 8px; text-align: center; font: 900 15px var(--f-tit); color: #1a1008; }
 .tr-niveis .nv1 { background: linear-gradient(#d99a62, #9a5a2c); } .tr-niveis .nv2 { background: linear-gradient(#eef1f4, #9aa3ad); } .tr-niveis .nv3 { background: linear-gradient(#ffe58a, #c9962a); } .tr-niveis .nvr { background: linear-gradient(#d9a8ff, #7a3fc0); color: #fff; }
@@ -1154,7 +1155,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <div class="tr-aulas">${Object.keys(TR_AULA_NOME).map(a => `<button data-aula="${a}"><b>${TR_AULA_NOME[a]}</b><small>${f[a] ? 'Aula feita. Toque para rever.' : 'Aula extra, opcional'}</small></button>`).join('')}</div>
       <p>O mapa, as Melhorias, o Mascate e o Acampamento estão nas próximas páginas.</p>
       <h3 class="tr-h">Como a Descida acaba</h3><p>Você vence quando derruba ou convence o Rei-Cinza, no fundo da Névoa. Você cai se a sua Vida chegar a zero. Cair faz parte: o que você juntou fica no Acampamento.</p>
-      ${TR_PREMIO ? `<p>Presente do Corvo por terminar o treino: <b>+${TR_PREMIO} Memórias</b> já estão no seu Acampamento.</p>` : ''}`; }],
+      ${TR_PREMIO ? `<p>Presente do Corvo por terminar o treino: <b>+${TR_PREMIO} Memórias</b> já estão no seu Acampamento.</p>` : ''}
+      ${TR && TR.ganhouCompleto ? `<p class="tr-ganhou">Treino completo! <b>+${TR.ganhouCompleto.memorias} Memórias, +${TR.ganhouCompleto.pedras} Pedras da Névoa e +${TR.ganhouCompleto.chaves} Chaves de Ferro</b> já estão no seu Acampamento.</p>` : ''}
+      ${trPremiosHTML()}`; }],
     ['O mapa da Descida', () => `<p>De cada sala saem <b>2 ou 3 caminhos</b>, sempre para baixo. Não dá para voltar: pense no caminho inteiro.</p>
       <p><b>A lanterna (${IC('oleo')} Óleo):</b> cada passo gasta 1 e mostra as salas logo abaixo. Sem Óleo você anda no escuro e as lutas ficam mais difíceis. <b>Clarear</b> (2 de Óleo) mostra 2 andares e é o único jeito de achar uma Fenda.</p>
       <div class="aj-leg">${LEG_SALAS.map(([k, t]) => `<div>${icSala(k)}<span><b>${DS.NO[k].nome}</b>${t}</span></div>`).join('')}</div>
@@ -1173,12 +1176,48 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 `],
   ];
   let TR_PG = 0, TR_PREMIO = 0;
+  // RECOMPENSAS DO TREINO (pedido do autor, 05/12/2026; TREINO.md): quem termina o básico e as três aulas extras ganha
+  // Memórias, Pedras e Chaves (uma vez). Os 7 primeiros do mundo a terminar tudo ganham a carta exclusiva O Monge Estudioso:
+  // quem conta os 7 é o servidor do site (/jogar/arcvalion-premio).
+  const TR_COMPLETO = { memorias: 40, pedras: 6, chaves: 2 }, MONGE = 'o_monge_estudioso', MONGE_URL = '/jogar/arcvalion-premio';
+  let TR_MONGE = { restam: null, pedindo: false };
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
+  function trAulasFeitas() { let f = {}; try { f = JSON.parse(ls('arc_aulas') || '{}'); } catch (e) {} return Object.keys(TR_AULA_NOME).filter(a => f[a]); }
+  const trCompleto = () => !!ls('arc_treino_premio') && trAulasFeitas().length === Object.keys(TR_AULA_NOME).length;
+  function trAparelho() { let d = ls('arc_aparelho'); if (!/^[0-9a-f]{32}$/.test(d || '')) { const b = new Uint8Array(16); crypto.getRandomValues(b); d = [...b].map(x => x.toString(16).padStart(2, '0')).join(''); ls('arc_aparelho', d); } return d; }
+  // entrega a recompensa de quem completou tudo (uma vez) e devolve o que foi dado agora
+  function trEntregarCompleto() { if (!trCompleto() || ls('arc_treino_completo')) return null; ls('arc_treino_completo', '1'); const L = LG.carregar(); L.memorias += TR_COMPLETO.memorias; L.total = (L.total || 0) + TR_COMPLETO.memorias; L.pedras += TR_COMPLETO.pedras; L.chaves += TR_COMPLETO.chaves; LG.salvar(L); return TR_COMPLETO; }
+  const trTemMonge = () => ((LG.carregar().exclusivas) || []).includes(MONGE);
+  // pede a carta ao servidor; "depois" redesenha a tela. Sem rede, tenta de novo na próxima vez que o jogo abrir.
+  function trPedirMonge(depois) {
+    if (!trCompleto() || trTemMonge() || ls('arc_monge') === 'acabou' || TR_MONGE.pedindo || typeof fetch !== 'function') return;
+    TR_MONGE.pedindo = true;
+    fetch(MONGE_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ d: trAparelho() }) }).then(r => r.json()).then(j => {
+      TR_MONGE.pedindo = false;
+      if (j && j.ganhou) { const L = LG.carregar(); L.exclusivas = [...new Set([...(L.exclusivas || []), MONGE])]; L.mongeNumero = j.numero; LG.salvar(L); ls('arc_monge', 'ganhou'); TR_MONGE.restam = null; }
+      else if (j && j.restam === 0) { ls('arc_monge', 'acabou'); TR_MONGE.restam = 0; }
+      depois && depois();
+    }).catch(() => { TR_MONGE.pedindo = false; });
+  }
+  function trVerMonge(depois) { if (TR_MONGE.restam != null || typeof fetch !== 'function') return; fetch(MONGE_URL).then(r => r.json()).then(j => { if (j && typeof j.restam === 'number') { TR_MONGE.restam = j.restam; depois && depois(); } }).catch(() => {}); }
+  function trPremiosHTML() {
+    const feitas = trAulasFeitas().length, tot = Object.keys(TR_AULA_NOME).length, comp = trCompleto(), L = LG.carregar(), tem = (L.exclusivas || []).includes(MONGE), arte = !!(C[MONGE] && C[MONGE].arte), est = ls('arc_monge');
+    const monge = tem ? `<b>A carta é sua${L.mongeNumero ? `: você foi o ${L.mongeNumero}º de 7` : ''}.</b> ${arte ? 'O Monge Estudioso começa no seu baralho em toda Descida.' : 'O Monge Estudioso entra no seu baralho assim que a ilustração ficar pronta.'}`
+      : est === 'acabou' || TR_MONGE.restam === 0 ? 'As 7 cartas já foram entregues.'
+      : comp ? (TR_MONGE.pedindo ? 'Conferindo com o Corvo se ainda há carta…' : 'Não deu para falar com o servidor agora. O jogo tenta de novo quando você abrir de novo, com internet.')
+      : `Os <b>7 primeiros</b> a terminar tudo ganham.${TR_MONGE.restam != null ? ` Restam <b>${TR_MONGE.restam} de 7</b>.` : ''}`;
+    return `<h3 class="tr-h">Recompensas do treino</h3><ul class="tr-lista">
+      <li><b>Treino básico:</b> 10 Memórias. ${ls('arc_treino_premio') ? 'Recebido.' : ''}</li>
+      <li><b>Básico e as 3 aulas extras (${feitas} de ${tot} feitas):</b> mais ${TR_COMPLETO.memorias} Memórias, ${TR_COMPLETO.pedras} Pedras da Névoa e ${TR_COMPLETO.chaves} Chaves de Ferro. ${ls('arc_treino_completo') ? 'Recebido.' : ''}</li>
+      <li><b>Carta exclusiva O Monge Estudioso:</b> ${monge}</li></ul>
+      ${arte && (tem || !comp) ? `<div class="tr-monge"><img src="cartas/leitura/${MONGE}.webp" alt="O Monge Estudioso: custo 0. Espada +3 ou 3 ícones à escolha. Compre 1 carta."></div>` : ''}`;
+  }
   function treinoFimTela() {
     document.querySelectorAll('.pop-combo, .golpe-chefe, .rolagem, .flut').forEach(e => e.remove());
     if (TR && !TR.acabou) {
       TR.acabou = true; clearInterval(TR.rel); document.querySelectorAll('.tr-bal, .tr-veu, .tr-foco').forEach(e => e.remove()); document.body.classList.remove('treino'); TR_PG = 0; TR_PREMIO = 0;
       clearTimeout(timerToast); clearTimeout(timerFim); U.toast = null; U.invasao = null;
-      if (P.fim === 'vitoria' && TR.aula !== 'basico') { Som.toca('vitoria'); try { const f = JSON.parse(localStorage.getItem('arc_aulas') || '{}'); f[TR.aula] = 1; localStorage.setItem('arc_aulas', JSON.stringify(f)); } catch (e) {} }
+      if (P.fim === 'vitoria' && TR.aula !== 'basico') { Som.toca('vitoria'); try { const f = JSON.parse(localStorage.getItem('arc_aulas') || '{}'); f[TR.aula] = 1; localStorage.setItem('arc_aulas', JSON.stringify(f)); } catch (e) {} TR.ganhouCompleto = trEntregarCompleto(); }
       else if (P.fim === 'vitoria') { Som.toca('vitoria'); let ja = false; try { ja = !!localStorage.getItem('arc_treino_premio'); localStorage.setItem('arc_treino_premio', '1'); localStorage.setItem('arc_treino', '1'); localStorage.setItem('arc_tutorial', '1'); } catch (e) { ja = true; }
         if (!ja) { const L = LG.carregar(); L.memorias += 10; LG.salvar(L); TR_PREMIO = 10; } } else Som.toca('derrota');
     }
@@ -1196,6 +1235,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#tr-volta').onclick = () => { TR_PG = Math.max(0, TR_PG - 1); Som.toca('clique'); treinoFimTela(); };
     $.querySelector('#tr-vai').onclick = () => { Som.toca('clique'); if (ult) return treinoSair('descida'); TR_PG++; treinoFimTela(); };
     $.querySelector('#tr-tit')?.addEventListener('click', () => treinoSair('titulo'));
+    if (P && P.fim === 'vitoria' && TR_PG === 0) { const de = () => { if (TR && TR.acabou && TR_PG === 0 && document.querySelector('.tr-fim')) treinoFimTela(); }; trVerMonge(de); trPedirMonge(de); }
     $.querySelectorAll('[data-aula]').forEach(b => b.onclick = () => { const d = TR ? TR.depois : 'titulo'; Som.toca('clique'); TR = null; treinoComecar(d, b.dataset.aula); });
   }
   // o combo aparece na tela: "ELO −1", "ESCADA +2", "CORRENTE!"
@@ -1793,6 +1833,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('#lg-descer').onclick = () => novaDescida();
   }
   function titulo() {
+    try { trPedirMonge(); } catch (e) {}   // quem completou o treino sem internet: tenta buscar a carta exclusiva de novo
     // os botões de começar ficam logo abaixo do título (a tela do iPhone no Safari tem uns 660 px úteis); as opções vão para baixo
     $.innerHTML = `<div class="titulo capa">${SEM_MOV ? '<img class="capa-v" src="img/titulo/capa_animada_poster.webp" alt="">' : '<video class="capa-v" autoplay muted loop playsinline preload="auto" poster="img/titulo/capa_animada_poster.webp"><source src="img/titulo/capa_animada_720.webm" type="video/webm"><source src="img/titulo/capa_animada_720.mp4" type="video/mp4"></video>'}
       <span class="capa-vao" aria-hidden="true"></span><h1><img src="img/titulo/titulo_arcvalion.webp" alt="Arcvalion"></h1>
