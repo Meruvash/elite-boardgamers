@@ -37,14 +37,14 @@ P = mesa([['golpe_de_guarda', 'gancho_de_ferro']]); P.estrada.portao.vultos[0].v
   joga(P, 0, i2); joga(P, 1, i2); const a = { ...w.prog }; ok(w.caminho === 'P' && a.C > 0, 'a Palavra avança (Confiança ' + a.C + ')');
   const pv2 = M.previa(P, 9102, w.uid); ok(pv2 && pv2.mist === 'ameaca' && pv2.uMin >= 1, 'a prévia avisa que a Espada vai ameaçar');
   x = joga(P, 2, i2); ok(x.r.modo === 'ameaca' && w.caminho === 'P' && w.prog.E === 0, 'Ameaçar: fica na Palavra e não fere'); ok(w.prog.U > a.U && w.prog.C === a.C - 1 && w.prog.V === a.V, `Ameaçar: Urgência ${a.U}→${w.prog.U}, Confiança ${a.C}→${w.prog.C}`);
-  // SEQUÊNCIA de Confundir: cada Confundir seguido soma +1 a mais; 3 ou mais tira o revide; 5 ou mais dá energia
+  // SEQUÊNCIA de Confundir: cada Confundir seguido soma +1 a mais; gastar 3 ou mais deixa Atordoado
   P = mesa2([['palavra_mansa', null], ['palavra_mansa', null], ['palavra_mansa', null], ['golpe_de_guarda', null]]); { const k = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), z = M.vultosNaMesa(P)[k].v; z.vidaBase = 60; z.caminho = 'E'; z.prog.E = 3; P.dadosFixos = Array(60).fill(1);
     joga(P, 0, k); const c1 = z.confuso; joga(P, 1, k); const c2 = z.confuso; joga(P, 2, k); const c3 = z.confuso; ok(c2 - c1 > c1 && c3 - c2 > c2 - c1, `Confundir em sequência cresce cada vez mais: ${c1}, ${c2}, ${c3}`); ok(c3 >= M.MISTURA.atordoado, 'três Confundir passam do Atordoado (' + c3 + ')');
-    const en = P.acoes, cu = M.custoDe(P, P.mao.find(q => q.uid === 9103)); x = joga(P, 3, k); ok(z.confuso === 0 && P.acoes === en - cu + 1, 'Atordoado: a Espada que gasta o Confuso dá +1 de energia'); ok(!P.rodadaF.feridos || !P.rodadaF.feridos.has(z.uid), 'Desnorteado: ele não revida neste turno'); }
-  // SEQUÊNCIA de Ameaçar: só a 1ª custa Confiança; da 2ª em diante a Urgência que sobra vira Valor; a 3ª apavora
+    const en = P.acoes, cu = M.custoDe(P, P.mao.find(q => q.uid === 9103)); x = joga(P, 3, k); ok(z.confuso === 0 && P.acoes === en - cu, 'Atordoado não dá mais energia (estado único, 05/12/2026)'); ok((!P.rodadaF.feridos || !P.rodadaF.feridos.has(z.uid)) && P.rodadaF.naoDevasta.has(z.uid), 'Atordoado: ele não revida e não ataca neste turno'); }
+  // SEQUÊNCIA de Ameaçar: só a 1ª custa Confiança; da 2ª em diante a Urgência que sobra vira Valor; a 3ª deixa Atordoado
   P = mesa2([['palavra_mansa', null], ['golpe_de_guarda', null], ['golpe_de_guarda', null], ['golpe_de_guarda', null]]); { const k = M.vultosNaMesa(P).findIndex(q => M.palV(q.v)), z = M.vultosNaMesa(P)[k].v; z.palBase = { C: 3, V: 4, U: 2 }; z.caminho = 'P'; z.prog = { E: 0, C: 3, V: 0, U: 1 }; P.dadosFixos = Array(60).fill(1);
     joga(P, 1, k); ok(z.prog.C === 2 && z.prog.U === 2 && z.prog.V === 0, 'a 1ª Ameaça custa 1 de Confiança e a sobra não vira Valor'); joga(P, 2, k); ok(z.prog.C === 2 && z.prog.V > 0, 'a 2ª Ameaça não custa Confiança e a Urgência que sobra vira Valor (' + z.prog.V + ')');
-    x = joga(P, 3, k); ok(x.r.venceu || P.rodadaF.naoDevasta.has(z.uid), 'a 3ª Ameaça apavora (ou já convenceu)'); }
+    x = joga(P, 3, k); ok(x.r.venceu || P.rodadaF.naoDevasta.has(z.uid), 'a 3ª Ameaça deixa Atordoado (ou já convenceu)'); }
   // CHEFES (05/12/2026): batalha ou Audiência. A carta do outro tipo só confunde ou ameaça; 4 seguidas trocam o modo. Koschei: os dois juntos.
   { const acha = id => { for (let pf = 0; pf < DS.PROF.length; pf++) for (let sd = 1; sd < 400; sd++) { const Q = DS.nova(sd * 31, 'dados', null, 0); Q.prof = pf; if (DS.chefeDe(Q).id === id) return DS.chefeDe(Q); } };
     const arma = (id, mao) => { const ch = acha(id); const Q = mesa(mao.map(c => [c, null]), true); Q.rei = { ...Q.rei, id: ch.id, nome: ch.nome, efeito: ch.efeito, pal: { C: 6, V: 6, U: 6 }, vida: 90, ovo: false, prog: { E: 0, C: 0, V: 0, U: 0 }, caminho: null }; Q.encontro = { ...Q.encontro, audiencia: true }; Q.dadosFixos = Array(200).fill(9); Q.vida = Q.vidaMax = 200; Q.acoes = 60; return Q; };
@@ -131,5 +131,5 @@ ok(!R.dil.pend.length && (R.avisos || []).length === 1 && passos === o.depois.em
 // na porta do guardião, o 2º dilema que ainda falta; depois, a luta com os números mudados
 R.pos = { a: DS.ANDARES - 2, i: 0 }; const alvo = DS.opcoesDoMapa(R).find(q => R.mapa[q.a][q.i].tipo === 'chefe'); DS.entrar(R, alvo.a, alvo.i);
 ok(R.no.evento && R.no.portaChefe, 'o 2º dilema acontece na porta do guardião'); DS.aplicarEvento(R, 0); DS.seguir(R); ok(R.no && R.no.tipo === 'chefe', 'depois do dilema da porta, a sala do guardião');
-const md2 = DS.modsDoChefe(R, ch.id), PL = DS.iniciarLuta(R); ok(PL.rei && PL.rei.atk === Math.max(1, ch.atk + md2.atk), 'o Ataque do guardião segue as escolhas'); ok(PL.rei.vida === Math.max(6, ch.vida + md2.vida), 'a Vida do guardião segue as escolhas');
+const md2 = DS.modsDoChefe(R, ch.id), PL = DS.iniciarLuta(R); ok(PL.rei && PL.rei.atk === Math.max(1, ch.atk + md2.atk), 'o Ataque do guardião segue as escolhas'); ok(PL.rei.vida === Math.max(6, ch.vida + md2.vida + DS.VIDA_PROF * R.prof + (R.prof === 0 ? DS.VIDA_CHEFE1 : 0)), 'a Vida do guardião segue as escolhas');
 console.log(erros ? `LORE E ESPÓLIOS: ${erros} falha(s)` : 'LORE E ESPÓLIOS: tudo OK'); process.exit(erros ? 1 : 0);

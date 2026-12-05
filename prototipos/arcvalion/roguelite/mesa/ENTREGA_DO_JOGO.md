@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-061713 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-063150 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -35,6 +35,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-053428 | Estrada nunca vazia: se o turno começa sem Vulto e sem chefe, a próxima onda chega na hora (`estradaNuncaVazia` no motor, passo `explorar`); sem cartas para virar Vulto, entra o chefe ou a luta termina. Imagem de vitória e de derrota recortada na cabeça e no portão (`img.fimimg[src$=...]`), até chegar a arte larga pedida à sessão de arte |
 | 20261205-053640 | Telas de vitória e de derrota com as imagens largas da sessão de arte (`img/mesa/vitoria_larga.webp` e `derrota_larga.webp`, 1600x900, commit f5a63d9); "Você caiu no Coração da Névoa" no lugar de "em O Coração" |
 | 20261205-061713 | Cenas do tabuleiro hexagonal (seção 2f do ENTREGA_AO_JOGO.md, main 3a721c8), aprovadas pelo autor: o fim do turno vira cena no tabuleiro, no lugar do resumo, e as mudanças relevantes do meio do turno também viram cena. `tabuleiro.js` novo, 5 trocas do `aplicar_fx.py`. No treino e com "Reduzir movimento", fica o resumo |
+| 20261205-063150 | Decisões do autor: Atordoado único (no lugar de Desnorteado, Atordoado e Apavorado; `atordoar()` no motor); bairro com um número só (Defesa fixa entra na vida, ataque tira losangos igual ao Ataque, Defesa das cartas vira losangos dourados `.integ i.ouro`; `escudoBairro`); lutas mais longas (+2 ondas, de 2,6 para 3,8 turnos); 1º chefe +12 de Vida (jogador novo vence 40%); chefes +3 por Profundeza (era 5; tudo no máximo 36%) |
 
 ## Estado dos itens da prévia (do `ENTREGA_AO_JOGO.md`)
 
