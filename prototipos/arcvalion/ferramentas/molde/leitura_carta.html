@@ -27,6 +27,10 @@
 .bx .pal i{width:58px;height:58px;border-radius:12px;display:grid;place-items:center}.bx .pal svg{width:70%;height:70%}
 .bx .soc{font-size:.86em}
 .ft{justify-content:space-between;padding:0 30px;font:600 24px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:#a99a83}
+.selo{position:absolute;width:200px;height:200px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 35% 30%,#fff1b8 0%,#e9c25a 38%,#b8862a 70%,#7a5414 100%);box-shadow:0 0 0 6px #5a3d0e,0 0 0 10px #e9c25a,0 8px 18px rgba(0,0,0,.55);
+ color:#3a2408;text-align:center;font-family:"Barlow Condensed";text-shadow:0 1px 0 rgba(255,240,190,.6)}
+.selo b{font:800 30px/1 "Barlow Condensed";letter-spacing:.14em}.selo span{font:800 64px/.95 "Barlow Condensed"}
 </style></head><body><div class="card" id="c"></div>
 <script>
 const I={E:'<svg viewBox="0 0 24 24"><path d="M19 3l2 2-9 9-2-2zM9 13l2 2-3 3 1 1-2 2-1-1-2 2-1-1 2-2-1-1 2-2 1 1z" fill="#fff"/></svg>',
@@ -37,8 +41,10 @@ const COL={E:'#b8402c',C:'#2f7f99',M:'#b98a1c',U:'#6e58a0'};
 I.V=I.M;COL.V=COL.M;   // Valor aparece como V nos dados novos (Etapa 3)
 const acao=n=>n===null||n===undefined?'':n+(n<2?' ação':' ações');
 window.montar=function(D){
-  const c=document.getElementById('c'),B=D.B;c.className='card '+(D.kind==='vulto'?'v':'h');
+  const c=document.getElementById('c');let B=D.B;c.className='card '+(D.kind==='vulto'?'v':'h');
   c.style.backgroundImage=`url(${D.fundo})`;
+  if(D.kind==='frente'&&D.e&&D.e.length===4&&B.s1&&B.s3){const y0=B.s1[1],y1=B.s3[3],x0=B.s1[0],x1=B.s1[2],h=(y1-y0)/4;B=Object.assign({},B);
+    for(let i=0;i<4;i++)B['s'+(i+1)]=[x0,Math.round(y0+i*h),x1,Math.round(y0+(i+1)*h)];}
   const box=(k,cls,h,id)=>{if(!B[k])return '';const[x0,y0,x1,y1]=B[k];return `<div class="a ${cls}" ${id?'id="'+id+'"':''} style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px">${h}</div>`};
   let h='';
   if(D.kind==='frente'){
@@ -49,7 +55,7 @@ window.montar=function(D){
       box('texto','tx',`<div>${D.x}</div>`)+
       box('apoio_h','hd',`<span>Apoio</span><span>${acao(D.apc)}</span>`)+box('ardil_h','hd',`<span>Ardil</span><span>${acao(D.arc)}</span>`)+
       box('apoio','bx',`<div>${D.ap}</div>`)+box('ardil','bx',`<div>${D.ar}</div>`)+
-      box('rodape','ft',`<span>Arcvalion · Arauto</span><span>${D.rod}</span>`);
+      (D.exclusiva&&B.arte?`<div class="selo" style="left:${B.arte[2]-232}px;top:${B.arte[3]-232}px"><b>EXCLUSIVA</b><span>1 de 7</span></div>`:'')+box('rodape','ft',`<span>Arcvalion · Arauto</span><span>${D.rod}</span>`);
   } else {
     const pal=D.pal?`<div class="pal">${Object.entries(D.pal).map(([k,n])=>`<span id="pal_${k}"><i style="background:${COL[k==='V'?'M':k]}">${I[k==='V'?'M':k]}</i>${n}</span>`).join('')}</div><div class="soc">${D.social}</div>`:D.palTxt;
     h=box('lacre','cost',D.nivel)+box('nome','nm',D.nome)+box('fita','spd',`<b>${D.fita}</b><i>${D.fitaSub}</i>`)+

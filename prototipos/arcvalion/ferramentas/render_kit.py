@@ -12,6 +12,7 @@ import cartas as K
 from cartas_expansao import EXPANSAO   # expansão "Degraus e Muralhas" (04/12/2026), mesma oferta
 from cartas_etapa3 import ETAPA3   # Etapa 3 "Sangue Frio e Língua Afiada" (04/12/2026), mesma oferta
 OFERTA = K.OFERTA + EXPANSAO + ETAPA3
+from cartas_exclusivas import EXCLUSIVAS   # dadas por conquista (05/12/2026), fora da oferta
 from encaixes import recortar, SLOTS, D as FUNDO_ENTALHE
 from render_roguelite import comp
 
@@ -26,7 +27,7 @@ MOLD = {'golpe_de_guarda': 'espada', 'golpe_de_guarda_2': 'espada', 'investida':
 CAMINHO = {'espada': 'Espada', 'palavra': 'Palavra', 'mercador': 'Mercador'}
 GRUPOS = (('Inicial', K.INICIAIS), ('Guardião', K.GUARDIAO), ('Vigia-Mor', K.VIGIAMOR),
           ('Comum', [x for x in OFERTA if x[0]['rar'] == 'comum']), ('Incomum', [x for x in OFERTA if x[0]['rar'] == 'incomum']),
-          ('Rara', [x for x in OFERTA if x[0]['rar'] == 'rara']))
+          ('Rara', [x for x in OFERTA if x[0]['rar'] == 'rara']), ('Exclusiva', EXCLUSIVAS))
 NV = {'f': ('FRACO', ''), 'F': ('FORTE', '')}
 TIPO_OBJ = {'Preço': 'Preço', 'Confiança': 'Confiança', 'Autoridade': 'Autoridade', 'Prazo': 'Prazo'}
 
@@ -34,7 +35,7 @@ TIPO_OBJ = {'Preço': 'Preço', 'Confiança': 'Confiança', 'Autoridade': 'Autor
 def arte(nome):
     p = os.path.join(ILU, nome + '.png')
     if os.path.exists(p): return p
-    for pasta in ('kit', 'oferta', 'expansao', 'etapa3'):
+    for pasta in ('kit', 'oferta', 'expansao', 'etapa3', 'exclusivas'):
         p = os.path.join(ILU, pasta, nome + '.png')
         if os.path.exists(p): return p
     return p   # ainda não gerada: só falha se a carta for renderizada
@@ -92,7 +93,9 @@ def dados():
     L = []
     for grupo, lst in GRUPOS:
         for n, (f, v) in enumerate(lst, 1):
-            a = frente(f, grupo, n, len(lst)); L.append(a); L.append(verso(v, a['id'], grupo))
+            a = frente(f, grupo, n, len(lst))
+            if grupo == 'Exclusiva': a.update(exclusiva=True, rod='Exclusiva · só para 7')
+            L.append(a); L.append(verso(v, a['id'], grupo))
     L.append(rei())
     L += [chefe(C) for C in K.CHEFES + [K.REI_DESCIDA]] + [chefe(C, True) for C in K.ELITES]
     L.append(sombra_de_treino())

@@ -54,11 +54,11 @@ ETAPA3=[
    efx=dict(cam='P',ic=dict(U=2),dadoExtra=1)),
   pessoa('Cereira dos Sevrin','1F',dict(C=2,V=2,U=2),'Vela custa. Escuro custa mais.','Preço','+1 Esperança','Cereira de Cinza')),
  # ---------- Palavra de custo alto ----------
- (dict(nome='Trato Fechado',custo=2,vel='L',elem='V',alc='Aqui',rar='incomum',molde='palavra',linha='palavra',
+ (dict(nome='Trato Fechado',custo=2,vel='L',elem='M',alc='Aqui',rar='incomum',molde='palavra',linha='palavra',
    ef='<b>Palavra: +2 Valor</b> em 1 Vulto. Ao convencer com esta carta, ganhe <b>3 Crédito</b> e compre 1 carta.',ap=(1,'+1 Valor'),ar=(1,'Desvio: leva o Crédito'),
    efx=dict(cam='P',ic=dict(V=2),vit_credito=3,vit_compra=1)),
   pessoa('Feitor do Cais','2f',dict(C=2,V=2,U=3),'Carga parada é dinheiro afogado.','Prazo','+2 Crédito','Feitor de Cinza')),
- (dict(nome='Discurso na Praça',custo=3,vel='L',elem='CVU',alc='Aqui',rar='rara',molde='palavra',linha='palavra',
+ (dict(nome='Discurso na Praça',custo=3,vel='L',elem='CMU',alc='Aqui',rar='rara',molde='palavra',linha='palavra',
    ef='<b>Palavra: +2 Urgência, +2 Confiança e +2 Valor</b> em 1 Vulto.',ap=(2,'+2 ícones à escolha'),ar=(1,'−1 ícone'),
    efx=dict(cam='P',ic=dict(U=2,C=2,V=2))),
   pessoa('Ferreira dos Therion','3f',dict(C=3,V=3,U=3),'Ferro eu tenho. Motivo para dar, não.','Preço','+3 Crédito','Ferreira de Cinza')),
