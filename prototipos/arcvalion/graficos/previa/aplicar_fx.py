@@ -340,7 +340,19 @@ def aplicar(txt):
         if novo in txt:
             ja += 1
             continue
+        if velho == '</head>' and '</head>' not in txt and '</style>' in txt:
+            # o fonte do jogo (roguelite/mesa/index.html) é só o miolo, sem <head>: o bloco de estilo entra logo depois do
+            # primeiro </style>, o fim do estilo principal (pedido da sessão do jogo, 05/12/2026)
+            bloco = novo[:-len('</head>')].rstrip('\n')
+            if bloco in txt:
+                ja += 1
+            else:
+                txt = txt.replace('</style>', '</style>\n' + bloco, 1)
+            continue
         n = txt.count(velho)
+        if n == 0 and novo.strip().splitlines()[-1].strip() in txt:   # a correção já entrou, noutra ordem de linhas
+            ja += 1
+            continue
         if n != 1:
             falhas.append(f'{nome}: trecho encontrado {n} vezes')
             continue

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<base href="/jogar/arcvalion-553aded5/r/20261205-050730/">
-<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-050730 do jogo publicado -->
+<base href="/jogar/arcvalion-553aded5/r/20261205-051537/">
+<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-051537 do jogo publicado -->
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-050730",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-051537",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -627,6 +627,29 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 </head>
 <body>
 
+<style id="fx-resultado">
+.toast.fx-res { top: auto; bottom: auto; left: 12px; right: 12px; padding: 0; background: none; box-shadow: none; animation: none; pointer-events: auto; }
+.fx-res .fr { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; align-items: center; padding: 9px 12px 9px 10px; border-radius: 12px;
+  background: linear-gradient(170deg, var(--perg1, #f7eed6), var(--perg2, #e4cf9f)); color: var(--tinta, #3b2a17);
+  box-shadow: 0 0 0 1.5px var(--moldura, #8a6a32), 0 0 0 4px rgba(40,24,8,.55), 0 0 0 5.5px rgba(214,178,98,.75), 0 12px 28px rgba(0,0,0,.7);
+  animation: frEntra .26s cubic-bezier(.2,.9,.3,1.25) both; }
+@keyframes frEntra { from { opacity: 0; translate: 0 24px; scale: .94; } }
+.fx-res .fr::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--fr-cor); }
+.fx-res .fr-med { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 32%, #fff8e4, #e6d3a6 60%, #c9ad74); box-shadow: 0 0 0 3px var(--fr-cor), 0 0 14px color-mix(in srgb, var(--fr-cor) 55%, transparent), inset 0 -3px 6px rgba(0,0,0,.18); }
+.fx-res .fr-med img { width: 30px; height: 30px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.fx-res .fr-tit { font: 900 20px/1.05 var(--f-tit); letter-spacing: .02em; color: var(--fr-tinta); }
+.fx-res .fr-sub { font: 600 15px/1.25 var(--f-txt); color: var(--tinta, #3b2a17); }
+.fx-res .fr-sub img { width: 1.25em; height: 1.25em; vertical-align: -.28em; }
+.fx-res .fr-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.fx-res .fr-chips i { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 5px; border-radius: 99px; font: 800 14px/1.2 var(--f-ui); font-style: normal;
+  background: rgba(255,250,235,.7); box-shadow: 0 0 0 1.5px var(--c, #8a6a32); color: #2a1a08; }
+.fx-res .fr-chips i img { width: 18px; height: 18px; }
+.fx-res .fr-chips i.ganha { --c: #2f8a5a; } .fx-res .fr-chips i.perde { --c: #a3241a; color: #7a1a10; } .fx-res .fr-chips i.bonus { --c: #c8902a; }
+.fx-res.r-pal { --fr-cor: #1f56b3; --fr-tinta: #1a3f86; } .fx-res.r-esp { --fr-cor: #a3241a; --fr-tinta: #7a1a10; }
+.fx-res.r-vence { --fr-cor: #2f8a5a; --fr-tinta: #1f6b45; } .fx-res.r-falha { --fr-cor: #6b5a72; --fr-tinta: #4a3a50; }
+@media (prefers-reduced-motion: reduce) { .fx-res .fr { animation: none; } }
+</style>
 <style id="fx-cartas">
 .mao .cm { rotate: var(--leque-r, 0deg); translate: 0 var(--leque-y, 0px); transition: transform .18s ease-out, filter .18s, margin .18s, rotate .22s cubic-bezier(.2,.9,.3,1.2), translate .22s cubic-bezier(.2,.9,.3,1.2); }
 .mao .cm.inclina { rotate: 0deg; translate: 0 -18px; }
@@ -1487,6 +1510,26 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     });
   };
 
+  /* ---------- Rede de proteção (pedido da sessão do jogo, 05/12/2026) ----------
+   * Cada efeito roda dentro de try/catch: se um aparelho não aceitar algum recurso, só aquele efeito some,
+   * o jogo e os outros efeitos seguem. No erro, a função devolve NADA: um valor que aceita ser chamado,
+   * lido (s.mover, s.fim...) e esperado (await / .then), para quem usa o retorno não quebrar.
+   * Promessas rejeitadas viram aviso no console e resolvem vazias. */
+  const NADA = new Proxy(function () {}, {
+    get: (t, k) => k === 'then' ? (ok) => { if (typeof ok === 'function') ok(); return Promise.resolve(); } : k === Symbol.toPrimitive ? () => '' : NADA,
+    apply: () => NADA });
+  const avisou = new Set();
+  const avisa = (nome, e) => { if (!avisou.has(nome)) { avisou.add(nome); console.warn('FX.' + nome + ' falhou neste aparelho:', e); } };
+  Object.keys(FX).forEach(nome => {
+    const f = FX[nome]; if (typeof f !== 'function') return;
+    FX[nome] = function () {
+      try {
+        const r = f.apply(this, arguments);
+        return r && typeof r.then === 'function' && typeof r.catch === 'function' ? r.catch(e => { avisa(nome, e); }) : r;
+      } catch (e) { avisa(nome, e); return NADA; }
+    };
+  });
+
   global.FX = FX;
 })(window);
 
@@ -1601,11 +1644,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
+    if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
     const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
     if (U.folha === 'recompensa' && P.recompensa) { const ch = P.recompensa.join(); if (U.fxRevelou !== ch) { U.fxRevelou = ch;
       $.querySelectorAll('[data-rec]').forEach((b, i) => { const r = C[b.dataset.rec] && C[b.dataset.rec].rar; FX.revelar(b, r === 'exclusiva' || r === 'rara' ? 'rara' : r === 'incomum' ? 'incomum' : 'comum', 250 + i * 260); }); } }
-    const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
-    if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
     if (U.fxTurnoNovo && !U.invasao && !U.folha && !U.toast && maoEl && !document.querySelector('.veu, .toast, .golpe-chefe, .tut-foco, .rolagem')) {
       const [pb, pd] = $.querySelectorAll('.pilhas span'), de = U.fxPilhas && U.fxPilhas.d > P.descarte.length ? pd : pb;
       if (de) FX.comprar(de, [...maoEl.querySelectorAll('.cm[data-uid]')]); }
@@ -2426,7 +2469,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     }
   }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function voar(cardEl, alvoEl) {  // o FX.voar da main (b69dcd1) já copia só a imagem à mostra; a cópia montada aqui fica por segurança
+  function voar(cardEl, alvoEl) {
     if (window.FX && cardEl) {
       // a carta escolhida tem duas imagens (a normal e a de leitura por cima); fora da mão o CSS não as empilha, e voavam duas cartas.
       // A cópia que voa leva uma imagem só: a de leitura, se estiver à mostra; senão, a normal.
