@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-073056 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-073316 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -41,6 +41,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-070458 | Bairros sem a caixa de Defesa (arte da sessão de arte, 061be5c, tamanho `mao`). `tabuleiro.js` da main 0e1688c (ritmo .72 e +450 ms por frase, artigo dos bairros, letra de 14 px no mínimo, defesa em dourado) e `prot: d.defTemp || 0` na `fxFoto()` (tela_som.js). **Ganchos `window.ARC_GANCHOS`** (tela_base.js, função `gancho()`): `depoisDoRender` (começo do `fxDepois`), `antesDoFimDoTurno` (antes do `M.fimDoTurno`), `fimDoTurno(ctx, passos)` (começo do `abrirResumo`; se algum devolver Promise, o jogo espera, não abre o resumo e faz o mesmo que o fecharInvasao), `antesDoVoo(ctx, cartaEl, alvoEl)` (no `jogar`), `noImpacto(ctx, {flutua, el})` (começo do `fxImpacto`), `aoVencer(ctx, vulto ou 'rei', 'espada'/'palavra'/'rendicao')` (começo do `posTentativa`). ctx = { P, M, U, Som, render }; cada gancho roda em try/catch. As trocas antigas seguem no lugar até a sessão de gráficos migrar |
 | 20261205-072443 | Pedido do autor: mais mapas, subchefes, eventos e histórias. **Subchefes** (kit/cartas.py SUBCHEFES, 2 por Profundeza, 10 habilidades novas no motor: cova, dobre, anzol, mare, etiqueta, eco, corte, seiva, decreto, veu): a fileira inteira do andar 3 do mapa é do subchefe (laje `.dl.sub`, rótulo "Subchefe", aparece na Névoa); a luta é como a Elite, com Palavra e sem Audiência. **Eventos de lugar** (`eventos_lugar.js`, 4 por Profundeza, com aposta `sorte`) somados aos do guardião. **6 aberturas da Descida e 15 entradas de lugar** novas, que já entram (só texto). **Mapa temático por Profundeza**: `lugarDaFase()`, `data-lugar` na `.mesa`, fundo `img/descida/mesa_<lugar>.webp` e `TAB.chao = img/descida/chao_<lugar>.webp` (a lista vem de `KIT_DADOS.mapas_arte`). Subchefes, eventos de lugar e mapas só aparecem quando a arte chegar. Testes novos: `teste_subchefes.js`, `teste_eventos_lugar.js` |
 | 20261205-073056 | Cenas do tabuleiro só pelos ganchos: `tabuleiro.js` da main 82c08d6 (com `TAB.foto` e os ganchos depoisDoRender, antesDoFimDoTurno e fimDoTurno; acampados na cena; "Próximo alvo: você"). Apagados `fxFoto`, `fxVigia`, o `setTimeout(fxVigia, 0)` e o bloco do `TAB.invasao` no `abrirResumo`; as 5 TROCAS_TABULEIRO não valem mais. O `tela_base.js` completa o `window.ARC_GANCHOS` que já existe (o tabuleiro.js carrega antes), em vez de criar outro |
+| 20261205-073316 | `tabuleiro.js` da main 765a27b: o chão da cena usa `TAB.chao` (o mapa de cada Profundeza, quando a arte chegar). O ar animado por lugar (`ambiente.js`) e o destaque do subchefe (`subchefe.css`) aguardam a aprovação do autor |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
