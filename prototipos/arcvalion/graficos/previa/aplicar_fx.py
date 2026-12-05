@@ -325,38 +325,50 @@ AJUSTES_INTEGRADO = [
 
 # CENAS DO TABULEIRO HEXAGONAL (ideia do autor, 05/12/2026: "o jogo mantém esse layout de cartas e, na hora que a carta for usada
 # para combater ou na hora que os vultos forem invadir, animações que façam a representação do tabuleiro hexagonal e da cidade").
-# Laboratório: lab/tabuleiro.js. Ainda NÃO aprovado: só na prévia.
+# Laboratório: lab/tabuleiro.js. APROVADO pelo autor em 05/12/2026, com o ajuste: cena em toda mudança relevante e sem o resumo do fim do turno.
 TAB = AQUI.parent / 'lab' / 'tabuleiro.js'
 TROCAS_TABULEIRO = [
     ('tabuleiro: carrega tabuleiro.js',
      '<script src="fx.js"></script>',
      '<script src="fx.js"></script>\n<script src="tabuleiro.js"></script>'),
 
-    ('tabuleiro: foto do estado (estrada, acampados, bairros, alvo do Portão) para as cenas',
+    ('tabuleiro: foto do estado (estrada, acampados, bairros, alvo do Portão, sua Vida e onde você está) e a vigia das mudanças',
      '  function encerrarTurno() {',
      """  function fxFoto() {
-    const INT = M.intencao(P), vt = v => ({ uid: v.uid, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
+    const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
       vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
     ['campo', 'muralha', 'portao'].forEach(e => { const o = P.estrada[e]; ondas[e] = o && o.vultos.length ? { dist: o.dist, vultos: o.vultos.map(vt) } : null; });
-    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido })), alvo: INT.portao ? INT.portao.dist : -1 };
+    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido })),
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc };
+  }
+  // a cada redesenho, no meio do turno: se algo relevante mudou no tabuleiro desde a última foto, a cena mostra (pedido do autor, 05/12/2026)
+  function fxVigia() {
+    if (!window.TAB || !P || P.treino || U.invasao || U.fxFotoFim || U.ocupado) return;
+    const f = fxFoto();
+    if (U.fxFotoP !== P || !U.fxFotoMeio) { U.fxFotoP = P; U.fxFotoMeio = f; return; }   // luta nova: só guarda a foto
+    const a = U.fxFotoMeio; U.fxFotoMeio = f;
+    if (TAB.relevante(a, f)) TAB.mudou(a, f, { aliado: !!U.fxConv, atraso: U.fxConv ? 1900 : 1100, som: n => Som.toca(n) });
   }
   function encerrarTurno() {"""),
 
+    ('tabuleiro: a vigia roda depois de cada redesenho',
+     '  function fxDepois() {\n',
+     '  function fxDepois() {\n    setTimeout(fxVigia, 0);\n'),
+
     ('tabuleiro: foto antes do fim do turno',
      '    const pas = M.fimDoTurno(P);',
-     '    const fotoA = window.TAB && !P.treino ? fxFoto() : null;\n    const pas = M.fimDoTurno(P);'),
+     '    U.fxFotoFim = window.TAB && !P.treino ? fxFoto() : null;\n    const pas = M.fimDoTurno(P);'),
 
-    ('tabuleiro: a invasão encenada no tabuleiro antes do resumo do turno',
-     '    abrirResumo(pas);\n  }',
-     '    if (fotoA) { U.ocupado = true; render(); TAB.invasao(fotoA, fxFoto()).then(() => { U.ocupado = false; abrirResumo(pas); }); return; }\n    abrirResumo(pas);\n  }'),
-
-    ('tabuleiro: foto antes de cada carta jogada (para a cena da vitória)',
-     'voar(cardEl, alvoEl).then(() => { U.ocupado = false; resolver(uid, alvo); });',
-     'U.fxFoto = window.TAB && !P.treino ? fxFoto() : null; voar(cardEl, alvoEl).then(() => { U.ocupado = false; resolver(uid, alvo); });'),
-
-    ('tabuleiro: Vulto vencido sai da estrada no tabuleiro (depois da animação da carta)',
-     '    popCombo(r.passos);',
-     "    if (window.TAB && U.fxFoto && r.venceu && !r.rei) { const f = U.fxFoto, a = r.alvo.uid, pal = r.caminho === 'P'; U.fxFoto = null; TAB.vitoria(f, a, pal, pal ? 1900 : 1100); }\n    popCombo(r.passos);"),
+    ('tabuleiro: a cena do fim do turno substitui o resumo (fora do tutorial)',
+     '  function abrirResumo(pas) {\n',
+     """  function abrirResumo(pas) {
+    if (window.TAB && U.fxFotoFim && !P.treino) { const a = U.fxFotoFim; U.fxFotoFim = null;
+      const en = !P.fim && P.ritmo && P.rodada > 1 && P.acoesTurno > M.energiaDoTurno({ ritmo: true, rodada: P.rodada - 1 }) ? P.acoesTurno : 0;
+      U.ocupado = true; render(); Som.toca('sino');
+      TAB.invasao(a, fxFoto(), { passos: pas, energia: en, som: n => Som.toca(n) }).then(() => {
+        U.ocupado = false; U.golpeVisto = false; U.invasao = null; U.fxTurnoNovo = true; U.fxFotoMeio = fxFoto(); U.fxFotoP = P; if (P.fim) U.folha = 'fim'; render(); });
+      return; }
+"""),
 ]
 
 
