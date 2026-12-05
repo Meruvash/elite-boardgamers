@@ -17,16 +17,16 @@ vida	red	a plump simple heart
 ataque	red	a monster claw with three sharp talons slashing, with three slash marks
 defesa	blue	a classic heater shield, plain, with one simple stripe
 integridade	gold	a small cute brick house with a roof and a door
-fortificacao	purple	a monster head wearing a steel helmet, with a big green plus sign beside it
+fortificacao	purple	a monster head wearing a steel helmet, with a big bright gold plus sign beside it
 dado	grey	a simple twenty-sided die (icosahedron) seen from the front, faces shown only by lines, no numbers
 comprar	blue	a single playing card with a big arrow moving from it into an open hand
 descarte	grey	a messy pile of three face-down playing cards, card backs blank
-brumas	purple	a stack of face-down cards half covered by swirling purple fog clouds
+brumas	purple	a stack of three light stone-grey face-down cards, their lower half swallowed by swirling violet purple fog clouds (cards grey, fog purple)
 esgota	red	a single blank cream-colored playing card tilted, half engulfed by big orange-red flames, clearly burning away
 rapida	gold	a running hare in profile, ears back, with speed lines
 lenta	green	a slow tortoise walking in profile, round shell
 vence	purple	a horned purple monster lying flat knocked out on its back with X eyes and tongue out, a big bright gold star above it
-urgencia	purple	a classic hourglass with sand running, a small exclamation-like spark beside it drawn as a burst shape, no letters
+urgencia	red	a ringing alarm bell with shake lines on both sides
 confianca	green	two hands clasping in a firm handshake
 valor	gold	a shiny round gold coin with a simple star embossed
 aliado	blue	a friendly person bust smiling with one hand on their chest
@@ -41,7 +41,7 @@ corrente	gold	a ring of chain links closed into a full circle
 brasa	red	a small horned monster head with a big flame burning on top of it
 chefe	purple	a jagged three-point crown filled SOLID rich violet purple all over (not grey, not white), with one dark crack running through it and a small glowing purple gem
 troca_modo	grey	two curved arrows chasing each other in a circle, a small red sword on one side and a small blue speech bubble on the other
-guarda_chefe	purple	a big shield in front with a small dark violet crown peeking up from behind it
+guarda_chefe	purple	a big light steel-grey shield in front, with a small solid violet purple crown peeking up from behind its top edge (shield grey, crown purple)
 portao	grey	a stone arch gateway with closed wooden double doors
 muralha	grey	a stone castle wall section with square battlements
 campo	green	a green grassy field with a winding dirt road going to the horizon
