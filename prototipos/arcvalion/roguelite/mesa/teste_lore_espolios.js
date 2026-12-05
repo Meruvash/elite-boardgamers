@@ -118,7 +118,7 @@ for (const id of chefes) {
     for (const e of (a || {}).comuns || []) ok(e.titulo && e.local && e.texto.length > 120 && e.opcoes.length >= 2 && e.opcoes.every(o => o.txt && o.res && o.ef), e.id + ': evento comum completo'); }
   for (let sd = 1; sd <= 300; sd++) { const R = DS.nova(sd * 7919, 'dados', null, 0); ab.add(DS.aberturaDescida(R)); ok(DS.aberturaDescida(R) === DS.aberturaDescida(R), 'a abertura não muda dentro da partida');
     for (let pf = 0; pf < DS.PROF.length; pf++) { R.prof = pf; const id = DS.chefeDe(R).id; (an[id] = an[id] || new Set()).add(DS.aberturaAndar(R)); const a = DS.eventoComum(R), b = DS.eventoComum(R); ok(a.andar && b.andar && a.id !== b.id && a.chefeId === id, 'eventos comuns do guardião, sem repetir'); (evs[id] = evs[id] || new Set()).add(a.id).add(b.id); } }
-  ok(ab.size === DS.ABERTURAS.length, 'todas as aberturas da Descida aparecem'); for (const id of chefes) ok(an[id].size === 3 && evs[id].size === 5, 'todas as aberturas e eventos de ' + id + ' aparecem');
+  ok(ab.size === DS.ABERTURAS.length + require('./eventos_lugar.js').ABERTURAS_NOVAS.length, 'todas as aberturas da Descida aparecem (as antigas e as 6 novas)'); for (const id of chefes) ok(an[id].size >= 3 && evs[id].size >= 5, 'todas as aberturas e eventos de ' + id + ' aparecem');
   const R = DS.nova(99, 'dados', null, 0); ok(DS.rumorDe(R) === null, 'sem dilema feito, sem rumor'); DS.aplicarEvento(R, 0); const rm = DS.rumorDe(R); ok(rm && rm.eco && rm.titulo, 'depois do dilema, o evento comum cita a escolha'); }
 // o motor: a Descida abre com o 1º dilema; a consequência volta salas adiante; o guardião muda
 const R = DS.nova(4242, 'dados', null, 0); const ch = DS.chefeDe(R);

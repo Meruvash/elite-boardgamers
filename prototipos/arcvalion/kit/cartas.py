@@ -294,6 +294,43 @@ ELITES=[
   fala='(O bafo negro murcha tudo o que toca. O único olho se fixa em você.)',vitoria='A fumaça se desfaz no mar escuro. O ar volta a ser respirável.'),
 ]
 
+# Subchefes da Descida (pedido do autor, 05/12/2026: "precisamos também de mais sub-bosses, subchefes de cada fase").
+# Dois por Profundeza, um sorteado por partida. Ficam no meio da Profundeza (andar 3 do mapa, a fileira inteira): todo caminho
+# passa por um. São gente da Forração a serviço da Névoa, com Palavra (dá para convencer, sem Audiência). Personagens originais.
+# Só entram no jogo quando a carta chegar da sessão de arte (cartas/mao e cartas/jogo/<id>.webp).
+SUBCHEFES=[
+ dict(id='coveiro_de_cinza',nome='O Coveiro de Cinza',prof=0,vida=12,atk=2,pal=dict(C=2,V=2,U=2),efeito='cova',
+  regras=['<b>Cova rasa:</b> no fim do turno, se há menos de 2 Vultos na estrada, ele desenterra 1.'],
+  fala='Cada cova que eu abro já tem dono. Esta aqui tem o seu tamanho.',vitoria='A pá cai no chão. As covas abertas ficam vazias, pela primeira vez.'),
+ dict(id='sineira_das_criptas',nome='A Sineira das Criptas',prof=0,vida=11,atk=2,pal=dict(C=2,V=2,U=2),efeito='dobre',
+  regras=['<b>Dobre:</b> a cada 2 turnos, o sino toca e você perde 1 de energia nesse turno.'],
+  fala='Cada badalada é um nome. O próximo nome é o seu.',vitoria='A corda arrebenta. O sino fica mudo, e o silêncio pesa mais que o som.'),
+ dict(id='pescadora_de_rostos',nome='A Pescadora de Rostos',prof=1,vida=14,atk=3,pal=dict(C=3,V=2,U=3),efeito='anzol',
+  regras=['<b>Anzol:</b> no fim do turno, se você tem 3 ou mais de Crédito, ela fisga 2.'],
+  fala='No rio de cinza, todo rosto boia. Eu só pesco os que valem alguma coisa.',vitoria='A rede rasga. Os rostos afundam devagar, e alguns parecem aliviados.'),
+ dict(id='faroleiro_afogado',nome='O Faroleiro Afogado',prof=1,vida=15,atk=3,pal=dict(C=3,V=3,U=2),efeito='mare',
+  regras=['<b>Maré:</b> nos turnos pares, a maré sobe e ele recupera 3 de Vida.'],
+  fala='A luz não é para guiar. É para atrair.',vitoria='A lanterna do farol se apaga. No escuro, você enxerga a outra margem.'),
+ dict(id='mordomo_dos_saloes',nome='O Mordomo dos Salões',prof=2,vida=16,atk=3,pal=dict(C=3,V=3,U=3),efeito='etiqueta',
+  regras=['<b>Etiqueta:</b> a 1ª carta que você joga em cada turno custa 1 de energia a mais.'],
+  fala='O senhor da casa não recebe sem hora marcada. E a sua hora já passou.',vitoria='O mordomo dobra a toalha, faz uma mesura e sai por uma porta que não estava ali.'),
+ dict(id='escultora_de_ecos',nome='A Escultora de Ecos',prof=2,vida=15,atk=3,pal=dict(C=3,V=3,U=3),efeito='eco',
+  regras=['<b>Eco:</b> no fim do turno, ataca você uma segunda vez, com metade do Ataque.'],
+  fala='Toda voz que bate nestas paredes fica presa. Eu dou forma a ela.',vitoria='As estátuas racham. Por um instante, os salões repetem o seu nome, e depois esquecem.'),
+ dict(id='lenhador_sem_sombra',nome='O Lenhador sem Sombra',prof=3,vida=18,atk=3,pal=dict(C=4,V=3,U=3),efeito='corte',
+  regras=['<b>Corte raso:</b> no fim do turno, todos os bairros que ainda estão de pé perdem 1 de vida.'],
+  fala='Lá em cima vocês cortaram as árvores. Aqui embaixo eu corto o que vocês plantaram.',vitoria='O machado fica cravado numa raiz. A raiz sangra seiva, e a seiva brilha.'),
+ dict(id='pastora_de_raizes',nome='A Pastora de Raízes',prof=3,vida=17,atk=3,pal=dict(C=3,V=4,U=3),efeito='seiva',
+  regras=['<b>Seiva:</b> na metade da Vida, recupera 5 e ganha +1 de Ataque.'],
+  fala='As raízes não têm pressa. Elas esperam você deitar.',vitoria='As raízes se encolhem para o teto. No chão, a trilha volta a aparecer.'),
+ dict(id='arauto_do_trono',nome='O Arauto do Trono',prof=4,vida=20,atk=3,pal=dict(C=4,V=4,U=4),efeito='decreto',
+  regras=['<b>Decreto:</b> a cada turno, lê mais uma lei do Rei-Cinza e ganha +1 de Ataque.'],
+  fala='Por ordem do trono, toda luz é proibida. Inclusive a sua.',vitoria='O pergaminho dos decretos vira cinza nas mãos dele. Ninguém mais lê as leis do trono.'),
+ dict(id='guardia_do_veu',nome='A Guardiã do Véu',prof=4,vida=19,atk=4,pal=dict(C=4,V=4,U=4),efeito='veu',
+  regras=['<b>Véu:</b> não perde mais de 6 de Vida por turno.'],
+  fala='Atrás deste véu está o trono. Atrás do trono, o fim de Valderren.',vitoria='O véu se rasga de cima a baixo. Lá no fundo, o trono espera, vazio de desculpas.'),
+]
+
 # ---------- Teste 2: Economia das Casas (modelo do Terraforming Mars) ----------
 # Papel de cada matéria-prima, copiado da estrutura do TM (não das regras nem dos nomes):
 #  desconto por tipo (aço 2, titânio 3) · acumular e converter no avanço global (plantas, calor) · sobra que se transforma (energia vira calor)

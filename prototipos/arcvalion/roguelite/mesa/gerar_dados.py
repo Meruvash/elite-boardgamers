@@ -69,8 +69,12 @@ dados = dict(
     regra_encaixe=K.REGRA_ENCAIXE,
     chefes=getattr(K, 'CHEFES', []),
     elites=getattr(K, 'ELITES', []),
+    # subchefes (05/12/2026): 'arte' diz se a carta já chegou (cartas/mao e cartas/jogo/<id>.webp); sem ela, o subchefe não entra
+    subchefes=[dict(c, arte=all(os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cartas', t, c['id'] + '.webp')) for t in ('mao', 'jogo'))) for c in getattr(K, 'SUBCHEFES', [])],
     # ilustrações dos dilemas que já chegaram (mesa/img/dilemas/<id>.webp); a tela só mostra imagem para estes
     eventos_arte=sorted(f[:-5] for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'eventos')) if f.endswith('.webp')),
+    # mapas temáticos de cada Profundeza (05/12/2026): mesa/img/descida/mesa_<lugar>.webp (fundo da luta) e chao_<lugar>.webp (chão do tabuleiro animado)
+    mapas_arte=sorted(f[:-5] for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'descida')) if f.endswith('.webp') and f.startswith(('mesa_', 'chao_'))),
     dilemas_arte=sorted(f[:-5] for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'dilemas')) if f.endswith('.webp')),
 )
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dados_kit.js')

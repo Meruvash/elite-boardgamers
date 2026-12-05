@@ -111,7 +111,7 @@
   }
   const ELO_MAX = 3;  // até 3 elos por turno (revisto a pedido do autor: dava para combar só 1 vez)
   const eloMax = P => ELO_MAX + ((P.leg && P.leg.eloExtra) || 0);
-  function custoDe(P, inst) { return Math.max(0, custoBase(P, inst) - (eloDe(P, inst) ? 1 : 0)); }
+  function custoDe(P, inst) { return Math.max(0, custoBase(P, inst) - (eloDe(P, inst) ? 1 : 0)) + (P.rei && P.rei.efeito === 'etiqueta' && P.rodadaF && !P.rodadaF.jogou.total ? 1 : 0); }   // Etiqueta (subchefe): a 1ª carta do turno custa +1
   // A Escada (04/12/2026; COMBO.md; ideia de gênero do Vampire Crawlers): jogar cartas em ordem crescente do custo IMPRESSO.
   // Custo maior que a carta anterior sobe 1 degrau; custo igual mantém; custo menor recomeça. Cada carta ganha +1 por degrau:
   // na Espada, +1 de dano por degrau; na Palavra, +1 ícone que falta (estrela) por degrau. Até 3 degraus.
@@ -244,6 +244,7 @@
     if (P.leg) { if (P.leg.guardaTurno) P.rodadaF.guarda = P.leg.guardaTurno; if (P.leg.faisca && P.rodada === 1) P.acoes += P.leg.faisca; if (P.leg.mel && P.leg.mel.folego && P.rodada <= P.leg.mel.folego) P.acoes++; }
     P.dist.forEach(d => { d.defTemp = 0; });
     if (P.rei && P.rei.efeito === 'matilha' && P.estrada && !vultosNaMesa(P).some(x => x.v.cao)) { soltarNaEstrada(P, [CAO()]); registrar(P, `A matilha: um Cão Branco do ${P.rei.nome} entra na estrada.`, 'invasao'); P.rodadaF.matilha = true; }
+    if (P.rei && P.rei.efeito === 'dobre' && P.rodada % 2 === 0 && P.acoes > 0) { P.acoes--; registrar(P, `Dobre: o sino da ${P.rei.nome} toca e você perde 1 de energia neste turno.`, 'invasao'); P.rodadaF.dobre = true; }
     registrar(P, `Rodada ${P.rodada}. Relógio ${P.relogio}/${REGRAS.relogio}.`, 'rodada');
   }
 
@@ -932,6 +933,7 @@
     const R0 = P.rei, metade = R0.prog.E >= R0.vida / 2;
     if (metade && !R0.fase2) {
       if (R0.efeito === 'lamento') { R0.fase2 = true; const c = Math.min(Math.ceil(R0.vida * 0.3), R0.prog.E); R0.prog.E -= c; const vs = []; for (let k = 0; k < 2; k++) { const cc = tirarDasBrumas(P, pas); if (cc) vs.push(marcarBrasa(P, vultoDaCarta(cc))); } if (vs.length) soltarNaEstrada(P, vs); pas.push({ t: 'rei', txt: `Pranto: ${R0.nome} recupera ${c} de Vida e chama ${vs.length} Vultos para a estrada.` }); }
+      if (R0.efeito === 'seiva') { R0.fase2 = true; const c = Math.min(5, R0.prog.E); R0.prog.E -= c; R0.atk++; pas.push({ t: 'rei', txt: `Seiva: ${R0.nome} bebe das raízes, recupera ${c} de Vida e ganha +1 de Ataque.` }); }
       if (R0.efeito === 'tarefa') { R0.fase2 = true; const c = Math.min(Math.ceil(R0.vida * 0.3), R0.prog.E); R0.prog.E -= c; pas.push({ t: 'rei', txt: `O caldeirão: ${R0.nome} bebe e recupera ${c} de Vida. Agora, todo turno sem Palavra, ela recupera 2.` }); }
       if (R0.efeito === 'rei_fases' && R0.fase === 2) { R0.fase2 = true; R0.fase = 3; pas.push({ t: 'rei', txt: `${R0.nome} arde: cada carta que você jogar custa 1 de Vida, e ele não perde mais de 8 por turno.` }); }
     }
@@ -943,7 +945,7 @@
     }
   }
   // teto de dano por turno (Koschei, o Imortal; o Rei-Cinza na 3ª fase)
-  function tetoRei(P) { const r = P.rei; if (!r) return null; if (r.efeito === 'ovo') return Math.ceil(r.vida * 0.3); if (r.efeito === 'rei_fases' && r.fase === 3) return Math.ceil(r.vida * 0.25); return null; }
+  function tetoRei(P) { const r = P.rei; if (!r) return null; if (r.efeito === 'veu') return 6; if (r.efeito === 'ovo') return Math.ceil(r.vida * 0.3); if (r.efeito === 'rei_fases' && r.fase === 3) return Math.ceil(r.vida * 0.25); return null; }
   function batida(P, pas) { if (P.rei && P.rei.efeito === 'rei_fases' && P.rei.fase === 3 && !P.fim) { P.vida--; pas.push({ t: 'dano', txt: `${P.rei.nome} arde: −1 de Vida pela carta jogada.` }); } }
   function revideRei(P) { return 1 + ((P.leg && P.leg.revideExtra) || 0); }  // revide na hora: metade do Ataque, a cada carta que acerta
   function inicioDoTurnoChefe(P) {
@@ -987,6 +989,11 @@
     const pas = [];
     // chefes: Pergunta do meio-dia (ação sobrando) e Bafo negro (sempre, sem Defesa)
     if (P.rei && P.rei.efeito === 'meio_dia' && P.acoes > 0) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Pergunta do meio-dia: você hesitou com ${P.acoes} ${P.acoes === 1 ? 'ação sobrando' : 'ações sobrando'}: −2 de Vida.` }); }
+    // subchefes (05/12/2026): Cova rasa, Anzol, Maré, Corte raso
+    if (P.rei && P.rei.efeito === 'cova' && vultosNaMesa(P).length < 2) { const cc = tirarDasBrumas(P, pas); if (cc) { soltarNaEstrada(P, [marcarBrasa(P, vultoDaCarta(cc))]); pas.push({ t: 'explorar', txt: `Cova rasa: ${P.rei.nome} desenterra um Vulto.` }); } }
+    if (P.rei && P.rei.efeito === 'anzol' && P.credito >= 3) { P.credito -= 2; pas.push({ t: 'efeito', txt: `Anzol: ${P.rei.nome} fisga 2 do seu Crédito.` }); }
+    if (P.rei && P.rei.efeito === 'mare' && P.rodada % 2 === 0 && P.rei.prog.E > 0) { const c = Math.min(3, P.rei.prog.E); P.rei.prog.E -= c; pas.push({ t: 'efeito', txt: `Maré: a maré sobe e ${P.rei.nome} recupera ${c} de Vida.` }); }
+    if (P.rei && P.rei.efeito === 'corte') P.dist.forEach((d, di) => { if (!d.caido) devastar(P, di, escudoBairro(d) + 1, pas, 0, `Corte raso: ${P.rei.nome} corta o ${d.nome}`); });
     if (P.rei && P.rei.efeito === 'bafo_negro') { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: 'Bafo negro: −2 de Vida (a Defesa não segura).' }); }
     // 0. o revide: cada Vulto que você atacou neste turno e ainda está de pé bate em você
     if (P.ritmo && REGRAS.ritmo.revide && P.rodadaF.feridos) vultosNaMesa(P).forEach(x => { if (P.rodadaF.feridos.has(x.v.uid)) golpearMercador(P, revideDe(P, x.v), x.v.nome, pas, 'revide', x.v); });
@@ -1092,6 +1099,8 @@
       golpearChefe(P, Math.max(1, P.rei.atk), P.rei.nome, pas);
       if (typeof console !== 'undefined') console.warn('Arcvalion: a trava do chefe precisou agir (o golpe normal não aconteceu).');
     }
+    if (P.rei && P.rei.efeito === 'eco' && !P.fim && !(P.rei.fora === P.rodada + 1)) golpearChefe(P, Math.ceil(Math.max(1, P.rei.atk) / 2), `O eco da ${P.rei.nome}`, pas);
+    if (P.rei && P.rei.efeito === 'decreto' && !P.fim) { P.rei.atk++; pas.push({ t: 'efeito', txt: `Decreto: ${P.rei.nome} lê mais uma lei do trono. Ataque ${P.rei.atk}.` }); }
     // Golpe por golpe (Cavaleiro Verde): 6 ou mais de dano nele neste turno = o próximo ataque dele tem +3
     if (P.rei && P.rei.efeito === 'golpe_por_golpe' && (P.rodadaF.danoRei || 0) >= Math.ceil(P.rei.vida * 0.25)) { P.rei.ira = true; pas.push({ t: 'efeito', txt: `Golpe por golpe: você tirou ${P.rodadaF.danoRei} de Vida do ${P.rei.nome}; o próximo ataque dele tem +3.` }); }
     pas.forEach(p => registrar(P, p.txt, 'invasao'));
@@ -1319,7 +1328,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { BAIRRO_DEF_VIDA, escudoBairro, RENDICAO, chanceRendicao, RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { BAIRRO_DEF_VIDA, escudoBairro, RENDICAO, chanceRendicao, RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, chefeReage, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

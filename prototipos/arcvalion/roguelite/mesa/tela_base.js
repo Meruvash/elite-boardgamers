@@ -11,6 +11,10 @@
   // arte da Descida pela Névoa (kit_web/descida, sessão das cartas): salas reveladas, rastros e câmaras dos chefes
   const SALA_IMG = { luta: 'sala_luta', elite: 'sala_elite', bau: 'sala_bau', mascate: 'sala_mascate', santuario: 'sala_santuario', evento: 'sala_misterio', fenda: 'sala_fenda', corredor: 'sala_corredor', entrada: 'sala_escada' };
   const RASTRO_IMG = { luta: 'rastro_garras', elite: 'rastro_marcas', bau: 'rastro_metal', mascate: 'rastro_moedas', santuario: 'rastro_brasa', evento: 'rastro_eco' };
+  // mapa temático de cada Profundeza (pedido do autor, 05/12/2026): o fundo da luta e o chão do tabuleiro animado mudam com a fase.
+  // Enquanto a imagem não chega (KIT_DADOS.mapas_arte), fica o fundo de masmorra de sempre.
+  const LUGARES = ['criptas', 'rio', 'saloes', 'floresta', 'coracao'], MAPAS = (window.KIT_DADOS && window.KIT_DADOS.mapas_arte) || [];
+  const lugarDaFase = () => (typeof DR !== 'undefined' && DR && !DR.fim ? LUGARES[DR.prof] : null);
   const CHEFE_SALA = ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_rio', 'sala_chefe_criptas', 'sala_chefe_coracao'], CORTE = ['corte_criptas', 'corte_rio', 'corte_saloes', 'corte_floresta', 'corte_coracao'];
   const ICP = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia' };
   // cartas renderizadas pela sessão das cartas (kit_web, de kit/cartas.py): frentes, versos de Vulto, Rei-Cinza e melhorias

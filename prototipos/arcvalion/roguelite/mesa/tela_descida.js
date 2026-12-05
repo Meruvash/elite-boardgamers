@@ -68,8 +68,8 @@
       const v = DS.vista(DR, a, i), k = `${a}:${i}`, aqui = DR.pos.a === a && DR.pos.i === i, ok = pode.has(k);
       if (v === 'rocha') return `<div class="dl rocha"></div>`;
       let miolo = '', rot = '', fundo = `img/nevoa/laje_nevoa_${(a * 3 + i) % 3 + 1}.webp`;
-      if (v === 'revelada') { rot = DS.NO[s.tipo].nome; fundo = `img/nevoa/${SALA_IMG[s.tipo] || 'sala_corredor'}.webp`; }
-      else if (v === 'rastro' || v === 'visto') { const tp = s.tipo === 'fenda' ? 'corredor' : s.tipo; miolo = icSala(tp, 'rs'); rot = DS.NO[tp].nome; }
+      if (v === 'revelada') { rot = s.sub ? 'Subchefe' : DS.NO[s.tipo].nome; fundo = `img/nevoa/${SALA_IMG[s.tipo] || 'sala_corredor'}.webp`; }
+      else if (v === 'rastro' || v === 'visto') { const tp = s.tipo === 'fenda' ? 'corredor' : s.tipo; miolo = icSala(tp, 'rs'); rot = s.sub ? 'Subchefe' : DS.NO[tp].nome; }
       return `<button class="dl ${v} t-${v === 'revelada' ? s.tipo : 'x'} ${s.visitada ? 'visitada' : ''} ${aqui ? 'aqui' : ''} ${ok ? 'pode' : ''}" data-sala="${k}" ${ok ? '' : 'disabled'} aria-label="${esc(rot || 'Névoa')}" style="background-image:url(${fundo})">
         ${v === 'revelada' ? '' : '<span class="nv"></span>'}${miolo}${rot ? `<small>${esc(rot)}</small>` : ''}${aqui ? '<img class="peao" src="img/nevoa/peao_lanterna.webp" alt="">' : ''}</button>`;
     };
@@ -104,13 +104,14 @@
   }
   function noHTML() {
     const n = DR.no, tipo = n.tipo, NO = DS.NO[tipo];
-    let h = `<h1>${esc(n.inicioProf ? 'Na descida' : n.portaChefe ? 'Na porta do guardião' : NO.nome)}</h1>${dBarra()}`;
+    let h = `<h1>${esc(n.inicioProf ? 'Na descida' : n.portaChefe ? 'Na porta do guardião' : n.sub ? 'Subchefe' : NO.nome)}</h1>${dBarra()}`;
     if (tipo === 'luta' || tipo === 'elite' || tipo === 'chefe') {
       const e = DS.encontroDe(DR), pf = DS.PROF[DR.prof];
       if (tipo === 'chefe') h += `${DS.chefeDe(DR).img ? `<img class="chefe-img" src="cartas/jogo/${DS.chefeDe(DR).img}.webp" alt="${esc(DS.chefeDe(DR).nome)}">` : ''}${DS.chefeDe(DR).img ? `<p class="sub" style="text-align:center">Vida ${DS.chefeDe(DR).vida}, Ataque ${DS.chefeDe(DR).atk}. Entra depois de ${e.ondas} ondas de Vultos.</p>` : `<div class="chefe-card"><b>${esc(DS.chefeDe(DR).nome)}</b><p class="lore">${esc(DS.chefeDe(DR).fala)}</p><small>${esc(DS.chefeDe(DR).habil)} Vida ${DS.chefeDe(DR).vida}, Ataque ${DS.chefeDe(DR).atk}. Entra depois de ${e.ondas} ondas de Vultos.</small></div>`}`;
       if (tipo === 'chefe') { const ecos = (DR.dil && DR.dil.ecos[DS.chefeDe(DR).id]) || [], md = DS.chefeTxt(DS.modsDoChefe(DR, DS.chefeDe(DR).id));
         if (ecos.length) h += `<div class="dil-ecos"><b>O que você fez chegou antes de você</b>${ecos.map(x => `<span>${esc(x)}</span>`).join('')}${md ? `<small>Nesta luta: ${esc(md)}.</small>` : '<small>Nesta luta: uma coisa pesou contra a outra.</small>'}</div>`; }
       if (tipo === 'chefe') {}
+      else if (e.subchefe) h += `<img class="chefe-img" src="cartas/jogo/${e.chefe.img}.webp" alt="${esc(e.chefe.nome)}"><p class="sub lore" style="text-align:center">${esc(e.chefe.fala)}</p><p class="sub" style="text-align:center"><b>${esc(e.chefe.nome)}</b> guarda o meio da Profundeza. ${esc(e.chefe.habil)} Vida ${e.chefe.vida}, Ataque ${e.chefe.atk}. Cai pela Espada ou pela Palavra. Prêmio: carta melhor, um baú e 6 de Crédito.</p>`;
       else if (e.chefe) h += `<img class="chefe-img" src="cartas/jogo/${e.chefe.img}.webp" alt="${esc(e.chefe.nome)}"><p class="sub lore" style="text-align:center">${esc(e.chefe.fala)}</p><p class="sub" style="text-align:center">Elite: só cai pela Espada. Vida ${e.chefe.vida}, Ataque ${e.chefe.atk}. Entra depois de ${e.ondas} ondas de Vultos. Prêmio: carta melhor, um baú e 6 de Crédito.</p>`;
       else h += `<p class="sub">${tipo === 'elite' ? `Vultos fortificados (+1 Fortificação cada). ${e.ondas} ondas. Prêmio: carta melhor, um baú e 6 de Crédito.` : `${e.ondas} ondas de Vultos sobem pelo corredor rumo a Valderren. Vença todos. Prêmio: carta nova e 3 de Crédito.`}</p>`;
       if (tipo === 'chefe') h += `<p class="sub" style="text-align:center">Você desvendou <b>${n.desvendou}%</b> da profundeza${n.desvendou >= DS.OLEO.desvendar * 100 ? ': vencendo, ganha 3 cartas raras à escolha e +6 de Crédito.' : `. Com ${Math.round(DS.OLEO.desvendar * 100)}% haveria prêmio extra.`}</p>`;
@@ -121,7 +122,7 @@
       if (!n.feito && ev.dilema) h += `${dilArte(ev.id)}<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>
         <div class="opc dil-op">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b><small>${esc(DS.efTxt(o.ef || {}) || 'Nada muda agora')}</small></button>`).join('')}</div><p class="dil-aviso">Nenhuma escolha é limpa. O que você fizer aqui volta mais adiante e pesa na luta com o guardião.</p>`;
       else if (!n.feito && ev.andar) { const rm = DS.rumorDe(DR);
-        h += `${evArte(ev.id)}<div class="dil-local">${esc(ev.local || '')} · ${esc(DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>${rm ? `<p class="dil-rumor"><b>Corre pelas galerias, sobre “${esc(rm.titulo)}”:</b> ${esc(rm.eco)}</p>` : ''}
+        h += `${evArte(ev.id)}<div class="dil-local">${esc(ev.local || '')} · ${esc(ev.lugar ? DS.PROF[DR.prof].nome : DS.chefeDe(DR).nome)}</div><h2 style="margin-top:2px">${esc(ev.titulo)}</h2><p class="sub lore dil-txt">${esc(ev.texto)}</p>${rm ? `<p class="dil-rumor"><b>Corre pelas galerias, sobre “${esc(rm.titulo)}”:</b> ${esc(rm.eco)}</p>` : ''}
         <div class="opc dil-op">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b><small>${esc(DS.efTxt(o.ef || {}) || 'Nada muda')}</small></button>`).join('')}</div>`; }
       else if (!n.feito) h += `<h2 style="margin-top:6px">${esc(ev.titulo)}</h2><p class="sub lore">${esc(ev.texto)}</p><div class="opc">${ev.opcoes.map((o, i) => `<button class="op" data-ev="${i}"><b>${esc(o.txt)}</b></button>`).join('')}</div>`;
       else h += `${ev.dilema ? dilArte(ev.id) : ev.andar ? evArte(ev.id) : ''}<h2 style="margin-top:6px">${esc(ev.titulo)}</h2>${ev.dilema && n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p><p class="dil-aviso">${n.volta ? 'Isto ainda não acabou.' : 'Está feito.'}</p>${mpHTML(n.mp)}` : n.res ? `<p class="sub lore dil-txt">${esc(n.res)}</p>` : ''}${pendHTML(n.pend)}${pendAberto(n.pend) ? '' : '<div class="acoesf fixa"><button class="btn" id="d-seguir">Seguir</button></div>'}`;
