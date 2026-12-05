@@ -111,7 +111,30 @@ Jogo no ar (050730) aberto no WebKit do Playwright emulando iPhone 13: `window.F
 | Cada efeito em try/catch | No fim do `lab/fx.js`, toda função de `FX` é embrulhada. Se um aparelho recusar algum recurso, só aquele efeito some, com um aviso por efeito no console ("FX.voar falhou neste aparelho"). No erro, a função devolve `NADA`, um valor que aceita ser chamado, lido (`s.mover`, `s.fim`) e esperado (`await`, `.then`): o `voar(...).then(resolver)` do jogo segue. Promessas rejeitadas resolvem vazias |
 | Teste | Simulei um aparelho que recusa `Element.animate` no meio da luta. Na 051537 sem a rede, a jogada trava (a carta não sai da mão). Com a rede, a carta é jogada, o turno encerra e o resumo abre. Sobra 1 erro que vem de um `animate` direto do index.html, fora do fx.js; ele não trava o jogo. Jogo normal sem mudança: encerramento, Palavra e WebKit conferidos |
 | Âncora do miolo | O `aplicar_fx.py` aceita o fonte `roguelite/mesa/index.html`, que não tem `</head>`: os blocos de estilo entram logo depois do primeiro `</style>`. Correções que já entraram noutra ordem de linhas são reconhecidas e não duplicam. Sobre a 051537 e sobre o miolo: tudo já presente, nenhuma troca |
- (ainda não ligado)
+
+### 2f. Cenas do tabuleiro hexagonal (APROVADO pelo autor em 05/12/2026; falta integrar)
+
+Autor: "A animação deve aparecer sempre que houver uma mudança relevante no jogo. E se a animação ficar bem feita, talvez nem precise daquela tela do fim do turno explicando o que aconteceu. Faz só esse pequeno ajuste e está aprovado. Pode mandar para o jogo."
+
+O layout de cartas continua. O tabuleiro hexagonal (`lab/tabuleiro.js`, objeto `TAB`, camada 49) entra como cena. Pesquisa e histórico em `PESQUISA_TABULEIRO.md`.
+
+| Quando | O que mostra |
+|---|---|
+| **Fim do turno** (no lugar do resumo "Fim do turno") | Revide e ataque do chefe em você: o Vulto avança sobre o marcador "Você ♥N", que perde Vida. O grupo do Portão ataca o bairro: treme, perde os quadradinhos, "−N", e "CAIU" se cair. Quem acampa fica no bairro. Quem fica mais forte ganha o escudo "+1" e os números novos. A estrada anda hex a hex, quem é novo desce da Névoa, e aparecem "O chefe chegou", "Turno novo: energia sobe para N" e "Próximo alvo: X", com a seta vermelha. Depois volta direto ao jogo, com a compra |
+| **Meio do turno**, a cada redesenho, se `TAB.relevante(antes, depois)` | Vulto que sai (Espada: desfaz-se; Palavra: vira aliado e desce a estrada até a cidade). Vulto que entra, anda ou acampa. Bairro que perde, recupera ou cai. Vulto que fica mais forte. Vida e trilhas de um Vulto que segue no lugar não contam: já aparecem na carta |
+
+Regras: tocar pula; uma cena por vez (fila). No tutorial (`P.treino`) e com "Reduzir movimento", tudo fica como antes, inclusive o resumo.
+
+Integração: copiar `lab/tabuleiro.js` para a pasta da versão (ao lado do fx.js) e aplicar as 5 trocas `TROCAS_TABULEIRO` do `aplicar_fx.py`:
+1. `<script src="tabuleiro.js">` depois do fx.js;
+2. `fxFoto()` e `fxVigia()` antes do `encerrarTurno()`;
+3. `setTimeout(fxVigia, 0)` no começo do `fxDepois()`;
+4. `U.fxFotoFim = ...fxFoto()` antes do `M.fimDoTurno(P)`;
+5. no começo do `abrirResumo(pas)`, a cena no lugar do resumo, com `U.ocupado` durante a cena. No fim, ela faz o mesmo que o `fecharInvasao` (`U.invasao = null; U.fxTurnoNovo = true; P.fim → U.folha = 'fim'`), mais `Som.toca('sino')` e os sons da cena (`devastar`, `boom`, `chega`, `reiEntra`).
+
+Testado na prévia sobre a 053640: 3 turnos, 6 cenas no meio do turno e 3 no fim do turno. O resumo não abre, o turno avança, os botões voltam e não há erro no console.
+
+## 3. Só no laboratório (ainda não ligado)
 
 | Melhoria | Função | Observação |
 |---|---|---|
