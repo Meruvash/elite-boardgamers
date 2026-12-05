@@ -153,19 +153,25 @@
   }
   ['pointerup', 'pointercancel', 'blur', 'pagehide'].forEach(t => addEventListener(t, () => setTimeout(soltarArrasto, 0)));
   document.addEventListener('visibilitychange', soltarArrasto); document.addEventListener('lostpointercapture', () => setTimeout(soltarArrasto, 0), true);
+  const SEGURAR_MS = 700, SEGURAR_TOL = 10;
+  addEventListener('pointerdown', e => { if (!e.isPrimary) document.querySelectorAll('.mao .cm').forEach(c => c.dispatchEvent(new Event('segurar-cancela'))); }, true);
   function ligarTilt(el) {
     let t0 = 0, timer = null, ini = null, voa = null, alvos = null, uid = 0;
     const mover = e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty('--ry', `${(x - .5) * 22}deg`); el.style.setProperty('--rx', `${(.5 - y) * 22}deg`); el.style.setProperty('--gx', `${x * 100}%`); el.style.setProperty('--gy', `${y * 100}%`); };
     const sob = e => { const t = document.elementFromPoint(e.clientX, e.clientY), v = t && t.closest('.mesa .vc'); return v && alvos.has(v.dataset.v === 'rei' ? 'rei' : +v.dataset.v) ? v : null; };
     const limpa = () => { if (voa) voa.remove(); voa = null; soltarArrasto(); el.classList.remove('saiu'); $.querySelectorAll('.mesa .vc').forEach(v => v.classList.remove('alvo', 'apaga', 'sob')); };
+    el.addEventListener('segurar-cancela', () => clearTimeout(timer));
     el.addEventListener('pointerdown', e => {
       // o × da carta ampliada solta na hora (antes de a carta inclinar e o toque cair fora dele)
       if (e.target.closest && e.target.closest('.solta')) { e.preventDefault(); U.mira = null; const come = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener('click', come, true); }; document.addEventListener('click', come, true); setTimeout(() => document.removeEventListener('click', come, true), 200); return render(); }
       t0 = Date.now(); ini = { x: e.clientX, y: e.clientY }; el.classList.add('inclina'); mover(e); try { el.setPointerCapture(e.pointerId); } catch (x) {}
-      clearTimeout(timer); timer = setTimeout(() => { if (voa) return; U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
+      // ABRIR A CARTA INTEIRA PRECISA SER DE PROPÓSITO (autor, 05/12/2026: "às vezes abre sem querer"): segurar parado 0,7 s.
+      // Mexer o dedo mais de 10 px, um segundo dedo na tela ou uma animação em curso cancelam.
+      clearTimeout(timer); if (!e.isPrimary || U.ocupado) return; timer = setTimeout(() => { if (voa || !ini || U.ocupado || !el.isConnected) return; U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, SEGURAR_MS); });
     // ARRASTAR (como no Hearthstone e no Slay the Spire): puxar a carta para cima solta ela da mão; largar em cima do alvo joga
     el.addEventListener('pointermove', e => {
+      if (ini && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > SEGURAR_TOL) clearTimeout(timer);   // o dedo andou: não é segurar
       if (voa && !voa.isConnected) { voa = null; ini = null; return; }  // o arrasto foi cancelado por fora (redesenho, perda de foco)
       if (!ini || U.ocupado || (P.treino && TR)) { if (el.classList.contains('inclina')) mover(e); return; }
       if (!voa) {

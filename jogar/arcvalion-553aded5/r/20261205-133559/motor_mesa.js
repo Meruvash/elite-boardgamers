@@ -977,7 +977,7 @@
     const g = Math.min(P.rodadaF.guarda || 0, P.rodadaF.guardaCheia ? dano - 1 : Math.floor(dano / 2)); P.rodadaF.guarda = (P.rodadaF.guarda || 0) - g; const resto = dano - g;
     P.vida -= resto; if (revide) P.rodadaF.chefeRevidou = true; else P.rodadaF.chefeBateu = true;
     if (P.rodadaF.espinhos && !revide && P.rei && P.rei.prog.E < P.rei.vida - 1) { const e = Math.min(P.rodadaF.espinhos, P.rei.vida - 1 - P.rei.prog.E); P.rei.prog.E += e; pas.push({ t: 'efeito', txt: `Espinhos: ${nome} perde ${e} de Vida.` }); }
-    pas.push({ t: revide ? 'revide' : 'chefe', nome, dano: resto, guarda: g, txt: `${nome} ${revide ? 'revida' : 'ataca você'}: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
+    pas.push({ t: revide ? 'revide' : 'chefe', nome, dano: resto, guarda: g, deChefe: true, img: P.rei && P.rei.img || null, txt: `${nome} ${revide ? 'revida' : 'ataca você'}: −${resto} de Vida${g ? ` (a Guarda segurou ${g})` : ''}.` });
   }
   const acampAtaque = (P, d) => d.acamp.filter(v => !P.rodadaF.naoDevasta.has(v.uid)).reduce((s, v) => s + atkV(v), 0);
   function golpearMercador(P, dano, nome, pas, tipo = 'revide', v = null) {
@@ -1082,11 +1082,11 @@
       const atk = Math.max(0, P.rei.atk + mod.n); if (P.rei.efeito === 'golpe_por_golpe') P.rei.ira = false;
       if (P.encontro && P.encontro.chefe) {
         // Descida: todo turno o chefe ataca a CIDADE (o bairro mais forte) e ataca VOCÊ (uma vez por cabeça)
-        if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} ataca a cidade (${P.dist[di].nome})`); P.rodadaF.chefeCidade = true; }
+        if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastarChefe(P, di, atk, pas, 0, `${P.rei.nome} ataca a cidade (${P.dist[di].nome})`); P.rodadaF.chefeCidade = true; }
         for (let g = 0; g < golpes; g++) golpearChefe(P, atk, P.rei.nome, pas);
       } else for (let g = 0; g < golpes; g++) {
         if (P.ritmo && REGRAS.ritmo.revide && guardaAberta(P)) golpearMercador(P, atk, P.rei.nome, pas, 'chefe');
-        else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastar(P, di, atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
+        else if (vivos.length) { const di = vivos.sort((a, b) => P.dist[b].integ - P.dist[a].integ)[0]; devastarChefe(P, di, atk, pas, 0, `${P.rei.nome} devasta o ${P.dist[di].nome}`); }
       }
       // Afoga (Vodianói): se você não ganhou Defesa neste turno, −2 de Vida a mais
       if (P.rei.efeito === 'afoga' && !P.rodadaF.ganhouDefesa) { P.vida -= 2; pas.push({ t: 'chefe', nome: P.rei.nome, dano: 2, guarda: 0, txt: `Afoga: você não ganhou Defesa neste turno: −2 de Vida a mais.` }); }
@@ -1115,6 +1115,8 @@
     if (r.efeito === 'meio_dia' && P.rodada % 3 === 0) return { n: r.atk, txt: `Sol a pino: ${r.nome} ataca em dobro.` };
     return { n: 0 };
   }
+  // ataque do chefe à cidade: o mesmo devastar, com o passo marcado (deChefe, img) para a cena do tabuleiro desenhar o chefe
+  function devastarChefe(P, di, ataque, pas, extra, titulo) { const n = pas.length; devastar(P, di, ataque, pas, extra, titulo); for (let k = n; k < pas.length; k++) if (pas[k].t === 'devastar') { pas[k].deChefe = true; pas[k].img = (P.rei && P.rei.img) || null; pas[k].nome = P.rei && P.rei.nome; } }
   function devastar(P, di, ataque, pas, extra, titulo) {
     const d = P.dist[di];
     const def = escudoBairro(d);
