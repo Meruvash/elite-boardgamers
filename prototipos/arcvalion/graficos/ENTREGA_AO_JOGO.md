@@ -365,3 +365,7 @@ Prévia à parte: `/prototipos/arcvalion/graficos/previa/vulto2/`. É a mesma pr
 ## Vitrine de aprovação (pedido do autor, 05/12/2026)
 
 "Em vez de me direcionar direto para onde eu vou ver as mudanças, você faz eu abrir o jogo inteiro e ficar procurando." A partir de agora o autor aprova pela **vitrine**: `https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/`. Cada mudança tem um botão que abre a prévia com `?demo=<cena>`: o jogo começa sozinho, já na cena da mudança, e uma faixa no alto diz o que olhar, com "Ver de novo" e "Vitrine". As cenas ficam em `lab/demo.js` (`DEMO.CENAS`), e o `demo.js` é só da prévia, não vai para o jogo. Toda entrega nova da sessão de gráficos ganha a sua cena e o seu cartão na vitrine antes de ir para o autor.
+
+## Conferência no ar: 20261205-142852 (05/12/2026)
+
+Aberta no site, na emulação de um Pixel 7: as fontes carregam do próprio site (Cinzel, Barlow Semi Condensed e Source Serif 4; o Barlow Condensed só carrega quando uma tela o usa), sem nenhum pedido para fora do eliteboardgamers.com.br; `fontes/fontes.css` e `img/marcos/*` dão 200; a chave "Vibração" aparece nas Opções da capa (Android); `VIBRA`, `SEGURAR` e `TAB.esperar` existem; nenhum 404 nem erro no console, nem na capa nem na luta. Com isso estão no jogo a 2p, a 2q, a 2r, a 2s, a 2t, a 2u e a 2v.
