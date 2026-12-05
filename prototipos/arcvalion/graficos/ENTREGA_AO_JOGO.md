@@ -104,7 +104,7 @@ Gravado no jogo publicado: a Palavra sobe as trilhas e mostra "Convencido!" (10 
 ### WebKit (pedido da sessão do jogo, 05/12/2026)
 Jogo no ar (050730) aberto no WebKit do Playwright emulando iPhone 13: `window.FX` existe, rodapé "efeitos gráficos: ligados", leque e ambiente aplicados, nenhum erro no console. O fx.js não usa sintaxe que Safari antigo recuse; `composite: 'add'` e `translate`/`scale`/`rotate` separados só simplificam o efeito onde não há suporte.
 
-### 2e. Rede de proteção no fx.js e âncora do miolo (pedido da sessão do jogo, 05/12/2026; falta trocar o fx.js no jogo)
+### 2e. Rede de proteção no fx.js e âncora do miolo (pedido da sessão do jogo, 05/12/2026; No jogo (052735), conferido no ar: com animate recusado a jogada segue e não sobra erro de página)
 
 | O quê | Como |
 |---|---|
