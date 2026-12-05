@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-064119 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-065501 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -37,6 +37,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-061713 | Cenas do tabuleiro hexagonal (seção 2f do ENTREGA_AO_JOGO.md, main 3a721c8), aprovadas pelo autor: o fim do turno vira cena no tabuleiro, no lugar do resumo, e as mudanças relevantes do meio do turno também viram cena. `tabuleiro.js` novo, 5 trocas do `aplicar_fx.py`. No treino e com "Reduzir movimento", fica o resumo |
 | 20261205-063150 | Decisões do autor: Atordoado único (no lugar de Desnorteado, Atordoado e Apavorado; `atordoar()` no motor); bairro com um número só (Defesa fixa entra na vida, ataque tira losangos igual ao Ataque, Defesa das cartas vira losangos dourados `.integ i.ouro`; `escudoBairro`); lutas mais longas (+2 ondas, de 2,6 para 3,8 turnos); 1º chefe +12 de Vida (jogador novo vence 40%); chefes +3 por Profundeza (era 5; tudo no máximo 36%) |
 | 20261205-064119 | Código organizado: o `index.html` (2.539 linhas) virou 56 linhas, mais `estilo.css` e nove `tela_*.js` por assunto (base, luta, explica, treino, som, folhas, acampamento, descida, jornada). Nenhuma linha de lógica mudou (remontar os arquivos dá o original). Os blocos `#fx-resultado` e `#fx-cartas` seguem no `index.html` |
+| 20261205-065501 | Defeito achado pelo autor: os acampados paravam de atacar quando não vinha onda ao Portão. Agora atacam o bairro deles todo fim de turno (passo `devastar` com o texto "Os acampados atacam o X"); se o bairro já caiu, atacam o jogador (`golpearMercador`, tipo `ataque`). `intencao(P).acamp` traz o dano previsto, e o aviso embaixo dos acampados (`.acint`) mostra "No fim do turno, atacam o X: −N". Teste novo `teste_acampados.js` |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
