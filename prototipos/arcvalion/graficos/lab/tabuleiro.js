@@ -34,6 +34,8 @@
   const idx = h => CAMINHO.findIndex(p => p[0] === h[0] && p[1] === h[1]);
   const posNoHex = (h, i, n) => { const q = centro(...h), d = n > 1 ? (i - (n - 1) / 2) * Math.min(30, 84 / n) : 0; return { x: q.x + d, y: q.y + 12 - Math.abs(d) * .15 }; };
   const espera = ms => new Promise(r => setTimeout(r, D(ms)));
+  // artigo do bairro: a Muralha, a Forja; o Celeiro, o Mercado
+  const oA = n => (/a$/.test(n) ? 'a ' : 'o ') + n, OA = n => (/a$/.test(n) ? 'A ' : 'O ') + n;
 
   let css = false;
   function estilo() {
@@ -214,7 +216,7 @@
       const perdeu = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ < b.integ ? i : -1).filter(i => i >= 0);
       const alvo = perdeu[0] ?? antes.alvo;
       if (doPortao.length && cena.B[alvo]) {
-        diz(cena, `Atacam o ${cena.B[alvo].b.nome}!`, 0); await espera(550);
+        diz(cena, `Atacam ${oA(cena.B[alvo].b.nome)}!`, 0); await espera(550);
         const q = cena.B[alvo].q;
         await Promise.all(doPortao.map(([u], i) => { const p = cena.P.get(u); return p && p.e.animate([{ translate: '0 0' }, { translate: `${(q.x - p.x) * .75}px ${(q.y - p.y) * .75 - 10}px`, offset: .45 }, { translate: '0 0' }],
           { duration: D(560), delay: D(i * 90), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; }));
@@ -228,7 +230,7 @@
       if (perdeu.length) { cena.tab.animate([{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: D(280), composite: 'add' }); await espera(500); }
       const caiu = depois.bairros.map((b, i) => b.caido && !antes.bairros[i].caido ? i : -1).filter(i => i >= 0 && cena.B[i]);
       for (const i of caiu) { const b = cena.B[i]; b.bx.classList.add('caido'); som('boom');
-        cena.add('empe', b.q.x, b.q.y + 4, '<span class="dano">CAIU</span>'); await diz(cena, `O ${b.b.nome} caiu`, 800); }
+        cena.add('empe', b.q.x, b.q.y + 4, '<span class="dano">CAIU</span>'); await diz(cena, `${OA(b.b.nome)} caiu`, 800); }
       await Promise.all(doPortao.map(async ([u]) => { const p = cena.P.get(u), d = B2.get(u); if (!p) return;
         if (d && d.acamp != null && cena.B[d.acamp]) { const q = cena.B[d.acamp].q; await anda(p, [{ x: q.x, y: q.y + 6 }]); p.e.animate([{ scale: '1' }, { scale: '.7' }], { duration: D(200), fill: 'forwards' }); }
         else { await p.e.animate([{ opacity: 1 }, { opacity: 0, filter: 'blur(5px)' }], { duration: D(420), fill: 'forwards' }).finished; p.s.remove(); } }));
@@ -249,7 +251,7 @@
       const ganhou = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ > b.integ && cena.B[i] ? i : -1).filter(i => i >= 0);
       if (ganhou.length) { ganhou.forEach(i => { const b = cena.B[i]; b.bx.animate([{ filter: 'none' }, { filter: 'brightness(1.6) drop-shadow(0 0 10px #7dffa0)' }, { filter: 'none' }], { duration: D(700) });
           cena.add('empe', b.q.x + 24, b.q.y - 14, `<span class="cura">+${depois.bairros[i].integ - antes.bairros[i].integ}</span>`); b.b.integ = depois.bairros[i].integ; cena.pips(i); });
-        await diz(cena, ganhou.length > 1 ? 'Os bairros se recuperam' : `O ${cena.B[ganhou[0]].b.nome} se recupera`, 800); }
+        await diz(cena, ganhou.length > 1 ? 'Os bairros se recuperam' : `${OA(cena.B[ganhou[0]].b.nome)} se recupera`, 800); }
       // 5) quem ficou mais forte (Fortificação)
       const fortes = [...A].filter(([u, l]) => B2.get(u) && (B2.get(u).v.fort || 0) > (l.v.fort || 0));
       if (fortes.length) { fortes.forEach(([u]) => { const p = cena.P.get(u); if (!p) return; const b = document.createElement('span'); b.className = 'escudo'; b.textContent = '+1';

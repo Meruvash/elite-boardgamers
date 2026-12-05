@@ -112,7 +112,7 @@ Jogo no ar (050730) aberto no WebKit do Playwright emulando iPhone 13: `window.F
 | Teste | Simulei um aparelho que recusa `Element.animate` no meio da luta. Na 051537 sem a rede, a jogada trava (a carta não sai da mão). Com a rede, a carta é jogada, o turno encerra e o resumo abre. Sobra 1 erro que vem de um `animate` direto do index.html, fora do fx.js; ele não trava o jogo. Jogo normal sem mudança: encerramento, Palavra e WebKit conferidos |
 | Âncora do miolo | O `aplicar_fx.py` aceita o fonte `roguelite/mesa/index.html`, que não tem `</head>`: os blocos de estilo entram logo depois do primeiro `</style>`. Correções que já entraram noutra ordem de linhas são reconhecidas e não duplicam. Sobre a 051537 e sobre o miolo: tudo já presente, nenhuma troca |
 
-### 2f. Cenas do tabuleiro hexagonal (APROVADO pelo autor em 05/12/2026; falta integrar)
+### 2f. Cenas do tabuleiro hexagonal (APROVADO pelo autor em 05/12/2026; No jogo na 20261205-061713 com o tabuleiro.js da 3a721c8, ainda no ritmo antigo; falta copiar o tabuleiro.js atual, com o ritmo mais lento e o artigo dos bairros)
 
 Autor: "A animação deve aparecer sempre que houver uma mudança relevante no jogo. E se a animação ficar bem feita, talvez nem precise daquela tela do fim do turno explicando o que aconteceu. Faz só esse pequeno ajuste e está aprovado. Pode mandar para o jogo."
 
