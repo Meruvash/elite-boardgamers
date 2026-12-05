@@ -296,3 +296,13 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (agora com `lab/tabuleiro
 - **Vitória**: vencido pela Espada, a coroa voa, a peça tomba e some ("X caiu!"); pela Palavra/audiência, brilho dourado e a peça se curva ("X baixa a arma").
 - Os passos do motor são reconhecidos pelo nome do chefe; quando o construtor publicar a marca `deChefe:true`, ela também vale.
 - Testado com cenas sintéticas e com o motor real da 130315 (`entrarChefeJa` + Encerrar turno): entrada, ataque à Muralha, −3 em você e o próximo alvo, sem erro no console. Observação: quando a vitória abre a folha de fim ou a audiência, essas camadas podem cobrir a cena de queda; vale a cena terminar antes delas abrirem.
+
+## 2r. Selo "Ver carta" ao segurar a carta (pedido do autor, 05/12/2026: "visualizar a carta na tela inteira precisa ser intencional"; AGUARDA aprovação do autor: NÃO integrar ainda)
+
+Prévia: `/prototipos/arcvalion/graficos/previa/jogo/`, que agora roda sobre a **133559** (a etapa 3 já vem do jogo; tirei da prévia as cópias de `cenas.js` e `cenas.css` do laboratório).
+- A regra de abrir é a do construtor na 133559: parado 0,7 s; mexer mais de 10 px, um segundo dedo ou uma animação em curso cancelam. Não mudei nada disso.
+- **O que entra** (`lab/segurar.js` + `lab/segurar.css`): depois de 0,18 s parado, surge **acima da carta** (onde o dedo não cobre) um selo escuro com um olho, um anel azul-claro que se enche e a palavra "Ver carta" (14 px). O anel fecha exatamente quando a carta abre. Quem só está jogando vê o selo surgir e solta a tempo; quem quer ler espera o anel fechar. Toque rápido não mostra nada.
+- Azul-claro de propósito: o dourado já é o brilho de carta jogável, e o fio dourado na borda se confundia com ele.
+- O selo vive no `body` (posição fixa, camada 58), não dentro da carta: a carta inclina, sobe e cresce no modo de mira, e o selo não deve crescer junto.
+- Medido (Pixel 7): o selo aparece em ~190 ms, a carta abre em ~730 ms, sem erros. Mexer o dedo apaga o selo junto com o timer do jogo.
+- No jogo: copiar os dois arquivos, `<link>` do css e `<script src="segurar.js">` + `SEGURAR.ligar()` depois do `tela_luta.js`. Se `SEGURAR_MS` ou `SEGURAR_TOL` mudarem no jogo, mudar `MS`/`TOL` no alto do `segurar.js` (ou expor os do jogo e o selo lê de lá).
