@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-033107",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-034929",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -54,6 +54,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .chips { display: flex; gap: 3px; overflow: hidden; }
 .chips b { flex: 1; padding: 4px 1px; border-radius: 6px; text-align: center; font: 700 14px var(--f-ui); overflow: hidden; text-overflow: ellipsis; background: rgba(255,255,255,.05); color: #8d7f70; white-space: nowrap; }
 .chips b.on { background: linear-gradient(#5a4020, #2e1f0c); color: #ffe6a6; box-shadow: inset 0 0 0 1px var(--latao); }
+.explica-cap { position: fixed; inset: 0; z-index: 9990; cursor: help; background: rgba(20,40,60,.12); }
+.explica-faixa { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 9992; display: flex; gap: 8px; white-space: nowrap; }
+.explica-faixa button { padding: 10px 16px; border-radius: 999px; border: 0; font: 800 17px var(--f-ui); background: #f3e6c8; color: #1f2a33; box-shadow: 0 3px 12px rgba(0,0,0,.7), inset 0 0 0 2px #3d6584; } .explica-faixa .explica-passeio { background: #3d6584; color: #fff; }
+.explica-bolha { position: fixed; left: 12px; right: 12px; z-index: 9993; padding: 12px 14px; border-radius: 14px; background: #fffaf0; color: #1d1622; box-shadow: 0 6px 22px rgba(0,0,0,.6), inset 0 0 0 3px #3d6584; animation: expEntra .16s ease-out; pointer-events: none; }
+@keyframes expEntra { from { opacity: 0; transform: scale(.96); } }
+.explica-bolha b { display: flex; align-items: center; gap: 8px; font: 800 21px var(--f-ui); color: #1f3a52; } .explica-bolha b .ic { width: 1.3em; height: 1.3em; }
+.explica-bolha p { margin: 6px 0 0; font: 500 19px/1.35 var(--f-ui); }
+.ver-explica { font-weight: 800; color: #9fd8ff !important; } .dbar-exp { margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid #3d6584; background: #1f3a52; color: #bfe8ff; font: 800 15px var(--f-ui); }
+.orbe-rot { position: absolute; left: -10px; right: -10px; bottom: -19px; font: 800 14px var(--f-ui); font-style: normal; letter-spacing: .04em; color: var(--ouro); text-shadow: 0 1px 3px #000; text-align: center; pointer-events: none; }
+.pilhas small { font: 600 14px var(--f-ui); opacity: .8; }
 .acoes { font: 800 16px var(--f-num); color: var(--creme2); text-align: center; }
 .acoes i { display: inline-block; width: 11px; height: 11px; margin: 0 1px; border-radius: 50%; background: #3a2e3c; vertical-align: -1px; } .acoes i.on { background: var(--ouro); box-shadow: 0 0 6px rgba(255,200,80,.7); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; font: 900 18px var(--f-tit); letter-spacing: .04em; color: #fff2d0;
@@ -374,9 +384,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .orbe.cheia { box-shadow: 0 0 0 2px #fff2c0, 0 0 22px #ffcf5a, 0 0 40px rgba(255,180,60,.7); } .orbe .pips i.extra.on { background: #fff2c0; box-shadow: 0 0 6px #ffe7a0; }
 .embalo { position: absolute; left: 70px; top: -2px; z-index: 4; padding: 2px 8px; border-radius: 999px; font: 800 15px var(--f-ui); color: #ffe6a6; background: rgba(40,24,10,.9); box-shadow: inset 0 0 0 1px var(--latao); }
 .tagf { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); z-index: 3; padding: 1px 6px; border-radius: 999px; font: 900 14px var(--f-ui); letter-spacing: .08em; color: #fff; background: #c8372a; white-space: nowrap; }
-.prev { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); z-index: 3; display: flex; gap: 5px; align-items: baseline; white-space: nowrap; padding: 3px 8px; border-radius: 999px; background: rgba(10,6,12,.9); box-shadow: inset 0 0 0 1.5px var(--ouro), 0 2px 6px #000; font: 900 18px/1 var(--f-num); color: #fff; animation: prevEntra .16s ease-out; }
+.prev { position: absolute; left: 50%; top: 3%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; gap: 1px; align-items: center; text-align: center; white-space: normal; width: max-content; max-width: 112%; padding: 4px 9px 5px; border-radius: 12px; background: rgba(10,6,12,.9); box-shadow: inset 0 0 0 1.5px var(--ouro), 0 2px 6px #000; font: 900 18px/1 var(--f-num); color: #fff; animation: prevEntra .16s ease-out; }
 @keyframes prevEntra { from { opacity: 0; transform: translateX(-50%) scale(.7); } }
-.prev small { display: block; margin-top: 2px; font: 700 14px/1.1 var(--f-ui); color: var(--ouro); }
+.prev small { display: block; margin-top: 2px; font: 700 15px/1.15 var(--f-ui); color: var(--ouro); } .prev small.rv { color: #ffb3a0; } .prev small .ic { width: 1em; height: 1em; vertical-align: -2px; }
 .prev.e b { color: #ff9a7a; } .prev.p b { color: #8fffd6; } .prev .ic { width: 1em; height: 1em; }
 .dt.ameacado { box-shadow: inset 0 0 0 2px #ff5a3a, 0 0 12px rgba(255,70,40,.6); animation: pulsa2 1s ease-in-out infinite alternate; }
 .dhit { position: absolute; top: 2px; left: 3px; padding: 0 5px; border-radius: 6px; font: 900 16px var(--f-num); color: #fff; background: #c8372a; }
@@ -616,7 +626,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const frac = v.caminho === 'P' && pal ? ['C', 'V', 'U'].reduce((s, k) => s + v.prog[k], 0) / Math.max(1, ['C', 'V', 'U'].reduce((s, k) => s + pal[k], 0)) : v.prog.E / M.vidaV(v);
     return `<button class="vm ${v.caido ? 'caido' : v.fam} ${cls}" data-v="${v.uid}" aria-label="${esc(v.nome)}">
       <span class="nm">${esc(v.caido ? v.caidoNome : v.nome)}</span>
-      <span class="st"><span>${IC('vida')}${E || M.vidaV(v)}</span><span>${IC('ataque')}${M.atkV(v)}</span>${v.fort ? `<span class="fort">+${v.fort} Fort.</span>` : ''}</span>
+      <span class="st"><span>${IC('vida')}${E || M.vidaV(v)}</span><span>${IC('ataque')}${M.atkV(v)}</span>${v.fort ? `<span class="fort">${IC('fortificacao')}+${v.fort} forte</span>` : ''}</span>
       ${palTxt ? `<span class="st">${palTxt}</span>` : ''}
       ${v.caminho ? `<span class="bar ${v.caminho === 'P' ? 'p' : ''}"><i style="width:${Math.min(100, 100 * frac)}%"></i></span>` : ''}</button>`;
   }
@@ -631,7 +641,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   addEventListener('resize', () => { if (P && !U.folha) render(); });
   function marcasDe(v) { const pal = M.palV(v);
-    return [v.caminho === 'P' && pal ? ['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${v.prog[k]}/${pal[k]}`).join(' ') : '', v.fort ? `+${v.fort} Fort.` : '', v.caido ? 'Caído' : '']; }
+    return [v.caminho === 'P' && pal ? ['C', 'V', 'U'].filter(k => pal[k]).map(k => `${IC(ICP[k])}${v.prog[k]}/${pal[k]}`).join(' ') : '', v.fort ? `+${v.fort} mais forte` : '', v.caido ? 'Caído' : '']; }
   function javaliHTML(v, resta) { return `<div class="verso chefep vultop"><div class="cp-nome">${esc(v.nome)}</div><div class="cp-arte" style="background:url(cartas/jogo/${v.arte || 'twrch_trwyth'}.webp) ${v.pos || '50% 22%'} / ${v.tam || '160%'} auto"><span></span></div><div class="cp-num"><b>${IC('vida')}${resta}</b><b>${IC('ataque')}${M.atkV(v)}</b></div><div class="cp-txt">${esc(v.habil)}</div><div></div></div>`; }
   // embaixo de cada monstro: o que falta para convencer (Confiança, Valor, Urgência) e o que a carta escolhida sobe
   function reqHTML(v, alvoId, pal) {
@@ -645,17 +655,21 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   function vultoCarta(v, frente) {
     const alvo = U.mira && U.mira.alvos.has(v.uid), vida = M.vidaV(v), resta = v.caminho === 'E' ? vida - v.prog.E : vida;
-    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">NA FRENTE</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.confuso ? `<span class="confuso" title="Confuso: a próxima Espada nele ganha +${v.confuso}">${IC('confuso')}CONFUSO +${v.confuso}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${reqHTML(v, v.uid, M.palV(v))}${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
+    return `<button class="vc ${v.fam} ${alvo ? 'alvo' : U.mira ? 'apaga' : ''} ${frente ? 'frente' : ''}" data-v="${v.uid}" aria-label="${esc(v.caido ? v.caidoNome : v.nome)}, Vida ${resta}, Ataque ${M.atkV(v)}">${frente ? '<span class="tagf">MAIS PERTO</span>' : ''}${P.rodadaF && P.rodadaF.feridos && P.rodadaF.feridos.has(v.uid) ? `<span class="revide" title="Você atacou e ele ficou de pé: no fim do turno ele bate em você">REVIDA −${M.revideDe(P, v)}</span>` : ''}${v.confuso ? `<span class="confuso" title="Confuso: a próxima Espada nele ganha +${v.confuso}">${IC('confuso')}CONFUSO +${v.confuso}</span>` : ''}${v.brasa ? '<span class="brasa" title=""Vulto de Brasa: vencer dá +1 de energia e a carta volta de graça neste turno">BRASA +1</span>' : ''}${v.token ? javaliHTML(v, resta) : versoHTML(v.carta, resta, M.atkV(v), marcasDe(v))}<span class="hp"><i style="width:${100 * resta / vida}%"></i></span>${reqHTML(v, v.uid, M.palV(v))}${alvo ? previaBadge(U.mira.uid, v.uid) : ''}</button>`;
   }
   // o resultado previsto da carta selecionada neste alvo (como o número de dano do Slay the Spire)
+  // O AVISO SOBRE O ALVO (auditoria de clareza, 05/12/2026: "até uma criança de 5 anos tem que entender as opções e as consequências
+  // de jogar cada carta"). Diz em palavras o que acontece se a carta for jogada ali: quanto tira ou enche, se vence, e o que custa (revide).
+  const faixa = (a, b) => b > a ? `${a} a ${b}` : `${a}`;
   function previaBadge(uid, alvo) {
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
-    const pct = Math.round(pv.chance * 100);
-    if (pv.mist === 'confunde') return `<span class="prev p mist"><b>${IC('confuso')} Confunde</b><small>próxima Espada +${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}${pv.max >= M.MISTURA.atordoado ? ' · pode atordoar' : pv.max >= M.MISTURA.desnorteado ? ' · sem revide' : ''}${pv.troca ? ` · troca ${pv.troca[0]}/${pv.troca[1]}` : ''}</small></span>`;
-    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>${IC('ameaca')} Ameaça</b><small>+${pv.uMin}${pv.uMax > pv.uMin ? `~${pv.uMax}` : ''} Urgência${pv.perdeC ? ` · −${pv.perdeC} Confiança` : ''}${pv.apavora ? ' · apavora' : pv.viraValor ? ' · sobra vira Valor' : ''}${pv.rend ? ` · ${pv.rend}% de render` : ''}${pv.troca ? ` · troca ${pv.troca[0]}/${pv.troca[1]}` : ''}</small></span>`;
-    if (pv.cam === 'E') return `<span class="prev e"><b>−${pv.min}${pv.max > pv.min ? `~${pv.max}` : ''}</b><small>${pv.ovo ? 'ache o ovo' : pct >= 100 ? 'vence!' : `${pct}%`}${pv.zera ? ' · zera a Palavra' : ''}${pv.abre ? ' · começa a batalha' : ''}</small></span>`;
-    // Palavra: os ícones que entram já aparecem nas barrinhas embaixo do Vulto; aqui só a chance
-    return `<span class="prev p"><b>${pct >= 100 ? 'convence!' : pct ? `${pct}%` : `+${pv.dados} dados`}</b>${pv.zera ? '<small>zera a Espada</small>' : pv.abre ? '<small>começa a Audiência</small>' : ''}</span>`;
+    const pct = Math.round(pv.chance * 100), rei = alvo === 'rei', v = rei ? null : (M.vultosNaMesa(P).find(x => x.v.uid === alvo) || {}).v;
+    const troca = pv.troca ? `<small>troca de modo: ${pv.troca[0]} de ${pv.troca[1]}</small>` : '';
+    const revide = rei ? (P.encontro && P.encontro.chefe ? `<small class="rv">${IC('ataque')} bate de volta −${M.revideRei(P)}</small>` : '') : v ? `<small class="rv">${IC('ataque')} bate de volta −${M.revideDe(P, v)}</small>` : '';
+    if (pv.mist === 'confunde') return `<span class="prev p mist"><b>${IC('confuso')} Confunde</b><small>a próxima Espada nele tira +${faixa(pv.min, pv.max)}</small>${pv.max >= M.MISTURA.atordoado ? '<small>pode deixar tonto: você ganha energia</small>' : pv.max >= M.MISTURA.desnorteado ? '<small>ele não vai bater de volta</small>' : ''}${troca}</span>`;
+    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>${IC('ameaca')} Ameaça</b><small>+${faixa(pv.uMin, pv.uMax)} de Urgência${pv.perdeC ? `, −${pv.perdeC} de Confiança` : ''}</small>${pv.rend ? `<small>${pv.rend}% de chance de ele se render</small>` : ''}${pv.apavora ? '<small>ele fica apavorado</small>' : ''}${troca}</span>`;
+    if (pv.cam === 'E') return `<span class="prev e"><b>${IC('espada')} tira ${faixa(pv.min, pv.max)}</b><small>${pv.ovo ? 'ache o ovo para ele cair' : pct >= 100 ? 'VENCE!' : pct ? `${pct}% de chance de vencer` : 'ainda não vence'}</small>${pct >= 100 || pv.ovo ? '' : revide}${pv.zera ? '<small>apaga a conversa com ele</small>' : ''}${pv.abre ? '<small>começa a BATALHA</small>' : ''}</span>`;
+    return `<span class="prev p"><b>${IC('confianca')} ${pct >= 100 ? 'CONVENCE!' : 'conversa'}</b>${pct >= 100 ? '' : `<small>enche as barras marcadas</small><small>${pct ? `${pct}% de convencer` : 'ainda não convence'}</small>`}${pv.zera ? '<small>apaga o dano nele</small>' : pv.abre ? '<small>começa a AUDIÊNCIA</small>' : ''}</span>`;
   }
   // ---------- tela principal ----------
   function render() {
@@ -669,9 +683,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     // a estrada: os Vultos aparecem como cartas grandes (o verso impresso, com Vida e Ataque vivos)
     const INT = M.intencao(P), frenteEsp = ['portao', 'muralha', 'campo'].find(e => P.estrada[e] && P.estrada[e].vultos.length);
     const intChip = e => { const t = INT[e]; if (!t) return '';
-      if (t.tipo === 'devasta') return `<span class="int ataca">${IC('ataque')}${t.ataque} vs ${IC('defesa')}${t.defesa}<small>${esc(t.distNome)} ${t.dano ? `−${t.dano}${t.cai ? ' · CAI' : ''}` : 'aguenta'}</small></span>`;
-      if (t.tipo === 'fortifica') return `<span class="int">+1 Fort.<small>depois ataca ${esc(t.distNome)}</small></span>`;
-      return `<span class="int leve">avança<small>rumo a ${esc(t.distNome)}</small></span>`; };
+      if (t.tipo === 'devasta') return `<span class="int ataca">${IC('ataque')}vai atacar<small>${esc(t.distNome)}: ${t.dano ? `−${t.dano}${t.cai ? ' e CAI' : ''}` : 'o bairro aguenta'}</small></span>`;
+      if (t.tipo === 'fortifica') return `<span class="int">${IC('fortificacao')}fica mais forte<small>depois ataca ${esc(t.distNome)}</small></span>`;
+      return `<span class="int leve">vai andar<small>rumo a ${esc(t.distNome)}</small></span>`; };
     const ondas = ['campo', 'muralha', 'portao'].map((e, i) => { const o = P.estrada[e];
       return `<div class="col ${e}"><h4>${['Campo', 'Muralha', 'Portão'][i]}${i < 2 ? ' ›' : ''}</h4>${intChip(e)}
         ${o && o.vultos.length ? `<div class="pilha">${o.vultos.map((v, k) => vultoCarta(v, e === frenteEsp && k === 0)).join('')}</div><small>${esc(o.carta.nome)}</small>`
@@ -692,18 +706,18 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <small>${M.guardaAberta(P) ? `Guarda aberta: ataque ${esc(P.rei.nome)}!` : 'Guarda ativa: vença os Vultos da estrada primeiro.'}</small></div>` : '';
     const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
-      <div class="placar"><span class="${U.vidaAnt != null && P.vida < U.vidaAnt ? 'vida-cai' : ''}" data-v="${(U.vidaAnt = P.vida)}">${IC('vida')}${P.vida}</span><span>${IC('credito')}${P.credito}</span><span>${IC('prestigio')}${P.prestigio}</span>
-        <span>${IC('esperanca')}${P.esperanca}/4</span>${P.encontro ? `<span title="Aliados">${IC('reforco')}${P.aliados}</span>` : ''}${P.suspeita ? `<span title="Suspeita">${IC('olhar')}${P.suspeita}</span>` : ''}
-        <span class="vig">${R.vigilia[P.vigilia]}<small>${R.dados[P.vigilia]} dados</small></span></div>
-      <div class="relogio">Relógio ${rel} <span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `ondas ${P.ondasRest}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">Etapa ${P.etapa.n}: ${P.etapa.vencidos}/${R.ritmo.etapa}</b>`} · <button id="ver-log">Registro</button> · <button id="ver-tut">Ajuda</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
+      <div class="placar"><span data-g="vida" class="${U.vidaAnt != null && P.vida < U.vidaAnt ? 'vida-cai' : ''}" data-v="${(U.vidaAnt = P.vida)}">${IC('vida')}${P.vida}</span><span data-g="credito">${IC('credito')}${P.credito}</span>${P.encontro ? '' : `<span data-g="prestigio">${IC('prestigio')}${P.prestigio}</span>`}
+        <span data-g="esperanca">${IC('esperanca')}${P.esperanca}/4</span>${P.encontro ? `<span data-g="aliados" title="Aliados">${IC('reforco')}${P.aliados}</span>` : ''}${P.suspeita && !P.encontro ? `<span data-g="suspeita" title="Suspeita">${IC('olhar')}${P.suspeita}</span>` : ''}
+        <span class="vig" data-g="vigilia">${R.vigilia[P.vigilia]}<small>rola ${R.dados[P.vigilia]} dados</small></span></div>
+      <div class="relogio">${P.encontro ? '' : `<span data-g="relogio">Relógio ${rel}</span> `}<span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp" data-g="ondas">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `faltam ${P.ondasRest} ${P.ondasRest === 1 ? 'onda' : 'ondas'}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">carta nova em ${R.ritmo.etapa - P.etapa.vencidos} vitórias</b>`} · <button id="ver-log">Registro</button> · <button id="ver-tut" class="ver-explica">O que é?</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
       <div class="mesa playmat ${DR && !DR.fim ? 'masmorra' : ''}">
         <button class="brinq sino" id="sino" aria-label="Sino da Muralha (enfeite)"><img src="img/playmat/brinquedo_sino_${(U.sinoN || 0) >= 6 ? 'rachado' : 'parado'}.webp" alt=""></button><button class="brinq braseiro" id="braseiro" aria-label="Braseiro (enfeite)"><img src="img/playmat/brinquedo_braseiro_aceso.webp" alt=""></button><button class="brinq corvo" id="corvo" aria-label="Corvo (enfeite)"><img src="img/playmat/brinquedo_corvo_pousado.webp" alt=""></button>
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
       </div>
-      <div class="base"><div class="orbe ${P.acoes > (P.acoesTurno || R.ritmo.acoes) ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${(P.acoesTurno || R.ritmo.acoes)}</small><span class="pips">${Array.from({ length: Math.max((P.acoesTurno || R.ritmo.acoes), P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= (P.acoesTurno || R.ritmo.acoes) ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
+      <div class="base"><div class="orbe ${P.acoes > (P.acoesTurno || R.ritmo.acoes) ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${(P.acoesTurno || R.ritmo.acoes)}</small><em class="orbe-rot">energia</em><span class="pips">${Array.from({ length: Math.max((P.acoesTurno || R.ritmo.acoes), P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= (P.acoesTurno || R.ritmo.acoes) ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
-        ${`<div class="pilhas"><span><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <b>${P.brumas.length}</b></span><span>Descarte <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
+        ${`<div class="pilhas"><span data-g="brumas"><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <small>(comprar)</small> <b>${P.brumas.length}</b></span><span data-g="descarte">Descarte <small>(usadas)</small> <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
         <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c), cn = M.custoDe(P, c), cb = C[c.id].custo; return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : ''), `style="--ox:${P.mao.length > 1 ? Math.round(100 * P.mao.indexOf(c) / (P.mao.length - 1)) : 50}%"`).replace(/<\/button>$/, (cn !== cb ? `<span class="custo-novo" aria-label="custa ${cn} agora">${cn}</span>` : '') + (deg ? `<span class="forca-mais">+${deg * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)}</span>` : '') + (U.mira && U.mira.uid === c.uid ? leituraHTML(c) + naoDaHTML(c) + '<span class="solta" aria-label="Soltar a carta">×</span>' : '') + '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
     const mesaEl = $.querySelector('.mesa');
@@ -974,6 +988,99 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const rv = r && r.rei && r.passos.filter(p => p.t === 'revide'); if (!rv || !rv.length) { if (fim) fim(); return; }
     golpeDoChefe(rv[0].nome, P.rei && P.rei.img, rv.reduce((a, p) => a + p.dano, 0), `${rv[0].nome} revida!`, fim);
   }
+  // ===== MODO "O QUE É?" (auditoria de clareza, 05/12/2026: "até uma criança de 5 anos tem que entender as opções e as consequências") =====
+  // Toca no botão e depois em qualquer coisa da tela: aparece o que é e o que faz, em frases curtas. Nada é jogado enquanto o modo está ligado.
+  // Uma camada transparente pega o toque e procura, de dentro para fora, a primeira parte da tela que está neste glossário.
+  // Respeita a regra do autor de 04/12 ("as palavras fixas atrapalham"): a explicação só aparece quando o jogador pede.
+  const EXPLICA = [
+    // ---- luta: o topo ----
+    ['[data-g="vida"]', 'vida', 'Sua Vida', 'Se chegar a zero, você perde. Na Descida, ela passa de uma luta para a outra.'],
+    ['[data-g="credito"]', 'credito', 'Crédito', 'É o seu dinheiro. Gaste no Mascate em cartas e melhorias.'],
+    ['[data-g="prestigio"]', 'prestigio', 'Prestígio', 'Pontos de fama. Você ganha convencendo pessoas. Conta na pontuação desta luta.'],
+    ['[data-g="esperanca"]', 'esperanca', 'Esperança da cidade', 'Sobe quando você vence. Ao juntar 4, a cidade ganha uma ajuda, e o número volta a zero.'],
+    ['[data-g="aliados"]', 'reforco', 'Aliados', 'Gente que você convenceu. Eles ajudam a convencer o chefe na Audiência (até 3 contam).'],
+    ['[data-g="suspeita"]', 'olhar', 'Suspeita', 'Sobe quando uma conversa dá errado. Muita Suspeita tira pontos no fim.'],
+    ['[data-g="vigilia"]', 'vigilia', 'Seu posto', 'Mostra quantos dados você rola junto com cada carta. Mais dados, mais chance de acertar.'],
+    ['[data-g="relogio"]', null, 'Relógio de Guerra', 'Anda 1 casa por turno. Quando chega nas casas vermelhas, os monstros chegam em dobro. Quando enche, o Rei-Cinza aparece.'],
+    ['[data-g="ondas"]', null, 'Ondas', 'Quantos grupos de monstros ainda vão chegar nesta luta. Depois da última onda, vem o chefe (se houver).'],
+    ['#ver-log', null, 'Registro', 'A lista de tudo o que aconteceu na luta, para conferir.'],
+    // ---- luta: a estrada e os monstros ----
+    ['.tagf', null, 'Mais perto', 'É o monstro mais perto da cidade. Ele é o próximo a atacar.'],
+    ['.vc .st span:first-child', 'vida', 'Vida do monstro', 'Quanto falta para ele cair pela Espada. Cada dano tira um pouco.'],
+    ['.vc .st span:nth-child(2)', 'ataque', 'Ataque do monstro', 'Quanto ele bate. Bate no bairro quando chega ao Portão, e em você se ficar ferido (revide).'],
+    ['.vc .fort', 'fortificacao', 'Mais forte', 'O monstro ganhou força: mais Vida e mais Ataque.'],
+    ['.vc .req', 'confianca', 'As 3 barras da conversa', 'Para convencer uma pessoa, encha as três: Urgência (ampulheta), Confiança (mãos) e Valor (balança). O cadeado: o Valor só enche depois que a Urgência estiver cheia. Convencida, ela vira sua Aliada.'],
+    ['.vc .confuso', 'confuso', 'Confuso', 'Este monstro está confuso: a próxima carta de Espada nele tira mais, o número que aparece.'],
+    ['.vc .revide, .revide', 'ataque', 'Revida na hora', 'Toda carta que acerta o chefe e não derruba faz você perder Vida na mesma hora.'],
+    ['.modo-chefe', null, 'Batalha ou Audiência', 'BATALHA: você luta com Espada. AUDIÊNCIA: você conversa com Palavra. Para trocar, jogue 4 cartas seguidas do outro tipo no chefe.'],
+    ['.prev', null, 'O que acontece', 'Mostra o que esta carta faz neste monstro: quanto tira ou enche, a chance de vencer e se ele bate de volta. Ainda não jogou: toque no monstro para jogar.'],
+    ['.int.ataca', 'ataque', 'Vai atacar', 'No fim do turno, este monstro bate no bairro escrito. Se o bairro perder toda a vida, ele cai e você perde Vida. Vença o monstro antes!'],
+    ['.int.leve', null, 'Vai andar', 'No fim do turno, os monstros daqui andam uma casa na estrada, chegando mais perto da cidade.'],
+    ['.int', 'fortificacao', 'Fica mais forte', 'No fim do turno, este monstro ganha força. Depois, ataca o bairro escrito.'],
+    ['.reimini', null, 'Chefe protegido', 'O chefe espera atrás dos monstros. Só dá para atacar o chefe quando não houver nenhum monstro na estrada.'],
+    ['#rei', null, 'O chefe', 'Bate em você e na cidade todo turno e revida cada carta que o acerta. Use poucas cartas, cada uma forte.'],
+    ['.vc', null, 'Monstro (Vulto)', 'Desce a estrada: Campo, Muralha e Portão. Do Portão, ataca a cidade. Nos cantos de baixo da carta: à esquerda a Vida, à direita o Ataque. Vença pela Espada (Vida a zero) ou, se for gente, pela Palavra (encher as 3 barras). Vencido, a carta dele vira sua.'],
+    // ---- luta: a cidade ----
+    ['.dt .integ', 'integridade', 'Vida do bairro', 'Cada losango verde é uma vida do bairro. Se acabar, o bairro cai e você perde Vida.'],
+    ['.dt .dbar span:last-child', 'defesa', 'Defesa do bairro', 'Quanto do ataque o bairro segura. O monstro só tira o que passar da Defesa.'],
+    ['.dt', null, 'Bairro da cidade', 'É o que você protege. Os monstros que chegam ao Portão atacam os bairros.'],
+    // ---- luta: embaixo ----
+    ['.orbe', 'acao', 'Energia', 'O número grande é a energia que sobra. Cada carta gasta o número do canto dela. No 1º turno você tem 3; a cada turno, 1 a mais, até 7.'],
+    ['.guarda-sel', 'defesa', 'Guarda', 'Segura o revide dos monstros neste turno, antes de tirar sua Vida.'],
+    ['.embalo', null, 'Embalo', 'A cada 2 monstros vencidos no mesmo turno, você ganha 1 de energia.'],
+    ['.combo', null, 'Combo', 'Cada carta jogada no turno deixa as próximas mais fortes, até +2.'],
+    ['.combo-dica', null, 'Dica de combo', 'Diz o que jogar agora para pagar menos ou bater mais. Toque no ? para ver como funciona.'],
+    ['[data-g="brumas"]', null, 'Brumas (para comprar)', 'As cartas que você ainda vai comprar. No começo de cada turno, você compra delas.'],
+    ['[data-g="descarte"]', null, 'Descarte (usadas)', 'As cartas que você já usou. Quando as Brumas acabam, elas voltam a ser compradas.'],
+    ['.mao .cm', null, 'Sua carta', 'O número no canto é quanto custa de energia. Vermelha é Espada: tira Vida. Azul é Palavra: convence gente. Toque nela e depois no monstro que brilhar.'],
+    ['#encerrar', null, 'Encerrar turno', 'Quando não quiser jogar mais, toque aqui. Então os monstros feridos batem de volta, os do Portão atacam e a estrada anda.'],
+    // ---- Descida ----
+    ['[data-g="oleo"]', 'oleo', 'Óleo da lanterna', 'Cada passo no mapa gasta óleo. Sem óleo, cada passo custa Vida.'],
+    ['#d-baralho', 'carta', 'Seu baralho', 'Todas as suas cartas. Toque para ver.'],
+    ['[data-g="materias"]', null, 'Matérias-primas das Casas', 'Ferro, Pergaminho, Madeira, Grão, Sal e Cera. Você ganha pelo caminho e gasta na Oficina para melhorar cartas e ganhar Vida ou Guarda. Toque para abrir a Oficina.'],
+    ['.mels-b', null, 'Melhorias', 'Ajudas que valem até o fim da Descida. Veja os detalhes no baralho.'],
+    ['[data-g="moedas"]', null, 'Para o Acampamento', 'Pedras, Chaves e Cinza ficam com você para sempre, mesmo se você cair. Gaste no Acampamento.'],
+    ['[data-g="desvendado"]', null, 'Quanto você já viu', 'Quanto do andar você já descobriu. Descobrindo bastante, o chefe dá um prêmio extra.'],
+    ['[data-g="clarear"]', 'oleo', 'Clarear', 'Gasta óleo para mostrar as salas à sua frente, antes de escolher o caminho.'],
+    ['.dl.t-luta', null, 'Sala de luta', 'Monstros comuns. Prêmio: uma carta nova e Crédito.'],
+    ['.dl.t-elite', null, 'Sala de Elite', 'Monstros mais fortes. Prêmio melhor e um baú.'],
+    ['.dl.t-bau', null, 'Baú', 'Uma melhoria de graça e óleo.'],
+    ['.dl.t-mascate', null, 'Mascate', 'Loja: compre cartas, melhorias e óleo com Crédito.'],
+    ['.dl.t-santuario', null, 'Santuário', 'Descanse para recuperar Vida, ou melhore uma carta.'],
+    ['.dl.t-evento', null, 'Mistério', 'Uma escolha com uma história. Pode ajudar ou custar algo.'],
+    ['.dl.t-fenda', null, 'Fenda', 'Esconderijo com Pedras para o Acampamento.'],
+    ['.dl-chefe', null, 'O chefe do andar', 'No fim do mapa. Vença ou convença o chefe para descer ao próximo andar.'],
+    ['.dl.pode', null, 'Caminho possível', 'As salas que brilham são as que você pode escolher agora. Não dá para voltar.'],
+    ['.dl', null, 'Névoa', 'Sala ainda escondida. Ande até ela ou use Clarear para ver o que tem.'],
+    // ---- Acampamento ----
+    ['.lg-moeda', null, 'Moedas do Acampamento', 'Memórias vêm de toda Descida. Chaves, de cada chefe. Pedras, das Fendas e Elites. Cinza Fria, do Rei-Cinza. Gaste aqui em melhorias que ficam para sempre.'],
+    ['.lg-abas button', null, 'Partes do Acampamento', 'Cada aba compra um tipo de melhoria permanente. O texto embaixo da aba explica de onde vem a moeda e o que ela compra.'],
+    ['.fv-casa', null, 'Favor de uma Casa', 'Sobe sozinho com a matéria-prima desta Casa que você ganha nas Descidas. Cada degrau marcado já vale nas próximas Descidas.'],
+    ['.lg-m', null, 'Melhoria permanente', 'Toque no botão do preço para comprar. As bolinhas mostram o nível.'],
+  ];
+  let EXP = null;
+  function explicaDesligar() { if (!EXP) return; EXP.cap.remove(); EXP.faixa.remove(); EXP.bolha && EXP.bolha.remove(); document.body.classList.remove('explicando'); EXP = null; }
+  function explicaLigar() {
+    if (EXP) return explicaDesligar();
+    const cap = document.createElement('div'); cap.className = 'explica-cap';
+    const faixa = document.createElement('div'); faixa.className = 'explica-faixa';
+    faixa.innerHTML = `${P && !P.treino ? '<button class="explica-passeio">Passeio guiado</button>' : ''}<button class="explica-sair">✕ Sair do “O que é?”</button>`;
+    document.body.append(cap, faixa); document.body.classList.add('explicando'); EXP = { cap, faixa, bolha: null };
+    const b0 = document.createElement('div'); b0.className = 'explica-bolha'; b0.style.top = '30%'; b0.innerHTML = '<b>Toque em qualquer coisa</b><p>Um número, uma barra, um monstro, uma carta ou um botão. Eu explico o que é. Nada será jogado.</p>'; document.body.appendChild(b0); EXP.bolha = b0;
+    faixa.querySelector('.explica-sair').onclick = explicaDesligar;
+    const pas = faixa.querySelector('.explica-passeio'); if (pas) pas.onclick = () => { explicaDesligar(); tutorial(true); };
+    cap.addEventListener('click', ev => {
+      const els = document.elementsFromPoint(ev.clientX, ev.clientY).filter(e => e !== cap && !faixa.contains(e) && !(EXP.bolha && EXP.bolha.contains(e)));
+      let achou = null;
+      for (const top of els) { for (let n = top; n && n !== document.body && !achou; n = n.parentElement) achou = EXPLICA.find(g => n.matches(g[0])); if (achou) break; }
+      EXP.bolha && EXP.bolha.remove();
+      const b = document.createElement('div'); b.className = 'explica-bolha';
+      b.innerHTML = achou ? `<b>${achou[1] ? IC(achou[1]) : ''}${achou[2]}</b><p>${achou[3]}</p>` : '<b>Aqui não tem nada para explicar</b><p>Toque num número, numa barra, num monstro, numa carta ou num botão.</p>';
+      const H = innerHeight, emCima = ev.clientY > H * 0.55; b.style[emCima ? 'bottom' : 'top'] = `${emCima ? Math.max(faixa.offsetHeight + 16, H - ev.clientY + 18) : Math.max(8, ev.clientY + 18)}px`;
+      document.body.appendChild(b); EXP.bolha = b; Som.toca && Som.toca('clique');
+    });
+  }
+  document.addEventListener('click', ev => { const x = ev.target.closest && ev.target.closest('.ver-explica'); if (x) { ev.preventDefault(); ev.stopPropagation(); explicaLigar(); } }, true);
   // TUTORIAL GUIADO (pedido do playtest, 04/12/2026): na 1ª luta, um foco de luz passa por cada parte da tela com uma frase curta.
   const TUT = [
     ['.orbe', 'Energia', 'No 1º turno de cada luta você tem 3 de energia, e a cada turno ganha 1 a mais, até 7. Cada carta gasta o número que está no canto dela.'],
@@ -1069,7 +1176,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       { t: 'fala', foco: () => trCm('carrocas_em_barricada'), txt: 'Bater em quem já está ouvindo é <b>Ameaçar</b>. O golpe não fere: sobe a Urgência e tira 1 de Confiança.' },
       { t: 'joga', carta: 'carrocas_em_barricada', alvo: 'Desertor Assustado', txt: 'Jogue a <b>CARROÇAS</b> no Desertor.' },
       { t: 'fala', foco: () => trVc('Desertor Assustado') + ' .req', txt: 'Urgência cheia, cadeado aberto. Custou 1 de Confiança.' },
-      { t: 'fala', txt: 'Guarde: <b>ferido + Palavra = Confundir</b>. <b>Ouvindo + Espada = Ameaçar</b>. Em sequência no mesmo turno, as duas ficam mais fortes. E às vezes, com pouca chance, a Ameaça faz o inimigo <b>se render</b>: ele vira seu Aliado.', bt: 'Entendi' },
+      { t: 'fala', txt: 'Guarde: <b>ferido + Palavra = Confundir</b>. <b>Ouvindo + Espada = Ameaçar</b>. Em sequência no mesmo turno, as duas ficam mais fortes. E 1 vez em cada 5, a Ameaça faz o monstro <b>se render</b>: ele vira seu Aliado. Chefe não se rende.', bt: 'Entendi' },
       { t: 'vence' },
     ],
     chefe: [
@@ -1393,7 +1500,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function ligar() {
     $.querySelector('#ver-log')?.addEventListener('click', () => { U.folha = 'log'; render(); });
     $.querySelector('#ver-elo')?.addEventListener('click', () => { U.folha = 'elo'; render(); });
-    $.querySelector('#ver-tut')?.addEventListener('click', () => tutorial(true));
+    // #ver-tut agora liga o modo "O que é?" (o listener global de .ver-explica); o passeio guiado abre de dentro dele
     if (DR && !U.folha && !U.toast && !U.invasao && !U.ocupado && !U.mira) setTimeout(() => tutorial(false), 350);
     $.querySelector('#encerrar')?.addEventListener('click', () => { Som.toca('encerrar'); encerrarTurno(); });
     $.querySelector('#toast')?.addEventListener('click', () => { U.toast = null; render(); });
@@ -1860,7 +1967,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     } else {
       corpo = `<p class="sub lg-exp">Mais perigo, mais Memórias. Cada nível se libera vencendo a Descida no nível anterior.</p><div class="opc">${LG.DENSIDADE.map((d, i) => `<button class="op ${(L.densidade || 0) === i ? 'on' : ''}" data-lgd="${i}" ${i > (L.densidadeMax || 0) ? 'disabled' : ''}><b>${i}. ${esc(d.nome)}</b><small>${i > (L.densidadeMax || 0) ? 'Vença a Descida no nível anterior para liberar.' : `${esc(d.texto)} Memórias ×${d.mult}.`}</small></button>`).join('')}</div>`;
     }
-    $.innerHTML = `<div class="jt descida fundo"><h1>O Acampamento</h1>${topo}
+    $.innerHTML = `<div class="jt descida fundo"><h1>O Acampamento <button class="ver-explica dbar-exp">O que é?</button></h1>${topo}
       <div class="lg-abas">${ABAS.map(([k, n]) => `<button class="${ACAMP_ABA === k ? 'on' : ''}" data-aba="${k}">${n}</button>`).join('')}</div>
       ${corpo}
       <p class="sub" style="font-size:16px;margin-top:10px">${L.descidas} ${L.descidas === 1 ? 'Descida' : 'Descidas'}, ${L.vitorias} ${L.vitorias === 1 ? 'vitória' : 'vitórias'}. Memórias: toda Descida. Chaves: cada chefe vencido ou convencido. Pedras: Fendas, Elites e Névoa desvendada. Cinza Fria: o Rei-Cinza.</p>
@@ -1910,9 +2017,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const ICO_NO = { luta: 'ataque', elite: 'fortificacao', mascate: 'credito', santuario: 'esperanca', bau: 'facanha', evento: 'olhar', chefe: 'reves' };
   const RAR_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara' };
   const dInst = (c, k) => ({ id: c.id, mel: c.mel, uid: 5000 + k });
-  function dBarra() { return `<div class="jbar"><span>${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span>${IC('credito')}${DR.credito}</span><span class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span title="Aliados">${IC('reforco')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button></div>${mpBarra()}${melsBarra()}${moedasBarra()}`; }
+  function dBarra() { return `<div class="jbar"><span data-g="vida">${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span data-g="credito">${IC('credito')}${DR.credito}</span><span data-g="oleo" class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span data-g="aliados" title="Aliados">${IC('reforco')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button><button class="ver-explica dbar-exp">O que é?</button></div>${mpBarra()}${melsBarra()}${moedasBarra()}`; }
   // as matérias-primas das Casas: a barra inteira é o botão da Oficina do Arauto
-  function mpBarra() { const m = DS.mpDe(DR), pode = DS.OFICINA.some(o => DS.ofiPode(DR, o)); return `<button class="mpbar ${pode ? 'pode' : ''}" id="d-oficina" aria-label="Oficina do Arauto: gastar matérias-primas">${DS.MP_ORDEM.map(k => `<span class="${m[k] ? '' : 'zero'}" title="${DS.MP[k].nome}">${IC(k)}${m[k]}</span>`).join('')}<b>Oficina ›</b></button>`; }
+  function mpBarra() { const m = DS.mpDe(DR), pode = DS.OFICINA.some(o => DS.ofiPode(DR, o)); return `<button class="mpbar ${pode ? 'pode' : ''}" data-g="materias" id="d-oficina" aria-label="Oficina do Arauto: gastar matérias-primas">${DS.MP_ORDEM.map(k => `<span class="${m[k] ? '' : 'zero'}" title="${DS.MP[k].nome}">${IC(k)}${m[k]}</span>`).join('')}<b>Oficina ›</b></button>`; }
   function mpHTML(g) { const ks = DS.MP_ORDEM.filter(k => g && g[k]); return ks.length ? `<p class="sub mp-g"><b>Das Casas:</b> ${ks.map(k => `<span>${IC(k)}+${g[k]} ${DS.MP[k].nome}</span>`).join('')}</p>` : ''; }
   function oficinaHTML() {
     const m = DS.mpDe(DR), sel = DU.ofi && DS.OFICINA.find(o => o.id === DU.ofi);
@@ -1926,7 +2033,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   function melsBarra() { const ids = Object.keys(DR.mels || {}); return ids.length ? `<div class="jbar2 mels-b">Melhorias: ${ids.map(id => `<span class="mb ${DS.MEL[id].rara ? 'rara' : ['', 'bronze', 'prata', 'ouro'][DR.mels[id]]}" title="${esc(DS.MEL[id].nome)}: ${esc(DS.melTexto(id, DR.mels[id]))}"><img src="img/melhorias/${id}.webp" alt=""></span>`).join('')} <small>(veja no baralho)</small></div>` : ''; }
   // o que esta Descida já rendeu para o Acampamento (fica com você mesmo se cair)
-  function moedasBarra() { const g = DR.ganhos || {}; return `<div class="jbar2" title="Vai para o Acampamento, mesmo se você cair">Acampamento: <span><i class="mo pedra"></i>${g.pedras || 0} Pedras</span><span><i class="mo chave"></i>${g.chaves || 0} Chaves</span><span><i class="mo cinza"></i>${g.cinza || 0} Cinza</span></div>`; }
+  function moedasBarra() { const g = DR.ganhos || {}; return `<div class="jbar2" data-g="moedas" title="Vai para o Acampamento, mesmo se você cair">Para o Acampamento: <span><i class="mo pedra"></i>${g.pedras || 0} Pedras</span><span><i class="mo chave"></i>${g.chaves || 0} Chaves</span><span><i class="mo cinza"></i>${g.cinza || 0} Cinza</span></div>`; }
   const NOME_MOEDA = { pedras: ['Pedra da Névoa', 'Pedras da Névoa'], chaves: ['Chave de Ferro', 'Chaves de Ferro'], cinza: ['Cinza Fria', 'Cinza Fria'] };
   function moedasTxt(m) { if (!m) return ''; const p = ['pedras', 'chaves', 'cinza'].filter(k => m[k]).map(k => `<span class="mg"><i class="mo ${k === 'pedras' ? 'pedra' : k === 'chaves' ? 'chave' : 'cinza'}"></i><b>+${m[k]}</b> ${NOME_MOEDA[k][m[k] === 1 ? 0 : 1]}</span>`); return p.length ? `<p class="sub moedas-ganho">Para o Acampamento: ${p.join(' ')}</p>` : ''; }
   function escolherCartaDoBaralho(attr, filtro = () => true) { return `<div class="colecao">${DR.baralho.map((c, k) => filtro(c) ? cartaHTML(dInst(c, k), '', `${attr}="${k}"`) : '').join('')}</div>`; }
@@ -1983,8 +2090,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const chefe = `<button class="dl-chefe ${chefeRev ? 'revelada' : ''} ${chegou ? 'pode' : ''}" data-sala="${ultimo}:${DR.pos.i}" ${chegou ? '' : 'disabled'} style="background-image:url(img/nevoa/${DS.chefeDe(DR).sala || CHEFE_SALA[DR.prof] || CHEFE_SALA[0]}.webp)">
       ${chefeRev ? '' : '<span class="nv"></span><img class="brilho" src="img/nevoa/chefe_brilho.webp" alt="">'}<b>${chegou ? `Descer até ${esc(DS.chefeDe(DR).nome)}` : 'Algo espera no fundo'}</b></button>`;
     return `<h1 style="font-size:22px">${esc(pf.nome)}</h1>${dBarra()}
-      <div class="dl-top"><span>Desvendado <b>${pct}%</b>${pct >= O.desvendar * 100 ? ' · prêmio extra no fundo' : ` · ${Math.round(O.desvendar * 100)}% dá prêmio extra`}</span>
-        <button class="btn sec" id="d-clarear" ${DR.oleo < O.clarear ? 'disabled' : ''}>Clarear (${O.clarear} ${IC('oleo')})</button></div>
+      <div class="dl-top"><span data-g="desvendado">Você já viu <b>${pct}%</b> do andar.${pct >= O.desvendar * 100 ? ' O chefe vai dar prêmio extra!' : ` Veja ${Math.round(O.desvendar * 100)}% e o chefe dá prêmio extra.`}</span>
+        <button class="btn sec" id="d-clarear" data-g="clarear" ${DR.oleo < O.clarear ? 'disabled' : ''}>Clarear: ver as salas à frente (${O.clarear} ${IC('oleo')})</button></div>
       ${DU.msg ? `<p class="dl-msg">${esc(DU.msg)}</p>` : ''}
       <p class="dl-dica">${DR.oleo ? `Escolha um dos <b>${pode.size} caminhos</b> que brilham abaixo de você. Cada passo gasta 1 ${IC('oleo')}. Não dá para voltar.` : 'Sem Óleo: você anda no escuro, sem ver o que tem nas salas, e cada luta traz 1 onda a mais.'} <button class="dl-ajuda" id="d-ajuda" aria-label="Como funciona o mapa">? Como funciona</button></p>
       <div class="dgrade ${DR.oleo ? '' : 'escuro'}" style="--lx:${DR.pos.i};--ly:${DR.pos.a}">${linhas}${chefe}</div>
@@ -2033,11 +2140,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     } else if (tipo === 'mascate') {
       const L = n.loja, sel = DU.lsel;
       h += `<p class="sub lore">Um mascate de capuz arma a banca num nicho da parede. “Moedas valem mais aqui embaixo, viajante.”</p>
-        <div class="rot"><span>Cartas</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${L.cartas.map((id, i) => `<div class="lcarta">${cartaHTML({ id, mel: { sup: null, inf: null }, uid: 6000 + i }, sel && sel.id === id ? 'on' : '', `data-dlc="${id}"`, 'jogo')}<span class="rar ${DS.raridade(id)}">${RAR_NOME[DS.raridade(id)]} · ${DS.precoCarta(id)}</span></div>`).join('') || '<small>Esgotado.</small>'}</div>
+        <div class="rot"><span>Cartas</span></div><div class="colecao" style="grid-template-columns:repeat(3,minmax(0,1fr))">${L.cartas.map((id, i) => `<div class="lcarta">${cartaHTML({ id, mel: { sup: null, inf: null }, uid: 6000 + i }, sel && sel.id === id ? 'on' : '', `data-dlc="${id}"`, 'jogo')}<span class="rar ${DS.raridade(id)}">${RAR_NOME[DS.raridade(id)]} · ${IC("credito")}${DS.precoCarta(id)}</span></div>`).join('') || '<small>Esgotado.</small>'}</div>
         ${DU.lespOk && DU.lesp ? `<div class="rot"><span>${esc(M.MEL[DU.lesp].nome)}: em qual carta?</span></div>${escolherCartaDoBaralho('data-dlespc', c => !c.mel[M.MEL[DU.lesp].enc])}<div class="acoesf"><button class="btn sec" id="l-espvolta">Voltar</button></div>` : (L.mel || []).length ? `<div class="rot"><span>Espólios para encaixar numa carta: toque 2×</span></div><div class="mels-op">${L.mel.map(id => melHTML({ esp: id }, `data-dlesp="${id}"`, (DU.lesp === id ? 'on ' : '') + (DR.credito < DS.precoEsp(id) ? 'caro' : ''), `<i class="melp-preco">${IC('credito')}${DS.precoEsp(id)}${DU.lesp === id ? (DR.credito < DS.precoEsp(id) ? ' · falta Crédito' : ' · toque de novo') : ''}</i>`)).join('')}</div>` : ''}
         <div class="rot"><span>Melhorias: toque 2× para comprar</span></div><div class="mels-op">${(L.mels || []).map((o, i) => o.vendida ? '' : melHTML(o, `data-dlmel="${i}" ${DR.credito < DS.melPreco(o.id, o.nv) ? 'data-caro="1"' : ''}`, (DU.lmel === i ? 'on ' : '') + (DR.credito < DS.melPreco(o.id, o.nv) ? 'caro' : ''), `<i class="melp-preco">${IC('credito')}${DS.melPreco(o.id, o.nv)}${DU.lmel === i ? (DR.credito < DS.melPreco(o.id, o.nv) ? ' · falta Crédito' : ' · toque de novo') : ''}</i>`)).join('') || '<small>Esgotado.</small>'}</div>
-        <div class="acoesf"><button class="btn sec" id="d-lcura" ${L.curou || DR.credito < 4 || DR.vida >= DR.vidaMax ? 'disabled' : ''}>${L.curou ? 'Curativo vendido' : '+5 de Vida por 4 Crédito'}</button><button class="btn sec" id="d-lrem" ${L.removeu || DR.credito < 4 ? 'disabled' : ''}>Tirar 1 carta do baralho (4)</button><button class="btn sec" id="d-loleo" ${L.oleo || DR.credito < DS.OLEO.mascatePreco || DR.oleo >= DR.oleoMax ? 'disabled' : ''}>${L.oleo ? 'Óleo vendido' : `+${DS.OLEO.mascateQtd} Óleo por ${DS.OLEO.mascatePreco} Crédito`}</button></div>`;
-      if (sel && sel.tipo === 'carta') { const c = C[sel.id]; h += `<p style="font-size:16px"><b>${esc(c.nome)}</b>: ${semTag(M.TEXTO_NOVO[sel.id] || c.ef)}</p><div class="acoesf"><button class="btn" id="d-lcomprar" ${DR.credito < DS.precoCarta(sel.id) ? 'disabled' : ''}>Comprar por ${DS.precoCarta(sel.id)}</button></div>`; }
+        <div class="acoesf"><button class="btn sec" id="d-lcura" ${L.curou || DR.credito < 4 || DR.vida >= DR.vidaMax ? 'disabled' : ''}>${L.curou ? 'Curativo vendido' : '+5 de Vida por 4 Crédito'}</button><button class="btn sec" id="d-lrem" ${L.removeu || DR.credito < 4 ? 'disabled' : ''}>Tirar 1 carta do baralho por 4 Crédito</button><button class="btn sec" id="d-loleo" ${L.oleo || DR.credito < DS.OLEO.mascatePreco || DR.oleo >= DR.oleoMax ? 'disabled' : ''}>${L.oleo ? 'Óleo vendido' : `+${DS.OLEO.mascateQtd} Óleo por ${DS.OLEO.mascatePreco} Crédito`}</button></div>`;
+      if (sel && sel.tipo === 'carta') { const c = C[sel.id]; h += `<p style="font-size:16px"><b>${esc(c.nome)}</b>: ${semTag(M.TEXTO_NOVO[sel.id] || c.ef)}</p><div class="acoesf"><button class="btn" id="d-lcomprar" ${DR.credito < DS.precoCarta(sel.id) ? 'disabled' : ''}>Comprar por ${DS.precoCarta(sel.id)} Crédito</button></div>`; }
       if (sel && sel.tipo === 'mel') { const m = M.MEL[sel.id]; h += `<p style="font-size:16px"><b>${esc(m.nome)}</b> · ${m.custo}: ${esc(m.texto)}</p>${DR.credito < m.custo ? '<p class="sub">Crédito insuficiente.</p>' : `<div class="rot"><span>Em qual carta?</span></div>${escolherCartaDoBaralho('data-dlenc', c => !c.mel[m.enc])}`}`; }
       if (sel && sel.tipo === 'remover') h += `<div class="rot"><span>Qual carta sai?</span></div>${escolherCartaDoBaralho('data-dlrem')}`;
       h += '<div class="acoesf fixa"><button class="btn" id="d-seguir">Voltar ao mapa</button></div>';
