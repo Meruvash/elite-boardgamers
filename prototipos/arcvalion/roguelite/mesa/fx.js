@@ -206,11 +206,26 @@
   /* ---------- 7. Carta voando em arco (jogar, comprar, descartar) ----------
    * Clona a carta, esconde a original e voa por uma curva (Bézier quadrática) com antecipação,
    * girando na direção do voo. Funciona entre quaisquer dois elementos ou pontos. */
+  /* Cópia para voar: se a peça tem várias imagens empilhadas (ex.: a carta escolhida, com a imagem de leitura
+   * por cima), a cópia leva só a que está à mostra, ocupando a peça inteira. Fora do contêiner original, o CSS
+   * que empilhava as imagens não vale mais, e sem isso voariam duas cartas. */
+  function copiaVisivel(de) {
+    const f = de.cloneNode(true), imgs = [...de.querySelectorAll(':scope > img')];
+    if (imgs.length > 1) {
+      const vis = imgs.filter(im => { const s = getComputedStyle(im); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > .05; });
+      const fica = vis[vis.length - 1] || imgs[0], k = imgs.indexOf(fica);
+      [...f.querySelectorAll(':scope > img')].forEach((im, i) => {
+        if (i !== k) im.remove();
+        else im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:none;border-radius:inherit';
+      });
+    }
+    return f;
+  }
   FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone } = {}) => {
     if (!de || !de.isConnected) return Promise.resolve();
     const r0 = de.getBoundingClientRect();
     const p1 = para && para.nodeType ? centro(para) : para || { x: r0.left + r0.width / 2, y: r0.top - r0.height };
-    const f = clone || de.cloneNode(true);
+    const f = clone || copiaVisivel(de);
     f.removeAttribute && f.removeAttribute('id');
     f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:8998;pointer-events:none;transform-origin:50% 50%;will-change:transform`;
     document.body.appendChild(f);

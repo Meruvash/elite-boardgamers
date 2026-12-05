@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-043231 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-050431 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -29,8 +29,9 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-042202 | Carta voando em dobro corrigida (o `voar()` monta a cópia com uma imagem só) |
 | 20261205-043231 | Revisão da sessão de gráficos: itens 9, 10 e 11 do `ENTREGA_AO_JOGO.md` (placa do alvo sobre o texto do Vulto, intenções em pergaminho envelhecido, "O que é?" com `FX.foco` e ponta); `fx.js` da main. Ajustes: small da placa em 14 px; em tela baixa a placa fica no alto; a bolha não sai da tela |
 
+| 20261205-050431 | Itens 1 a 8 do `ENTREGA_AO_JOGO.md`, aprovados pelo autor ("aprovei tudo que eu vi aqui até agora", repassado pela sessão de gráficos): mão em leque, compra saindo das Brumas, descarte ao encerrar, recompensa revelada por raridade, barra de vida com rastro, dados que ensinam, Vulto saindo da Névoa e ambiente. `fx.js` da main 24f2877. Ajuste: o descarte animado fica desligado no treino, porque o roteiro do Corvo espera o resumo do turno na hora (o tutorial travava em 600 px) |
+
 ## Estado dos itens da prévia (do `ENTREGA_AO_JOGO.md`)
 
-- **No jogo:** 9, 10 e 11 (versão 043231).
-- **Esperando o autor aprovar:** 1 a 8 (leque, compra, descarte, recompensa, barra com rastro, dados que ensinam, Vulto saindo da Névoa, ambiente).
+- **No jogo:** 1 a 11 (9 a 11 na 043231; 1 a 8 na 20261205-050431).
 - **Defeito em aberto:** em 600 px de altura, a carta ampliada da seleção cobre a última linha da placa do Vulto de baixo (o revide). Pedido de solução enviado à sessão de gráficos.
