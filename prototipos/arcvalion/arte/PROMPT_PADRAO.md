@@ -57,6 +57,11 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | A Pastora de Raízes (subchefe) | oliva-musgo e violeta de crepúsculo |
 | O Arauto do Trono (subchefe) | preto de cinza e vermelhão, pergaminho |
 | A Guardiã do Véu (subchefe) | cinza-pérola e verde-petróleo, prata |
+| Mapa das Criptas (mesa e chão) | branco-osso e verdete, acento de brasa apagada |
+| Mapa do Rio de Cinza (mesa e chão) | cinza de cinza e turquesa, acento âmbar de lanterna |
+| Mapa dos Salões Afundados (mesa e chão) | rosa empoeirado e ouro oxidado, sombra índigo |
+| Mapa da Floresta sem Sol (mesa e chão) | verde-musgo e violeta, acento de seiva dourada |
+| Mapa do Coração da Névoa (mesa e chão) | carvão e carmim de brasa, acento prata pálido |
 
 ## Colorização rica (pedido do autor, 03/12/2026)
 
