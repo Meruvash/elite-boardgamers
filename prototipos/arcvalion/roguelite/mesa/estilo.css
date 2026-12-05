@@ -660,3 +660,13 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
   .arena .vc .verso { width: 70%; }
   .mao { --espia: 60px; }
 }
+
+/* segurar a carta não abre o menu de imagem do navegador (autor, 05/12/2026) */
+img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
+.cm, .vc, .mao, .mesa { -webkit-touch-callout: none; }
+
+/* o balão do Corvo durante a cena do tutorial fica logo abaixo do título da cena, sem cobrir o Portão e os bairros */
+.tr-bal.topo.na-cena { top: calc(env(safe-area-inset-top, 0px) + 62px); }
+
+/* legenda do mapa da Descida: o nome da sala não encolhe e o texto não passa por cima dele */
+.dm-leg b { flex: none; }
