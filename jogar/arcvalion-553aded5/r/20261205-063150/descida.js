@@ -1175,7 +1175,13 @@
   // a luta da sala atual
   // A Névoa engrossa: chefes e Elites ganham Vida a cada Profundeza abaixo da primeira (meta do autor: tudo no máximo, perto de 40%)
   // +5 de Vida por Profundeza nos chefes (05/12/2026): compensa a energia que cresce somada às cartas de custo 4 a 7 (robô: 45% → 36% com tudo no máximo)
-  const VIDA_PROF = globalThis.VIDA_PROF_SIM != null ? +globalThis.VIDA_PROF_SIM : 5;
+  const VIDA_PROF = globalThis.VIDA_PROF_SIM != null ? +globalThis.VIDA_PROF_SIM : 3;   // era 5; com as lutas mais longas (05/12), 3 devolve o "tudo no máximo" a 35%
+  // LUTAS MAIS LONGAS (decisão do autor, 05/12/2026: "lutas um pouco mais longas; a invasão um pouquinho mais desafiadora"):
+  // ondas a mais em toda luta comum e de Elite/chefe. VIDA_CHEFE1: Vida a mais no chefe da 1ª Profundeza (meta do autor:
+  // jogador novo vence o 1º chefe no máximo em 45%).
+  const ONDAS_EXTRA = globalThis.ONDAS_EXTRA_SIM != null ? +globalThis.ONDAS_EXTRA_SIM : 2;   // robô: luta média de 2,6 para 3,7 turnos
+  const ONDAS_EXTRA_CHEFE = globalThis.ONDAS_CHEFE_SIM != null ? +globalThis.ONDAS_CHEFE_SIM : 0;
+  const VIDA_CHEFE1 = globalThis.VIDA_CHEFE1_SIM != null ? +globalThis.VIDA_CHEFE1_SIM : 12;   // robô sem Legado: +8 → 48%, +10 → 45%, +14 → 33%; com +12, perto de 40% (gente joga melhor que o robô)
   // Vida dos chefes em dobro e das Elites +50% (pedido do autor, 04/12/2026: "ele morre como um monstro normal"); a Palavra sobe 50%
   const VIDA_CHEFE = 1, VIDA_ELITE = 1, PAL_CHEFE = 1;  // as cartas (kit/cartas.py, ebb20ce) já trazem a Vida ×1,5, as Elites ×1,25 e a Palavra ×1,5: o digital usa os números impressos
   const forte = (c, m) => ({ ...c, vida: Math.round(c.vida * m), pal: c.pal ? { C: Math.ceil(c.pal.C * PAL_CHEFE), V: Math.ceil(c.pal.V * PAL_CHEFE), U: Math.ceil(c.pal.U * PAL_CHEFE) } : null, habil: habilDigital(c, Math.round(c.vida * m)) });
@@ -1193,9 +1199,10 @@
   }
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
-    const esc = R.no && R.no.escuro ? 1 : 0;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
-    if (s.tipo === 'chefe') { const ch = chefeDe(R), md = modsDoChefe(R, ch.id); return { ira: 3, ondas: 1 + esc, chefe: (c => ({ ...c, vida: Math.max(6, c.vida + md.vida + VIDA_PROF * R.prof + ((R.densidade || 0) >= 2 ? 5 : 0)), atk: Math.max(1, c.atk + md.atk) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
-    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 1 + esc, chefe: forte(el, VIDA_ELITE), eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
+    const esc = (R.no && R.no.escuro ? 1 : 0) + ONDAS_EXTRA;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
+    const escC = (R.no && R.no.escuro ? 1 : 0) + ONDAS_EXTRA_CHEFE;
+    if (s.tipo === 'chefe') { const ch = chefeDe(R), md = modsDoChefe(R, ch.id); return { ira: 3, ondas: 1 + escC, chefe: (c => ({ ...c, vida: Math.max(6, c.vida + md.vida + VIDA_PROF * R.prof + (R.prof === 0 ? VIDA_CHEFE1 : 0) + ((R.densidade || 0) >= 2 ? 5 : 0)), atk: Math.max(1, c.atk + md.atk) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
+    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 1 + escC, chefe: forte(el, VIDA_ELITE), eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
   function iniciarLuta(R, extra = {}) {
@@ -1322,6 +1329,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { cambioPreco, MP, MP_ORDEM, MP_GUARDIAO, MP_GANHO, mpDe, mpTxt, ganharMP, OFICINA, ofiCusto, ofiCartas, ofiPode, oficina, cambio, FORJA_NOME, ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { ONDAS_EXTRA, VIDA_CHEFE1, VIDA_PROF, cambioPreco, MP, MP_ORDEM, MP_GUARDIAO, MP_GANHO, mpDe, mpTxt, ganharMP, OFICINA, ofiCusto, ofiCartas, ofiPode, oficina, cambio, FORJA_NOME, ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
