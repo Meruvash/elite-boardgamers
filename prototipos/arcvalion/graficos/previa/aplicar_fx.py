@@ -299,6 +299,30 @@ TROCAS_BELEZA = [
 ]
 
 
+# Correções sobre o que o jogo já integrou (versão 20261205-050730 em diante: o descarte, a compra e os dados entraram
+# numa forma anterior). Valem só quando o jogo já tem FX.descartar no encerramento; aí as trocas de mesmo assunto acima são puladas.
+PULAM_SE_INTEGRADO = ('dados que ensinam', 'leque recalculado', 'encerrar turno: a mão voa', 'ambiente:')
+AJUSTES_INTEGRADO = [
+    ('dados (correção): o "+1" diz o que conta e mostra o ícone da trilha que sobe na Palavra',
+     "if (window.FX) FX.dadoConta(e); }",
+     "if (window.FX) FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' || !FX.PAL[x.f] ? null : FX.PAL[x.f].ic); }"),
+
+    ('compra (correção): espera as mensagens fecharem e sai da pilha certa (do Descarte quando ele foi reembaralhado)',
+     "    if (U.fxTurnoNovo && !U.invasao && !U.folha && maoEl) { const pb = $.querySelector('.pilhas span'); if (pb) FX.comprar(pb, [...maoEl.querySelectorAll('.cm[data-uid]')]); }",
+     """    const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
+    if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha && !U.toast && maoEl && !document.querySelector('.veu, .toast, .golpe-chefe, .tut-foco, .rolagem')) {
+      const [pb, pd] = $.querySelectorAll('.pilhas span'), de = U.fxPilhas && U.fxPilhas.d > P.descarte.length ? pd : pb;
+      if (de) FX.comprar(de, [...maoEl.querySelectorAll('.cm[data-uid]')]); }"""),
+
+    ('encerrar (correção): fecha a mensagem aberta antes de a mão voar e anota as pilhas para a compra saber de onde sai',
+     "      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true; FX.descartar(cs, pd).then(() => { U.ocupado = false; encerrarTurno(); U.fxDescartando = false; }); return; } }",
+     """      if (cs.length && pd) { U.fxDescartando = true; U.ocupado = true;
+        if (U.toast) { U.toast = null; clearTimeout(timerToast); const tt = $.querySelector('#toast'); if (tt) tt.remove(); }
+        FX.descartar(cs, pd).then(() => { U.ocupado = false; U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length }; encerrarTurno(); U.fxDescartando = false; }); return; } }"""),
+]
+
+
 def aplicar(txt):
     """Aplica cada troca uma vez. Se o jogo já tem a troca (a versão já integrou aquela etapa), pula."""
     falhas, ja = [], 0
@@ -309,6 +333,9 @@ def aplicar(txt):
     if 'FX.foco(' in txt:   # a versão já integrou a revisão de clareza (placa, intenções, "O que é?") com ajustes próprios
         pulam = [t for t in TROCAS_BELEZA if t[0].startswith(('placa do alvo', '"O que é?"'))]
         ja += len(pulam); belezas = [t for t in TROCAS_BELEZA if t not in pulam]
+    if 'FX.descartar(cs, pd)' in txt:   # a versão já integrou descarte, compra e dados numa forma anterior: corrige em cima dela
+        pulam = [t for t in belezas if t[0].startswith(PULAM_SE_INTEGRADO)]
+        ja += len(pulam); belezas = [t for t in belezas if t not in pulam] + AJUSTES_INTEGRADO
     for nome, velho, novo in base + belezas:
         if novo in txt:
             ja += 1
@@ -344,7 +371,7 @@ def main():
     (dst / 'index.html').write_text(txt, encoding='utf-8')
     for f in falhas:
         print('FALHOU:', f)
-    print(f'{len(TROCAS) + len(TROCAS_BELEZA) - len(falhas)}/{len(TROCAS) + len(TROCAS_BELEZA)} trocas no resultado')
+    print(f'{len(falhas)} trocas falharam' if falhas else 'todas as trocas aplicadas ou já presentes')
     sys.exit(1 if falhas else 0)
 
 
