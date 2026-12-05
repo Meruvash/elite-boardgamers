@@ -83,6 +83,11 @@ Todo prompt começa pela frase `Color palette: ...` com a cor dominante e o acen
 | Evento de lugar: dados_das_ruas | ghostly guild green and bone dice |
 | Evento de lugar: vendedora_de_folego | misty sage and glass bottle glints |
 | Acampamento (tela do Acampamento) | índigo da noite e laranja de brasa, acentos verde-musgo e prata de lua |
+| Marco das Criptas (tabuleiro) | branco-osso e pedra ardósia, ferro ferrugem, brasa âmbar |
+| Marco do Rio (tabuleiro) | cinza de cinza e carvão, madeira de deriva, brilho petróleo |
+| Marco dos Salões (tabuleiro) | verde-azulado afogado e verdete, mármore pálido |
+| Marco da Floresta (tabuleiro) | úmber e raiz preto-marrom, musgo doentio, brilho lilás |
+| Marco do Coração (tabuleiro, base e coração) | preto de cinza e carvão, brilho carmim-violeta |
 
 ## Colorização rica (pedido do autor, 03/12/2026)
 
