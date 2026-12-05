@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-040007",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-042202",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -54,16 +54,16 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .chips { display: flex; gap: 3px; overflow: hidden; }
 .chips b { flex: 1; padding: 4px 1px; border-radius: 6px; text-align: center; font: 700 14px var(--f-ui); overflow: hidden; text-overflow: ellipsis; background: rgba(255,255,255,.05); color: #8d7f70; white-space: nowrap; }
 .chips b.on { background: linear-gradient(#5a4020, #2e1f0c); color: #ffe6a6; box-shadow: inset 0 0 0 1px var(--latao); }
-.explica-cap { position: fixed; inset: 0; z-index: 9990; cursor: help; background: rgba(20,40,60,.12); }
+.explica-cap { position: fixed; inset: 0; z-index: 9990; cursor: help; background: radial-gradient(ellipse at 50% 45%, rgba(255,200,110,.06), rgba(10,4,14,.35)); }
 .explica-faixa { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 9992; display: flex; gap: 8px; white-space: nowrap; }
-.explica-faixa button { padding: 10px 16px; border-radius: 999px; border: 0; font: 800 17px var(--f-ui); background: #f3e6c8; color: #1f2a33; box-shadow: 0 3px 12px rgba(0,0,0,.7), inset 0 0 0 2px #3d6584; } .explica-faixa .explica-passeio { background: #3d6584; color: #fff; }
-.explica-bolha { position: fixed; left: 12px; right: 12px; z-index: 9993; padding: 12px 14px; border-radius: 14px; background: #fffaf0; color: #1d1622; box-shadow: 0 6px 22px rgba(0,0,0,.6), inset 0 0 0 3px #3d6584; animation: expEntra .16s ease-out; pointer-events: none; }
+.explica-faixa .btn { box-shadow: 0 4px 14px rgba(0,0,0,.7); }
+.explica-bolha { position: fixed; left: 12px; right: 12px; z-index: 9993; padding: 14px 16px 15px; border-radius: 10px; border-top: 4px solid var(--latao); animation: expEntra .16s ease-out; pointer-events: none; }
 @keyframes expEntra { from { opacity: 0; transform: scale(.96); } }
-.explica-bolha b { display: flex; align-items: center; gap: 8px; font: 800 21px var(--f-ui); color: #1f3a52; } .explica-bolha b .ic { width: 1.3em; height: 1.3em; }
-.explica-bolha p { margin: 6px 0 0; font: 500 19px/1.35 var(--f-ui); }
-.ver-explica { font-weight: 800; color: #9fd8ff !important; } .dbar-exp { margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid #3d6584; background: #1f3a52; color: #bfe8ff; font: 800 15px var(--f-ui); }
-.orbe-rot { position: absolute; left: -4px; right: -4px; top: 3px; font: 800 14px/1 var(--f-ui); font-style: normal; letter-spacing: 0; color: #3a1a06; text-align: center; pointer-events: none; }
-[data-g="relogio"] { white-space: nowrap; } .orbe:has(.orbe-rot) b { margin-top: 12px; } .orbe:has(.orbe-rot) small { margin-top: -2px; }
+.explica-bolha b { display: flex; align-items: center; gap: 8px; font: 900 21px var(--f-tit); color: #5a3a12; letter-spacing: .02em; } .explica-bolha b .ic { width: 1.3em; height: 1.3em; }
+.explica-bolha p { margin: 6px 0 0; font: 500 19px/1.4 var(--f-txt); color: var(--tinta); }
+.ver-explica { font-weight: 800; color: var(--ouro) !important; } .dbar-exp { margin-left: auto; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--latao); background: linear-gradient(#5a3d1a, #2e1d0c); color: #ffe6a6 !important; font: 900 14px var(--f-tit); letter-spacing: .03em; }
+.orbe-rot { position: absolute; left: -4px; right: -4px; top: 4px; font: 700 11px/1 var(--f-tit); font-style: normal; letter-spacing: 0; color: #3a1a06; text-align: center; pointer-events: none; }
+[data-g="relogio"] { white-space: nowrap; }
 .pilhas small { font: 600 14px var(--f-ui); opacity: .8; }
 .acoes { font: 800 16px var(--f-num); color: var(--creme2); text-align: center; }
 .acoes i { display: inline-block; width: 11px; height: 11px; margin: 0 1px; border-radius: 50%; background: #3a2e3c; vertical-align: -1px; } .acoes i.on { background: var(--ouro); box-shadow: 0 0 6px rgba(255,200,80,.7); }
@@ -276,7 +276,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .tr-niveis .nv1 { background: linear-gradient(#d99a62, #9a5a2c); } .tr-niveis .nv2 { background: linear-gradient(#eef1f4, #9aa3ad); } .tr-niveis .nv3 { background: linear-gradient(#ffe58a, #c9962a); } .tr-niveis .nvr { background: linear-gradient(#d9a8ff, #7a3fc0); color: #fff; }
 .tr-fim .aj-leg { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 10px; } .tr-fim .aj-leg div { display: flex; gap: 8px; align-items: flex-start; font: 500 17px/1.3 var(--f-txt); color: #d9cbb0; } .tr-fim .aj-leg b { display: block; color: #ffe9ad; }
 .tr-nav { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(18,13,22,0), #120d16 30%); } .tr-nav .btn { flex: 1; min-height: 50px; } .tr-nav .btn.sec { flex: 0 0 34%; }
-@media (max-height: 700px) { .int { font-size: 14px; padding: 2px 5px; margin-bottom: 3px; } .int small { font-size: 13px; line-height: 1.05; } .col h4 { margin-bottom: 2px; } }
+@media (max-height: 700px) { .int { font-size: 14px; padding: 3px 6px; margin-bottom: 3px; } .int small { font-size: 14px; line-height: 1.1; } .col h4 { margin-bottom: 2px; } }
 @media (max-height: 700px) { .tr-cx p { font-size: 18px; line-height: 1.3; margin: 4px 0 8px; } .tr-bts button { min-height: 44px; } .tr-corvo { width: 34px; height: 34px; } }
 @media (prefers-reduced-motion: reduce) { .tr-foco, .tr-foco.anel, .tr-foco.anel::after, .tr-corvo, .tr-vez, .tr-bal { animation: none !important; transition: none !important; } }
 .tut { position: fixed; inset: 0; z-index: 9500; } .tut-foco { position: fixed; border-radius: 12px; box-shadow: 0 0 0 3px #ffd35a, 0 0 0 9999px rgba(6,3,9,.78); transition: all .25s ease; pointer-events: none; }
@@ -369,12 +369,12 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
 /* clareza: intenção, frente, prévia, seleção, 3D */
-.int { display: block; margin: 0 0 4px; padding: 3px 5px; border-radius: 6px; font: 800 15px/1.1 var(--f-num); color: #e8d6b0; background: rgba(10,6,12,.75); box-shadow: inset 0 0 0 1px rgba(224,178,90,.35); }
-.int small { display: block; font: 600 14px/1.15 var(--f-ui); color: var(--creme2); }
-.int.ataca { color: #fff; background: linear-gradient(#7a1a10, #3a0805); box-shadow: inset 0 0 0 1px #ff7a4a, 0 0 10px rgba(255,80,40,.45); } .int.ataca small { color: #ffd0b8; }
-.int.leve { opacity: .8; }
+.int { display: block; margin: 0 0 5px; padding: 4px 7px 4px; border-radius: 7px; font: 900 15px/1.1 var(--f-tit); letter-spacing: .01em; } .int .ic { width: 1.15em; height: 1.15em; vertical-align: -3px; margin-right: 3px; }
+.int small { display: block; font: 600 14px/1.2 var(--f-txt); color: var(--tinta); letter-spacing: 0; }
+.int.ataca { color: var(--carmesim); border-top: 3px solid var(--carmesim); box-shadow: 0 0 0 1.5px var(--carmesim), 0 0 12px rgba(255,80,40,.55), 0 4px 12px rgba(0,0,0,.6); } .int.ataca small { color: #6a1a10; }
+.int.leve { opacity: .92; }
 .vc.frente { box-shadow: 0 0 0 2px #ff7a4a, 0 0 16px rgba(255,90,40,.7); }
-.prev.mist { flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; width: max-content; max-width: 96%; padding: 4px 8px; border-radius: 12px; } .prev.mist b { font-size: 17px; } .prev.mist small { margin-top: 1px; }
+.prev.mist { flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; width: max-content; max-width: 96%; padding: 7px 10px 6px; border-radius: 8px; } .prev.mist b { font-size: 17px; } .prev.mist small { margin-top: 1px; }
 .vc .modo-chefe { position: absolute; top: 37%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 10px; border-radius: 999px; font: 900 14px var(--f-ui); letter-spacing: .04em; white-space: nowrap; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 2px 8px rgba(0,0,0,.6); } .vc .modo-chefe.bat { background: #8a2414; } .vc .modo-chefe.aud { background: #1f5f8a; }
 .vc .confuso .ic { width: 1.25em; height: 1.25em; vertical-align: -0.28em; margin-right: 3px; } .prev.mist .ic { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }
 .vc .confuso { position: absolute; top: 51%; left: 50%; transform: translateX(-50%); z-index: 3; padding: 2px 8px; border-radius: 999px; font: 900 14px var(--f-ui); color: #1a1030; white-space: nowrap; background: #c9b6ff; box-shadow: 0 0 0 1px #fff, 0 0 12px rgba(160,130,255,.8); }
@@ -385,10 +385,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .orbe.cheia { box-shadow: 0 0 0 2px #fff2c0, 0 0 22px #ffcf5a, 0 0 40px rgba(255,180,60,.7); } .orbe .pips i.extra.on { background: #fff2c0; box-shadow: 0 0 6px #ffe7a0; }
 .embalo { position: absolute; left: 70px; top: -2px; z-index: 4; padding: 2px 8px; border-radius: 999px; font: 800 15px var(--f-ui); color: #ffe6a6; background: rgba(40,24,10,.9); box-shadow: inset 0 0 0 1px var(--latao); }
 .tagf { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); z-index: 3; padding: 1px 6px; border-radius: 999px; font: 900 14px var(--f-ui); letter-spacing: .08em; color: #fff; background: #c8372a; white-space: nowrap; }
-.prev { position: absolute; left: 50%; top: 3%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; gap: 1px; align-items: center; text-align: center; white-space: normal; width: max-content; max-width: 112%; padding: 4px 9px 5px; border-radius: 12px; background: rgba(10,6,12,.9); box-shadow: inset 0 0 0 1.5px var(--ouro), 0 2px 6px #000; font: 900 18px/1 var(--f-num); color: #fff; animation: prevEntra .16s ease-out; }
+
+/* PLACA DE PERGAMINHO (05/12/2026, pedido do autor: "nada de janelinha preta nem fonte feia"): o mesmo papel, a mesma moldura e as
+   mesmas fontes das caixas de texto das cartas (Cinzel nos títulos, Source Serif no texto). Faixa de cor no topo pela família:
+   carmesim = Espada, azul-safira = Palavra (padrão da sessão de arte e do plano de gráficos). */
+:root { --perg1: #f7eed6; --perg2: #e4cf9f; --tinta: #3b2a17; --moldura: #8a6a32; --carmesim: #a3241a; --safira: #1f56b3; }
+.prev, .explica-bolha, .int { background: linear-gradient(170deg, var(--perg1), var(--perg2)); color: var(--tinta);
+  box-shadow: 0 0 0 1.5px var(--moldura), 0 0 0 3px rgba(247,238,214,.55), 0 4px 12px rgba(0,0,0,.6); }
+.prev { position: absolute; left: 50%; top: 3%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; gap: 1px; align-items: center; text-align: center; white-space: normal; width: max-content; max-width: 112%; padding: 7px 10px 6px; border-radius: 8px; border-top: 4px solid var(--carmesim); font: 900 18px/1.05 var(--f-tit); letter-spacing: .01em; max-width: 100%; animation: prevEntra .16s ease-out; }
 @keyframes prevEntra { from { opacity: 0; transform: translateX(-50%) scale(.7); } }
-.prev small { display: block; margin-top: 2px; font: 700 15px/1.15 var(--f-ui); color: var(--ouro); } .prev small.rv { color: #ffb3a0; } .prev small .ic { width: 1em; height: 1em; vertical-align: -2px; }
-.prev.e b { color: #ff9a7a; } .prev.p b { color: #8fffd6; } .prev .ic { width: 1em; height: 1em; }
+.prev small { display: block; margin-top: 2px; font: 600 14px/1.2 var(--f-txt); color: var(--tinta); letter-spacing: 0; } .prev.mist small { white-space: nowrap; } .prev .ic { width: 1.05em; height: 1.05em; vertical-align: -3px; } .prev small.ok { font: 900 15px var(--f-tit); color: #1d6b2e; } .prev b { white-space: nowrap; } .prev small.rv { color: var(--carmesim); } .prev small .ic { width: 1em; height: 1em; vertical-align: -2px; }
+.prev.e b { color: var(--carmesim); } .prev.p { border-top-color: var(--safira); } .prev.p b { color: var(--safira); } .prev b { display: flex; align-items: center; gap: 4px; } .prev .ic { width: 1em; height: 1em; }
 .dt.ameacado { box-shadow: inset 0 0 0 2px #ff5a3a, 0 0 12px rgba(255,70,40,.6); animation: pulsa2 1s ease-in-out infinite alternate; }
 .dhit { position: absolute; top: 2px; left: 3px; padding: 0 5px; border-radius: 6px; font: 900 16px var(--f-num); color: #fff; background: #c8372a; }
 .acint { display: block; font: 600 14px var(--f-ui); color: #c99aff; margin-top: 2px; }
@@ -582,6 +589,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 <script src="audiencia.js"></script>
 <script src="legado.js"></script>
 <script src="descida.js"></script>
+<script src="fx.js"></script>
 <script src="vendor/zzfx.micro.min.js"></script>
 <script src="vendor/howler.core.min.js"></script>
 <script>
@@ -666,15 +674,32 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   function previaBadge(uid, alvo) {
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
     const pct = Math.round(pv.chance * 100), rei = alvo === 'rei', v = rei ? null : (M.vultosNaMesa(P).find(x => x.v.uid === alvo) || {}).v;
-    const troca = pv.troca ? `<small>troca de modo: ${pv.troca[0]} de ${pv.troca[1]}</small>` : '';
-    const revide = rei ? (P.encontro && P.encontro.chefe ? `<small class="rv">${IC('revide')} bate de volta −${M.revideRei(P)}</small>` : '') : v ? `<small class="rv">${IC('revide')} bate de volta −${M.revideDe(P, v)}</small>` : '';
-    if (pv.mist === 'confunde') return `<span class="prev p mist"><b>${IC('confuso')} Confunde</b><small>a próxima Espada nele tira +${faixa(pv.min, pv.max)}</small>${pv.max >= M.MISTURA.atordoado ? '<small>pode deixar tonto: você ganha energia</small>' : pv.max >= M.MISTURA.desnorteado ? '<small>ele não vai bater de volta</small>' : ''}${troca}</span>`;
-    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>${IC('ameaca')} Ameaça</b><small>+${faixa(pv.uMin, pv.uMax)} de Urgência${pv.perdeC ? `, −${pv.perdeC} de Confiança` : ''}</small>${pv.rend ? `<small>${IC('rendicao')} ${pv.rend}% de chance de ele se render</small>` : ''}${pv.apavora ? '<small>ele fica apavorado</small>' : ''}${troca}</span>`;
-    if (pv.cam === 'E') return `<span class="prev e"><b>${IC('espada')} tira ${faixa(pv.min, pv.max)}</b><small>${pv.ovo ? 'ache o ovo para ele cair' : pct >= 100 ? 'VENCE!' : pct ? `${pct}% de chance de vencer` : 'ainda não vence'}</small>${pct >= 100 || pv.ovo ? '' : revide}${pv.zera ? '<small>apaga a conversa com ele</small>' : ''}${pv.abre ? '<small>começa a BATALHA</small>' : ''}</span>`;
-    return `<span class="prev p"><b>${IC('palavra')} ${pct >= 100 ? 'CONVENCE!' : 'conversa'}</b>${pct >= 100 ? '' : `<small>enche as barras marcadas</small><small>${pct ? `${pct}% de convencer` : 'ainda não convence'}</small>`}${pv.zera ? '<small>apaga o dano nele</small>' : pv.abre ? '<small>começa a AUDIÊNCIA</small>' : ''}</span>`;
+    const troca = pv.troca ? `<small>${IC('troca_modo')} troca ${pv.troca[0]} de ${pv.troca[1]}</small>` : '';
+    const rv = rei ? (P.encontro && P.encontro.chefe ? M.revideRei(P) : 0) : v ? M.revideDe(P, v) : 0;
+    const revide = rv ? `<small class="rv">${IC('revide')} −${rv} ${IC('vida')}</small>` : '';
+    if (pv.mist === 'confunde') return `<span class="prev p mist"><b>${IC('confuso')} Confunde</b><small>próxima ${IC('espada')} +${pv.max > pv.min ? `${pv.min}–${pv.max}` : pv.min}</small>${troca}</span>`;
+    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>${IC('ameaca')} Ameaça</b><small>+${pv.uMax > pv.uMin ? `${pv.uMin}–${pv.uMax}` : pv.uMin} ${IC('urgencia')}${pv.perdeC ? ` −${pv.perdeC} ${IC('confianca')}` : ''}</small>${pv.rend ? `<small>${IC('rendicao')} ${pv.rend}%</small>` : ''}${troca}</span>`;
+    if (pv.cam === 'E') return `<span class="prev e"><b>${IC('espada')} ${pv.max > pv.min ? `${pv.min}–${pv.max}` : pv.min}</b><small class="${pct >= 100 ? 'ok' : ''}">${pv.ovo ? 'ache o ovo' : pct >= 100 ? 'VENCE!' : pct ? `${pct}% vence` : 'não vence'}</small>${pct >= 100 || pv.ovo ? '' : revide}${pv.abre ? '<small>começa a Batalha</small>' : ''}</span>`;
+    return `<span class="prev p"><b>${IC('palavra')} ${pct >= 100 ? 'Convence!' : 'Conversa'}</b>${pct >= 100 ? '' : `<small>${pct ? `${pct}% convence` : 'não convence'}</small>`}${pv.abre ? '<small>começa a Audiência</small>' : ''}</span>`;
   }
   // ---------- tela principal ----------
   function render() {
+    if (!window.FX || !P) return renderBase();
+    const f1 = FX.flipAntes($, '.mao .cm[data-uid]'), f2 = FX.flipAntes($, '.mesa .vc[data-v]', 'v'), f3 = FX.numerosAntes($, ['.orbe b', '.pilhas b']);
+    const r = renderBase();
+    try { f1({ entrada: true }); f2({ entrada: false }); f3(); fxDepois(); } catch (e) { console.warn('fx', e); }
+    return r;
+  }
+  // FX (Etapa 2): o que acontece logo depois de cada redesenho
+  function fxDepois() {
+    $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
+      if (rar === 'rara') FX.brilho(b, 'rara'); else if (rar === 'exclusiva') FX.brilho(b, 'exclusiva', { medalhao: [.84, .42, .105] }); });
+    if (U.folha === 'inspecionar' && U.fxDe) { const img = $.querySelector('.zoom img'); if (img) FX.ampliar(U.fxDe, img); U.fxDe = null; }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha) { U.fxTurnoNovo = false;
+      $.querySelectorAll('.mesa .int').forEach((el, i) => FX.intencao(el, i * 120));
+      const o = $.querySelector('.orbe'); if (o) FX.ganharEnergia(o, [...o.querySelectorAll('.pips i.on')]); }
+  }
+  function renderBase() {
     if (!P) return DR ? (Som.laco('mapa'), descidaTela()) : DU.tela === 'acampamento' ? (Som.laco('mapa'), acampamentoTela()) : J ? jornadaTela() : (Som.laco('titulo'), titulo());
     Som.laco('luta'); soltarArrasto();
     if (P.treino && P.fim) return treinoFimTela();
@@ -717,7 +742,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
       </div>
-      <div class="base"><div class="orbe ${P.acoes > (P.acoesTurno || R.ritmo.acoes) ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${(P.acoesTurno || R.ritmo.acoes)}</small><em class="orbe-rot">energia</em><span class="pips">${Array.from({ length: Math.max((P.acoesTurno || R.ritmo.acoes), P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= (P.acoesTurno || R.ritmo.acoes) ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">${IC('embalo')}Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">${IC('combo')}Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
+      <div class="base"><div class="orbe ${P.acoes > (P.acoesTurno || R.ritmo.acoes) ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${(P.acoesTurno || R.ritmo.acoes)}</small><span class="pips">${Array.from({ length: Math.max((P.acoesTurno || R.ritmo.acoes), P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= (P.acoesTurno || R.ritmo.acoes) ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">${IC('embalo')}Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">${IC('combo')}Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
         ${`<div class="pilhas"><span data-g="brumas">${IC('brumas')} Brumas <small>(comprar)</small> <b>${P.brumas.length}</b></span><span data-g="descarte">${IC('descarte')} Descarte <small>(usadas)</small> <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
         <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c), cn = M.custoDe(P, c), cb = C[c.id].custo; return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : ''), `style="--ox:${P.mao.length > 1 ? Math.round(100 * P.mao.indexOf(c) / (P.mao.length - 1)) : 50}%"`).replace(/<\/button>$/, (cn !== cb ? `<span class="custo-novo" aria-label="custa ${cn} agora">${cn}</span>` : '') + (deg ? `<span class="forca-mais">+${deg * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)}</span>` : '') + (U.mira && U.mira.uid === c.uid ? leituraHTML(c) + naoDaHTML(c) + '<span class="solta" aria-label="Soltar a carta">×</span>' : '') + '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
@@ -784,7 +809,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   // nunca chegava e a cópia ficava parada por cima da mesa a partida toda. Agora qualquer fim de toque, redesenho, perda de foco
   // ou troca de aba apaga a cópia, aconteça o que acontecer.
   function soltarArrasto() {
-    document.querySelectorAll('.cm-voa').forEach(x => x.remove());
+    document.querySelectorAll('.cm-voa, .fx-seta').forEach(x => x.remove());
     document.querySelectorAll('.mao .cm.saiu').forEach(x => x.classList.remove('saiu'));
     document.querySelectorAll('.mesa .vc.sob').forEach(x => x.classList.remove('sob'));
   }
@@ -800,7 +825,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       // o × da carta ampliada solta na hora (antes de a carta inclinar e o toque cair fora dele)
       if (e.target.closest && e.target.closest('.solta')) { e.preventDefault(); U.mira = null; const come = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener('click', come, true); }; document.addEventListener('click', come, true); setTimeout(() => document.removeEventListener('click', come, true), 200); return render(); }
       t0 = Date.now(); ini = { x: e.clientX, y: e.clientY }; el.classList.add('inclina'); mover(e); try { el.setPointerCapture(e.pointerId); } catch (x) {}
-      clearTimeout(timer); timer = setTimeout(() => { if (voa) return; U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
+      clearTimeout(timer); timer = setTimeout(() => { if (voa) return; U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
     // ARRASTAR (como no Hearthstone e no Slay the Spire): puxar a carta para cima solta ela da mão; largar em cima do alvo joga
     el.addEventListener('pointermove', e => {
       if (voa && !voa.isConnected) { voa = null; ini = null; return; }  // o arrasto foi cancelado por fora (redesenho, perda de foco)
@@ -810,11 +835,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
         uid = +el.dataset.uid; const inst = P.mao.find(c => c.uid === uid), ef = inst && M.EF[inst.id]; if (!inst || !M.podeJogar(P, inst) || !ef.cam) return;
         alvos = new Set(M.alvosDe(P, inst).map(a => a.esp === 'rei' ? 'rei' : a.v.uid)); if (!alvos.size) return;
         clearTimeout(timer); el.classList.remove('inclina'); const r = el.getBoundingClientRect();
-        voa = el.cloneNode(true); voa.className = 'cm cm-voa'; voa.removeAttribute('data-uid'); voa.style.cssText = `width:${r.width}px`; document.body.appendChild(voa); el.classList.add('saiu'); Som.toca('sel');
+        if (window.FX) { const st = FX.seta(el); voa = st.el; voa._seta = st; } else { voa = el.cloneNode(true); voa.className = 'cm cm-voa'; voa.removeAttribute('data-uid'); voa.style.cssText = `width:${r.width}px`; document.body.appendChild(voa); } el.classList.add('saiu'); Som.toca('sel');
         $.querySelectorAll('.mesa .vc').forEach(v => v.classList.add(alvos.has(v.dataset.v === 'rei' ? 'rei' : +v.dataset.v) ? 'alvo' : 'apaga'));
       }
-      voa.style.left = e.clientX + 'px'; voa.style.top = e.clientY + 'px';
-      const s = sob(e); $.querySelectorAll('.mesa .vc.sob').forEach(v => { if (v !== s) v.classList.remove('sob'); }); if (s) s.classList.add('sob');
+      const s = sob(e); if (voa._seta) voa._seta.mover(e.clientX, e.clientY, !!s); else { voa.style.left = e.clientX + 'px'; voa.style.top = e.clientY + 'px'; } $.querySelectorAll('.mesa .vc.sob').forEach(v => { if (v !== s) v.classList.remove('sob'); }); if (s) s.classList.add('sob');
     });
     const solta = e => {
       clearTimeout(timer); el.classList.remove('inclina'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); ini = null;
@@ -940,6 +964,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const inst = P.mao.find(c => c.uid === uid); if (!inst) return;
     const cardEl = $.querySelector(`.mao .cm[data-uid="${uid}"]`), alvoEl = alvo != null ? $.querySelector(`.mesa .vc[data-v="${alvo}"]`) : null;
     U.ocupado = true; Som.toca('jogar');
+    try { const cn = M.custoDe(P, inst); U.fxClimax = !!alvoEl && cn >= 4; if (window.FX && cn > 0) FX.gastarEnergia($.querySelector('.orbe'), cardEl, cn); } catch (e) {}
     voar(cardEl, alvoEl).then(() => { U.ocupado = false; resolver(uid, alvo); });
   }
   function resolver(uid, alvo) {
@@ -1015,7 +1040,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ['.vc .confuso', 'confuso', 'Confuso', 'Este monstro está confuso: a próxima carta de Espada nele tira mais, o número que aparece.'],
     ['.vc .revide, .revide', 'revide', 'Revida na hora', 'Toda carta que acerta o chefe e não derruba faz você perder Vida na mesma hora.'],
     ['.modo-chefe', 'troca_modo', 'Batalha ou Audiência', 'BATALHA: você luta com Espada. AUDIÊNCIA: você conversa com Palavra. Para trocar, jogue 4 cartas seguidas do outro tipo no chefe.'],
-    ['.prev', null, 'O que acontece', 'Mostra o que esta carta faz neste monstro: quanto tira ou enche, a chance de vencer e se ele bate de volta. Ainda não jogou: toque no monstro para jogar.'],
+    ['.prev', null, 'O que acontece', 'Mostra o que esta carta faz neste monstro antes de jogar. Espada: quanto tira de Vida e a chance de vencer; a seta curva com o coração é quanto ele bate de volta em você se não cair. Ameaça: a bandeira branca é a chance de ele se render. Toque no monstro para jogar.'],
     ['.int.ataca', 'ataca_bairro', 'Vai atacar', 'No fim do turno, este monstro bate no bairro escrito. Se o bairro perder toda a vida, ele cai e você perde Vida. Vença o monstro antes!'],
     ['.int.leve', 'avanca', 'Vai andar', 'No fim do turno, os monstros daqui andam uma casa na estrada, chegando mais perto da cidade.'],
     ['.int', 'fortificacao', 'Fica mais forte', 'No fim do turno, este monstro ganha força. Depois, ataca o bairro escrito.'],
@@ -1066,7 +1091,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (EXP) return explicaDesligar();
     const cap = document.createElement('div'); cap.className = 'explica-cap';
     const faixa = document.createElement('div'); faixa.className = 'explica-faixa';
-    faixa.innerHTML = `${P && !P.treino ? '<button class="explica-passeio">Passeio guiado</button>' : ''}<button class="explica-sair">✕ Sair do “O que é?”</button>`;
+    faixa.innerHTML = `${P && !P.treino ? '<button class="btn sec explica-passeio">Passeio guiado</button>' : ''}<button class="btn explica-sair">Pronto, entendi</button>`;
     document.body.append(cap, faixa); document.body.classList.add('explicando'); EXP = { cap, faixa, bolha: null };
     const b0 = document.createElement('div'); b0.className = 'explica-bolha'; b0.style.top = '30%'; b0.innerHTML = '<b>Toque em qualquer coisa</b><p>Um número, uma barra, um monstro, uma carta ou um botão. Eu explico o que é. Nada será jogado.</p>'; document.body.appendChild(b0); EXP.bolha = b0;
     faixa.querySelector('.explica-sair').onclick = explicaDesligar;
@@ -1397,6 +1422,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     document.body.appendChild(d); setTimeout(() => d.remove(), 1300);
   }
   function posTentativa(r) {
+    if (window.FX) { const ve = $.querySelector(`.mesa .vc[data-v="${r.rei ? 'rei' : r.alvo.uid}"]`) || (r.rei && $.querySelector('#rei'));
+      U.fxRect = ve ? ve.getBoundingClientRect() : null;
+      if (ve && r.venceu && !r.rei) { const rr = U.fxRect, cl = ve.cloneNode(true); cl.removeAttribute('data-v');
+        cl.style.cssText = `position:fixed;left:${rr.left}px;top:${rr.top}px;width:${rr.width}px;height:${rr.height}px;margin:0;z-index:70;pointer-events:none`;
+        document.body.appendChild(cl); FX.dissolver(cl).then(() => cl.remove()); } }
     popCombo(r.passos);
     revideNaTela(r);
     mostrarToast({ tentativa: r }); U.flash = r.rei ? 'rei' : r.alvo.uid;
@@ -1407,8 +1437,36 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (r.venceu && r.rei) setTimeout(() => Som.toca('reiCai'), 300);
     if (r.venceu && r.rei) tremer(true);
   }
+  function fxImpacto(f, el) {
+    const vivo = el.classList.contains('vc'), val = Math.abs(parseInt(f.txt, 10)) || 0, pal = f.cls === 'p', venceu = f.cls === 'v';
+    const climax = U.fxClimax; U.fxClimax = false;
+    const R = U.fxRect, pos = R ? { x: R.left + R.width / 2, y: R.top + R.height / 2 } : null;
+    if (vivo && !venceu) {
+      const forca = Math.min(1, val / 10);
+      if (climax) { FX.vinheta(800); FX.onda(el, pal ? '#5b93ff' : '#ff7a4a'); }
+      FX.impacto(el, { forca: climax ? 1 : forca }).then(() => FX.juice(el, .25 + .4 * forca));
+      FX.particulas(el, pal ? 'palavra' : 'faisca', { qtd: 14 + Math.round(forca * 26) * (climax ? 2 : 1), dy: -1, espalha: Math.PI * 1.2 });
+      FX.trauma(pal ? .12 : climax ? .8 : .18 + .5 * forca);
+      FX.numero(el, f.txt, { tipo: pal ? 'palavra' : 'dano', valor: val });
+    } else {
+      if (climax && pos) FX.onda(el, pal ? '#5b93ff' : '#ff7a4a');
+      FX.numero(null, f.txt, { tipo: 'ouro', valor: 25, x: pos ? pos.x : undefined, y: pos ? pos.y : undefined });
+      if (pos) FX.particulas(pos, 'ouro', { qtd: 26 });
+      FX.trauma(climax ? .7 : .3);
+    }
+  }
   const SEM_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function voar(cardEl, alvoEl) {
+    if (window.FX && cardEl) {
+      // a carta escolhida tem duas imagens (a normal e a de leitura por cima); fora da mão o CSS não as empilha, e voavam duas cartas.
+      // A cópia que voa leva uma imagem só: a de leitura, se estiver à mostra; senão, a normal.
+      const cl = cardEl.cloneNode(true), lei = cl.querySelector('.leitura-img');
+      if (lei) { const mostra = getComputedStyle(cardEl.querySelector('.leitura-img')).display !== 'none'; if (mostra) { cl.querySelectorAll('img:not(.leitura-img)').forEach(i => i.remove()); lei.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'; } else lei.remove(); }
+      return FX.voar(cardEl, alvoEl, { ms: U.fxClimax ? 520 : 380, escalaFim: .45, clone: cl });
+    }
+    return voarVelho(cardEl, alvoEl);
+  }
+  function voarVelho(cardEl, alvoEl) {
     if (!cardEl || SEM_MOV || !cardEl.animate) return Promise.resolve();
     const r0 = cardEl.getBoundingClientRect(), app = $.getBoundingClientRect();
     const fant = cardEl.cloneNode(true); fant.classList.add('fantasma'); fant.style.cssText = `position:absolute;left:${r0.left - app.left}px;top:${r0.top - app.top}px;width:${r0.width}px;margin:0;z-index:80;pointer-events:none`;
@@ -1422,7 +1480,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ], { duration: 360, easing: 'cubic-bezier(.3,.7,.3,1)' });
     return a.finished.then(() => fant.remove(), () => fant.remove());
   }
-  function tremer(forte) { if (SEM_MOV) return; $.classList.remove('treme'); void $.offsetWidth; $.classList.add(forte ? 'treme' : 'treme'); setTimeout(() => $.classList.remove('treme'), 450); }
+  function tremer(forte) { if (window.FX) return FX.trauma(forte ? .9 : .4); if (SEM_MOV) return; $.classList.remove('treme'); void $.offsetWidth; $.classList.add(forte ? 'treme' : 'treme'); setTimeout(() => $.classList.remove('treme'), 450); }
   // sons curtos (ZzFX, MIT). Ligam no primeiro toque (o iPhone exige um gesto antes de tocar som).
   // Sons do Arcvalion (37 mp3 CC0 do OpenGameArt, escolhidos pela sessão das cartas; créditos em sons/CREDITOS.md e em Opções).
   // Web Audio: carrega na hora do primeiro toque (o iPhone só libera o som depois de um gesto); laços com source.loop.
@@ -1496,7 +1554,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   }
   function fecharInvasao() {
     clearTimeout(timerToast); if (!U.invasao) return;
-    U.invasao = null; if (P.fim) U.folha = 'fim'; render();
+    U.invasao = null; U.fxTurnoNovo = true; if (P.fim) U.folha = 'fim'; render();
   }
 
   function ligar() {
@@ -1539,7 +1597,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.querySelector('.mesa')?.addEventListener('click', e => { if (U.mira && !e.target.closest('.vc, .reimini, .dt, .brinq')) { U.mira = null; render(); } });
     if (U.flash != null) { const el = $.querySelector(`.mesa .vc[data-v="${U.flash}"]`); if (el) el.classList.add('golpe'); U.flash = null; }
     if (U.flutua) { const f = U.flutua; U.flutua = null; const el = $.querySelector(`.mesa .vc[data-v="${f.alvo}"]`) || $.querySelector('.mesa');
-      if (el && f.txt) { const n = document.createElement('span'); n.className = 'flut ' + f.cls; n.textContent = f.txt; el.appendChild(n); setTimeout(() => n.remove(), 1400); } }
+      if (el && f.txt) { if (window.FX) fxImpacto(f, el); else { const n = document.createElement('span'); n.className = 'flut ' + f.cls; n.textContent = f.txt; el.appendChild(n); setTimeout(() => n.remove(), 1400); } } }
     // brinquedos da mesa (só enfeite, como os cantos do tabuleiro do Hearthstone): o sino e o braseiro
     $.querySelector('#sino')?.addEventListener('click', e => { const b = e.currentTarget, im = b.querySelector('img'); U.sinoN = (U.sinoN || 0) + 1;
       if (U.sinoN === 6) { Som.toca('quebra'); im.src = 'img/playmat/brinquedo_sino_rachado.webp'; return; } if (U.sinoN > 6) return;
