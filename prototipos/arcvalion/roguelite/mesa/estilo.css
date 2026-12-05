@@ -608,3 +608,55 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
 .dl.sub.pode { box-shadow: inset 0 0 0 2px var(--ouro, #e9c46a), 0 0 18px rgba(255, 120, 60, .75); filter: none; }
 @keyframes subGira { to { --sub-ang: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .dl.sub::before { animation: none; } }
+
+/* Barra do topo em duas faixas e modo compacto (sessão de gráficos, etapa 1, seção 2k; aprovado pelo autor em 05/12/2026) */
+/* barra.css: Etapa 1 da auditoria gráfica (05/12/2026). Licença MIT.
+ * 1) A barra do topo da luta em duas faixas que não se atropelam: na de cima, os recursos e a vigília; na de baixo,
+ *    o Relógio (só os marcadores) e, embaixo dele, o lugar, o turno e a meta. Registro, O que é? e Som viram três botões
+ *    redondos de ícone, sempre à vista, à direita. Pede a marcação nova da linha .relogio (ver INTEGRACAO no ENTREGA_AO_JOGO.md, 2j).
+ * 2) Modo compacto para telas baixas (até 700 px de altura, como 360x640): a placa do Vulto fica um pouco menor e a mão
+ *    "espia" de baixo (o topo das cartas, com custo, nome e arte); ao tocar, a carta amplia como sempre.
+ * Nenhuma letra abaixo de 14 px. */
+
+/* faixa de cima: tudo numa linha, também em 360 px */
+.placar { flex-wrap: nowrap; gap: 4px 9px; padding-right: 10px; }
+.placar .vig { font-size: 15px; min-width: 0; }
+.placar .vig small { white-space: nowrap; }
+
+/* faixa de baixo: grade de 2 colunas, os botões ocupam as duas linhas da direita */
+.relogio { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 1px; align-items: center; padding: 0 10px 5px 12px; }
+.relogio [data-g="relogio"] { grid-area: 1 / 1; display: flex; align-items: center; gap: 3px; min-width: 0; white-space: nowrap; }
+.relogio [data-g="relogio"] .ic { width: 18px; height: 18px; margin-right: 3px; }
+.relogio [data-g="relogio"] .rot-rel { margin-right: 4px; }
+.relogio i { width: 13px; height: 9px; flex: none; }
+.relogio .cinza { grid-area: 2 / 1; margin: 0; min-width: 0; font: 600 14px/1.25 var(--f-ui); color: var(--creme2); }
+.relogio .cinza:only-of-type, .relogio > .cinza:first-child { grid-row: 1 / 3; }   /* no encontro não há Relógio: o texto ocupa as duas linhas */
+.relogio .acoes { grid-area: 1 / 2 / 3 / 3; display: flex; gap: 6px; }
+.relogio .acoes button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; color: var(--ouro, #e9c46a);
+  background: radial-gradient(circle at 35% 30%, #3e2c38, #1a1016 70%); box-shadow: 0 0 0 1.5px var(--latao, #b8945a), 0 2px 6px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 240, 200, .18);
+  font: 900 21px/1 var(--f-tit); -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out, filter .12s; }
+.relogio .acoes button:active { transform: scale(.92); filter: brightness(1.25); }
+.relogio .acoes svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.relogio .acoes #som.mudo { color: #a8957a; }
+.relogio .acoes #som.mudo svg .onda { display: none; }
+.relogio .acoes #som:not(.mudo) svg .corte { display: none; }
+
+/* pilhas sempre numa linha cada (em 360 px "Brumas (comprar) 3" quebrava) */
+@media (max-width: 380px) { .base .pilhas span { white-space: nowrap; } .base .pilhas small { display: none; } }
+
+/* modo compacto: telas baixas */
+@media (max-height: 700px) {
+  .placar { padding-top: max(5px, env(safe-area-inset-top)); padding-bottom: 2px; }
+  .relogio { padding-bottom: 3px; }
+  .relogio .acoes button { width: 38px; height: 38px; }
+  .arena .vc .verso { width: 80%; margin-inline: auto; }   /* só a carta encolhe; as trilhas embaixo seguem na largura toda */
+  .base .pilhas span { white-space: nowrap; }
+  .reirow .vc { width: 30%; }
+  .cidade3 { margin-top: 2px; }
+  .mao { --espia: 44px; margin-bottom: calc(-1 * var(--espia)); }   /* a mão espia de baixo */
+  .app .mao .cm.mirando { translate: 0 calc(-1 * var(--espia)); --zoom: 1.85; }   /* a carta tocada sobe o que a mão desceu e amplia inteira */
+}
+@media (max-height: 660px) {
+  .arena .vc .verso { width: 70%; }
+  .mao { --espia: 60px; }
+}
