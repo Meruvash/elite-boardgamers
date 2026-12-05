@@ -315,3 +315,14 @@ Prévia agora sobre a **134508** (com o modo pressa do construtor: `U.pressa` mu
 - **Correção 1**: a cena decodifica as imagens (`img.decode()`, também as de fundo) antes de aparecer, com espera de no máximo 250 ms, e só então começa a entrar. O pior quadro caiu de 100 para 67 ms, e ele acontece antes de a cena ficar visível.
 - **Correção 2**: a barra de Vida do chefe desce com `transform: scaleX` em vez de `width`, que refazia o layout a cada quadro, e com a duração em `D(500)`, o que faz o modo pressa valer nela também.
 - **Fator**: 2,2 está bom. Com ele, o ataque do chefe cai de 15,3 s para 7,1 s, e a entrada cai de 12,8 s para 5,9 s, sem perder quadros. Não precisa de `FX.pressa()` meu: o que o construtor fez em `tela_base.js` cobre.
+
+## 2t. Marcos das profundezas no hexágono da Névoa (item 12; arte exclusiva da sessão de arte, commit 6d3a21c; AGUARDA aprovação do autor: NÃO integrar ainda)
+
+Prévia: `/prototipos/arcvalion/graficos/previa/jogo/` (no `lab/tabuleiro.js`, junto do chefe 2q e da fluidez 2s).
+- **Arte**: `lab/img/marcos/marco_{criptas,rio,saloes,floresta,coracao_base,coracao}.webp`, reduzidas de 640 para 320 px, sem nenhuma outra mudança (para 128 px na tela a 2× e 3× bastam; 10 a 30 KB cada). Originais em `prototipos/arcvalion/roguelite/kit_web/marcos/` na branch da sessão de arte.
+- **No tabuleiro**: o marco da profundeza em que a luta acontece fica em pé no hexágono da Névoa, com 128 px e o pé da arte (85% da altura) no centro do hexágono, uma névoa lilás rente ao chão e um contorno suave. A placa "Névoa" passa para o lado esquerdo do marco. Os Vultos e o chefe descem de lá, como antes.
+- **Coração da Névoa**: duas camadas empilhadas sem deslocamento; a massa de névoa de cima pulsa devagar (3,4 s, +7% de escala e brilho, em torno de 50% 43%). Com "Reduzir movimento", fica parada.
+- **Floresta**: raízes marrons sobre chão marrom, então ganhou um contorno claro e um brilho morno para a silhueta ler, como a sessão de arte sugeriu.
+- **Qual marco**: `TAB.foto` leva `marco` ('criptas', 'rio', 'saloes', 'floresta', 'coracao') pela `DESCIDA_DEBUG().prof`, só em luta da Descida; luta avulsa e treino ficam sem marco, como antes. Conferido: avulsa → nenhum; prof 2 → saloes; prof além da 4ª → coracao; treino → nenhum.
+- A classe é `.mnevoa`, não `.marco`, porque o `estilo.css` do jogo já tem um `.marco` (uma pílula dourada) que pintava um disco amarelo atrás da arte.
+- No jogo: copiar a pasta para `img/marcos/` (o `tabuleiro.js` procura lá; a prévia aponta para o laboratório com `window.TAB_MARCOS`).
