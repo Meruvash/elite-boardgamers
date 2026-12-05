@@ -206,11 +206,26 @@
   /* ---------- 7. Carta voando em arco (jogar, comprar, descartar) ----------
    * Clona a carta, esconde a original e voa por uma curva (Bézier quadrática) com antecipação,
    * girando na direção do voo. Funciona entre quaisquer dois elementos ou pontos. */
+  /* Cópia para voar: se a peça tem várias imagens empilhadas (ex.: a carta escolhida, com a imagem de leitura
+   * por cima), a cópia leva só a que está à mostra, ocupando a peça inteira. Fora do contêiner original, o CSS
+   * que empilhava as imagens não vale mais, e sem isso voariam duas cartas. */
+  function copiaVisivel(de) {
+    const f = de.cloneNode(true), imgs = [...de.querySelectorAll(':scope > img')];
+    if (imgs.length > 1) {
+      const vis = imgs.filter(im => { const s = getComputedStyle(im); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > .05; });
+      const fica = vis[vis.length - 1] || imgs[0], k = imgs.indexOf(fica);
+      [...f.querySelectorAll(':scope > img')].forEach((im, i) => {
+        if (i !== k) im.remove();
+        else im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:none;border-radius:inherit';
+      });
+    }
+    return f;
+  }
   FX.voar = (de, para, { ms = 420, escalaFim = .5, giro = 8, altura = .35, some = true, clone } = {}) => {
     if (!de || !de.isConnected) return Promise.resolve();
     const r0 = de.getBoundingClientRect();
     const p1 = para && para.nodeType ? centro(para) : para || { x: r0.left + r0.width / 2, y: r0.top - r0.height };
-    const f = clone || de.cloneNode(true);
+    const f = clone || copiaVisivel(de);
     f.removeAttribute && f.removeAttribute('id');
     f.style.cssText = `position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;margin:0;z-index:8998;pointer-events:none;transform-origin:50% 50%;will-change:transform`;
     document.body.appendChild(f);
@@ -575,6 +590,125 @@
     FX.particulas(alvo, palavra ? 'ouro' : 'faisca', { qtd: 40 });
     await FX.golpe(alvo, Object.assign({}, opc, { valor: Math.max(10, opc.valor || 10) }));
     FX.trauma(palavra ? .3 : .45);
+  };
+
+
+  /* ---------- 23. Ambiente da mesa: luz que segura a Névoa ----------
+   * FX.ambiente(mesa, { luzes: [elemento, ...], seres: '.vc' })
+   * Põe na mesa, atrás das cartas: duas camadas de névoa roxa que derivam devagar (só gradientes, sem blur
+   * ao vivo nem textura), a luz quente de cada braseiro ou lanterna tremulando (radial-gradient + screen,
+   * animando só opacity e scale) e uma vinheta roxa fixa nas bordas. Os Vultos respiram e balançam em ritmos
+   * diferentes (propriedades scale e rotate, que não brigam com o transform do jogo).
+   * Como o jogo redesenha a tela inteira, a função pode ser chamada a cada render: ela reaproveita a fase
+   * das animações pelo relógio, para nada "pular" quando a mesa é refeita. */
+  let cssAmb = false;
+  function garanteCssAmbiente() {
+    if (cssAmb) return; cssAmb = true;
+    const st = document.createElement('style');
+    st.textContent = `
+.fx-amb{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.fx-amb-sobre{z-index:6}
+.playmat>.arena,.playmat>.cidade3{position:relative;z-index:1}
+.fx-nev{position:absolute;inset:-25% -60%;opacity:.55;will-change:transform;
+  background:radial-gradient(40% 22% at 22% 30%,rgba(120,80,170,.32),transparent 70%),radial-gradient(35% 18% at 70% 62%,rgba(95,60,150,.28),transparent 70%),radial-gradient(30% 16% at 40% 88%,rgba(140,100,190,.22),transparent 70%);
+  animation:fx-deriva 60s linear infinite alternate}
+.fx-nev.b{opacity:.4;animation-duration:38s;animation-direction:alternate-reverse;
+  background:radial-gradient(28% 14% at 60% 20%,rgba(150,110,200,.26),transparent 70%),radial-gradient(34% 20% at 15% 70%,rgba(100,70,160,.24),transparent 70%)}
+@keyframes fx-deriva{from{transform:translate3d(-12%,0,0)}to{transform:translate3d(12%,-3%,0)}}
+.fx-luz{position:absolute;width:var(--r,190px);height:var(--r,190px);margin:calc(var(--r,190px)/-2) 0 0 calc(var(--r,190px)/-2);border-radius:50%;
+  mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,190,90,.55),rgba(255,130,40,.22) 38%,rgba(255,110,30,0) 70%);
+  animation:fx-chama 2.3s ease-in-out infinite alternate,fx-chama2 .37s steps(2,jump-none) infinite alternate}
+.fx-luz.fraca{background:radial-gradient(circle,rgba(255,190,100,.28),rgba(255,140,50,.1) 40%,rgba(255,110,30,0) 70%);animation-duration:3.1s,.53s}
+@keyframes fx-chama{0%{opacity:.75;scale:1}35%{opacity:1;scale:1.06}60%{opacity:.82;scale:.97}100%{opacity:.95;scale:1.03}}
+@keyframes fx-chama2{from{translate:0 0}to{translate:.6px -1px}}
+.fx-vinheta{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 38px 8px rgba(40,10,70,.55),inset 0 0 90px 10px rgba(30,8,50,.35)}
+.fx-vivo{animation:fx-respira 4.6s ease-in-out infinite alternate,fx-balanca 6.8s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes fx-respira{from{scale:1}to{scale:1.018}}
+@keyframes fx-balanca{from{rotate:-.6deg}to{rotate:.6deg}}
+.mao .cm.pode::before{content:"";position:absolute;inset:-2px;border-radius:8px;pointer-events:none;z-index:3;
+  box-shadow:0 0 0 2px rgba(255,205,110,.75),0 0 14px 3px rgba(255,170,60,.55);opacity:.35;animation:fx-pode 1.6s ease-in-out infinite alternate}
+@keyframes fx-pode{to{opacity:1}}
+.btn,.encerrar,.dt,.brinq{transition:scale .28s cubic-bezier(.34,1.8,.64,1)}
+.btn:active,.encerrar:active,.dt:active,.brinq:active{scale:.94;transition-duration:.06s}
+.d20g{transition:scale .25s,opacity .25s}
+.d20g.fx-fora{scale:.84;opacity:.55}
+.d20g.fx-fora .dimg{filter:grayscale(1) brightness(.55)!important}
+.fx-mais{position:absolute;left:50%;top:-6px;translate:-50% 0;font:900 26px/1 var(--f-tit,serif);color:#fff;pointer-events:none;
+  text-shadow:0 0 10px var(--cor,#ffcf5a),0 2px 0 #000,0 0 3px #000}
+@media (prefers-reduced-motion:reduce){.fx-nev,.fx-luz,.fx-vivo,.mao .cm.pode::before{animation:none}}`;
+    document.head.appendChild(st);
+  }
+  const fase = (el, ms) => { el.style.animationDelay = `-${Math.round(performance.now() % ms)}ms`; };
+  FX.ambiente = (mesa, { luzes = [], seres = '.vc', fracas = [] } = {}) => {
+    if (!mesa) return;
+    garanteCssAmbiente();
+    if (getComputedStyle(mesa).position === 'static') mesa.style.position = 'relative';
+    let fundo = mesa.querySelector(':scope > .fx-amb:not(.fx-amb-sobre)');
+    if (!fundo) {
+      fundo = document.createElement('div'); fundo.className = 'fx-amb'; fundo.setAttribute('aria-hidden', 'true');
+      fundo.innerHTML = '<i class="fx-nev"></i><i class="fx-nev b"></i>';
+      mesa.prepend(fundo);
+      const [a, b] = fundo.children; fase(a, 120000); fase(b, 76000);
+      const sobre = document.createElement('div'); sobre.className = 'fx-amb fx-amb-sobre'; sobre.setAttribute('aria-hidden', 'true');
+      sobre.innerHTML = '<i class="fx-vinheta"></i>'; mesa.appendChild(sobre);
+    }
+    const sobre = mesa.querySelector(':scope > .fx-amb-sobre');
+    sobre.querySelectorAll('.fx-luz').forEach(l => l.remove());
+    const m = mesa.getBoundingClientRect();
+    const poe = (alvo, fraca) => {
+      const r = alvo.getBoundingClientRect ? alvo.getBoundingClientRect() : { left: alvo.x, top: alvo.y, width: 0, height: 0 };
+      const l = document.createElement('i'); l.className = 'fx-luz' + (fraca ? ' fraca' : '');
+      l.style.left = (r.left - m.left + r.width / 2 + mesa.scrollLeft) + 'px'; l.style.top = (r.top - m.top + r.height / 2 + mesa.scrollTop) + 'px';
+      if (alvo.r) l.style.setProperty('--r', alvo.r + 'px');
+      sobre.appendChild(l); fase(l, 4600);
+    };
+    luzes.filter(Boolean).forEach(a => poe(a, false));
+    fracas.filter(Boolean).forEach(a => poe(a, true));
+    if (!reduz()) mesa.querySelectorAll(seres).forEach((v, i) => {
+      if (v.classList.contains('fx-vivo')) return;
+      v.classList.add('fx-vivo');
+      v.style.animationDelay = `-${Math.round((performance.now() + i * 1700) % 9200)}ms, -${Math.round((performance.now() + i * 2900) % 13600)}ms`;
+    });
+  };
+
+  /* ---------- 24. Dados que ensinam a regra ----------
+   * FX.dadoConta(dado) mostra "+1" saltando sobre o dado que conta; FX.dadoFora(dado) acinzenta e encolhe
+   * o que não conta. O jogador vê a regra (o que vale e o que não vale) sem ler. */
+  FX.dadoConta = (dado, txt = '+1') => {
+    garanteCssAmbiente();
+    const s = document.createElement('span'); s.className = 'fx-mais'; s.textContent = txt; dado.appendChild(s);
+    if (reduz()) return;
+    s.animate([{ opacity: 0, translate: '-50% 14px', scale: '.4' }, { opacity: 1, translate: '-50% -18px', scale: '1.25', offset: .45 }, { opacity: 1, translate: '-50% -14px', scale: '1' }],
+      { duration: D(520), easing: EASE.salta, fill: 'both' });
+    FX.juice(dado, .35);
+  };
+  FX.dadoFora = dado => { garanteCssAmbiente(); dado.classList.add('fx-fora'); };
+
+  /* ---------- 25. Vulto novo sobe da Névoa ----------
+   * FX.surgir(el): o Vulto que acabou de chegar sobe 40 px saindo do escuro, com um sopro de névoa. */
+  FX.surgir = (el, atraso = 0) => {
+    if (!el || reduz()) return;
+    el.animate([{ opacity: 0, translate: '0 40px', filter: 'brightness(.15)' }, { opacity: 1, translate: '0 0', filter: 'brightness(1)' }],
+      { duration: D(720), delay: D(atraso), easing: EASE.sai, fill: 'backwards' });
+    setTimeout(() => el.isConnected && FX.particulas(el, 'nevoa', { qtd: 22 }), D(atraso));
+  };
+
+  /* ---------- 26. Foco de luz numa peça da tela ----------
+   * FX.foco(el): escurece o resto da tela e acende um anel dourado em volta da peça (como os tutoriais de
+   * Hearthstone e Slay the Spire). Uma sombra gigante num só elemento: barato no celular, sem blur.
+   * FX.foco(null) apaga. O foco some sozinho se a peça sair da tela. */
+  let focoEl = null, focoT = 0;
+  FX.foco = (el, { pad = 6, raio = 12, z = 9991 } = {}) => {
+    if (focoEl) { focoEl.remove(); focoEl = null; clearInterval(focoT); }
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const f = document.createElement('div'); f.className = 'fx-foco'; f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = `position:fixed;left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;border-radius:${raio}px;z-index:${z};pointer-events:none;
+      box-shadow:0 0 0 2px #e9c46a,0 0 18px 4px rgba(255,190,90,.65),0 0 0 9999px rgba(8,4,16,.55)`;
+    document.body.appendChild(f); focoEl = f;
+    if (!reduz()) f.animate([{ opacity: 0, scale: '1.15' }, { opacity: 1, scale: '1' }], { duration: D(260), easing: EASE.sai });
+    focoT = setInterval(() => { if (!el.isConnected) FX.foco(null); }, 300);
+    return f;
   };
 
   global.FX = FX;
