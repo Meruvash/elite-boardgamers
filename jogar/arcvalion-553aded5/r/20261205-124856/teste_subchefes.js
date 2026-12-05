@@ -7,10 +7,12 @@ ok(D.subchefes.length === 10 && [0, 1, 2, 3, 4].every(k => D.subchefes.filter(c 
 // sem arte, não entram
 { const DS = require('./descida.js'); const R = DS.nova(3, 'dados', {}); const semArte = D.subchefes.every(c => !c.arte);
   if (semArte) ok(!R.subs.some(Boolean) && !R.mapa[DS.SUB_ANDAR].some(s => s.sub), 'sem a carta desenhada, o subchefe não entra no mapa'); }
-// com arte (simulada): a fileira do andar 3 inteira é dele
+// com arte (simulada): a fileira logo antes do chefe é dele (autor, 05/12/2026)
 globalThis.SUB_SEM_ARTE = true; delete require.cache[require.resolve('./descida.js')]; const DS = require('./descida.js');
 { const R = DS.nova(7, 'dados', {}); ok(R.subs.every(Boolean), 'um subchefe sorteado para cada Profundeza');
-  ok(R.mapa[DS.SUB_ANDAR].filter(s => s.tipo !== 'rocha').every(s => s.sub && s.tipo === 'elite'), 'a fileira do andar 3 é toda do subchefe');
+  ok(R.mapa[DS.SUB_ANDAR].filter(s => s.tipo !== 'rocha').every(s => s.sub && s.tipo === 'elite'), 'a fileira logo antes do chefe é toda do subchefe');
+  ok(DS.SUB_ANDAR === DS.ANDARES - 2, 'o subchefe fica na última fileira antes do chefe');
+  { let san = 0; for (let k = 1; k <= 30; k++) { const Rk = DS.nova(k, 'dados', {}); if (Rk.mapa.slice(1, DS.ANDARES - 1).flat().some(x => x.tipo === 'santuario')) san++; ok(Rk.mapa[DS.SUB_ANDAR].filter(s => s.tipo !== 'rocha').every(s => s.sub), 'semente ' + k + ': a fileira do subchefe fica inteira'); } ok(san === 30, 'ainda há santuário antes do subchefe'); }
   ok(DS.vista(R, DS.SUB_ANDAR, 0) !== 'nevoa', 'o subchefe aparece mesmo na Névoa');
   R.pos = { a: DS.SUB_ANDAR - 1, i: 1 }; R.mapa[DS.SUB_ANDAR - 1][1].visitada = true; DS.entrar(R, DS.SUB_ANDAR, 1); ok(R.no && R.no.sub, 'entrar na sala marca o subchefe');
   const e = DS.encontroDe(R); ok(e.subchefe && e.chefe.id === R.subs[0].id && !e.audiencia, 'a luta é contra o subchefe, sem Audiência');

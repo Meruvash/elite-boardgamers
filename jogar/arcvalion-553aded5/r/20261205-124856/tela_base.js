@@ -30,6 +30,10 @@
   // em vez de trocar texto no código. Cada gancho recebe ctx = { P, M, U, Som, render } e roda dentro de try/catch:
   // um erro num gancho nunca para o jogo. Lista: depoisDoRender, antesDoFimDoTurno, fimDoTurno(ctx, passos) (se algum
   // devolver uma Promise, o jogo espera e não abre o resumo), antesDoVoo(ctx, carta, alvo), noImpacto(ctx, info), aoVencer(ctx, vulto, modo).
+  // SEGURAR A CARTA (autor, 05/12/2026): no Chrome, segurar uma carta abria o menu de imagem por cima da carta ampliada.
+  // Dentro do jogo não há menu de contexto nem arrastar imagem (fora de campos de texto).
+  document.addEventListener('contextmenu', e => { if (!(e.target.closest && e.target.closest('textarea, input, a[href]'))) e.preventDefault(); }, true);
+  document.addEventListener('dragstart', e => { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, true);
   const ARC_GANCHOS = window.ARC_GANCHOS = window.ARC_GANCHOS || {};   // o tabuleiro.js e o fx.js carregam antes e já penduram aqui: completa, não troca
   ['depoisDoRender', 'antesDoFimDoTurno', 'fimDoTurno', 'antesDoVoo', 'noImpacto', 'aoVencer'].forEach(k => { if (!Array.isArray(ARC_GANCHOS[k])) ARC_GANCHOS[k] = []; });
   function gancho(nome, ...args) {
