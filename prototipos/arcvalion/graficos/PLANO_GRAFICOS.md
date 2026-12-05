@@ -52,6 +52,22 @@ Os números abaixo vêm do código do **Slay the Spire** (Java decompilado) e do
 
 **Descartados por peso:** PixiJS (~290 KB), Three.js, Rive (~490 KB com WASM), Lottie, Motion e anime.js (duplicariam o GSAP).
 
+## Padrões da sessão de cartas e arte (recebidos em 05/12/2026)
+
+- Cores por família: Palavra azul-safira e prata (~#2f6fd6), Espada carmesim e ferro, Mercador dourado, Névoa roxa; Casas: Vhalden #b58a2a, Corwen #2c5f7a, Therion #5a5f66, Lenmark #5b3b7a, Druvar #3d5e34, Sevrin #a3361f. As partículas e números do `fx.js` seguem essas cores (a Palavra já foi trocada para azul).
+- Ícones: usar os "símbolos de clareza" (`roguelite/kit_web/icones/clareza/`, no ramo do jogo) nas animações: vermelho Espada, azul Palavra, verde cura, dourado recursos, roxo Névoa e chefe, cinza neutro.
+- Lore: braseiros nos pilares e lanternas seguram a Névoa (`roguelite/mesa/LORE.md`). Isso serve de base para a Etapa 4 (as luzes empurram a névoa).
+- Proibido nos efeitos: cruz, pentagrama, hexagrama e auréola.
+- Som: só CC0 ou CC BY, com crédito na tela de créditos. ElevenLabs só para voz.
+- O autor joga no **iPhone, no Safari**: toda etapa é testada no WebKit (Playwright) antes de ir ao jogo.
+- Sobre imagens geradas por IA: a sessão de arte diz que no Arcvalion elas são aprovadas pelo autor. Esta sessão não gera imagens; efeitos são código e texturas CC0.
+
+Cartas com tratamento especial (entram nas Etapas 2 e 5):
+- **Raras:** brilho próprio (reflexo que acompanha o dedo, gradiente cônico escrito do zero).
+- **Exclusiva** ("O Monge Estudioso", medalhão "EXCLUSIVA · 1 de 7"): reflexo dourado no medalhão e entrada especial ao ser comprada.
+- **Custo 4 a 7** ("Golpe Decisivo", "O Grande Acordo" e outras): golpes de clímax com `forca` máxima, hit-stop longo, tremor 0,8 e, na Palavra, onda azul.
+- **Versão de leitura** (`kit_web/leitura/<id>.webp`): a carta da mão cresce até a versão de leitura com FLIP (as duas imagens se cruzam no meio), sem corte seco.
+
 ## Etapas (cada uma você testa e aprova antes da próxima)
 
 Cada etapa tem duas entregas: (a) o **laboratório** (`lab/`), onde você compara "Antes" e "Depois" com o mesmo material; (b) a **versão do jogo** com a etapa integrada, publicada pela sessão do jogo.
