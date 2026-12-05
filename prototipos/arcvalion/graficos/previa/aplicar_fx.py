@@ -27,17 +27,12 @@ TROCAS = [
      """function render() {
     if (!window.FX || !P) return renderBase();
     const f1 = FX.flipAntes($, '.mao .cm[data-uid]'), f2 = FX.flipAntes($, '.mesa .vc[data-v]', 'v'), f3 = FX.numerosAntes($, ['.orbe b', '.pilhas b']);
-    const vA = U.fxVBase || new Set([...$.querySelectorAll('.mesa .vc[data-v]')].map(e => e.dataset.v));
     const r = renderBase();
-    try { f1({ entrada: true }); f2({ entrada: false }); f3();
-      if (U.invasao) U.fxVBase = vA; else { U.fxVBase = null; let k = 0; if (vA.size) $.querySelectorAll('.mesa .vc[data-v]').forEach(e => { if (!vA.has(e.dataset.v)) FX.surgir(e, 150 * k++); }); }
-      fxDepois(); } catch (e) { console.warn('fx', e); }
+    try { f1({ entrada: true }); f2({ entrada: false }); f3(); fxDepois(); } catch (e) { console.warn('fx', e); }
     return r;
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
-    const mesa = $.querySelector('.mesa.playmat');
-    if (mesa) FX.ambiente(mesa, { luzes: [mesa.querySelector('#braseiro')], fracas: [...mesa.querySelectorAll('.cidade3 .dt')].filter((_, i, a) => i === 0 || i === a.length - 1) });
     $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
       if (rar === 'rara') FX.brilho(b, 'rara'); else if (rar === 'exclusiva') FX.brilho(b, 'exclusiva', { medalhao: [.84, .42, .105] }); });
     if (U.folha === 'inspecionar' && U.fxDe) { const img = $.querySelector('.zoom img'); if (img) FX.ampliar(U.fxDe, img); U.fxDe = null; }
@@ -110,24 +105,76 @@ TROCAS = [
      "U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid;",
      "U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid;"),
 
-    ('dados que ensinam: +1 sobre o que conta, cinza no que não conta',
-     "if (conta(x)) e.classList.add('conta');",
-     "if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e); } else if (window.FX) FX.dadoFora(e);"),
-
     ('turno novo: intenções e energia animadas',
      "U.invasao = null; if (P.fim) U.folha = 'fim'; render();",
      "U.invasao = null; U.fxTurnoNovo = true; if (P.fim) U.folha = 'fim'; render();"),
 ]
 
+# Camada de beleza e clareza (05/12/2026), por cima das Etapas 1 e 2 já integradas no jogo.
+TROCAS_BELEZA = [
+    ('Vulto novo sobe da Névoa (só depois que o resumo do turno fecha)',
+     "const r = renderBase();\n    try { f1({ entrada: true }); f2({ entrada: false }); f3(); fxDepois(); } catch (e) { console.warn('fx', e); }",
+     """const vA = U.fxVBase || new Set([...$.querySelectorAll('.mesa .vc[data-v]')].map(e => e.dataset.v));
+    const r = renderBase();
+    try { f1({ entrada: true }); f2({ entrada: false }); f3();
+      if (U.invasao) U.fxVBase = vA; else { U.fxVBase = null; let k = 0; if (vA.size) $.querySelectorAll('.mesa .vc[data-v]').forEach(e => { if (!vA.has(e.dataset.v)) FX.surgir(e, 150 * k++); }); }
+      fxDepois(); } catch (e) { console.warn('fx', e); }"""),
+
+    ('ambiente: névoa, luz do braseiro, vinheta, Vultos vivos, cartas jogáveis',
+     "  function fxDepois() {\n",
+     """  function fxDepois() {
+    const mesa = $.querySelector('.mesa.playmat');
+    if (mesa) FX.ambiente(mesa, { luzes: [mesa.querySelector('#braseiro')], fracas: [...mesa.querySelectorAll('.cidade3 .dt')].filter((_, i, a) => i === 0 || i === a.length - 1) });
+"""),
+
+    ('dados que ensinam: +1 sobre o que conta, cinza no que não conta',
+     "if (conta(x)) e.classList.add('conta');",
+     "if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e); } else if (window.FX) FX.dadoFora(e);"),
+    ('placa do alvo sobre o texto do Vulto (a arte, a Vida e o Ataque continuam à vista); intenções em pergaminho envelhecido',
+     '</head>',
+     """<style id="fx-clareza">
+.vc .prev { top: auto; bottom: 4%; font-size: 16px; padding: 5px 9px 5px; animation-duration: .22s; }
+.vc .prev small { font-size: 13px; }
+.int { background: linear-gradient(170deg, #dccaa0, #b99f6e); }
+.explica-bolha.fx-cauda::before { content: ""; position: absolute; left: var(--tx, 50%); width: 18px; height: 18px; margin-left: -9px; rotate: 45deg;
+  background: inherit; box-shadow: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.explica-bolha.fx-cauda.de-cima::before { top: -9px; }
+.explica-bolha.fx-cauda.de-baixo::before { bottom: -9px; rotate: 225deg; }
+</style>
+</head>"""),
+
+    ('"O que é?": guarda a peça achada',
+     "for (let n = top; n && n !== document.body && !achou; n = n.parentElement) achou = EXPLICA.find(g => n.matches(g[0]));",
+     "for (let n = top; n && n !== document.body && !achou; n = n.parentElement) { achou = EXPLICA.find(g => n.matches(g[0])); if (achou) EXP.fxAlvo = n; }"),
+
+    ('"O que é?": foco de luz na peça e bolha ao lado dela, com a ponta apontando',
+     "const H = innerHeight, emCima = ev.clientY > H * 0.55;",
+     """const H = innerHeight; let emCima = ev.clientY > H * 0.55;
+      if (achou && EXP.fxAlvo && window.FX) { const al = EXP.fxAlvo, r = al.getBoundingClientRect(); FX.foco(al);
+        emCima = r.top + r.height / 2 > H * 0.5; b.classList.add('fx-cauda', emCima ? 'de-baixo' : 'de-cima'); b.style.setProperty('--tx', Math.max(26, Math.min(innerWidth - 50, r.left + r.width / 2 - 12)) + 'px');
+        b.style[emCima ? 'bottom' : 'top'] = `${emCima ? Math.max(faixa.offsetHeight + 16, H - r.top + 16) : Math.min(H - 200, r.bottom + 16)}px`; document.body.appendChild(b); EXP.bolha = b; EXP.fxAlvo = null; Som.toca && Som.toca('clique'); return; }
+      if (window.FX) FX.foco(null);"""),
+
+    ('"O que é?": apaga o foco ao sair',
+     "function explicaDesligar() { if (!EXP) return;",
+     "function explicaDesligar() { if (!EXP) return; if (window.FX) FX.foco(null);"),
+]
+
 
 def aplicar(txt):
-    falhas = []
-    for nome, velho, novo in TROCAS:
+    """Aplica cada troca uma vez. Se o jogo já tem a troca (a versão já integrou aquela etapa), pula."""
+    falhas, ja = [], 0
+    for nome, velho, novo in TROCAS + TROCAS_BELEZA:
+        if novo in txt:
+            ja += 1
+            continue
         n = txt.count(velho)
         if n != 1:
             falhas.append(f'{nome}: trecho encontrado {n} vezes')
             continue
         txt = txt.replace(velho, novo)
+    if ja:
+        print(f'{ja} trocas já estavam no jogo')
     return txt, falhas
 
 
@@ -152,7 +199,7 @@ def main():
     (dst / 'index.html').write_text(txt, encoding='utf-8')
     for f in falhas:
         print('FALHOU:', f)
-    print(f'{len(TROCAS) - len(falhas)}/{len(TROCAS)} trocas aplicadas')
+    print(f'{len(TROCAS) + len(TROCAS_BELEZA) - len(falhas)}/{len(TROCAS) + len(TROCAS_BELEZA)} trocas no resultado')
     sys.exit(1 if falhas else 0)
 
 

@@ -678,5 +678,23 @@
     setTimeout(() => el.isConnected && FX.particulas(el, 'nevoa', { qtd: 22 }), D(atraso));
   };
 
+  /* ---------- 26. Foco de luz numa peça da tela ----------
+   * FX.foco(el): escurece o resto da tela e acende um anel dourado em volta da peça (como os tutoriais de
+   * Hearthstone e Slay the Spire). Uma sombra gigante num só elemento: barato no celular, sem blur.
+   * FX.foco(null) apaga. O foco some sozinho se a peça sair da tela. */
+  let focoEl = null, focoT = 0;
+  FX.foco = (el, { pad = 6, raio = 12, z = 9991 } = {}) => {
+    if (focoEl) { focoEl.remove(); focoEl = null; clearInterval(focoT); }
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const f = document.createElement('div'); f.className = 'fx-foco'; f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = `position:fixed;left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;border-radius:${raio}px;z-index:${z};pointer-events:none;
+      box-shadow:0 0 0 2px #e9c46a,0 0 18px 4px rgba(255,190,90,.65),0 0 0 9999px rgba(8,4,16,.55)`;
+    document.body.appendChild(f); focoEl = f;
+    if (!reduz()) f.animate([{ opacity: 0, scale: '1.15' }, { opacity: 1, scale: '1' }], { duration: D(260), easing: EASE.sai });
+    focoT = setInterval(() => { if (!el.isConnected) FX.foco(null); }, 300);
+    return f;
+  };
+
   global.FX = FX;
 })(window);
