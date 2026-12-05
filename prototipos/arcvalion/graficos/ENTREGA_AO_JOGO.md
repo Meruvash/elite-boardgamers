@@ -207,3 +207,21 @@ Página: `auditoria/index.html` (https://eliteboardgamers.com.br/prototipos/arcv
 - Etapa 2, fluidez: View Transitions entre telas; inclinação e brilho das cartas na mão (código próprio, sem pokemon-cards-css, que é GPL); dado em CSS 3D sem apagar a mesa.
 - Etapa 3, telas com arte: Acampamento com fogueira e árvore de talentos (pedir a ilustração à sessão de arte); entrada dos lugares em páginas curtas com Ken Burns; laterais no computador.
 - Etapa 4, acabamento: molde da placa do Vulto (com a arte), fontes hospedadas no site, vibração no Android, marcos ilustrados por fase no tabuleiro.
+
+## 2j. Mão tocável durante a cena do meio do turno (APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
+
+Decisão do autor: durante a cena de "Vulto vencido" (e as outras do meio do turno), a mão fica tocável, e tocar numa carta encerra a cena e escolhe a carta.
+- Arquivo: `lab/tabuleiro.js` (substitui o tabuleiro.js do jogo inteiro; o resto do arquivo é igual ao da 20261205-113744).
+- No meio do turno, a cena para acima da `#mao` (classe `.tab-cena.meio`, com `--livre` = altura da mão), e a mesa inclinada é medida e encaixada entre a faixa e a mão. Os rótulos ganham `--comp` para não ficarem abaixo de uns 14 px.
+- Um `pointerdown` na `#mao` (em captura, sem parar o evento) encerra a cena; o toque segue para a carta, que amplia como sempre.
+- No fim do turno nada muda: a cena ocupa a tela toda, como antes.
+- O aviso embaixo vira "toque numa carta para jogar", logo abaixo do título.
+- Testado em 360×640, 390×844 e 412×915: a cena some e a carta fica `.mirando`, sem erro no console.
+
+## 2k. Etapa 1 da auditoria: barra do topo e modo compacto (AGUARDA aprovação; está na prévia)
+
+Prévia: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jogo/ (sobre a 20261205-113744).
+1. `lab/barra.css`: colar no fim do estilo.css. A regra `.app .mao .cm.mirando` tem `.app` de propósito, para vencer o `<style id="fx-cartas">` do index.html.
+2. `tela_luta.js`, linha da `.relogio`: a palavra Relógio vai num `<span class="rot-rel">`, os separadores " · " antes dos botões saem e os três botões vão para `<span class="acoes">` com ícone (os ids `ver-log`, `ver-tut` e `som` continuam, então os listeners não mudam). `#som` ganha a classe `mudo` quando o som está desligado. A linha pronta está em `previa/jogo/tela_luta.js` (procure `class="acoes"`).
+3. O modo compacto entra só com `max-height: 700px` (e 660 px): a carta do Vulto encolhe (`.arena .vc .verso`), a mão espia 44 ou 60 px de baixo, a carta tocada sobe a mesma medida e amplia com `--zoom: 1.85`. Assim a previsão do Vulto ("4–6, não vence") fica à vista. Isso resolve o item da carta ampliada em 600 px.
+4. Com até 380 px de largura, as pilhas escondem "(comprar)" e "(usadas)" e não quebram linha.
