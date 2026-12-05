@@ -301,7 +301,7 @@ TROCAS_BELEZA = [
 
 # Correções sobre o que o jogo já integrou (versão 20261205-050730 em diante: o descarte, a compra e os dados entraram
 # numa forma anterior). Valem só quando o jogo já tem FX.descartar no encerramento; aí as trocas de mesmo assunto acima são puladas.
-PULAM_SE_INTEGRADO = ('dados que ensinam', 'leque recalculado', 'encerrar turno: a mão voa', 'ambiente:')
+PULAM_SE_INTEGRADO = ('dados que ensinam', 'leque recalculado', 'encerrar turno: a mão voa', 'ambiente:', 'barra de vida', 'Vulto novo')
 AJUSTES_INTEGRADO = [
     ('dados (correção): o "+1" diz o que conta e mostra o ícone da trilha que sobe na Palavra',
      "if (window.FX) FX.dadoConta(e); }",
