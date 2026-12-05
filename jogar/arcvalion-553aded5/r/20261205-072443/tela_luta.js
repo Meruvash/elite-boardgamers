@@ -19,6 +19,7 @@
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    gancho('depoisDoRender');
     setTimeout(fxVigia, 0);
     const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
     if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
@@ -75,7 +76,7 @@
         <span data-g="esperanca">${IC('esperanca')}${P.esperanca}/4</span>${P.encontro ? `<span data-g="aliados" title="Aliados">${IC('aliado')}${P.aliados}</span>` : ''}${P.suspeita && !P.encontro ? `<span data-g="suspeita" title="Suspeita">${IC('suspeita')}${P.suspeita}</span>` : ''}
         <span class="vig" data-g="vigilia">${R.vigilia[P.vigilia]}<small>rola ${R.dados[P.vigilia]} dados</small></span></div>
       <div class="relogio">${P.encontro ? '' : `<span data-g="relogio">${IC('relogio')}Relógio ${rel}</span> `}<span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp" data-g="ondas">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `faltam ${P.ondasRest} ${P.ondasRest === 1 ? 'onda' : 'ondas'}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">carta nova em ${R.ritmo.etapa - P.etapa.vencidos} vitórias</b>`} · <button id="ver-log">Registro</button> · <button id="ver-tut" class="ver-explica">O que é?</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
-      <div class="mesa playmat ${DR && !DR.fim ? 'masmorra' : ''}">
+      <div class="mesa playmat ${DR && !DR.fim ? 'masmorra' : ''}"${lugarDaFase() ? ` data-lugar="${lugarDaFase()}"` : ''}${(() => { const lg = lugarDaFase(); if (window.TAB) TAB.chao = lg && MAPAS.includes('chao_' + lg) ? `img/descida/chao_${lg}.webp` : null; return lg && MAPAS.includes('mesa_' + lg) ? ` style="background:radial-gradient(120% 60% at 50% 100%, rgba(255,150,60,.12), transparent 60%), linear-gradient(rgba(10,7,12,.25), rgba(10,7,12,.45)), url(img/descida/mesa_${lg}.webp) center / cover"` : ''; })()}>
         <button class="brinq sino" id="sino" aria-label="Sino da Muralha (enfeite)"><img src="img/playmat/brinquedo_sino_${(U.sinoN || 0) >= 6 ? 'rachado' : 'parado'}.webp" alt=""></button><button class="brinq braseiro" id="braseiro" aria-label="Braseiro (enfeite)"><img src="img/playmat/brinquedo_braseiro_aceso.webp" alt=""></button><button class="brinq corvo" id="corvo" aria-label="Corvo (enfeite)"><img src="img/playmat/brinquedo_corvo_pousado.webp" alt=""></button>
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
@@ -347,6 +348,7 @@
     const cardEl = $.querySelector(`.mao .cm[data-uid="${uid}"]`), alvoEl = alvo != null ? $.querySelector(`.mesa .vc[data-v="${alvo}"]`) : null;
     U.ocupado = true; Som.toca('jogar');
     try { const cn = M.custoDe(P, inst); U.fxClimax = !!alvoEl && cn >= 4; if (window.FX && cn > 0) FX.gastarEnergia($.querySelector('.orbe'), cardEl, cn); } catch (e) {}
+    gancho('antesDoVoo', cardEl, alvoEl);
     voar(cardEl, alvoEl).then(() => { U.ocupado = false; resolver(uid, alvo); });
   }
   function resolver(uid, alvo) {

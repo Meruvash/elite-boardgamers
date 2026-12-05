@@ -47,7 +47,7 @@
     const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
       vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
     ['campo', 'muralha', 'portao'].forEach(e => { const o = P.estrada[e]; ondas[e] = o && o.vultos.length ? { dist: o.dist, vultos: o.vultos.map(vt) } : null; });
-    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido })),
+    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
       alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc };
   }
   // a cada redesenho, no meio do turno: se algo relevante mudou no tabuleiro desde a última foto, a cena mostra (pedido do autor, 05/12/2026)
@@ -66,6 +66,7 @@
         FX.descartar(cs, pd).then(() => { U.ocupado = false; U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length }; encerrarTurno(); U.fxDescartando = false; }); return; } }
     clearTimeout(timerFim); U.mira = null; U.toast = null;
     const reiAntes = P.rei ? { nome: P.rei.nome, img: P.rei.img } : null;
+    gancho('antesDoFimDoTurno');
     U.fxFotoFim = window.TAB && !P.treino ? fxFoto() : null;
     const pas = M.fimDoTurno(P);
     const golpes = pas.filter(p => p.t === 'chefe' && reiAntes && p.nome === reiAntes.nome);
@@ -74,6 +75,8 @@
     abrirResumo(pas);
   }
   function abrirResumo(pas) {
+    { const pr = gancho('fimDoTurno', pas); if (pr.length) { U.fxFotoFim = null; U.ocupado = true; render();
+      Promise.all(pr).then(() => { U.ocupado = false; U.golpeVisto = false; U.invasao = null; U.fxTurnoNovo = true; if (P.fim) U.folha = 'fim'; render(); }); return; } }
     if (window.TAB && U.fxFotoFim && !P.treino) { const a = U.fxFotoFim; U.fxFotoFim = null;
       const en = !P.fim && P.ritmo && P.rodada > 1 && P.acoesTurno > M.energiaDoTurno({ ritmo: true, rodada: P.rodada - 1 }) ? P.acoesTurno : 0;
       U.ocupado = true; render(); Som.toca('sino');

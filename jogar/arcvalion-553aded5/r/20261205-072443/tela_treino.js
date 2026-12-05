@@ -315,6 +315,7 @@
     document.body.appendChild(d); setTimeout(() => d.remove(), 1300);
   }
   function posTentativa(r) {
+    if (r.venceu) gancho('aoVencer', r.rei ? 'rei' : r.alvo, (r.passos || []).some(p => p.rend) ? 'rendicao' : r.caminho === 'P' ? 'palavra' : 'espada');
     if (window.FX) { const ve = $.querySelector(`.mesa .vc[data-v="${r.rei ? 'rei' : r.alvo.uid}"]`) || (r.rei && $.querySelector('#rei'));
       U.fxRect = ve ? ve.getBoundingClientRect() : null;
       if (ve && r.venceu && !r.rei) { const rr = U.fxRect, cl = ve.cloneNode(true); cl.removeAttribute('data-v');
@@ -332,6 +333,7 @@
     if (r.venceu && r.rei) tremer(true);
   }
   function fxImpacto(f, el) {
+    gancho('noImpacto', { flutua: f, el });
     const vivo = el.classList.contains('vc'), val = Math.abs(parseInt(f.txt, 10)) || 0, pal = f.cls === 'p', venceu = f.cls === 'v';
     const climax = U.fxClimax; U.fxClimax = false;
     const R = U.fxRect, pos = R ? { x: R.left + R.width / 2, y: R.top + R.height / 2 } : null;

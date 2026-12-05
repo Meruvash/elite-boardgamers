@@ -55,6 +55,13 @@
   function sortearSemRepetir(R, pool, difs) { const usados = new Set(); return difs.map(dif => { if (!dif) return null; let p = pool.filter(c => c.dificuldade === dif && !usados.has(c.id)); if (!p.length) p = pool.filter(c => c.dificuldade === dif); if (!p.length) return null; const c = p[Math.floor(R.r() * p.length)]; usados.add(c.id); return c; }); }
   function sortearElites(R) { return sortearSemRepetir(R, ELITES, DIF_ELITE); }
   function eliteDe(R, prof = R.prof) { return (R.elites && R.elites[prof]) || null; }
+  // SUBCHEFES (pedido do autor, 05/12/2026): um por Profundeza, sorteado entre os 2 dela (kit/cartas.py, SUBCHEFES). Ficam na
+  // fileira inteira do andar 3 do mapa (todo caminho passa por um). Só entram os que já têm a carta desenhada (campo 'arte').
+  const SUB_ANDAR = 3, VIDA_SUB_PROF = 0;
+  const SUBCHEFES = (D.subchefes || []).map(c => ({ id: c.id, img: c.id, nome: c.nome, prof: c.prof, vida: c.vida, atk: c.atk, pal: c.pal || null, efeito: c.efeito, arte: c.arte,
+    habil: semTag((c.regras || []).join(' ')), fala: `“${c.fala}”`, vitoria: c.vitoria, sub: true }));
+  function sortearSubs(R) { return PROF.map((_, k) => { const ls = SUBCHEFES.filter(c => c.prof === k && (c.arte || globalThis.SUB_SEM_ARTE)); return ls.length ? ls[Math.floor(R.r() * ls.length)] : null; }); }
+  function subDe(R, prof = R.prof) { return (R.subs && R.subs[prof]) || null; }
   function sortearChefes(R) { return sortearSemRepetir(R, CHEFES, DIF_PROF); }
   // o chefe que espera no fundo da Profundeza atual (ou o Rei-Cinza, na luta final)
   // sem guardião sorteado para a Profundeza 3 (ainda não há chefe de dificuldade 3 com Palavra), o Rei-Cinza é o chefe dela
@@ -116,7 +123,7 @@
       leg: { guarda: fx.guarda || 0, faisca: fx.faisca || 0, brasa: fx.brasa || 0, lanterna: !!fx.lanterna, peleGrossa: fx.peleGrossa || 0, maoExtra: fx.maoExtra || 0, eloExtra: fx.eloExtra || 0, vozFirme: fx.vozFirme || 0 },
       mp: { grao: 0, sal: 0, ferro: 0, pergaminho: 0, madeira: 0, cera: 0 }, ofi: { escora: 0, vigilia: 0, banquete: 0 }, vultosVencidos: 0, convertidos: 0, fendas: 0, desvendouPts: 0, lanternaUsada: false,
       prof: 0, vida: vmax, vidaMax: vmax, credito: fx.credito || 0, aliados: fx.aliados || 0, poderes: [], passosGratis: 0, oleo: Math.max(0, OLEO.inicial + (fx.oleo || 0) - (densidade >= 3 ? 3 : 0)), oleoMax: OLEO.max + (fx.oleo || 0), baralho: M.baralhoInicial(true), mapa: null, pos: null, no: null, fim: null, historico: [], lutas: 0 };
-    R.chefes = sortearChefes(R); R.elites = sortearElites(R);
+    R.chefes = sortearChefes(R); R.elites = sortearElites(R); R.subs = sortearSubs(R);
     // cartas exclusivas (dadas por conquista, como O Monge Estudioso): quem tem começa toda Descida com elas; só com a arte pronta
     ((legado && legado.exclusivas) || []).forEach(id => { const c = D.cartas.find(x => x.id === id && x.origem === 'exclusiva'); if (c && c.arte && !R.baralho.some(b => b.id === id)) { R.baralho.push({ id, mel: { sup: null, inf: null } }); R.exclusivas = (R.exclusivas || []).concat(id); } });
     for (let k = 0; k < (fx.heranca || 0); k++) { const id = CARTAS_POR_RAR.rara[Math.floor(r() * CARTAS_POR_RAR.rara.length)]; R.baralho.push({ id, mel: { sup: null, inf: null } }); R.herdada = id; }
@@ -226,8 +233,9 @@
       const linha = [];
       for (let c = 0; c < COLS; c++) {
         // 3 lajes vizinhas na mesma linha nunca repetem o tipo: assim os 2 ou 3 caminhos de cada passo são escolhas diferentes
-        const tipo = a === 0 ? (c === ent ? 'entrada' : 'rocha') : a === ANDARES - 1 ? 'chefe' : pesoTipo(R, a, linha.slice(-2).map(x => x.tipo));
-        linha.push({ a, c, tipo, revelada: false, visitada: false });
+        const sub = a === SUB_ANDAR && subDe(R);
+        const tipo = a === 0 ? (c === ent ? 'entrada' : 'rocha') : a === ANDARES - 1 ? 'chefe' : sub ? 'elite' : pesoTipo(R, a, linha.slice(-2).map(x => x.tipo));
+        linha.push({ a, c, tipo, revelada: false, visitada: false, ...(sub ? { sub: true } : {}) });
       }
       g.push(linha);
     }
@@ -255,6 +263,7 @@
     if (s.tipo === 'rocha') return 'rocha';
     if (s.revelada) return 'revelada';
     if (s.tipo === 'chefe') return 'chefe';
+    if (s.sub) { s.visto = true; return 'visto'; }   // o subchefe se anuncia: a fileira dele aparece mesmo na Névoa
     if (R.oleo > 0 && vizinhas(R).some(v => v.a === a && v.i === i)) { s.visto = true; return 'rastro'; }
     if (s.visto) return 'visto';  // a lanterna já mostrou: fica lembrado, apagado
     return 'nevoa';
@@ -881,7 +890,7 @@
     ],
   };
   for (const k in MAIS_DILEMAS) DILEMAS[k].push(...MAIS_DILEMAS[k]);
-  const efTxt = ef => { const t = [], s = n => (n > 0 ? '+' : '−') + Math.abs(n);
+  const efTxt = ef => { if (ef.sorte) return `Sorte: ${efTxt(ef.sorte.ok) || 'nada'} · Azar: ${efTxt(ef.sorte.mal) || 'nada'}`; const t = [], s = n => (n > 0 ? '+' : '−') + Math.abs(n);
     if (ef.vida) t.push(`${s(ef.vida)} Vida`); if (ef.vidaMax) t.push(`${s(ef.vidaMax)} Vida máxima`); if (ef.credito) t.push(`${s(ef.credito)} Crédito`); if (ef.oleo) t.push(`${s(ef.oleo)} Óleo`);
     if (ef.aliados) t.push(`${s(ef.aliados)} Aliado`); if (ef.melhoria) t.push('+1 melhoria'); if (ef.esp || ef.bau) t.push('+1 Espólio'); if (ef.rara) t.push('+1 carta rara'); if (ef.carta) t.push('+1 carta'); if (ef.remover) t.push('tira 1 carta');
     return t.join(', '); };
@@ -1062,12 +1071,18 @@
   };
   // sorteio estável por partida, que não gasta o dado do mapa (a tela pode perguntar quantas vezes quiser)
   function sorte(R, chave, n) { let h = 2166136261; const s = String(R.seed) + '|' + chave; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % n; }
-  const aberturaDescida = R => ABERTURAS[sorte(R, 'descida', ABERTURAS.length)];
-  function aberturaAndar(R) { const a = ANDAR[chefeDe(R).id]; return a ? a.aberturas[sorte(R, 'andar' + R.prof, a.aberturas.length)] : PROF[R.prof].intro; }
+  // aberturas e entradas novas (eventos_lugar.js, 05/12/2026) somadas às de antes
+  const aberturaDescida = R => { const ls = [...ABERTURAS, ...(EL.ABERTURAS_NOVAS || [])]; return ls[sorte(R, 'descida', ls.length)]; };
+  function aberturaAndar(R) { const a = ANDAR[chefeDe(R).id], ls = [...(a ? a.aberturas : [PROF[R.prof].intro]), ...((EL.INTROS_LUGAR || {})[R.prof] || [])]; return ls[sorte(R, 'andar' + R.prof, ls.length)]; }
   const fechoAndar = R => (ANDAR[chefeDe(R).id] || {}).fecho || '';
   // o evento comum da sala de Mistério: um dos 5 do guardião deste andar, sem repetir; se acabarem, um dos antigos
+  // EVENTOS DE LUGAR (pedido do autor, 05/12/2026: "já estou enjoando das histórias iniciais"): 4 por Profundeza, ligados ao lugar
+  // e não ao guardião (eventos_lugar.js). Entram no sorteio junto com os do guardião, só quando a ilustração chegou (img/eventos/<id>.webp).
+  const EL = G.EVENTOS_LUGAR || (typeof require !== 'undefined' ? require('./eventos_lugar.js') : { LUGAR: {}, ABERTURAS_NOVAS: [], INTROS_LUGAR: {} });
+  const EV_ARTE = new Set(D.eventos_arte || []);
+  const lugarDe = R => ((EL.LUGAR || {})[R.prof] || []).filter(e => EV_ARTE.has(e.id) || globalThis.EV_SEM_ARTE).map(e => ({ ...e, lugar: true }));
   function eventoComum(R) {
-    const id = chefeDe(R).id, lista = (ANDAR[id] || {}).comuns || [], st = R.andar = R.andar || {}, us = st[R.prof] = st[R.prof] || [];
+    const id = chefeDe(R).id, lista = [...((ANDAR[id] || {}).comuns || []), ...lugarDe(R)], st = R.andar = R.andar || {}, us = st[R.prof] = st[R.prof] || [];
     const livres = lista.filter(e => !us.includes(e.id)); if (!livres.length) return EVENTOS[Math.floor(R.r() * EVENTOS.length)];
     const e = livres[Math.floor(R.r() * livres.length)]; us.push(e.id); return { ...e, andar: true, chefeId: id };
   }
@@ -1163,7 +1178,7 @@
     if (jaFeita || s.tipo === 'corredor' || s.tipo === 'entrada') { R.no = null; return { tipo: s.tipo, vazia: true }; }
     // o guardião: se falta um dilema da história dele, ele acontece na porta, antes da luta
     if (s.tipo === 'chefe') { if (proximoDilema(R)) return abrirDilema(R, { portaChefe: true, escuro }); return noChefe(R, escuro); }
-    R.no = { tipo: s.tipo, feito: false, escuro };
+    R.no = { tipo: s.tipo, feito: false, escuro, ...(s.sub ? { sub: true } : {}) };
     if (s.tipo === 'fenda') { R.fendas++; R.no.moedas = ganhar(R, MOEDAS.fenda); R.no.mp = ganharMP(R, { sal: MP_GANHO.fenda }); }
     if (s.tipo === 'fenda') { R.no.premio = { mel: oferecerBau(R, 3, 2), esp: oferecerEsp(R, 3) }; R.no.fendaCarta = CARTAS_POR_RAR.rara[Math.floor(R.r() * CARTAS_POR_RAR.rara.length)]; pegarCarta(R, R.no.fendaCarta); R.credito += 3; }
     if (s.tipo === 'evento') { const dl = proximoDilema(R); R.no.evento = dl ? { ...dl, dilema: true, chefeId: chefeDe(R).id } : eventoComum(R); }
@@ -1202,6 +1217,7 @@
     const esc = (R.no && R.no.escuro ? 1 : 0) + ONDAS_EXTRA;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
     const escC = (R.no && R.no.escuro ? 1 : 0) + ONDAS_EXTRA_CHEFE;
     if (s.tipo === 'chefe') { const ch = chefeDe(R), md = modsDoChefe(R, ch.id); return { ira: 3, ondas: 1 + escC, chefe: (c => ({ ...c, vida: Math.max(6, c.vida + md.vida + VIDA_PROF * R.prof + (R.prof === 0 ? VIDA_CHEFE1 : 0) + ((R.densidade || 0) >= 2 ? 5 : 0)), atk: Math.max(1, c.atk + md.atk) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
+    if (s.sub && subDe(R)) { const sb = subDe(R); return { ondas: 1 + esc, chefe: { ...sb, vida: sb.vida + VIDA_SUB_PROF * R.prof }, subchefe: true, nivel: P0.nivel, audiencia: false }; }
     if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 1 + escC, chefe: forte(el, VIDA_ELITE), eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
     return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
   }
@@ -1292,6 +1308,8 @@
   function reabastecer(R) { R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.santuario); R.no.feito = true; }
   function comprarOleo(R) { const L = R.no.loja; if (!L || L.oleo || R.credito < OLEO.mascatePreco) return false; R.credito -= OLEO.mascatePreco; R.oleo = Math.min(R.oleoMax, R.oleo + OLEO.mascateQtd); L.oleo = true; return true; }
   function aplicarEf(R, ef, pend) {
+    // aposta (eventos de lugar, 05/12/2026): metade das vezes dá certo
+    if (ef.sorte) { const deu = R.r() * 100 < (ef.sorte.chance || 50); pend.sorte = { deu, txt: deu ? ef.sorte.okTxt : ef.sorte.malTxt }; return aplicarEf(R, (deu ? ef.sorte.ok : ef.sorte.mal) || {}, pend); }
     if (ef.oleo) R.oleo = Math.max(0, Math.min(R.oleoMax, R.oleo + ef.oleo));
     if (ef.vidaMax) { R.vidaMax = Math.max(5, R.vidaMax + ef.vidaMax); if (ef.vidaMax > 0) R.vida += ef.vidaMax; R.vida = Math.min(R.vida, R.vidaMax); }
     if (ef.vida) R.vida = Math.max(1, Math.min(R.vidaMax, R.vida + ef.vida));
@@ -1311,7 +1329,7 @@
       if (o.chefe) { const m = d.chefe[ev.chefeId] = d.chefe[ev.chefeId] || { vida: 0, atk: 0, resist: 0 }; for (const k of ['vida', 'atk', 'resist']) m[k] += o.chefe[k] || 0; }
       if (o.eco) (d.ecos[ev.chefeId] = d.ecos[ev.chefeId] || []).push(o.eco);
       R.no.res = o.res || ''; R.no.volta = !!o.depois; R.no.mp = ganharMP(R, { cera: MP_GANHO.dilema });
-    } else if (o.res) R.no.res = o.res;
+    } else if (o.res || pend.sorte) R.no.res = [o.res, pend.sorte && pend.sorte.txt].filter(Boolean).join(' ');
     R.no.feito = true; R.no.pend = pend; return pend;
   }
   // segue: depois do chefe, desce para a próxima Profundeza
@@ -1329,6 +1347,6 @@
     R.no = null; return R;
   }
 
-  G.DESCIDA = { ONDAS_EXTRA, VIDA_CHEFE1, VIDA_PROF, cambioPreco, MP, MP_ORDEM, MP_GUARDIAO, MP_GANHO, mpDe, mpTxt, ganharMP, OFICINA, ofiCusto, ofiCartas, ofiPode, oficina, cambio, FORJA_NOME, ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
+  G.DESCIDA = { SUBCHEFES, subDe, SUB_ANDAR, ONDAS_EXTRA, VIDA_CHEFE1, VIDA_PROF, cambioPreco, MP, MP_ORDEM, MP_GUARDIAO, MP_GANHO, mpDe, mpTxt, ganharMP, OFICINA, ofiCusto, ofiCartas, ofiPode, oficina, cambio, FORJA_NOME, ANDAR, ABERTURAS, aberturaDescida, aberturaAndar, fechoAndar, eventoComum, rumorDe, DILEMAS, LORE_ABERTURA, efTxt, chefeTxt, modsDoChefe, proximoDilema, abrirDilema, oferecerBau, oferecerEsp, sortearEsp, precoEsp, MELS, MEL, NIVEL_NOME, melTexto, melRotulo, melPreco, oferecerMel, pegarMel, comprarMelNova, curarNaLoja, melValor, VIDA_CHEFE, VIDA_ELITE, forte, MOEDAS, chefeDe, eliteDe, CHEFES, ELITES, PROF, NO, RASTRO, OLEO, COLS, EVENTOS, ANDARES, nova, opcoesDoMapa, vista, clarear, desvendado, reabastecer, comprarOleo, entrar, encontroDe, iniciarLuta, concluirLuta, raridade, pegarCarta, trocarCarta, tirarCarta, encaixar, comprarCarta, precoCarta, comprarMel, removerNaLoja, descansar, aplicarEvento, seguir };
   if (typeof module !== 'undefined') module.exports = G.DESCIDA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
