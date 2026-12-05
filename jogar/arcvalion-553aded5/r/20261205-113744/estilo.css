@@ -587,3 +587,24 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
 .mesa.playmat.masmorra[data-lugar] .fx-nev { opacity: .22; }
 .mesa.playmat.masmorra[data-lugar] .fx-nev.b { opacity: .16; }
 .mesa.playmat.masmorra[data-lugar] .fx-vinheta { opacity: .45; }
+
+/* Destaque das lajes do subchefe no mapa (sessão de gráficos, lab/subchefe.css; aprovado pelo autor em 05/12/2026) */
+/* subchefe.css: destaque das lajes do subchefe no mapa da Descida (fileira do andar 3).
+ * Licença MIT. Precisa da classe .sub no botão .dl (o jogo põe quando s.sub).
+ * Um aro que gira devagar, de brasa e ouro, por cima da laje (máscara em anel: o miolo fica livre),
+ * brilho vermelho em volta e o rótulo "Subchefe" em placa de lacre. Na Névoa (rastro e visto) o aro fica,
+ * mais baixo, para avisar de longe. Sem imagem nova. Com "Reduzir movimento", o aro para. */
+@property --sub-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.dl.sub { box-shadow: 0 0 12px rgba(255, 90, 60, .45), inset 0 0 18px rgba(150, 20, 45, .6); }
+.dl.sub::before { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 8px; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--sub-ang), #ff6a3a, #ffe08a 18%, #a01a34 40%, #ff6a3a 60%, #ffe08a 78%, #ff6a3a);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: subGira 5s linear infinite; }
+.dl.sub small { background: linear-gradient(#6a0c1c, #34040e); color: #ffe0b0; box-shadow: 0 0 0 1px #e8a050, 0 2px 6px rgba(0, 0, 0, .6); }
+.dl.sub:not(.aqui) { filter: brightness(.82) saturate(1.1); }
+.dl.sub.visto, .dl.sub.rastro { filter: brightness(.72) saturate(.95); }
+.dl.sub.visto::before, .dl.sub.rastro::before { opacity: .7; }
+.dl.sub.pode { box-shadow: inset 0 0 0 2px var(--ouro, #e9c46a), 0 0 18px rgba(255, 120, 60, .75); filter: none; }
+@keyframes subGira { to { --sub-ang: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .dl.sub::before { animation: none; } }

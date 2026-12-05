@@ -4743,7 +4743,7 @@
    ],
    "fala": "Cada cova que eu abro já tem dono. Esta aqui tem o seu tamanho.",
    "vitoria": "A pá cai no chão. As covas abertas ficam vazias, pela primeira vez.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "sineira_das_criptas",
@@ -4762,7 +4762,7 @@
    ],
    "fala": "Cada badalada é um nome. O próximo nome é o seu.",
    "vitoria": "A corda arrebenta. O sino fica mudo, e o silêncio pesa mais que o som.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "pescadora_de_rostos",
@@ -4781,7 +4781,7 @@
    ],
    "fala": "No rio de cinza, todo rosto boia. Eu só pesco os que valem alguma coisa.",
    "vitoria": "A rede rasga. Os rostos afundam devagar, e alguns parecem aliviados.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "faroleiro_afogado",
@@ -4800,7 +4800,7 @@
    ],
    "fala": "A luz não é para guiar. É para atrair.",
    "vitoria": "A lanterna do farol se apaga. No escuro, você enxerga a outra margem.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "mordomo_dos_saloes",
@@ -4819,7 +4819,7 @@
    ],
    "fala": "O senhor da casa não recebe sem hora marcada. E a sua hora já passou.",
    "vitoria": "O mordomo dobra a toalha, faz uma mesura e sai por uma porta que não estava ali.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "escultora_de_ecos",
@@ -4838,7 +4838,7 @@
    ],
    "fala": "Toda voz que bate nestas paredes fica presa. Eu dou forma a ela.",
    "vitoria": "As estátuas racham. Por um instante, os salões repetem o seu nome, e depois esquecem.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "lenhador_sem_sombra",
@@ -4857,7 +4857,7 @@
    ],
    "fala": "Lá em cima vocês cortaram as árvores. Aqui embaixo eu corto o que vocês plantaram.",
    "vitoria": "O machado fica cravado numa raiz. A raiz sangra seiva, e a seiva brilha.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "pastora_de_raizes",
@@ -4876,7 +4876,7 @@
    ],
    "fala": "As raízes não têm pressa. Elas esperam você deitar.",
    "vitoria": "As raízes se encolhem para o teto. No chão, a trilha volta a aparecer.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "arauto_do_trono",
@@ -4895,7 +4895,7 @@
    ],
    "fala": "Por ordem do trono, toda luz é proibida. Inclusive a sua.",
    "vitoria": "O pergaminho dos decretos vira cinza nas mãos dele. Ninguém mais lê as leis do trono.",
-   "arte": false
+   "arte": true
   },
   {
    "id": "guardia_do_veu",
@@ -4914,7 +4914,7 @@
    ],
    "fala": "Atrás deste véu está o trono. Atrás do trono, o fim de Valderren.",
    "vitoria": "O véu se rasga de cima a baixo. Lá no fundo, o trono espera, vazio de desculpas.",
-   "arte": false
+   "arte": true
   }
  ],
  "eventos_arte": [
