@@ -709,7 +709,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     setTimeout(() => $.querySelectorAll('.mesa .vc[data-v] .hp > i:not(.fx-fantasma)').forEach(i => { const a = hpA.get(i.closest('.vc').dataset.v), b = parseFloat(i.style.width) || 0;
       if (a > b + .5) { const g = document.createElement('i'); g.className = 'fx-fantasma'; g.style.width = a + '%'; i.parentNode.insertBefore(g, i);
         let t = 0; const escorre = () => { if (document.querySelector('.rolagem') && t++ < 60) return setTimeout(escorre, 100);
-          g.animate([{ width: a + '%' }, { width: a + '%', offset: .4 }, { width: b + '%' }], { duration: 1000 / (FX.velocidade || 1), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); }; escorre(); } }), 0);
+          try { g.animate([{ width: a + '%' }, { width: a + '%', offset: .4 }, { width: b + '%' }], { duration: 1000 / (FX.velocidade || 1), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); } catch (e) {} }; escorre(); } }), 0);
     const vA = U.fxVBase || new Set([...$.querySelectorAll('.mesa .vc[data-v]')].map(e => e.dataset.v));
     const r = renderBase();
     try { f1({ entrada: true }); f2({ entrada: false }); f3();
@@ -1561,11 +1561,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     $.appendChild(fant); cardEl.style.visibility = 'hidden';
     let dx = 0, dy = -r0.height * .9;
     if (alvoEl) { const r1 = alvoEl.getBoundingClientRect(); dx = r1.left + r1.width / 2 - (r0.left + r0.width / 2); dy = r1.top + r1.height / 2 - (r0.top + r0.height / 2); }
-    const a = fant.animate([
+    let a; try { a = fant.animate([
       { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
       { transform: `translate(${dx * .35}px, ${dy * .5 - 40}px) scale(1.15) rotate(-6deg)`, opacity: 1, offset: .45 },
       { transform: `translate(${dx}px, ${dy}px) scale(${alvoEl ? .55 : .8}) rotate(4deg)`, opacity: .2 }
-    ], { duration: 360, easing: 'cubic-bezier(.3,.7,.3,1)' });
+    ], { duration: 360, easing: 'cubic-bezier(.3,.7,.3,1)' }); } catch (e) { fant.remove(); cardEl.style.visibility = ''; return Promise.resolve(); }
     return a.finished.then(() => fant.remove(), () => fant.remove());
   }
   function tremer(forte) { if (window.FX) return FX.trauma(forte ? .9 : .4); if (SEM_MOV) return; $.classList.remove('treme'); void $.offsetWidth; $.classList.add(forte ? 'treme' : 'treme'); setTimeout(() => $.classList.remove('treme'), 450); }
