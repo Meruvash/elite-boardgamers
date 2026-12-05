@@ -159,7 +159,7 @@ TROCAS_BELEZA = [
      "function explicaDesligar() { if (!EXP) return;",
      "function explicaDesligar() { if (!EXP) return; if (window.FX) FX.foco(null);"),
     ('mão em leque: as cartas abrem em arco e sobem ao tocar (Etapa 1 do laboratório que faltou mandar)',
-     '<style id="fx-clareza">',
+     '</head>',
      """<style id="fx-cartas">
 .mao .cm { rotate: var(--leque-r, 0deg); translate: 0 var(--leque-y, 0px); transition: transform .18s ease-out, filter .18s, margin .18s, rotate .22s cubic-bezier(.2,.9,.3,1.2), translate .22s cubic-bezier(.2,.9,.3,1.2); }
 .mao .cm.inclina { rotate: 0deg; translate: 0 -18px; }
@@ -167,7 +167,7 @@ TROCAS_BELEZA = [
 .hp { position: relative; } .hp .fx-fantasma { position: absolute; left: 0; top: 0; bottom: 0; background: #fff2d6; border-radius: inherit; }
 .hp i:not(.fx-fantasma) { position: relative; z-index: 1; }
 </style>
-<style id="fx-clareza">"""),
+</head>"""),
 
     ('leque recalculado a cada desenho da mão; recompensa revelada por raridade; compra saindo das Brumas',
      "    const mesa = $.querySelector('.mesa.playmat');\n",
@@ -202,7 +202,11 @@ def aplicar(txt):
     base = TROCAS
     if 'function fxDepois()' in txt:   # a versão já integrou as Etapas 1 e 2 (e pode ter ajustado o código depois)
         ja, base = len(TROCAS), []
-    for nome, velho, novo in base + TROCAS_BELEZA:
+    belezas = TROCAS_BELEZA
+    if 'FX.foco(' in txt:   # a versão já integrou a revisão de clareza (placa, intenções, "O que é?") com ajustes próprios
+        pulam = [t for t in TROCAS_BELEZA if t[0].startswith(('placa do alvo', '"O que é?"'))]
+        ja += len(pulam); belezas = [t for t in TROCAS_BELEZA if t not in pulam]
+    for nome, velho, novo in base + belezas:
         if novo in txt:
             ja += 1
             continue
