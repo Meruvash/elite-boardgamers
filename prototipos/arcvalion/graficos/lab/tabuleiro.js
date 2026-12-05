@@ -107,7 +107,7 @@
 .tab-cena .vt.chefe .st { left: -10px; right: -10px; bottom: 8px; }
 .tab-cena .vt.chefe .st span { font-size: 20px; padding: 0 6px; }
 .tab-cena .vt.chefe .hpb { position: absolute; left: 6px; right: 6px; bottom: -1px; height: 6px; border-radius: 3px; background: #2a0a0a; box-shadow: 0 0 0 1.5px #000; overflow: hidden; }
-.tab-cena .vt.chefe .hpb i { display: block; height: 100%; background: linear-gradient(#ff8a6a, #b3241a); transition: width .5s ease-out; }
+.tab-cena .vt.chefe .hpb i { display: block; width: 100%; height: 100%; background: linear-gradient(#ff8a6a, #b3241a); transform-origin: 0 50%; }
 .tab-cena .cnome { font: 800 15px var(--f-tit, Georgia, serif); color: #ffe6a6; padding: 1px 8px; border-radius: 6px; white-space: nowrap; background: linear-gradient(#5a1a10, #2a0a06);
   box-shadow: 0 0 0 1px #e9c46a, 0 3px 6px #000a; }
 .tab-cena .aura { position: absolute; width: 120px; height: 46px; margin: -23px 0 0 -60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,80,40,.55), rgba(160,30,60,.25) 60%, transparent);
@@ -170,7 +170,8 @@
       const nm = add('empe cnome', x, y + 36, r.nome);
       const c = { e, s, a, nm, x, y, r: { ...r }, pecas: [e, s, a, nm] };
       c.mostra = (vida, atk) => { c.r.vida = vida; if (atk != null) c.r.atk = atk; e.querySelector('.st').innerHTML = `<span class="v">♥${Math.max(0, c.r.vida)}</span><span class="a">⚔${c.r.atk}</span>`;
-        e.querySelector('.hpb i').style.width = Math.max(0, Math.min(100, 100 * c.r.vida / (c.r.max || c.r.vida || 1))) + '%'; };
+        const hp = e.querySelector('.hpb i'); hp.style.transition = `transform ${Math.round(D(500))}ms ease-out`;   // escala, não largura: sem refazer o layout a cada quadro
+        hp.style.transform = `scaleX(${Math.max(0, Math.min(1, c.r.vida / (c.r.max || c.r.vida || 1))).toFixed(3)})`; };
       c.mostra(r.vida, r.atk); return c; };
     const CH = (() => { const q = centro(...CHEFE_H); return { x: q.x, y: q.y + 14 }; })();
     let chefe = foto.rei ? chefePeca(foto.rei, CH.x, CH.y) : null;
@@ -232,9 +233,18 @@
         addEventListener('pointerup', up => { const alvo = document.elementFromPoint(up.clientX, up.clientY), b = alvo && alvo.closest('button, [data-v], [role="button"]');
           if (b && !b.closest('.tab-cena')) b.click(); }, { once: true, capture: true });
       }, { capture: true });
-      cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
-      cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
-      Promise.resolve().then(roteiro).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
+      // FLUIDEZ (05/12/2026): as imagens da cena são decodificadas antes de ela aparecer (no máximo 250 ms de espera),
+      // para os primeiros quadros da entrada não travarem montando e decodificando tudo junto
+      cena.el.style.opacity = '0';
+      const urls = new Set(); cena.el.querySelectorAll('[style*="url("]').forEach(e => { const m = e.getAttribute('style').match(/url\(["']?([^"')]+)/); if (m) urls.add(m[1]); });
+      const decodif = [...cena.el.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : 0)
+        .concat([...urls].map(u => { const i = new Image(); i.src = u; return i.decode ? i.decode().catch(() => {}) : 0; }));
+      Promise.race([Promise.all(decodif), new Promise(r => setTimeout(r, 250))]).then(() => new Promise(r => requestAnimationFrame(r))).then(() => {
+        cena.el.style.opacity = '';
+        cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
+        cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
+        return roteiro();
+      }).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
     });
   }
   const lugarDe = foto => { const m = new Map(); ORDEM.forEach(z => { const o = foto.ondas[z]; if (o) o.vultos.forEach((v, i) => m.set(v.uid, { z, i, n: o.vultos.length, v })); });
