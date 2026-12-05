@@ -2073,7 +2073,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       <button class="btn grande" id="descida">Começar a Descida</button>
       <div class="capa-bts"><button class="btn sec" id="acampamento">Acampamento<small>${LG.carregar().memorias} Memórias</small></button><button class="btn sec" id="treino">Treino<small>com o Corvo</small></button><button class="btn sec" id="jogar">Partida<small>rápida</small></button></div>
       <p>Toda noite, Vultos sobem das masmorras sob Valderren. Alguém precisa descer e desvendar a Névoa.</p>
-      <small class="versao">Versão ${esc((location.pathname.match(/\/r\/([0-9-]+)\//) || [])[1] || 'local')}</small>
+      <small class="versao">Versão ${esc((location.pathname.match(/\/r\/([0-9-]+)\//) || [])[1] || 'local')} · ${!window.FX ? 'efeitos gráficos: não carregaram neste aparelho' : SEM_MOV ? 'efeitos gráficos: desligados pelo “Reduzir movimento” do aparelho' : 'efeitos gráficos: ligados'}</small>
       <details class="opcoes"><summary>Opções</summary>
         <div class="rot"><span>Tentativa</span></div>
         <div class="opc" style="grid-template-columns:1fr 1fr;margin:0"><button class="op ${OPT.estilo === 'dados' ? 'on' : ''}" data-est="dados"><b>Dados</b><small>Rola os d20.</small></button>
