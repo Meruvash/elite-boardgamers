@@ -64,6 +64,14 @@
 .tab-cena .rot.n { background: linear-gradient(#4b2f86, #2a1a52); box-shadow: 0 0 0 1px #b79cff, 0 0 14px #8a5cff99; }
 .tab-cena .bruma { position: absolute; width: 150px; height: 90px; margin: -45px 0 0 -75px; border-radius: 50%; background: radial-gradient(closest-side, #a07cffaa, #6a3fd655 55%, transparent); filter: blur(6px); animation: tabBruma 4s ease-in-out infinite; }
 @keyframes tabBruma { 50% { scale: 1.18 .9; opacity: .7; } }
+/* marcos de cada profundeza no hexágono da Névoa (arte exclusiva da sessão de arte, 05/12/2026): o pé da arte fica a 85% da altura */
+.tab-cena .mnevoa { width: 128px; height: 128px; pointer-events: none; }
+.tab-cena .mnevoa img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 3px rgba(190,160,255,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+.tab-cena .mnevoa::before { content: ''; position: absolute; left: 4%; right: 4%; top: 62%; bottom: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(120,80,200,.55), rgba(120,80,200,0)); }   /* névoa rente ao chão, sob o pé */
+.tab-cena .mnevoa.floresta img { filter: drop-shadow(0 0 2px #f3e6c4) drop-shadow(0 0 8px rgba(255,220,150,.6)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); }   /* raízes marrons sobre chão marrom: um contorno claro para a silhueta ler */
+.tab-cena .mnevoa .pulsa { transform-origin: 50% 43%; animation: tabPulsa 3.4s ease-in-out infinite; }
+@keyframes tabPulsa { 50% { scale: 1.07; filter: brightness(1.25) drop-shadow(0 0 10px rgba(200,150,255,.8)) drop-shadow(0 3px 4px rgba(0,0,0,.6)); } }
+@media (prefers-reduced-motion: reduce) { .tab-cena .mnevoa .pulsa { animation: none; } }
 .tab-cena .bairro { position: absolute; width: 58px; height: 66px; margin: -33px 0 0 -29px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background-size: 210% auto; background-position: 50% 42%; }
 .tab-cena .bairro.caido { filter: grayscale(1) brightness(.5); }
 .tab-cena .bplaca { text-align: center; }
@@ -107,7 +115,7 @@
 .tab-cena .vt.chefe .st { left: -10px; right: -10px; bottom: 8px; }
 .tab-cena .vt.chefe .st span { font-size: 20px; padding: 0 6px; }
 .tab-cena .vt.chefe .hpb { position: absolute; left: 6px; right: 6px; bottom: -1px; height: 6px; border-radius: 3px; background: #2a0a0a; box-shadow: 0 0 0 1.5px #000; overflow: hidden; }
-.tab-cena .vt.chefe .hpb i { display: block; height: 100%; background: linear-gradient(#ff8a6a, #b3241a); transition: width .5s ease-out; }
+.tab-cena .vt.chefe .hpb i { display: block; width: 100%; height: 100%; background: linear-gradient(#ff8a6a, #b3241a); transform-origin: 0 50%; }
 .tab-cena .cnome { font: 800 15px var(--f-tit, Georgia, serif); color: #ffe6a6; padding: 1px 8px; border-radius: 6px; white-space: nowrap; background: linear-gradient(#5a1a10, #2a0a06);
   box-shadow: 0 0 0 1px #e9c46a, 0 3px 6px #000a; }
 .tab-cena .aura { position: absolute; width: 120px; height: 46px; margin: -23px 0 0 -60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,80,40,.55), rgba(160,30,60,.25) 60%, transparent);
@@ -149,7 +157,11 @@
     g += `<path class="trilha" d="M${CAMINHO.map(h => { const q = centro(...h); return q.x + ' ' + q.y; }).join(' L')}"/>${HEX_B.map(h => { const q = centro(...h); return `<path class="trilha" d="M${pt.x} ${pt.y} Q${(pt.x + q.x) / 2} ${pt.y + 4} ${q.x} ${q.y}"/>`; }).join('')}<g class="setas"></g>`;
     svg.innerHTML = g;
     const add = (cls, x, y, html) => { const e = document.createElement('div'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = html; pecas.appendChild(e); return e; };
-    const n = centro(...NEVOA); add('bruma', n.x, n.y, ''); add('empe rot n', n.x, n.y - 26, 'Névoa');
+    const n = centro(...NEVOA), MK = foto.marco, mdir = global.TAB_MARCOS || `${TAB.base}img/marcos/`;
+    if (MK) add('empe mnevoa ' + MK, n.x, n.y + 19, MK === 'coracao'
+      ? `<img src="${mdir}marco_coracao_base.webp" alt="" draggable="false"><img class="pulsa" src="${mdir}marco_coracao.webp" alt="" draggable="false">`
+      : `<img src="${mdir}marco_${MK}.webp" alt="" draggable="false">`);
+    add('bruma', n.x, n.y, ''); add('empe rot n', MK ? n.x - 104 : n.x, MK ? n.y - 4 : n.y - 26, 'Névoa');
     ORDEM.forEach(z => { const q = centro(...ZONAS[z]), lado = z === 'campo' ? -1 : 1; add('empe rot', q.x + lado * 84, q.y - 8, NOME[z]); });
     const B = foto.bairros.slice(0, 4).map((b, i) => { const q = centro(...HEX_B[i]);
       const bx = add('bairro' + (b.caido ? ' caido' : ''), q.x, q.y, ''); bx.style.backgroundImage = `url("${TAB.base}img/mesa/distrito_${b.id}.webp")`;
@@ -170,7 +182,8 @@
       const nm = add('empe cnome', x, y + 36, r.nome);
       const c = { e, s, a, nm, x, y, r: { ...r }, pecas: [e, s, a, nm] };
       c.mostra = (vida, atk) => { c.r.vida = vida; if (atk != null) c.r.atk = atk; e.querySelector('.st').innerHTML = `<span class="v">♥${Math.max(0, c.r.vida)}</span><span class="a">⚔${c.r.atk}</span>`;
-        e.querySelector('.hpb i').style.width = Math.max(0, Math.min(100, 100 * c.r.vida / (c.r.max || c.r.vida || 1))) + '%'; };
+        const hp = e.querySelector('.hpb i'); hp.style.transition = `transform ${Math.round(D(500))}ms ease-out`;   // escala, não largura: sem refazer o layout a cada quadro
+        hp.style.transform = `scaleX(${Math.max(0, Math.min(1, c.r.vida / (c.r.max || c.r.vida || 1))).toFixed(3)})`; };
       c.mostra(r.vida, r.atk); return c; };
     const CH = (() => { const q = centro(...CHEFE_H); return { x: q.x, y: q.y + 14 }; })();
     let chefe = foto.rei ? chefePeca(foto.rei, CH.x, CH.y) : null;
@@ -232,9 +245,18 @@
         addEventListener('pointerup', up => { const alvo = document.elementFromPoint(up.clientX, up.clientY), b = alvo && alvo.closest('button, [data-v], [role="button"]');
           if (b && !b.closest('.tab-cena')) b.click(); }, { once: true, capture: true });
       }, { capture: true });
-      cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
-      cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
-      Promise.resolve().then(roteiro).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
+      // FLUIDEZ (05/12/2026): as imagens da cena são decodificadas antes de ela aparecer (no máximo 250 ms de espera),
+      // para os primeiros quadros da entrada não travarem montando e decodificando tudo junto
+      cena.el.style.opacity = '0';
+      const urls = new Set(); cena.el.querySelectorAll('[style*="url("]').forEach(e => { const m = e.getAttribute('style').match(/url\(["']?([^"')]+)/); if (m) urls.add(m[1]); });
+      const decodif = [...cena.el.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : 0)
+        .concat([...urls].map(u => { const i = new Image(); i.src = u; return i.decode ? i.decode().catch(() => {}) : 0; }));
+      Promise.race([Promise.all(decodif), new Promise(r => setTimeout(r, 250))]).then(() => new Promise(r => requestAnimationFrame(r))).then(() => {
+        cena.el.style.opacity = '';
+        cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
+        cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
+        return roteiro();
+      }).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
     });
   }
   const lugarDe = foto => { const m = new Map(); ORDEM.forEach(z => { const o = foto.ondas[z]; if (o) o.vultos.forEach((v, i) => m.set(v.uid, { z, i, n: o.vultos.length, v })); });
@@ -484,6 +506,10 @@
 
   /* Ganchos do jogo (window.ARC_GANCHOS, desde a 20261205-070458): a foto do estado e as cenas se penduram aqui,
    * sem trocas de texto no jogo. Enquanto o jogo ainda tiver as trocas antigas (window.fxFoto), os ganchos não fazem nada. */
+  // o marco da profundeza em que a luta acontece (só na Descida; luta avulsa e treino ficam sem marco)
+  const MARCOS = ['criptas', 'rio', 'saloes', 'floresta', 'coracao'];
+  const marcoDe = P => { try { const R = global.DESCIDA_DEBUG && global.DESCIDA_DEBUG();
+    return P.encontro && !P.encontro.treino && !P.treino && R && R.prof != null ? MARCOS[Math.min(MARCOS.length - 1, R.prof)] : null; } catch (e) { return null; } };
   TAB.foto = ({ P, M }) => {
     const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
       vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
@@ -493,7 +519,7 @@
       fora: R.fora != null && R.fora >= P.rodada, alvo: INT.rei ? INT.rei.dist : -1,
       vencido: P.fim === 'vitoria' || !!P.audiencia, palavra: R.caminho === 'P' || !!R.rendeu || !!P.audiencia } : null;
     return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido, prot: d.defTemp || 0 })),
-      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei };
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc, rei, marco: marcoDe(P) };
   };
   const H = global.ARC_GANCHOS = global.ARC_GANCHOS || {};
   const pendura = (nome, f) => (H[nome] = H[nome] || []).push(f);
