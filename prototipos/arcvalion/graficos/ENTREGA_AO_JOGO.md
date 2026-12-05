@@ -1,6 +1,6 @@
 # Arcvalion: o que a sessão gráfica fez e o que está em cada lugar
 
-Atualizado em 05/12/2026, versão do jogo **20261205-042202**. Este é o registro único: a cada entrega, a sessão gráfica atualiza esta lista e manda à sessão do jogo o que mudou.
+Atualizado em 05/12/2026, versão do jogo **20261205-043231**. Este é o registro único: a cada entrega, a sessão gráfica atualiza esta lista e manda à sessão do jogo o que mudou.
 
 Lugares:
 - **No jogo**: já publicado em `/jogar/arcvalion-553aded5/`.
@@ -28,8 +28,13 @@ Como integrar o que está na prévia, sem duplicar nada:
 | Brilho de rara e exclusiva | Reflexo que acompanha o dedo; medalhão dourado no Monge |
 | Ler a carta | A imagem de leitura cresce da posição da carta |
 | Intenções no turno novo | Aparecem uma a uma |
+| Placa do alvo no pé da carta do Vulto (043231) | Arte, Vida e Ataque à vista; em tela baixa (até 720 px) a placa volta ao alto. Texto pequeno em 14 px |
+| Intenções em pergaminho envelhecido (043231) | `.int` mais escuro |
+| "O que é?" com foco (043231) | Anel dourado na peça, resto escurecido, bolha com ponta; se a bolha não cabe, fica no alto sem ponta |
 
-## 2. Na prévia (falta integrar, todas em `TROCAS_BELEZA`)
+## 2. Na prévia (aprovado pelo autor em 05/12/2026; falta integrar, todas em `TROCAS_BELEZA`)
+
+Os itens 9 a 11 já entraram na 043231. O script reconhece isso (a versão tem `FX.foco`) e não os aplica de novo.
 
 | # | Melhoria | O que o jogador vê | Onde mexe no index.html |
 |---|---|---|---|

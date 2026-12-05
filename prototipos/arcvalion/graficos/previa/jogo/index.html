@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<base href="/jogar/arcvalion-553aded5/r/20261205-042202/">
-<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-042202 do jogo publicado -->
+<base href="/jogar/arcvalion-553aded5/r/20261205-043231/">
+<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão 20261205-043231 do jogo publicado -->
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-042202",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-043231",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{false&&fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -65,6 +65,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .explica-bolha b { display: flex; align-items: center; gap: 8px; font: 900 21px var(--f-tit); color: #5a3a12; letter-spacing: .02em; } .explica-bolha b .ic { width: 1.3em; height: 1.3em; }
 .explica-bolha p { margin: 6px 0 0; font: 500 19px/1.4 var(--f-txt); color: var(--tinta); }
 .ver-explica { font-weight: 800; color: var(--ouro) !important; } .dbar-exp { margin-left: auto; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--latao); background: linear-gradient(#5a3d1a, #2e1d0c); color: #ffe6a6 !important; font: 900 14px var(--f-tit); letter-spacing: .03em; }
+
 .orbe-rot { position: absolute; left: -4px; right: -4px; top: 4px; font: 700 11px/1 var(--f-tit); font-style: normal; letter-spacing: 0; color: #3a1a06; text-align: center; pointer-events: none; }
 [data-g="relogio"] { white-space: nowrap; }
 .pilhas small { font: 600 14px var(--f-ui); opacity: .8; }
@@ -581,6 +582,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .troca-tit { margin: 8px 0 6px; padding: 8px 10px; border-radius: 10px; background: rgba(224,178,90,.12); box-shadow: inset 0 0 0 1px var(--latao); font: 600 17px/1.35 var(--f-ui); color: var(--creme); } .troca-tit b { color: var(--ouro); }
 .creditos { font: 500 15px/1.4 var(--f-ui); color: var(--creme2); margin: 4px 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* revisão da sessão de gráficos (05/12/2026): a placa do alvo fica sobre o texto do Vulto, deixando a arte, a Vida e o Ataque à vista;
+   intenções em pergaminho envelhecido, para não puxar o olho antes do Vulto; bolha do "O que é?" com a ponta apontando para a peça */
+.vc .prev { top: auto; bottom: 4%; font-size: 16px; padding: 5px 9px 5px; animation-duration: .22s; }
+.vc .prev small { font-size: 14px; }
+@media (max-height: 720px) { .vc .prev { top: 3%; bottom: auto; } }  /* tela baixa: a carta ampliada cobre a metade de baixo da mesa */
+.int { background: linear-gradient(170deg, #dccaa0, #b99f6e); }
+.explica-bolha.fx-cauda::before { content: ""; position: absolute; left: var(--tx, 50%); width: 18px; height: 18px; margin-left: -9px; rotate: 45deg;
+  background: inherit; box-shadow: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.explica-bolha.fx-cauda.de-cima::before { top: -9px; }
+.explica-bolha.fx-cauda.de-baixo::before { bottom: -9px; rotate: 225deg; }
 </style>
 <style id="fx-cartas">
 .mao .cm { rotate: var(--leque-r, 0deg); translate: 0 var(--leque-y, 0px); transition: transform .18s ease-out, filter .18s, margin .18s, rotate .22s cubic-bezier(.2,.9,.3,1.2), translate .22s cubic-bezier(.2,.9,.3,1.2); }
@@ -588,15 +600,6 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mao .cm.mirando { rotate: 0deg; translate: 0 0; }
 .hp { position: relative; } .hp .fx-fantasma { position: absolute; left: 0; top: 0; bottom: 0; background: #fff2d6; border-radius: inherit; }
 .hp i:not(.fx-fantasma) { position: relative; z-index: 1; }
-</style>
-<style id="fx-clareza">
-.vc .prev { top: auto; bottom: 4%; font-size: 16px; padding: 5px 9px 5px; animation-duration: .22s; }
-.vc .prev small { font-size: 13px; }
-.int { background: linear-gradient(170deg, #dccaa0, #b99f6e); }
-.explica-bolha.fx-cauda::before { content: ""; position: absolute; left: var(--tx, 50%); width: 18px; height: 18px; margin-left: -9px; rotate: 45deg;
-  background: inherit; box-shadow: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.explica-bolha.fx-cauda.de-cima::before { top: -9px; }
-.explica-bolha.fx-cauda.de-baixo::before { bottom: -9px; rotate: 225deg; }
 </style>
 </head>
 <body>
@@ -1856,7 +1859,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
       const H = innerHeight; let emCima = ev.clientY > H * 0.55;
       if (achou && EXP.fxAlvo && window.FX) { const al = EXP.fxAlvo, r = al.getBoundingClientRect(); FX.foco(al);
         emCima = r.top + r.height / 2 > H * 0.5; b.classList.add('fx-cauda', emCima ? 'de-baixo' : 'de-cima'); b.style.setProperty('--tx', Math.max(26, Math.min(innerWidth - 50, r.left + r.width / 2 - 12)) + 'px');
-        b.style[emCima ? 'bottom' : 'top'] = `${emCima ? Math.max(faixa.offsetHeight + 16, H - r.top + 16) : Math.min(H - 200, r.bottom + 16)}px`; document.body.appendChild(b); EXP.bolha = b; EXP.fxAlvo = null; Som.toca && Som.toca('clique'); return; }
+        b.style[emCima ? 'bottom' : 'top'] = `${emCima ? Math.max(faixa.offsetHeight + 16, H - r.top + 16) : Math.min(H - 200, r.bottom + 16)}px`; document.body.appendChild(b); { const bb = b.getBoundingClientRect(); if (bb.top < 8 || bb.bottom > H - 8) { b.style.bottom = ''; b.style.top = `${Math.max(8, Math.min(H - bb.height - faixa.offsetHeight - 16, bb.top))}px`; b.classList.remove('fx-cauda', 'de-cima', 'de-baixo'); } } EXP.bolha = b; EXP.fxAlvo = null; Som.toca && Som.toca('clique'); return; }
       if (window.FX) FX.foco(null); b.style[emCima ? 'bottom' : 'top'] = `${emCima ? Math.max(faixa.offsetHeight + 16, H - ev.clientY + 18) : Math.max(8, ev.clientY + 18)}px`;
       document.body.appendChild(b); EXP.bolha = b; Som.toca && Som.toca('clique');
     });
