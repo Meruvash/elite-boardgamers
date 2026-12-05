@@ -1174,7 +1174,8 @@
   }
   // a luta da sala atual
   // A Névoa engrossa: chefes e Elites ganham Vida a cada Profundeza abaixo da primeira (meta do autor: tudo no máximo, perto de 40%)
-  const VIDA_PROF = 0;
+  // +5 de Vida por Profundeza nos chefes (05/12/2026): compensa a energia que cresce somada às cartas de custo 4 a 7 (robô: 45% → 36% com tudo no máximo)
+  const VIDA_PROF = globalThis.VIDA_PROF_SIM != null ? +globalThis.VIDA_PROF_SIM : 5;
   // Vida dos chefes em dobro e das Elites +50% (pedido do autor, 04/12/2026: "ele morre como um monstro normal"); a Palavra sobe 50%
   const VIDA_CHEFE = 1, VIDA_ELITE = 1, PAL_CHEFE = 1;  // as cartas (kit/cartas.py, ebb20ce) já trazem a Vida ×1,5, as Elites ×1,25 e a Palavra ×1,5: o digital usa os números impressos
   const forte = (c, m) => ({ ...c, vida: Math.round(c.vida * m), pal: c.pal ? { C: Math.ceil(c.pal.C * PAL_CHEFE), V: Math.ceil(c.pal.V * PAL_CHEFE), U: Math.ceil(c.pal.U * PAL_CHEFE) } : null, habil: habilDigital(c, Math.round(c.vida * m)) });
