@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Arcvalion · auditoria gráfica (05/12/2026)</title>
+<style>
+  :root { --ouro: #e9c46a; --texto: #f3e6c8; --suave: #cdbb98; --fundo: #0e0a12; --placa: #1c141c; --borda: #4a3a28; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(120% 60% at 50% 0, #2a1b2c, var(--fundo) 60%); color: var(--texto); font: 17px/1.55 Georgia, 'Source Serif 4', serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 22px 16px 60px; }
+  h1 { font: 700 28px/1.2 Cinzel, Georgia, serif; color: var(--ouro); margin: 6px 0 4px; letter-spacing: .02em; }
+  h2 { font: 700 21px/1.25 Cinzel, Georgia, serif; color: var(--ouro); margin: 38px 0 8px; padding-top: 12px; border-top: 1px solid var(--borda); }
+  h3 { font: 700 18px/1.3 system-ui, sans-serif; margin: 0 0 6px; }
+  p, li { color: var(--texto); } .suave { color: var(--suave); font-size: 15px; }
+  a { color: var(--ouro); }
+  .item { background: var(--placa); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 14px 12px; margin: 14px 0; }
+  .item .cab { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .n { font: 800 15px system-ui; background: var(--ouro); color: #2a1a0a; border-radius: 8px; padding: 1px 8px; }
+  .tag { font: 700 14px system-ui; border-radius: 99px; padding: 1px 9px; border: 1px solid; }
+  .alto { color: #ffb08a; border-color: #ff8a5a; } .medio { color: #ffe08a; border-color: #c9a040; } .baixo { color: #b8d8a8; border-color: #6a9a5a; }
+  .item b.rot { display: block; font: 700 14px system-ui; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 2px; }
+  .item p { margin: 2px 0 6px; }
+  figure { margin: 10px 0 4px; } figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borda); }
+  figure.estreita img { max-width: 300px; } figcaption { font-size: 14px; color: var(--suave); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  th { color: var(--ouro); font: 700 14px system-ui; }
+  .etapa { border-left: 3px solid var(--ouro); padding: 4px 0 4px 12px; margin: 12px 0; }
+  ul { padding-left: 20px; } li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="suave">Sessão de gráficos · 05/12/2026 · jogo na versão 20261205-084639</p>
+  <h1>Auditoria gráfica do Arcvalion</h1>
+  <p>Joguei a versão no ar em três tamanhos de tela: celular comum (390×844), celular baixo (360×640, muito comum no Android) e computador (1280×800). Passei pela capa, pela luta, pelo fim do turno com o tabuleiro, pela Descida e pelo Acampamento. Abaixo estão as melhorias que mais aumentam a qualidade, da mais urgente para a menos urgente. Cada uma traz a solução pesquisada, livre e com licença conferida.</p>
+  <p>Já está bom e deve ficar como está: a arte das cartas, a capa animada, a moldura da mesa, o tabuleiro hexagonal do fim do turno e os mapas de cada lugar no fundo da luta.</p>
+
+  <h2>Primeiro: legibilidade e espaço</h2>
+
+  <div class="item"><div class="cab"><span class="n">1</span><h3>A barra do topo está embolada</h3><span class="tag alto">impacto alto</span></div>
+    <p>A palavra "Relógio" fica por cima de "Turno 1", e "Som" quebra para a linha de baixo. Num celular de 360 px a barra ocupa três linhas e empurra a mesa para baixo.</p>
+    <figure><img src="img/hud.webp" alt="A barra do topo em dois tamanhos de celular, com textos sobrepostos" loading="lazy"><figcaption>No alto, o celular comum; embaixo, o celular baixo. A palavra Relógio colide com Turno 1.</figcaption></figure>
+    <b class="rot">Solução</b>
+    <p>Organizar a barra em duas faixas de altura fixa, com CSS Grid. Na primeira ficam os recursos e o chefe; na segunda, o turno e a meta. Registro, O que é? e Som saem do texto e viram três ícones redondos de 44 px (o tamanho mínimo de toque recomendado), sempre visíveis. O Relógio vira uma ficha com ícone. Nada de letra menor que 14 px.</p>
+    <p class="suave">Ferramenta: só CSS. Custo: pequeno.</p></div>
+
+  <div class="item"><div class="cab"><span class="n">2</span><h3>Em celular baixo, a luta não cabe</h3><span class="tag alto">impacto alto</span></div>
+    <p>Em 360×640 as cartas dos Vultos aparecem cortadas no meio, a fileira dos Distritos some e o botão Encerrar turno encosta na moldura. O mesmo acontece em celulares maiores quando a barra do navegador está aberta.</p>
+    <figure class="estreita"><img src="img/luta.webp" alt="A luta num celular comum" loading="lazy"><figcaption>No celular comum cabe tudo. No celular baixo (a foto de baixo no item 1), a placa do Vulto e os Distritos são cortados.</figcaption></figure>
+    <b class="rot">Solução</b>
+    <p>Um modo compacto que entra pela altura da tela, com consultas de contêiner (<i>container queries</i>) e a unidade <code>dvh</code>, que acompanha a barra do navegador. No modo compacto, o Vulto mostra arte, Vida e Ataque grandes e a intenção ("Vai atacar"). O texto completo abre com um toque, como já acontece hoje. A mão abaixa um pouco o leque e os Distritos viram uma fita fina com a integridade. A conferência é feita com fotos automáticas em 360×640, 390×844 e 412×915 a cada versão.</p>
+    <p class="suave">Ferramenta: CSS nativo, suportado em todos os navegadores atuais. Custo: médio. Inclui o ajuste da carta ampliada em 600 px que eu já devia ao construtor.</p></div>
+
+  <h2>Depois: fluidez e "sensação"</h2>
+
+  <div class="item"><div class="cab"><span class="n">3</span><h3>As telas trocam de uma vez, sem transição</h3><span class="tag alto">impacto alto</span></div>
+    <p>Da capa para a Descida, da sala para a luta e da luta para o Acampamento, a tela troca seca, de um quadro para o outro. É o que mais faz o jogo parecer "página de site" em vez de jogo.</p>
+    <b class="rot">Solução</b>
+    <p>Usar a <b>View Transitions API</b>, nativa do navegador e sem biblioteca. Ela já funciona no Chrome e no Edge, no Safari desde a versão 18 e no Firefox desde a 144, e virou padrão comum dos navegadores em outubro de 2025 (<a href="https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available">web.dev</a>). Basta envolver a troca de tela em <code>document.startViewTransition()</code>. Ganhamos uma dissolução com escurecimento entre lugares e, o mais bonito, a laje tocada no mapa da Descida que cresce e vira a sala (<code>view-transition-name</code>). Em navegador antigo, ou com "reduzir movimento" ligado, a troca continua como hoje.</p>
+    <p class="suave">Ferramenta: nativa. Custo: pequeno, mas mexe no ponto em que cada tela é desenhada, então vai em ganchos (como o <code>ARC_GANCHOS</code>).</p></div>
+
+  <div class="item"><div class="cab"><span class="n">4</span><h3>As cartas na mão não reagem ao dedo</h3><span class="tag medio">impacto médio</span></div>
+    <p>A carta sobe ao ser escolhida, mas não tem peso. Jogos de cartas que encantam, como o Balatro, fazem a carta inclinar seguindo o dedo, ganhar um reflexo de luz e voltar com uma mola (<a href="https://blakecrosley.com/pt-BR/guides/design/balatro">análise do retorno visual do Balatro</a>). Mas com moderação: num jogo mais pensado, efeito demais em cada toque cansa.</p>
+    <b class="rot">Solução</b>
+    <p>Inclinação 3D em CSS (<code>perspective</code> + <code>rotateX/Y</code>) presa ao ponto do toque, com um brilho especular feito em gradiente e uma mola ao soltar, usando o motor que o jogo já tem (fx.js, com Web Animations). Um brilho de folha metálica animado só nas cartas raras. <b>Não</b> vamos usar o conhecido <i>pokemon-cards-css</i>: ele é GPL-3.0, uma licença que obrigaria a abrir o código do jogo inteiro (<a href="https://awesome.ecosyste.ms/projects/github.com%2Fsimeydotme%2Fpokemon-cards-css">licença do projeto</a>). A técnica (gradientes e modos de mistura) é conhecida e eu escrevo a nossa versão, com licença MIT.</p>
+    <p class="suave">Ferramenta: própria, uns 3 KB. Custo: médio.</p></div>
+
+  <div class="item"><div class="cab"><span class="n">5</span><h3>A rolagem de dados apaga a mesa</h3><span class="tag medio">impacto médio</span></div>
+    <p>Quando o dado rola, a tela inteira escurece muito. Fica um "12" cinza, fantasma, que confunde, e o dado é um desenho plano.</p>
+    <figure class="estreita"><img src="img/dado.webp" alt="A rolagem de dados escurecendo a mesa" loading="lazy"><figcaption>Mesa quase preta e o 12 cinza ao lado do dado.</figcaption></figure>
+    <b class="rot">Solução</b>
+    <p>Um dado em 3D de verdade, feito em CSS (um cubo de faces com <code>transform-style: preserve-3d</code>), que rola sobre a mesa sem apagá-la: só um véu leve. O valor sai do dado e voa até o Vulto atingido. Pesquisei a biblioteca pronta <i>dice-box</i>, que tem licença MIT e é bonita, mas depende do BabylonJS: são megabytes para baixar só para um dado (<a href="https://github.com/3d-dice/dice-box">dice-box</a>, <a href="https://forum.babylonjs.com/t/babylon-bundle-size/48068">tamanho do Babylon</a>). Não compensa no celular.</p>
+    <p class="suave">Ferramenta: própria, em CSS 3D. Custo: médio.</p></div>
+
+  <h2>Telas que precisam de mais arte</h2>
+
+  <div class="item"><div class="cab"><span class="n">6</span><h3>O Acampamento é a tela mais pobre do jogo</h3><span class="tag alto">impacto alto</span></div>
+    <p>É uma lista de texto em caixas escuras, sem nenhuma imagem. Justamente a tela de "voltar para casa" entre as descidas.</p>
+    <figure class="estreita"><img src="img/acamp.webp" alt="O Acampamento: uma lista de textos" loading="lazy"></figure>
+    <b class="rot">Solução</b>
+    <p>No alto, uma cena da fogueira ilustrada (arte da sessão de arte), com brasas subindo e o fogo pulsando, feita com o mesmo motor do ar animado (ambiente.js). Os talentos viram uma árvore de nós: cada talento é um medalhão com ícone e um anel de ouro que se enche por nível, ligado aos vizinhos por um traço. Ao comprar um nível, o anel acende com uma faísca. Para os ícones, o primeiro recurso é a sessão de arte. A alternativa é o <a href="https://game-icons.net/about.html">game-icons.net</a>, com mais de 4 mil ícones de jogo, licença CC BY 3.0 (basta o crédito nos créditos do jogo), recoloridos em ouro.</p>
+    <p class="suave">Ferramenta: própria + ícones. Custo: médio, com uma ilustração nova (fogueira) da sessão de arte.</p></div>
+
+  <div class="item"><div class="cab"><span class="n">7</span><h3>A entrada de cada lugar da Descida é um paredão de texto</h3><span class="tag medio">impacto médio</span></div>
+    <p>A arte é linda, mas fica parada e coberta por um texto longo que obriga a rolar.</p>
+    <figure class="estreita"><img src="img/intro.webp" alt="A entrada das Criptas com texto longo" loading="lazy"></figure>
+    <b class="rot">Solução</b>
+    <p>A arte se mexe devagar (aproximação lenta, o efeito "Ken Burns") e o ar do lugar fica por cima. O texto vira duas ou três páginas curtas, cada uma surgindo frase a frase, e um toque adianta. O botão Descer fica sempre visível no pé, como pede a regra do autor.</p>
+    <p class="suave">Ferramenta: CSS e o ambiente.js. Custo: pequeno.</p></div>
+
+  <div class="item"><div class="cab"><span class="n">8</span><h3>No computador e no tablet sobram faixas lisas dos lados</h3><span class="tag baixo">impacto menor</span></div>
+    <figure><img src="img/desk.webp" alt="A luta no computador, com laterais vazias" loading="lazy"></figure>
+    <b class="rot">Solução</b>
+    <p>As laterais mostram o mapa do lugar atual desfocado e escurecido, com o ar animado. O layout do celular não muda nada.</p>
+    <p class="suave">Ferramenta: CSS (<code>filter: blur</code> numa camada fixa). Custo: pequeno.</p></div>
+
+  <div class="item"><div class="cab"><span class="n">9</span><h3>A placa do Vulto tem um pergaminho grande e vazio</h3><span class="tag baixo">impacto menor</span></div>
+    <p>A frase do Vulto ocupa uma linha numa caixa feita para cinco.</p>
+    <figure class="estreita"><img src="img/vulto.webp" alt="A placa do Vulto com a caixa de texto quase vazia" loading="lazy"></figure>
+    <b class="rot">Solução</b>
+    <p>Um ajuste no molde da carta, com a sessão de arte: caixa menor, ou a arte descendo por trás do texto. Também resolve parte do corte em celular baixo (item 2).</p></div>
+
+  <h2>Acabamento</h2>
+
+  <div class="item"><div class="cab"><span class="n">10</span><h3>Fontes vindas de fora</h3><span class="tag baixo">impacto menor</span></div>
+    <p>As quatro famílias de letra (Cinzel, Barlow Condensed, Barlow Semi Condensed, Source Serif 4) vêm do Google Fonts. No primeiro acesso o texto pode piscar de uma letra para outra, e o jogo depende de outro site.</p>
+    <b class="rot">Solução</b>
+    <p>Hospedar as fontes no próprio site, só com os caracteres do português, e pré-carregá-las. As quatro têm licença livre (SIL OFL), que permite isso.</p></div>
+
+  <div class="item"><div class="cab"><span class="n">11</span><h3>Vibração no impacto</h3><span class="tag baixo">opcional</span></div>
+    <p>Um tremor curto ao levar dano ou vencer um Vulto, com uma chave nas Opções. Funciona só no Android: o iPhone não tem essa função na web, porque a Apple se recusa a implementá-la, e o truque usado em 2025 foi fechado no iOS 26.5 (<a href="https://caniuse.com/vibration">caniuse</a>, <a href="https://w3c.github.io/vibration/reports/implementation.html">relatório do W3C</a>). No iPhone o retorno continua sendo som e imagem.</p></div>
+
+  <div class="item"><div class="cab"><span class="n">12</span><h3>Mapas temáticos por fase (pedido do autor)</h3><span class="tag alto">em andamento</span></div>
+    <p>Já estão no ar o mapa de cada lugar no fundo da luta e o chão do tabuleiro por lugar. O ar animado de cada lugar espera a sua aprovação. O próximo passo é pôr marcos ilustrados de cada fase sobre o tabuleiro da invasão: o portão das criptas, a ponte do rio, as colunas dos salões, as raízes da floresta e o coração pulsando. A sessão de arte desenha e a de gráficos posiciona e anima.</p>
+    <figure class="estreita"><img src="img/cena.webp" alt="O tabuleiro hexagonal do fim do turno" loading="lazy"></figure></div>
+
+  <h2>Por que sem motor gráfico pronto</h2>
+  <table>
+    <tr><th>Opção</th><th>Licença</th><th>Peso</th><th>Decisão</th></tr>
+    <tr><td>Motor próprio (fx.js + Web Animations + canvas)</td><td>nossa, MIT</td><td>já carregado</td><td><b>seguir com ele</b></td></tr>
+    <tr><td>PixiJS v8 (WebGL)</td><td>MIT</td><td>uns 690 KB</td><td>só se um dia houver centenas de partículas por quadro (<a href="https://www.sourceforge.net/projects/pixijs.mirror/files/v8.12.0">fonte</a>)</td></tr>
+    <tr><td>GSAP</td><td>gratuita, mas da Webflow, que pode mudá-la ou revogá-la</td><td>uns 70 KB</td><td>evitar: o que precisamos o navegador já faz (<a href="https://gsap.com/community/standard-license/">licença</a>)</td></tr>
+    <tr><td>dice-box (dados 3D)</td><td>MIT</td><td>megabytes (BabylonJS)</td><td>evitar: dado em CSS 3D</td></tr>
+    <tr><td>pokemon-cards-css (brilho)</td><td>GPL-3.0</td><td>pequeno</td><td>não usar: licença incompatível</td></tr>
+  </table>
+
+  <h2>Plano em etapas</h2>
+  <p>Cada etapa vira primeiro uma página de laboratório que você testa no celular. Só depois da sua aprovação o construtor põe no jogo.</p>
+  <div class="etapa"><b>Etapa 1: legibilidade.</b> Itens 1 e 2 (barra do topo e celular baixo). É a mais urgente, porque afeta todo jogador em todo turno.</div>
+  <div class="etapa"><b>Etapa 2: fluidez.</b> Itens 3, 4 e 5 (transições, cartas que respondem ao dedo, dado 3D).</div>
+  <div class="etapa"><b>Etapa 3: telas com arte.</b> Itens 6, 7 e 8 (Acampamento, entrada dos lugares, laterais no computador). Precisa da ilustração da fogueira.</div>
+  <div class="etapa"><b>Etapa 4: acabamento.</b> Itens 9, 10, 11 e os marcos do item 12, este junto com a sessão de arte.</div>
+  <p class="suave">Esperando a sua aprovação desde antes desta auditoria: o ar animado de cada lugar e o destaque do subchefe (<a href="/prototipos/arcvalion/graficos/lab/ambiente">laboratório</a>), e a decisão sobre a cena de "Vulto vencido" no meio do turno.</p>
+</main>
+</body>
+</html>

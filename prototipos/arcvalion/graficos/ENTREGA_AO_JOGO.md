@@ -199,3 +199,11 @@ Tocar os passos de `M.fimDoTurno(P)` na mesa, um por vez, antes do resumo. Passo
 ## 4. Combinado com o construtor (05/12/2026, versão 20261205-064119)
 
 O jogo foi dividido em arquivos: estilo.css e tela_*.js, ao lado do index.html. As trocas por texto das seções 2 a 2f já estão no jogo. A partir de agora, a integração é por ganchos (`window.ARC_GANCHOS`: depoisDoRender, antesDoFimDoTurno, fimDoTurno, que pode devolver uma Promise e então substitui o resumo, antesDoVoo, noImpacto, aoVencer), cada um chamado com `ctx = { P, M, U, Som, render }` dentro de try/catch. Quando os ganchos existirem, a fxFoto e a fxVigia passam para o tabuleiro.js, e as TROCAS_TABULEIRO saem.
+
+## 5. Auditoria gráfica (05/12/2026, sobre a 20261205-084639)
+
+Página: `auditoria/index.html` (https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/auditoria/). Doze itens em quatro etapas, nenhum no jogo ainda: cada etapa vira laboratório, passa pelo autor e só então vai ao construtor.
+- Etapa 1, legibilidade: barra do topo em duas faixas (Relógio colide com "Turno 1"); modo compacto para 360×640 (Vultos e Distritos cortados), incluindo o zoom da carta em 600 px.
+- Etapa 2, fluidez: View Transitions entre telas; inclinação e brilho das cartas na mão (código próprio, sem pokemon-cards-css, que é GPL); dado em CSS 3D sem apagar a mesa.
+- Etapa 3, telas com arte: Acampamento com fogueira e árvore de talentos (pedir a ilustração à sessão de arte); entrada dos lugares em páginas curtas com Ken Burns; laterais no computador.
+- Etapa 4, acabamento: molde da placa do Vulto (com a arte), fontes hospedadas no site, vibração no Android, marcos ilustrados por fase no tabuleiro.
