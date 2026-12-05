@@ -306,3 +306,12 @@ Prévia: `/prototipos/arcvalion/graficos/previa/jogo/`, que agora roda sobre a *
 - O selo vive no `body` (posição fixa, camada 58), não dentro da carta: a carta inclina, sobe e cresce no modo de mira, e o selo não deve crescer junto.
 - Medido (Pixel 7): o selo aparece em ~190 ms, a carta abre em ~730 ms, sem erros. Mexer o dedo apaga o selo junto com o timer do jogo.
 - No jogo: copiar os dois arquivos, `<link>` do css e `<script src="segurar.js">` + `SEGURAR.ligar()` depois do `tela_luta.js`. Se `SEGURAR_MS` ou `SEGURAR_TOL` mudarem no jogo, mudar `MS`/`TOL` no alto do `segurar.js` (ou expor os do jogo e o selo lê de lá).
+
+## 2s. Fluidez e modo pressa (pedido do construtor em nome do autor, 05/12/2026; vai junto da 2q, no `lab/tabuleiro.js`)
+
+Prévia agora sobre a **134508** (com o modo pressa do construtor: `U.pressa` multiplica `FX.velocidade` e `TAB.velocidade` por 2,2).
+- **Auditoria do D(ms)**: no `tabuleiro.js` do laboratório (com o chefe), toda duração, atraso e pausa de cena passa por `D()`, inclusive as cenas novas do chefe. No `fx.js` da 134508 também, com estas exceções, que estão certas: os ramos de "Reduzir movimento" (são curtos de propósito), o balanço parado das peças (enfeite em laço) e a faixa de brilho que passa nas cartas de recompensa a cada 3,5 a 4,5 s (enfeite parado fora do turno; acelerar só faria piscar mais). Não sobrou pausa de turno sem `D`.
+- **Medido** com a CPU 4× mais lenta, tela de 390×844 em 3×, sem GPU (um caso pior que um iPhone): as cenas rodam entre 44 e 50 quadros por segundo; os quadros longos (50 ms) são raros. Os únicos de 83 a 100 ms ficavam nos primeiros 0,35 s de cada cena, ao montar o tabuleiro e decodificar as artes.
+- **Correção 1**: a cena decodifica as imagens (`img.decode()`, também as de fundo) antes de aparecer, com espera de no máximo 250 ms, e só então começa a entrar. O pior quadro caiu de 100 para 67 ms, e ele acontece antes de a cena ficar visível.
+- **Correção 2**: a barra de Vida do chefe desce com `transform: scaleX` em vez de `width`, que refazia o layout a cada quadro, e com a duração em `D(500)`, o que faz o modo pressa valer nela também.
+- **Fator**: 2,2 está bom. Com ele, o ataque do chefe cai de 15,3 s para 7,1 s, e a entrada cai de 12,8 s para 5,9 s, sem perder quadros. Não precisa de `FX.pressa()` meu: o que o construtor fez em `tela_base.js` cobre.
