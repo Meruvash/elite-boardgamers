@@ -553,6 +553,31 @@ As torres só enfraquecem: quem dá o golpe final num Vulto é sempre um mercado
 
   **Por que é equilibrado.** A queda comum custa 2 Prestígio, a mão e metade da Vida. O Resgate troca isso por uma rodada inteira fora: 3 ações, que valem perto de 4 a 6 Prestígio pela simulação do Apoio. Quem resgata perde mais do que ganha, e o grupo ganha pouco. É sacrifício de verdade, não atalho. No Véu, resgatar alguém parece prova de lealdade, e as Trevas podem usar isso para ganhar confiança.
 
+## A Descida: Subchefes e eventos de aposta (decisão do autor, 05/12/2026)
+
+Pedido do autor: "precisamos também de mais sub-bosses, subchefes de cada fase". Dados em `kit/cartas.py` (`SUBCHEFES`).
+
+**Subchefe.** No meio de cada Profundeza (o andar 3 do mapa, a fileira inteira) há um Subchefe, e todo caminho passa por ele. Cada Profundeza tem dois; sorteie um por partida.
+
+- **A luta:** como a de uma Elite. Uma onda de Vultos entra na mesa, e o Subchefe está nela desde o 1º turno.
+- **Como cai:** pela Espada ou pela Palavra, sem Audiência (não precisa das 4 cartas seguidas para trocar de caminho).
+- **Prêmio:** o mesmo da Elite.
+
+| Profundeza | Subchefe | Vida | Ataque | Palavra | Regra |
+| --- | --- | --- | --- | --- | --- |
+| Criptas | O Coveiro de Cinza | 12 | 2 | C2 V2 U2 | Cova rasa: no fim do turno, se há menos de 2 Vultos na estrada, ele desenterra 1. |
+| Criptas | A Sineira das Criptas | 11 | 2 | C2 V2 U2 | Dobre: a cada 2 turnos, o sino toca e você perde 1 de energia nesse turno. |
+| Rio de Cinza | A Pescadora de Rostos | 14 | 3 | C3 V2 U3 | Anzol: no fim do turno, se você tem 3 ou mais de Crédito, ela fisga 2. |
+| Rio de Cinza | O Faroleiro Afogado | 15 | 3 | C3 V3 U2 | Maré: nos turnos pares, a maré sobe e ele recupera 3 de Vida. |
+| Salões Afundados | O Mordomo dos Salões | 16 | 3 | C3 V3 U3 | Etiqueta: a 1ª carta que você joga em cada turno custa 1 de energia a mais. |
+| Salões Afundados | A Escultora de Ecos | 15 | 3 | C3 V3 U3 | Eco: no fim do turno, ataca você uma segunda vez, com metade do Ataque. |
+| Floresta sem Sol | O Lenhador sem Sombra | 18 | 3 | C4 V3 U3 | Corte raso: no fim do turno, todos os bairros que ainda estão de pé perdem 1 de vida. |
+| Floresta sem Sol | A Pastora de Raízes | 17 | 3 | C3 V4 U3 | Seiva: na metade da Vida, recupera 5 e ganha +1 de Ataque. |
+| Coração da Névoa | O Arauto do Trono | 20 | 3 | C4 V4 U4 | Decreto: a cada turno, lê mais uma lei do Rei-Cinza e ganha +1 de Ataque. |
+| Coração da Névoa | A Guardiã do Véu | 19 | 4 | C4 V4 U4 | Véu: não perde mais de 6 de Vida por turno. |
+
+**Eventos de aposta.** Alguns eventos da Descida têm um "se der sorte / se der azar". Cada lado sai metade das vezes: na mesa, role 1d20; com 11 ou mais, deu sorte.
+
 ## De 1 a 6 jogadores
 
 **Prestígio** é o placar individual. Ganha-se Prestígio vencendo Vultos, fechando Selos, apoiando quem acerta, negociando bem, derrotando guardas e o Rei-Cinza, e defendendo Distritos. Perde-se Prestígio caindo em combate, com Suspeita alta e com Dívidas não quitadas no fim.
