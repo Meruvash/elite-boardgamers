@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/capa_link.jpg">
-<script>(function(){var v="20261205-053428",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
+<script>(function(){var v="20261205-061713",avisou=false;function emJogo(){try{return !!(window.DESCIDA_DEBUG&&window.DESCIDA_DEBUG())||!!(window.MESA_DEBUG&&window.MESA_DEBUG()&&window.MESA_DEBUG().rodada)}catch(e){return false}}function faixa(t){if(avisou)return;avisou=true;var d=document.createElement("button");d.id="versao-nova";d.textContent="Saiu uma versão nova do jogo. Toque aqui para atualizar (a Descida atual recomeça).";d.style.cssText="position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9999;padding:10px 12px;border:0;border-radius:10px;background:#1f6b45;color:#eafff4;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.6)";d.onclick=function(){location.replace("../"+t+"/")};document.body.appendChild(d)}function confere(){try{fetch("../../versao.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===v)return;if(emJogo())faixa(t);else location.replace("../"+t+"/")}).catch(function(){})}catch(e){}}confere();document.addEventListener("visibilitychange",function(){if(!document.hidden)confere()});window.addEventListener("pageshow",confere);window.addEventListener("focus",confere);setInterval(confere,180000)})();</script>
 <title>Arcvalion: desça na Névoa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
@@ -369,8 +369,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
-/* as imagens de fim são verticais (1170x2532): o recorte fica na cabeça do mercador na vitória e no portão na derrota, até chegar a arte larga pedida à sessão de arte (05/12/2026) */
-img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="derrota.webp"] { object-position: 50% 45%; }
+/* imagens de fim largas (1600x900, sessão de arte, 05/12/2026): o rosto do Arauto cabe no recorte central */
+img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[src$="derrota_larga.webp"] { object-position: 50% 50%; }
 /* clareza: intenção, frente, prévia, seleção, 3D */
 .int { display: block; margin: 0 0 5px; padding: 4px 7px 4px; border-radius: 7px; font: 900 15px/1.1 var(--f-tit); letter-spacing: .01em; } .int .ic { width: 1.15em; height: 1.15em; vertical-align: -3px; margin-right: 3px; }
 .int small { display: block; font: 600 14px/1.2 var(--f-txt); color: var(--tinta); letter-spacing: 0; }
@@ -634,6 +634,7 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
 <script src="legado.js"></script>
 <script src="descida.js"></script>
 <script src="fx.js"></script>
+<script src="tabuleiro.js"></script>
 <script src="vendor/zzfx.micro.min.js"></script>
 <script src="vendor/howler.core.min.js"></script>
 <script>
@@ -744,6 +745,7 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    setTimeout(fxVigia, 0);
     const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
     if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
     const maoEl = $.querySelector('#mao'); if (maoEl) FX.leque(maoEl, { maxGraus: 6, queda: 10 });
@@ -1640,6 +1642,21 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
         if (a && ctx && buf[a]) { try { tocarBuf(buf[a]); } catch (e) {} return; }
         if (typeof zzfx === 'function' && ZZ[n]) { try { zzfx(...ZZ[n]); } catch (e) {} } } };
   })();
+  function fxFoto() {
+    const INT = M.intencao(P), vt = v => ({ uid: v.uid, nome: v.nome, fort: v.fort || 0, arte: v.token ? `cartas/jogo/${v.arte || 'twrch_trwyth'}.webp` : `cartas/jogo/${v.carta.id}_vulto.webp`,
+      vida: M.vidaV(v) - (v.caminho === 'E' ? v.prog.E : 0), atk: M.atkV(v) }), ondas = {};
+    ['campo', 'muralha', 'portao'].forEach(e => { const o = P.estrada[e]; ondas[e] = o && o.vultos.length ? { dist: o.dist, vultos: o.vultos.map(vt) } : null; });
+    return { ondas, acamp: P.dist.map(d => d.acamp.map(vt)), bairros: P.dist.map(d => ({ id: d.id, nome: d.nome, integ: d.integ, max: d.integMax, caido: d.caido })),
+      alvo: INT.portao ? INT.portao.dist : -1, vida: P.vida, merc: P.merc };
+  }
+  // a cada redesenho, no meio do turno: se algo relevante mudou no tabuleiro desde a última foto, a cena mostra (pedido do autor, 05/12/2026)
+  function fxVigia() {
+    if (!window.TAB || !P || P.treino || U.invasao || U.fxFotoFim || U.ocupado) return;
+    const f = fxFoto();
+    if (U.fxFotoP !== P || !U.fxFotoMeio) { U.fxFotoP = P; U.fxFotoMeio = f; return; }   // luta nova: só guarda a foto
+    const a = U.fxFotoMeio; U.fxFotoMeio = f;
+    if (TAB.relevante(a, f)) TAB.mudou(a, f, { aliado: !!U.fxConv, atraso: U.fxConv ? 1900 : 1100, som: n => Som.toca(n) });
+  }
   function encerrarTurno() {
     if (!P || P.fim) return;
     if (window.FX && P.ritmo && !P.treino && !U.fxDescartando && !U.ocupado) {   /* no treino, não: o roteiro do Corvo espera o resumo na hora */ const cs = [...$.querySelectorAll('.mao .cm[data-uid]')], pd = $.querySelectorAll('.pilhas span')[1];
@@ -1648,6 +1665,7 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
         FX.descartar(cs, pd).then(() => { U.ocupado = false; U.fxPilhas = { d: P.descarte.length + cs.length, b: P.brumas.length }; encerrarTurno(); U.fxDescartando = false; }); return; } }
     clearTimeout(timerFim); U.mira = null; U.toast = null;
     const reiAntes = P.rei ? { nome: P.rei.nome, img: P.rei.img } : null;
+    U.fxFotoFim = window.TAB && !P.treino ? fxFoto() : null;
     const pas = M.fimDoTurno(P);
     const golpes = pas.filter(p => p.t === 'chefe' && reiAntes && p.nome === reiAntes.nome);
     if (golpes.length && !U.golpeVisto) { U.golpeVisto = true; U.ocupado = true; render();
@@ -1655,6 +1673,12 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
     abrirResumo(pas);
   }
   function abrirResumo(pas) {
+    if (window.TAB && U.fxFotoFim && !P.treino) { const a = U.fxFotoFim; U.fxFotoFim = null;
+      const en = !P.fim && P.ritmo && P.rodada > 1 && P.acoesTurno > M.energiaDoTurno({ ritmo: true, rodada: P.rodada - 1 }) ? P.acoesTurno : 0;
+      U.ocupado = true; render(); Som.toca('sino');
+      TAB.invasao(a, fxFoto(), { passos: pas, energia: en, som: n => Som.toca(n) }).then(() => {
+        U.ocupado = false; U.golpeVisto = false; U.invasao = null; U.fxTurnoNovo = true; U.fxFotoMeio = fxFoto(); U.fxFotoP = P; if (P.fim) U.folha = 'fim'; render(); });
+      return; }
     U.golpeVisto = false;
     const prox = previsaoInvasao();
     // a energia que cresce (05/12/2026): avisa quando o turno novo traz mais energia
@@ -2058,10 +2082,10 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
   }
   function fimHTML() {
     const v = P.fim === 'vitoria';
-    if (DR) return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Vitória' : 'A Névoa venceu'}</h2><p>${esc(P.motivo)}</p>
+    if (DR) return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Vitória' : 'A Névoa venceu'}</h2><p>${esc(P.motivo)}</p>
       <div class="mini-stats"><div>Turnos: ${P.rodada}</div><div>Vida: ${Math.max(0, P.vida)}/${P.vidaMax}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Crédito: ${P.credito}</div></div>
       <div class="acoesf fixa"><button class="btn" id="dseguir">${v ? 'Pegar os prêmios' : 'Fim da Descida'}</button></div>`;
-    return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
+    return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
       <div class="mini-stats"><div>Rodadas: ${P.rodada}</div><div>Placar: ${M.placar(P)}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Tentativas: ${P.tentativas}</div>
       <div>Vigília: ${M.REGRAS.vigilia[P.vigilia]}</div><div>Suspeita: ${P.suspeita}</div></div>
       <p style="font-size:16px;color:var(--creme2)">Placar = Prestígio ${P.prestigio} + Crédito ÷ 2 (${Math.floor(P.credito / 2)}) − Suspeita acima de 2.</p>
@@ -2228,8 +2252,8 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
     else if (t === 'baralho') h = `<h1>Seu baralho</h1>${dBarra()}<p class="sub">${DR.baralho.length} cartas. Elas ficam com você a Descida inteira; o Mascate e alguns eventos deixam tirar uma.</p>${minhasMelsHTML()}${escolherCartaDoBaralho('data-dver')}<div class="acoesf fixa"><button class="btn" id="d-voltar">Voltar</button></div>`;
     else if (t === 'final') {
       const v = DR.fim === 'vitoria';
-      h = `<img class="fimimg" style="margin:0 0 10px;width:100%;border-radius:12px" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Névoa recua' : 'A Névoa venceu'}</h1>
-        <p class="sub lore">${v ? esc(DS.PROF[DS.PROF.length - 1].chefe.vitoria) : `Você caiu em ${esc(DS.PROF[DR.prof].nome)}. Outro mercador terá de descer.`}</p>
+      h = `<img class="fimimg" style="margin:0 0 10px;width:100%;border-radius:12px" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Névoa recua' : 'A Névoa venceu'}</h1>
+        <p class="sub lore">${v ? esc(DS.PROF[DS.PROF.length - 1].chefe.vitoria) : `Você caiu ${esc(DS.PROF[DR.prof].nome.replace(/^(Os|As|O|A) /, (m, a) => ({ O: 'no ', A: 'na ', Os: 'nos ', As: 'nas ' })[a]).replace(/^(?!no |na |nos |nas )/, 'em '))}. Outro mercador terá de descer.`}</p>
         <div class="hist">${DR.historico.map(x => `<div>${esc(DS.PROF[x.prof].nome)} · andar ${x.andar + 1} · ${esc(DS.NO[x.tipo].nome)}: ${x.resultado === 'vitoria' ? 'vitória' : 'derrota'} em ${x.turnos} turnos</div>`).join('')}</div>
         <div class="mini-stats" style="margin-top:8px"><div>Lutas vencidas: ${DR.lutas}</div><div>Cartas no baralho: ${DR.baralho.length}</div></div>
         ${(() => { const L = LG.carregar(), m = LG.entregar(L, DR), p = m.por, nomes = { tentativa: 'Por descer', vultos: 'Vultos vencidos', lutas: 'Lutas', elites: 'Elites', chefes: 'Chefes', fendas: 'Fendas', desvendar: 'Névoa desvendada', fim: 'Descida completa' };
