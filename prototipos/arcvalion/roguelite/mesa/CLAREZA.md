@@ -40,8 +40,11 @@ Na Descida, o **Relógio de Guerra**, o **Prestígio** e a **Suspeita** aparecia
 ### 5. Símbolos novos (pedidos à sessão de arte)
 Lista completa de cerca de 90 símbolos enviada em 05/12, com a regra de desenho (uma ideia por símbolo, silhueta chapada, legível a 24 px, cor por família: vermelho Espada, azul Palavra, verde ganho, dourado recursos, roxo Névoa). Prioridade: energia (hoje é um punho; vai virar raio), Palavra, revide, "vai andar", "vai atacar bairro", cadeado, rendição, Elo, Escada, Combo, Batalha, Audiência, Relógio. Quando chegarem, entram no jogo com os mesmos nomes de arquivo.
 
+### 6. Símbolos de clareza no jogo (lotes 1 a 4, sessão de arte, 05/12/2026)
+50 ícones entraram em `img/ic_<id>.png`. Os que já existiam com o mesmo nome (energia, espada, vida, ataque, defesa, integridade, fortificação, dado, urgência, confiança, valor, confuso, ameaça, muralha, vigília, óleo) foram trocados pela versão nova. Os novos já aparecem na tela: revide e Palavra no aviso do alvo, rendição, "vai andar" e "vai atacar" nas intenções, cadeado nas barras, Batalha e Audiência no chefe, Brumas e Descarte nas pilhas, Relógio, Combo, Embalo, Elo e Escada na dica de combo, Aliado e Suspeita no topo, e todos no modo "O que é?". O marcador de energia ganhou a palavra "energia" dentro dele.
+
 ## O que ainda falta
-- Trocar os ícones quando a arte chegar, e usar os símbolos novos nas intenções, nas pilhas e no modo "O que é?".
+- Os lotes seguintes de ícones (salas, Oficina, forjas, moedas do Acampamento, Favor) entram quando chegarem.
 - Na tela de 600 px de altura, os bairros ficam atrás da mão; só aparecem rolando.
 - Na tela de 600 px, a carta ampliada ainda cobre a última linha do aviso do monstro que fica mais embaixo na estrada.
 - A carta impressa (texto pequeno no celular) continua sendo lida pela versão de leitura ampliada.

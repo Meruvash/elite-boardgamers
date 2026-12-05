@@ -42,7 +42,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .explica-bolha b { display: flex; align-items: center; gap: 8px; font: 800 21px var(--f-ui); color: #1f3a52; } .explica-bolha b .ic { width: 1.3em; height: 1.3em; }
 .explica-bolha p { margin: 6px 0 0; font: 500 19px/1.35 var(--f-ui); }
 .ver-explica { font-weight: 800; color: #9fd8ff !important; } .dbar-exp { margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid #3d6584; background: #1f3a52; color: #bfe8ff; font: 800 15px var(--f-ui); }
-.orbe-rot { position: absolute; left: -10px; right: -10px; bottom: -19px; font: 800 14px var(--f-ui); font-style: normal; letter-spacing: .04em; color: var(--ouro); text-shadow: 0 1px 3px #000; text-align: center; pointer-events: none; }
+.orbe-rot { position: absolute; left: -4px; right: -4px; top: 3px; font: 800 14px/1 var(--f-ui); font-style: normal; letter-spacing: 0; color: #3a1a06; text-align: center; pointer-events: none; }
+[data-g="relogio"] { white-space: nowrap; } .orbe:has(.orbe-rot) b { margin-top: 12px; } .orbe:has(.orbe-rot) small { margin-top: -2px; }
 .pilhas small { font: 600 14px var(--f-ui); opacity: .8; }
 .acoes { font: 800 16px var(--f-num); color: var(--creme2); text-align: center; }
 .acoes i { display: inline-block; width: 11px; height: 11px; margin: 0 1px; border-radius: 50%; background: #3a2e3c; vertical-align: -1px; } .acoes i.on { background: var(--ouro); box-shadow: 0 0 6px rgba(255,200,80,.7); }
@@ -274,7 +275,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 .mao .cm .forca-mais { position: absolute; right: 3%; top: 1.5%; z-index: 6; padding: 0 5px; border-radius: 8px; background: #fff; color: #2a1a08; font: 900 15px var(--f-num); box-shadow: 0 0 8px rgba(255,255,255,.9); pointer-events: none; animation: popCusto .35s cubic-bezier(.2,1.6,.4,1); }
 @keyframes popCusto { from { transform: scale(.2); opacity: 0; } }
 .selbar .custo s { opacity: .6; } .selbar .custo .cn { color: #8fffd6; } .sl-pal { margin-top: 2px; font: 600 15px/1.3 var(--f-ui); color: #cfe9ff; } .sl-pal b { color: #fff; }
-.rq.tranca { opacity: .55; } .rq .cad { font-style: normal; font-size: 14px; margin-left: 1px; }
+.rq.tranca { opacity: .55; } .rq .cad { font-style: normal; margin-left: 2px; } .rq .cad .ic { width: 1.05em; height: 1.05em; vertical-align: -2px; }
 .mels-op { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; } .mels-lista { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin-bottom: 8px; }
 .melp { --cor: #b87333; --fundo: #2a1a10; position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; padding: 18px 6px 8px; border: 0; border-radius: 12px; background: linear-gradient(var(--fundo), #140d16); box-shadow: inset 0 0 0 2px var(--cor), 0 3px 10px rgba(0,0,0,.5); color: var(--creme); text-align: center; cursor: pointer; }
 .melp.esp { --cor: #6fd0c0; --fundo: #0f2a2a; } .melp-esp { width: min(100%, 84px); border-radius: 6px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); } .melp.prata { --cor: #cfd6de; --fundo: #232a33; } .melp.ouro { --cor: #ffd35a; --fundo: #33280c; } .melp.rara { --cor: #c58bff; --fundo: #2a1640; box-shadow: inset 0 0 0 2px var(--cor), 0 0 14px rgba(197,139,255,.55); }
@@ -567,7 +568,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   for (const id in (M.TEXTO_NOVO || {})) if (C[id]) C[id].ef = M.TEXTO_NOVO[id];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const semTag = s => String(s ?? '').replace(/<[^>]+>/g, '');
-  const IC = n => n === 'oleo' ? '<img class="ic" src="img/nevoa/ic_oleo.webp" alt="">' : `<img class="ic" src="img/ic_${n}.png" alt="">`;
+  // ícones de clareza (sessão de arte, 05/12/2026: lotes 1 a 4) ficam em img/ic_<id>.png, com o mesmo nome dos antigos que substituíram
+  const IC = n => `<img class="ic" src="img/ic_${n}.png" alt="">`;
   // arte da Descida pela Névoa (kit_web/descida, sessão das cartas): salas reveladas, rastros e câmaras dos chefes
   const SALA_IMG = { luta: 'sala_luta', elite: 'sala_elite', bau: 'sala_bau', mascate: 'sala_mascate', santuario: 'sala_santuario', evento: 'sala_misterio', fenda: 'sala_fenda', corredor: 'sala_corredor', entrada: 'sala_escada' };
   const RASTRO_IMG = { luta: 'rastro_garras', elite: 'rastro_marcas', bau: 'rastro_metal', mascate: 'rastro_moedas', santuario: 'rastro_brasa', evento: 'rastro_eco' };
@@ -627,7 +629,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const sobe = pv && pv.cam !== 'E' ? pv.base : null, emP = v.caminho === 'P';
     const uCheia = !pal.U || (emP ? v.prog.U : 0) >= pal.U;
     const chips = ['U', 'C', 'V'].filter(k => pal[k]).map(k => { const t = emP ? v.prog[k] : 0, ok = t >= pal[k], tranca = k === 'V' && !uCheia;
-      return `<span class="rq rq-${k} ${ok ? 'ok' : ''} ${tranca ? 'tranca' : ''} ${sobe && sobe[k] ? 'sobe' : ''}" title="${tranca ? 'O Valor só conta depois da Urgência cheia' : ''}">${IC(ICP[k])}${t}/${pal[k]}${tranca ? '<i class="cad">🔒</i>' : ''}${sobe && sobe[k] ? `<b>+${sobe[k]}</b>` : ''}</span>`; }).join('');
+      return `<span class="rq rq-${k} ${ok ? 'ok' : ''} ${tranca ? 'tranca' : ''} ${sobe && sobe[k] ? 'sobe' : ''}" title="${tranca ? 'O Valor só conta depois da Urgência cheia' : ''}">${IC(ICP[k])}${t}/${pal[k]}${tranca ? `<i class="cad">${IC('cadeado')}</i>` : ''}${sobe && sobe[k] ? `<b>+${sobe[k]}</b>` : ''}</span>`; }).join('');
     return `<div class="req">${chips}${pv && pv.cam !== 'E' && pv.qualquer ? `<span class="rq sobe">★<b>+${pv.qualquer}</b></span>` : ''}</div>`;
   }
   function vultoCarta(v, frente) {
@@ -642,11 +644,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const pv = M.previa(P, uid, alvo); if (!pv) return '';
     const pct = Math.round(pv.chance * 100), rei = alvo === 'rei', v = rei ? null : (M.vultosNaMesa(P).find(x => x.v.uid === alvo) || {}).v;
     const troca = pv.troca ? `<small>troca de modo: ${pv.troca[0]} de ${pv.troca[1]}</small>` : '';
-    const revide = rei ? (P.encontro && P.encontro.chefe ? `<small class="rv">${IC('ataque')} bate de volta −${M.revideRei(P)}</small>` : '') : v ? `<small class="rv">${IC('ataque')} bate de volta −${M.revideDe(P, v)}</small>` : '';
+    const revide = rei ? (P.encontro && P.encontro.chefe ? `<small class="rv">${IC('revide')} bate de volta −${M.revideRei(P)}</small>` : '') : v ? `<small class="rv">${IC('revide')} bate de volta −${M.revideDe(P, v)}</small>` : '';
     if (pv.mist === 'confunde') return `<span class="prev p mist"><b>${IC('confuso')} Confunde</b><small>a próxima Espada nele tira +${faixa(pv.min, pv.max)}</small>${pv.max >= M.MISTURA.atordoado ? '<small>pode deixar tonto: você ganha energia</small>' : pv.max >= M.MISTURA.desnorteado ? '<small>ele não vai bater de volta</small>' : ''}${troca}</span>`;
-    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>${IC('ameaca')} Ameaça</b><small>+${faixa(pv.uMin, pv.uMax)} de Urgência${pv.perdeC ? `, −${pv.perdeC} de Confiança` : ''}</small>${pv.rend ? `<small>${pv.rend}% de chance de ele se render</small>` : ''}${pv.apavora ? '<small>ele fica apavorado</small>' : ''}${troca}</span>`;
+    if (pv.mist === 'ameaca') return `<span class="prev e mist"><b>${IC('ameaca')} Ameaça</b><small>+${faixa(pv.uMin, pv.uMax)} de Urgência${pv.perdeC ? `, −${pv.perdeC} de Confiança` : ''}</small>${pv.rend ? `<small>${IC('rendicao')} ${pv.rend}% de chance de ele se render</small>` : ''}${pv.apavora ? '<small>ele fica apavorado</small>' : ''}${troca}</span>`;
     if (pv.cam === 'E') return `<span class="prev e"><b>${IC('espada')} tira ${faixa(pv.min, pv.max)}</b><small>${pv.ovo ? 'ache o ovo para ele cair' : pct >= 100 ? 'VENCE!' : pct ? `${pct}% de chance de vencer` : 'ainda não vence'}</small>${pct >= 100 || pv.ovo ? '' : revide}${pv.zera ? '<small>apaga a conversa com ele</small>' : ''}${pv.abre ? '<small>começa a BATALHA</small>' : ''}</span>`;
-    return `<span class="prev p"><b>${IC('confianca')} ${pct >= 100 ? 'CONVENCE!' : 'conversa'}</b>${pct >= 100 ? '' : `<small>enche as barras marcadas</small><small>${pct ? `${pct}% de convencer` : 'ainda não convence'}</small>`}${pv.zera ? '<small>apaga o dano nele</small>' : pv.abre ? '<small>começa a AUDIÊNCIA</small>' : ''}</span>`;
+    return `<span class="prev p"><b>${IC('palavra')} ${pct >= 100 ? 'CONVENCE!' : 'conversa'}</b>${pct >= 100 ? '' : `<small>enche as barras marcadas</small><small>${pct ? `${pct}% de convencer` : 'ainda não convence'}</small>`}${pv.zera ? '<small>apaga o dano nele</small>' : pv.abre ? '<small>começa a AUDIÊNCIA</small>' : ''}</span>`;
   }
   // ---------- tela principal ----------
   function render() {
@@ -660,9 +662,9 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     // a estrada: os Vultos aparecem como cartas grandes (o verso impresso, com Vida e Ataque vivos)
     const INT = M.intencao(P), frenteEsp = ['portao', 'muralha', 'campo'].find(e => P.estrada[e] && P.estrada[e].vultos.length);
     const intChip = e => { const t = INT[e]; if (!t) return '';
-      if (t.tipo === 'devasta') return `<span class="int ataca">${IC('ataque')}vai atacar<small>${esc(t.distNome)}: ${t.dano ? `−${t.dano}${t.cai ? ' e CAI' : ''}` : 'o bairro aguenta'}</small></span>`;
+      if (t.tipo === 'devasta') return `<span class="int ataca">${IC('ataca_bairro')}vai atacar<small>${esc(t.distNome)}: ${t.dano ? `−${t.dano}${t.cai ? ' e CAI' : ''}` : 'o bairro aguenta'}</small></span>`;
       if (t.tipo === 'fortifica') return `<span class="int">${IC('fortificacao')}fica mais forte<small>depois ataca ${esc(t.distNome)}</small></span>`;
-      return `<span class="int leve">vai andar<small>rumo a ${esc(t.distNome)}</small></span>`; };
+      return `<span class="int leve">${IC('avanca')}vai andar<small>rumo a ${esc(t.distNome)}</small></span>`; };
     const ondas = ['campo', 'muralha', 'portao'].map((e, i) => { const o = P.estrada[e];
       return `<div class="col ${e}"><h4>${['Campo', 'Muralha', 'Portão'][i]}${i < 2 ? ' ›' : ''}</h4>${intChip(e)}
         ${o && o.vultos.length ? `<div class="pilha">${o.vultos.map((v, k) => vultoCarta(v, e === frenteEsp && k === 0)).join('')}</div><small>${esc(o.carta.nome)}</small>`
@@ -679,22 +681,22 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     const guarda = P.rei && M.guardaAberta(P);
     const reiMini = P.rei && !guarda ? `<button class="reimini" data-v="rei" aria-label="${esc(P.rei.nome)}: guarda ativa">${P.rei.img ? `<img src="cartas/mao/${P.rei.img}.webp" alt="">` : ''}
       <span><b>${esc(P.rei.nome)}</b><small>${IC('vida')}${P.rei.vida - P.rei.prog.E} ${IC('ataque')}${P.rei.atk} · bate em você e na cidade todo turno · guarda ativa: vença os Vultos da estrada primeiro</small></span></button>` : '';
-    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${P.encontro && P.encontro.chefe ? `<span class="revide" title="Cada carta que acerta o chefe e não o derruba leva um golpe de volta na hora">REVIDA −${M.revideRei(P)} NA HORA</span>` : ''}${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [P.rei.efeito === 'ovo' ? (P.rei.ovo ? 'Ovo achado' : 'Ovo escondido') : '', P.rei.fase ? `Fase ${P.rei.fase} de 3` : '', P.rei.barco && P.rei.barco.length ? `Barco: ${P.rei.barco.length} ${P.rei.barco.length === 1 ? 'carta' : 'cartas'}` : '', M.tetoRei(P) ? `Máx. ${M.tetoRei(P)} por turno` : '',  ['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span>${reqHTML(P.rei, 'rei', P.rei.pal)}${P.rei.pal && P.rei.caminho && P.rei.efeito !== 'ovo' ? `<span class="modo-chefe ${P.rei.caminho === 'P' ? 'aud' : 'bat'}" title="A carta do outro tipo só confunde ou ameaça. ${M.MISTURA.trocaChefe} seguidas trocam o modo.">${P.rei.caminho === 'P' ? 'AUDIÊNCIA' : 'BATALHA'}${P.rei.troca ? ` · troca ${P.rei.troca}/${M.MISTURA.trocaChefe}` : ''}</span>` : ''}${P.rei.confuso ? `<span class="confuso" title="Confuso: a próxima Espada nele ganha +${P.rei.confuso}">${IC('confuso')}CONFUSO +${P.rei.confuso}</span>` : ''}${U.mira && U.mira.alvos.has('rei') ? previaBadge(U.mira.uid, 'rei') : ''}</button>
+    const rei = P.rei && !guarda ? reiMini : P.rei ? `<div class="reirow"><button class="vc rei ${U.mira ? (U.mira.alvos.has('rei') ? 'alvo' : 'apaga') : ''}" id="rei" data-v="rei">${P.encontro && P.encontro.chefe ? `<span class="revide" title="Cada carta que acerta o chefe e não o derruba leva um golpe de volta na hora">REVIDA −${M.revideRei(P)} NA HORA</span>` : ''}${chefeHTML( P.rei.vida - P.rei.prog.E, P.rei.atk, [P.rei.efeito === 'ovo' ? (P.rei.ovo ? 'Ovo achado' : 'Ovo escondido') : '', P.rei.fase ? `Fase ${P.rei.fase} de 3` : '', P.rei.barco && P.rei.barco.length ? `Barco: ${P.rei.barco.length} ${P.rei.barco.length === 1 ? 'carta' : 'cartas'}` : '', M.tetoRei(P) ? `Máx. ${M.tetoRei(P)} por turno` : '',  ['C', 'V', 'U'].some(k => P.rei.prog[k]) ? ['C', 'V', 'U'].map(k => `${IC(ICP[k])}${P.rei.prog[k]}/${P.rei.pal[k]}`).join(' ') : ''])}<span class="hp"><i style="width:${100 * (1 - P.rei.prog.E / P.rei.vida)}%"></i></span>${reqHTML(P.rei, 'rei', P.rei.pal)}${P.rei.pal && P.rei.caminho && P.rei.efeito !== 'ovo' ? `<span class="modo-chefe ${P.rei.caminho === 'P' ? 'aud' : 'bat'}" title="A carta do outro tipo só confunde ou ameaça. ${M.MISTURA.trocaChefe} seguidas trocam o modo.">${IC(P.rei.caminho === 'P' ? 'audiencia' : 'batalha')}${P.rei.caminho === 'P' ? 'AUDIÊNCIA' : 'BATALHA'}${P.rei.troca ? ` · troca ${P.rei.troca}/${M.MISTURA.trocaChefe}` : ''}</span>` : ''}${P.rei.confuso ? `<span class="confuso" title="Confuso: a próxima Espada nele ganha +${P.rei.confuso}">${IC('confuso')}CONFUSO +${P.rei.confuso}</span>` : ''}${U.mira && U.mira.alvos.has('rei') ? previaBadge(U.mira.uid, 'rei') : ''}</button>
       <small>${M.guardaAberta(P) ? `Guarda aberta: ataque ${esc(P.rei.nome)}!` : 'Guarda ativa: vença os Vultos da estrada primeiro.'}</small></div>` : '';
     const algumaJogavel = P.mao.some(jogavel);
     $.innerHTML = `
       <div class="placar"><span data-g="vida" class="${U.vidaAnt != null && P.vida < U.vidaAnt ? 'vida-cai' : ''}" data-v="${(U.vidaAnt = P.vida)}">${IC('vida')}${P.vida}</span><span data-g="credito">${IC('credito')}${P.credito}</span>${P.encontro ? '' : `<span data-g="prestigio">${IC('prestigio')}${P.prestigio}</span>`}
-        <span data-g="esperanca">${IC('esperanca')}${P.esperanca}/4</span>${P.encontro ? `<span data-g="aliados" title="Aliados">${IC('reforco')}${P.aliados}</span>` : ''}${P.suspeita && !P.encontro ? `<span data-g="suspeita" title="Suspeita">${IC('olhar')}${P.suspeita}</span>` : ''}
+        <span data-g="esperanca">${IC('esperanca')}${P.esperanca}/4</span>${P.encontro ? `<span data-g="aliados" title="Aliados">${IC('aliado')}${P.aliados}</span>` : ''}${P.suspeita && !P.encontro ? `<span data-g="suspeita" title="Suspeita">${IC('suspeita')}${P.suspeita}</span>` : ''}
         <span class="vig" data-g="vigilia">${R.vigilia[P.vigilia]}<small>rola ${R.dados[P.vigilia]} dados</small></span></div>
-      <div class="relogio">${P.encontro ? '' : `<span data-g="relogio">Relógio ${rel}</span> `}<span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp" data-g="ondas">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `faltam ${P.ondasRest} ${P.ondasRest === 1 ? 'onda' : 'ondas'}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">carta nova em ${R.ritmo.etapa - P.etapa.vencidos} vitórias</b>`} · <button id="ver-log">Registro</button> · <button id="ver-tut" class="ver-explica">O que é?</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
+      <div class="relogio">${P.encontro ? '' : `<span data-g="relogio">${IC('relogio')}Relógio ${rel}</span> `}<span class="cinza">${DR ? `${esc(DS.PROF[DR.prof].nome.split(' ').slice(-2).join(' '))} · ` : J ? `Trecho ${J.trecho + 1}/3 · ` : ''}Turno ${P.rodada} · ${P.encontro ? `<b class="etp" data-g="ondas">${P.encontro.chefe && P.ondasRest <= 0 ? (P.rei ? esc(P.rei.nome) : 'o chefe vem') : `faltam ${P.ondasRest} ${P.ondasRest === 1 ? 'onda' : 'ondas'}`}</b>` : `<b class="etp" title="A cada ${R.ritmo.etapa} Vultos vencidos: carta nova e o Mascate">carta nova em ${R.ritmo.etapa - P.etapa.vencidos} vitórias</b>`} · <button id="ver-log">Registro</button> · <button id="ver-tut" class="ver-explica">O que é?</button> · <button id="som">${Som.on ? 'Som' : 'Mudo'}</button></span></div>
       <div class="mesa playmat ${DR && !DR.fim ? 'masmorra' : ''}">
         <button class="brinq sino" id="sino" aria-label="Sino da Muralha (enfeite)"><img src="img/playmat/brinquedo_sino_${(U.sinoN || 0) >= 6 ? 'rachado' : 'parado'}.webp" alt=""></button><button class="brinq braseiro" id="braseiro" aria-label="Braseiro (enfeite)"><img src="img/playmat/brinquedo_braseiro_aceso.webp" alt=""></button><button class="brinq corvo" id="corvo" aria-label="Corvo (enfeite)"><img src="img/playmat/brinquedo_corvo_pousado.webp" alt=""></button>
         ${rei}<div class="arena">${ondas}</div>${acamp}
         <div class="cidade3">${dists}</div>
       </div>
-      <div class="base"><div class="orbe ${P.acoes > (P.acoesTurno || R.ritmo.acoes) ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${(P.acoesTurno || R.ritmo.acoes)}</small><em class="orbe-rot">energia</em><span class="pips">${Array.from({ length: Math.max((P.acoesTurno || R.ritmo.acoes), P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= (P.acoesTurno || R.ritmo.acoes) ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
+      <div class="base"><div class="orbe ${P.acoes > (P.acoesTurno || R.ritmo.acoes) ? 'cheia' : ''}" title="Energia: ações que restam neste turno"><b>${P.acoes}</b><small>/${(P.acoesTurno || R.ritmo.acoes)}</small><em class="orbe-rot">energia</em><span class="pips">${Array.from({ length: Math.max((P.acoesTurno || R.ritmo.acoes), P.acoes) }, (_, i) => `<i class="${i < P.acoes ? 'on' : ''} ${i >= (P.acoesTurno || R.ritmo.acoes) ? 'extra' : ''}"></i>`).join('')}</span></div>${P.rodadaF && P.rodadaF.guarda ? `<span class="guarda-sel" title="Guarda: segura o revide dos Vultos neste turno">${IC('defesa')}Guarda ${P.rodadaF.guarda}</span>` : ''}${P.rodadaF && P.rodadaF.vitorias ? `<span class="embalo" title="A cada 2 vitórias no mesmo turno, +1 de energia">${IC('embalo')}Embalo ${P.rodadaF.vitorias % 2 ? '1/2' : '2/2'}</span>` : ''}${P.combo ? `<span class="combo combo2">${IC('combo')}Combo +${Math.min(R.ritmo.comboMax, P.combo)}</span>` : ''}
         <button class="encerrar ${algumaJogavel ? '' : 'pisca'}" id="encerrar" ${P.fim || U.ocupado ? 'disabled' : ''}>Encerrar turno</button>
-        ${`<div class="pilhas"><span data-g="brumas"><img class="ic" src="img/mesa/verso_brumas.webp" alt="" style="height:1.4em;width:auto"> Brumas <small>(comprar)</small> <b>${P.brumas.length}</b></span><span data-g="descarte">Descarte <small>(usadas)</small> <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
+        ${`<div class="pilhas"><span data-g="brumas">${IC('brumas')} Brumas <small>(comprar)</small> <b>${P.brumas.length}</b></span><span data-g="descarte">${IC('descarte')} Descarte <small>(usadas)</small> <b>${P.descarte.length}</b></span></div>${correnteHTML()}`}
         <div class="mao" id="mao" style="${maoEstilo()}">${P.mao.map(c => { const elo = M.eloDe(P, c); const deg = M.degrauDe(P, c), cn = M.custoDe(P, c), cb = C[c.id].custo; return cartaHTML(c, (U.mira && U.mira.uid === c.uid ? 'mirando ' : U.mira ? 'recua ' : '') + (jogavel(c) ? 'pode' : 'nao') + (elo ? ' elo' : '') + (deg ? ' degrau' : ''), `style="--ox:${P.mao.length > 1 ? Math.round(100 * P.mao.indexOf(c) / (P.mao.length - 1)) : 50}%"`).replace(/<\/button>$/, (cn !== cb ? `<span class="custo-novo" aria-label="custa ${cn} agora">${cn}</span>` : '') + (deg ? `<span class="forca-mais">+${deg * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)}</span>` : '') + (U.mira && U.mira.uid === c.uid ? leituraHTML(c) + naoDaHTML(c) + '<span class="solta" aria-label="Soltar a carta">×</span>' : '') + '</button>'); }).join('') || '<span style="padding:20px;color:#8d7f70">Mão vazia</span>'}</div></div>
       ${toastHTML()}${invasaoHTML()}${folhaHTML()}`;
     const mesaEl = $.querySelector('.mesa');
@@ -716,8 +718,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     if (!P.ritmo) return '';
     const rf = P.rodadaF || {}, n = rf.nElos || 0, ult = rf.ultimaElem || '', max = M.eloMax(P), esc0 = rf.escada;
     const ics = ['E', 'C', 'M', 'U'].filter(k => ult.includes(k)).map(k => IC(ICE[k])).join('');
-    const elo = !ult ? 'Jogue uma carta para começar o combo' : n >= max ? `Elo: ${max} de ${max} feitos neste turno` : `<b class="d-elo">Carta com ${ics} custa 1 a menos</b>`;
-    const esca = !esc0 ? '' : esc0.ult >= 2 ? '' : `<b class="d-esc">Carta de custo ${esc0.ult + 1}${esc0.ult + 1 < 2 ? ' ou 2' : ''} ganha +${Math.min(M.ESCADA_MAX, esc0.deg + 1) * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)} de força</b>`;
+    const elo = !ult ? 'Jogue uma carta para começar o combo' : n >= max ? `Elo: ${max} de ${max} feitos neste turno` : `<b class="d-elo">${IC('elo')} Carta com ${ics} custa 1 a menos</b>`;
+    const esca = !esc0 ? '' : esc0.ult >= 2 ? '' : `<b class="d-esc">${IC('escada')} Carta de custo ${esc0.ult + 1}${esc0.ult + 1 < 2 ? ' ou 2' : ''} ganha +${Math.min(M.ESCADA_MAX, esc0.deg + 1) * (P.leg && P.leg.mel && P.leg.mel.degrau ? 2 : 1)} de força</b>`;
     return `<button class="combo-dica" id="ver-elo" title="Como combar">${rf.corrente ? '<b class="d-esc">Corrente fechada!</b> ' : ''}<span>${elo}</span>${esca ? `<span>${esca}</span>` : ''}<i>?</i></button>`;
   }
   // Palavra em palavras: o que falta para convencer o Vulto da frente e se esta carta ajuda
@@ -975,10 +977,10 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ['[data-g="credito"]', 'credito', 'Crédito', 'É o seu dinheiro. Gaste no Mascate em cartas e melhorias.'],
     ['[data-g="prestigio"]', 'prestigio', 'Prestígio', 'Pontos de fama. Você ganha convencendo pessoas. Conta na pontuação desta luta.'],
     ['[data-g="esperanca"]', 'esperanca', 'Esperança da cidade', 'Sobe quando você vence. Ao juntar 4, a cidade ganha uma ajuda, e o número volta a zero.'],
-    ['[data-g="aliados"]', 'reforco', 'Aliados', 'Gente que você convenceu. Eles ajudam a convencer o chefe na Audiência (até 3 contam).'],
-    ['[data-g="suspeita"]', 'olhar', 'Suspeita', 'Sobe quando uma conversa dá errado. Muita Suspeita tira pontos no fim.'],
+    ['[data-g="aliados"]', 'aliado', 'Aliados', 'Gente que você convenceu. Eles ajudam a convencer o chefe na Audiência (até 3 contam).'],
+    ['[data-g="suspeita"]', 'suspeita', 'Suspeita', 'Sobe quando uma conversa dá errado. Muita Suspeita tira pontos no fim.'],
     ['[data-g="vigilia"]', 'vigilia', 'Seu posto', 'Mostra quantos dados você rola junto com cada carta. Mais dados, mais chance de acertar.'],
-    ['[data-g="relogio"]', null, 'Relógio de Guerra', 'Anda 1 casa por turno. Quando chega nas casas vermelhas, os monstros chegam em dobro. Quando enche, o Rei-Cinza aparece.'],
+    ['[data-g="relogio"]', 'relogio', 'Relógio de Guerra', 'Anda 1 casa por turno. Quando chega nas casas vermelhas, os monstros chegam em dobro. Quando enche, o Rei-Cinza aparece.'],
     ['[data-g="ondas"]', null, 'Ondas', 'Quantos grupos de monstros ainda vão chegar nesta luta. Depois da última onda, vem o chefe (se houver).'],
     ['#ver-log', null, 'Registro', 'A lista de tudo o que aconteceu na luta, para conferir.'],
     // ---- luta: a estrada e os monstros ----
@@ -986,17 +988,17 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ['.vc .st span:first-child', 'vida', 'Vida do monstro', 'Quanto falta para ele cair pela Espada. Cada dano tira um pouco.'],
     ['.vc .st span:nth-child(2)', 'ataque', 'Ataque do monstro', 'Quanto ele bate. Bate no bairro quando chega ao Portão, e em você se ficar ferido (revide).'],
     ['.vc .fort', 'fortificacao', 'Mais forte', 'O monstro ganhou força: mais Vida e mais Ataque.'],
-    ['.vc .req', 'confianca', 'As 3 barras da conversa', 'Para convencer uma pessoa, encha as três: Urgência (ampulheta), Confiança (mãos) e Valor (balança). O cadeado: o Valor só enche depois que a Urgência estiver cheia. Convencida, ela vira sua Aliada.'],
+    ['.vc .req', 'cadeado', 'As 3 barras da conversa', 'Para convencer uma pessoa, encha as três: Urgência (ampulheta), Confiança (mãos) e Valor (balança). O cadeado: o Valor só enche depois que a Urgência estiver cheia. Convencida, ela vira sua Aliada.'],
     ['.vc .confuso', 'confuso', 'Confuso', 'Este monstro está confuso: a próxima carta de Espada nele tira mais, o número que aparece.'],
-    ['.vc .revide, .revide', 'ataque', 'Revida na hora', 'Toda carta que acerta o chefe e não derruba faz você perder Vida na mesma hora.'],
-    ['.modo-chefe', null, 'Batalha ou Audiência', 'BATALHA: você luta com Espada. AUDIÊNCIA: você conversa com Palavra. Para trocar, jogue 4 cartas seguidas do outro tipo no chefe.'],
+    ['.vc .revide, .revide', 'revide', 'Revida na hora', 'Toda carta que acerta o chefe e não derruba faz você perder Vida na mesma hora.'],
+    ['.modo-chefe', 'troca_modo', 'Batalha ou Audiência', 'BATALHA: você luta com Espada. AUDIÊNCIA: você conversa com Palavra. Para trocar, jogue 4 cartas seguidas do outro tipo no chefe.'],
     ['.prev', null, 'O que acontece', 'Mostra o que esta carta faz neste monstro: quanto tira ou enche, a chance de vencer e se ele bate de volta. Ainda não jogou: toque no monstro para jogar.'],
-    ['.int.ataca', 'ataque', 'Vai atacar', 'No fim do turno, este monstro bate no bairro escrito. Se o bairro perder toda a vida, ele cai e você perde Vida. Vença o monstro antes!'],
-    ['.int.leve', null, 'Vai andar', 'No fim do turno, os monstros daqui andam uma casa na estrada, chegando mais perto da cidade.'],
+    ['.int.ataca', 'ataca_bairro', 'Vai atacar', 'No fim do turno, este monstro bate no bairro escrito. Se o bairro perder toda a vida, ele cai e você perde Vida. Vença o monstro antes!'],
+    ['.int.leve', 'avanca', 'Vai andar', 'No fim do turno, os monstros daqui andam uma casa na estrada, chegando mais perto da cidade.'],
     ['.int', 'fortificacao', 'Fica mais forte', 'No fim do turno, este monstro ganha força. Depois, ataca o bairro escrito.'],
-    ['.reimini', null, 'Chefe protegido', 'O chefe espera atrás dos monstros. Só dá para atacar o chefe quando não houver nenhum monstro na estrada.'],
-    ['#rei', null, 'O chefe', 'Bate em você e na cidade todo turno e revida cada carta que o acerta. Use poucas cartas, cada uma forte.'],
-    ['.vc', null, 'Monstro (Vulto)', 'Desce a estrada: Campo, Muralha e Portão. Do Portão, ataca a cidade. Nos cantos de baixo da carta: à esquerda a Vida, à direita o Ataque. Vença pela Espada (Vida a zero) ou, se for gente, pela Palavra (encher as 3 barras). Vencido, a carta dele vira sua.'],
+    ['.reimini', 'guarda_chefe', 'Chefe protegido', 'O chefe espera atrás dos monstros. Só dá para atacar o chefe quando não houver nenhum monstro na estrada.'],
+    ['#rei', 'chefe', 'O chefe', 'Bate em você e na cidade todo turno e revida cada carta que o acerta. Use poucas cartas, cada uma forte.'],
+    ['.vc', 'ataque', 'Monstro (Vulto)', 'Desce a estrada: Campo, Muralha e Portão. Do Portão, ataca a cidade. Nos cantos de baixo da carta: à esquerda a Vida, à direita o Ataque. Vença pela Espada (Vida a zero) ou, se for gente, pela Palavra (encher as 3 barras). Vencido, a carta dele vira sua.'],
     // ---- luta: a cidade ----
     ['.dt .integ', 'integridade', 'Vida do bairro', 'Cada losango verde é uma vida do bairro. Se acabar, o bairro cai e você perde Vida.'],
     ['.dt .dbar span:last-child', 'defesa', 'Defesa do bairro', 'Quanto do ataque o bairro segura. O monstro só tira o que passar da Defesa.'],
@@ -1004,11 +1006,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     // ---- luta: embaixo ----
     ['.orbe', 'acao', 'Energia', 'O número grande é a energia que sobra. Cada carta gasta o número do canto dela. No 1º turno você tem 3; a cada turno, 1 a mais, até 7.'],
     ['.guarda-sel', 'defesa', 'Guarda', 'Segura o revide dos monstros neste turno, antes de tirar sua Vida.'],
-    ['.embalo', null, 'Embalo', 'A cada 2 monstros vencidos no mesmo turno, você ganha 1 de energia.'],
-    ['.combo', null, 'Combo', 'Cada carta jogada no turno deixa as próximas mais fortes, até +2.'],
-    ['.combo-dica', null, 'Dica de combo', 'Diz o que jogar agora para pagar menos ou bater mais. Toque no ? para ver como funciona.'],
-    ['[data-g="brumas"]', null, 'Brumas (para comprar)', 'As cartas que você ainda vai comprar. No começo de cada turno, você compra delas.'],
-    ['[data-g="descarte"]', null, 'Descarte (usadas)', 'As cartas que você já usou. Quando as Brumas acabam, elas voltam a ser compradas.'],
+    ['.embalo', 'embalo', 'Embalo', 'A cada 2 monstros vencidos no mesmo turno, você ganha 1 de energia.'],
+    ['.combo', 'combo', 'Combo', 'Cada carta jogada no turno deixa as próximas mais fortes, até +2.'],
+    ['.combo-dica', 'elo', 'Dica de combo', 'Diz o que jogar agora para pagar menos ou bater mais. Toque no ? para ver como funciona.'],
+    ['[data-g="brumas"]', 'brumas', 'Brumas (para comprar)', 'As cartas que você ainda vai comprar. No começo de cada turno, você compra delas.'],
+    ['[data-g="descarte"]', 'descarte', 'Descarte (usadas)', 'As cartas que você já usou. Quando as Brumas acabam, elas voltam a ser compradas.'],
     ['.mao .cm', null, 'Sua carta', 'O número no canto é quanto custa de energia. Vermelha é Espada: tira Vida. Azul é Palavra: convence gente. Toque nela e depois no monstro que brilhar.'],
     ['#encerrar', null, 'Encerrar turno', 'Quando não quiser jogar mais, toque aqui. Então os monstros feridos batem de volta, os do Portão atacam e a estrada anda.'],
     // ---- Descida ----
@@ -1018,7 +1020,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ['.mels-b', null, 'Melhorias', 'Ajudas que valem até o fim da Descida. Veja os detalhes no baralho.'],
     ['[data-g="moedas"]', null, 'Para o Acampamento', 'Pedras, Chaves e Cinza ficam com você para sempre, mesmo se você cair. Gaste no Acampamento.'],
     ['[data-g="desvendado"]', null, 'Quanto você já viu', 'Quanto do andar você já descobriu. Descobrindo bastante, o chefe dá um prêmio extra.'],
-    ['[data-g="clarear"]', 'oleo', 'Clarear', 'Gasta óleo para mostrar as salas à sua frente, antes de escolher o caminho.'],
+    ['[data-g="clarear"]', 'clarear', 'Clarear', 'Gasta óleo para mostrar as salas à sua frente, antes de escolher o caminho.'],
     ['.dl.t-luta', null, 'Sala de luta', 'Monstros comuns. Prêmio: uma carta nova e Crédito.'],
     ['.dl.t-elite', null, 'Sala de Elite', 'Monstros mais fortes. Prêmio melhor e um baú.'],
     ['.dl.t-bau', null, 'Baú', 'Uma melhoria de graça e óleo.'],
@@ -1026,7 +1028,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     ['.dl.t-santuario', null, 'Santuário', 'Descanse para recuperar Vida, ou melhore uma carta.'],
     ['.dl.t-evento', null, 'Mistério', 'Uma escolha com uma história. Pode ajudar ou custar algo.'],
     ['.dl.t-fenda', null, 'Fenda', 'Esconderijo com Pedras para o Acampamento.'],
-    ['.dl-chefe', null, 'O chefe do andar', 'No fim do mapa. Vença ou convença o chefe para descer ao próximo andar.'],
+    ['.dl-chefe', 'chefe', 'O chefe do andar', 'No fim do mapa. Vença ou convença o chefe para descer ao próximo andar.'],
     ['.dl.pode', null, 'Caminho possível', 'As salas que brilham são as que você pode escolher agora. Não dá para voltar.'],
     ['.dl', null, 'Névoa', 'Sala ainda escondida. Ande até ela ou use Clarear para ver o que tem.'],
     // ---- Acampamento ----
@@ -1994,7 +1996,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   const ICO_NO = { luta: 'ataque', elite: 'fortificacao', mascate: 'credito', santuario: 'esperanca', bau: 'facanha', evento: 'olhar', chefe: 'reves' };
   const RAR_NOME = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara' };
   const dInst = (c, k) => ({ id: c.id, mel: c.mel, uid: 5000 + k });
-  function dBarra() { return `<div class="jbar"><span data-g="vida">${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span data-g="credito">${IC('credito')}${DR.credito}</span><span data-g="oleo" class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span data-g="aliados" title="Aliados">${IC('reforco')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button><button class="ver-explica dbar-exp">O que é?</button></div>${mpBarra()}${melsBarra()}${moedasBarra()}`; }
+  function dBarra() { return `<div class="jbar"><span data-g="vida">${IC('vida')}${DR.vida}/${DR.vidaMax}</span><span data-g="credito">${IC('credito')}${DR.credito}</span><span data-g="oleo" class="${DR.oleo ? '' : 'sem-oleo'}" title="Óleo da lanterna">${IC('oleo')}${DR.oleo}</span><span data-g="aliados" title="Aliados">${IC('aliado')}${DR.aliados}</span><button class="dbar-baralho" id="d-baralho">${IC('carta')}${DR.baralho.length} cartas</button><button class="ver-explica dbar-exp">O que é?</button></div>${mpBarra()}${melsBarra()}${moedasBarra()}`; }
   // as matérias-primas das Casas: a barra inteira é o botão da Oficina do Arauto
   function mpBarra() { const m = DS.mpDe(DR), pode = DS.OFICINA.some(o => DS.ofiPode(DR, o)); return `<button class="mpbar ${pode ? 'pode' : ''}" data-g="materias" id="d-oficina" aria-label="Oficina do Arauto: gastar matérias-primas">${DS.MP_ORDEM.map(k => `<span class="${m[k] ? '' : 'zero'}" title="${DS.MP[k].nome}">${IC(k)}${m[k]}</span>`).join('')}<b>Oficina ›</b></button>`; }
   function mpHTML(g) { const ks = DS.MP_ORDEM.filter(k => g && g[k]); return ks.length ? `<p class="sub mp-g"><b>Das Casas:</b> ${ks.map(k => `<span>${IC(k)}+${g[k]} ${DS.MP[k].nome}</span>`).join('')}</p>` : ''; }
