@@ -137,3 +137,16 @@ Isto substitui o parágrafo **Chefes** da seção anterior.
 Causa do "não funciona no chefe" (achado em 05/12): a carta do chefe não mostrava o aviso de Confunde/Ameaça antes de jogar nem a etiqueta CONFUSO, e pela regra antiga a confusão no chefe valia metade e muitas vezes arredondava para zero. Agora a carta do chefe mostra o modo, o aviso e a etiqueta.
 
 Medição (robô, 400 Descidas, tudo no máximo; pouco confiável): 27%. O robô não sabe trocar de modo de propósito; a leitura real é do jogador.
+
+## Rendição pelo medo: a Ameaça também pode convencer (05/12/2026)
+
+Decisão do autor: "a ameaça no jogo tem que ter uma possibilidade de convencer o inimigo e fazer tipo uma vitória pelas cartas de palavra usando as cartas vermelhas de ameaça. A chance tem que ser pequena, mas tem que existir."
+
+- Toda Ameaça que não fecha o acordo rola uma chance de **Rendição pelo medo**: 3% na 1ª Ameaça do turno naquele alvo, 6% na 2ª seguida, 9% na 3ª, até 12%. Se a Urgência já estava cheia antes do golpe, +2%.
+- Rendeu: as três barras enchem e conta como convencido pela Palavra. O Vulto vira Aliado e deixa a carta, com Prestígio, Esperança e ganho social, como numa conversa bem-sucedida.
+- Chefe na Audiência: um terço da chance, até 4%. Rendido, conta como convencido na Audiência. **O Rei-Cinza e Koschei nunca se rendem** (o Rei-Cinza é o fim da Descida; em Koschei, Espada e Palavra andam juntas, sem Ameaça).
+- A prévia da carta mostra a chance ("· 6% de render") antes de jogar, e o aviso da jogada diz "Rendeu-se!".
+- No tutorial o sorteio fica desligado, para a lição roteirizada não mudar; a lição de Misturar explica a regra numa frase.
+- Na mesa física: role 1d20 depois da Ameaça; rende com 1 (5%), ou com 1 a 2 a partir da 2ª Ameaça seguida no mesmo alvo (proposta para a sessão de arte; a chance exata do digital não cabe num d20).
+
+Medição (robô, 800 Descidas, tudo no máximo; pouco confiável): com 4% por Ameaça e teto de 15%, 38% a 39%; baixei para 3% e teto de 12%: 34% a 37%.
