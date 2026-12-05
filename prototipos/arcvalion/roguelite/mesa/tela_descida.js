@@ -70,7 +70,7 @@
       let miolo = '', rot = '', fundo = `img/nevoa/laje_nevoa_${(a * 3 + i) % 3 + 1}.webp`;
       if (v === 'revelada') { rot = s.sub ? 'Subchefe' : DS.NO[s.tipo].nome; fundo = `img/nevoa/${SALA_IMG[s.tipo] || 'sala_corredor'}.webp`; }
       else if (v === 'rastro' || v === 'visto') { const tp = s.tipo === 'fenda' ? 'corredor' : s.tipo; miolo = icSala(tp, 'rs'); rot = s.sub ? 'Subchefe' : DS.NO[tp].nome; }
-      return `<button class="dl ${v} t-${v === 'revelada' ? s.tipo : 'x'} ${s.visitada ? 'visitada' : ''} ${aqui ? 'aqui' : ''} ${ok ? 'pode' : ''}" data-sala="${k}" ${ok ? '' : 'disabled'} aria-label="${esc(rot || 'Névoa')}" style="background-image:url(${fundo})">
+      return `<button class="dl ${v} t-${v === 'revelada' ? s.tipo : 'x'} ${s.sub ? 'sub' : ''} ${s.visitada ? 'visitada' : ''} ${aqui ? 'aqui' : ''} ${ok ? 'pode' : ''}" data-sala="${k}" ${ok ? '' : 'disabled'} aria-label="${esc(rot || 'Névoa')}" style="background-image:url(${fundo})">
         ${v === 'revelada' ? '' : '<span class="nv"></span>'}${miolo}${rot ? `<small>${esc(rot)}</small>` : ''}${aqui ? '<img class="peao" src="img/nevoa/peao_lanterna.webp" alt="">' : ''}</button>`;
     };
     const linhas = DR.mapa.slice(0, DS.ANDARES - 1).map((l, a) => l.map((s, i) => laje(s, a, i)).join('')).join('');
