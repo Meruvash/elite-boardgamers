@@ -19,6 +19,7 @@
   }
   // FX (Etapa 2): o que acontece logo depois de cada redesenho
   function fxDepois() {
+    if (U.pressa && (P !== U.pressaP || (P && P.rodada !== U.pressaR && !U.ocupado && !U.invasao))) pressaDesliga();   // turno novo: volta ao ritmo normal
     gancho('depoisDoRender');
     const fr = $.querySelector('#toast.fx-res'), mesaR = $.querySelector('.mesa');
     if (fr && mesaR) { const ap = $.getBoundingClientRect(), mb = mesaR.getBoundingClientRect().bottom; fr.style.top = Math.max(80, mb - ap.top - fr.offsetHeight - 4) + 'px'; }
@@ -153,19 +154,25 @@
   }
   ['pointerup', 'pointercancel', 'blur', 'pagehide'].forEach(t => addEventListener(t, () => setTimeout(soltarArrasto, 0)));
   document.addEventListener('visibilitychange', soltarArrasto); document.addEventListener('lostpointercapture', () => setTimeout(soltarArrasto, 0), true);
+  const SEGURAR_MS = 700, SEGURAR_TOL = 10;
+  addEventListener('pointerdown', e => { if (!e.isPrimary) document.querySelectorAll('.mao .cm').forEach(c => c.dispatchEvent(new Event('segurar-cancela'))); }, true);
   function ligarTilt(el) {
     let t0 = 0, timer = null, ini = null, voa = null, alvos = null, uid = 0;
     const mover = e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty('--ry', `${(x - .5) * 22}deg`); el.style.setProperty('--rx', `${(.5 - y) * 22}deg`); el.style.setProperty('--gx', `${x * 100}%`); el.style.setProperty('--gy', `${y * 100}%`); };
     const sob = e => { const t = document.elementFromPoint(e.clientX, e.clientY), v = t && t.closest('.mesa .vc'); return v && alvos.has(v.dataset.v === 'rei' ? 'rei' : +v.dataset.v) ? v : null; };
     const limpa = () => { if (voa) voa.remove(); voa = null; soltarArrasto(); el.classList.remove('saiu'); $.querySelectorAll('.mesa .vc').forEach(v => v.classList.remove('alvo', 'apaga', 'sob')); };
+    el.addEventListener('segurar-cancela', () => clearTimeout(timer));
     el.addEventListener('pointerdown', e => {
       // o × da carta ampliada solta na hora (antes de a carta inclinar e o toque cair fora dele)
       if (e.target.closest && e.target.closest('.solta')) { e.preventDefault(); U.mira = null; const come = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener('click', come, true); }; document.addEventListener('click', come, true); setTimeout(() => document.removeEventListener('click', come, true), 200); return render(); }
       t0 = Date.now(); ini = { x: e.clientX, y: e.clientY }; el.classList.add('inclina'); mover(e); try { el.setPointerCapture(e.pointerId); } catch (x) {}
-      clearTimeout(timer); timer = setTimeout(() => { if (voa) return; U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, 450); });
+      // ABRIR A CARTA INTEIRA PRECISA SER DE PROPÓSITO (autor, 05/12/2026: "às vezes abre sem querer"): segurar parado 0,7 s.
+      // Mexer o dedo mais de 10 px, um segundo dedo na tela ou uma animação em curso cancelam.
+      clearTimeout(timer); if (!e.isPrimary || U.ocupado) return; timer = setTimeout(() => { if (voa || !ini || U.ocupado || !el.isConnected) return; U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid; U.folha = 'inspecionar'; render(); }, SEGURAR_MS); });
     // ARRASTAR (como no Hearthstone e no Slay the Spire): puxar a carta para cima solta ela da mão; largar em cima do alvo joga
     el.addEventListener('pointermove', e => {
+      if (ini && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > SEGURAR_TOL) clearTimeout(timer);   // o dedo andou: não é segurar
       if (voa && !voa.isConnected) { voa = null; ini = null; return; }  // o arrasto foi cancelado por fora (redesenho, perda de foco)
       if (!ini || U.ocupado || (P.treino && TR)) { if (el.classList.contains('inclina')) mover(e); return; }
       if (!voa) {
@@ -370,7 +377,7 @@
     const ov = document.createElement('div'); ov.className = 'rolagem'; ov.setAttribute('role', 'status');
     ov.innerHTML = `<div class="rtit">${d.cam === 'E' ? 'Espada: 1 a 7 acerta' : 'Palavra: 8 a 20 dá um ícone'}</div><div class="rdados">${d.rol.map((x, i) => `<div class="d20g" style="--i:${i};--cor:${FACE_COR[x.f]}"><img class="dimg" src="img/dados/d20_giro_1.webp" alt=""><b>?</b><small></small></div>`).join('')}</div><div class="rres"></div>`;
     $.appendChild(ov); Som.toca('dados');
-    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : 900;
+    const els = [...ov.querySelectorAll('.d20g')], dur = SEM_MOV ? 150 : U.pressa ? 380 : 900;
     let q = 0; const giro = setInterval(() => { q = q % 4 + 1; els.forEach(e => { if (!e.classList.contains('parou')) { e.querySelector('b').textContent = 1 + Math.floor(Math.random() * 20); e.querySelector('.dimg').src = `img/dados/d20_giro_${q}.webp`; } }); }, 70);
     els.forEach((e, i) => setTimeout(() => {
       const x = d.rol[i]; e.classList.add('parou'); if (conta(x)) { e.classList.add('conta'); if (window.FX) FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' || !FX.PAL[x.f] ? null : FX.PAL[x.f].ic); } else if (window.FX) FX.dadoFora(e); e.querySelector('.dimg').src = `img/dados/d20_${FACE_IMG[x.f]}.webp`;

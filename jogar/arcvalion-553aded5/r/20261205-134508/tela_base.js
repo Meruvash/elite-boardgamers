@@ -36,6 +36,26 @@
   document.addEventListener('dragstart', e => { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, true);
   const ARC_GANCHOS = window.ARC_GANCHOS = window.ARC_GANCHOS || {};   // o tabuleiro.js e o fx.js carregam antes e já penduram aqui: completa, não troca
   ['depoisDoRender', 'antesDoFimDoTurno', 'fimDoTurno', 'antesDoVoo', 'noImpacto', 'aoVencer'].forEach(k => { if (!Array.isArray(ARC_GANCHOS[k])) ARC_GANCHOS[k] = []; });
+  // PRESSA (autor, 05/12/2026: "se a pessoa clica numa carta durante a animação, ela está com pressa: as próximas animações
+  // desse turno têm de ser mais rápidas"). Tocar numa carta, na cena do tabuleiro ou nos dados enquanto uma animação passa liga
+  // o modo rápido: FX.velocidade e TAB.velocidade (os botões de ritmo do fx.js e do tabuleiro.js) ficam PRESSA.fator vezes maiores,
+  // e os dados rolam mais curto. Vale até o fim do turno, a cena do fim do turno inclusive; no turno seguinte, volta ao normal.
+  const PRESSA = { fator: 2.2, base: null };
+  function pressaLiga() {
+    if (U.pressa || !P || P.treino) return;
+    U.pressa = true; U.pressaR = P.rodada; U.pressaP = P;
+    PRESSA.base = { fx: window.FX ? FX.velocidade || 1 : 1, tab: window.TAB ? TAB.velocidade || 1 : 1 };
+    if (window.FX) FX.velocidade = PRESSA.base.fx * PRESSA.fator; if (window.TAB) TAB.velocidade = PRESSA.base.tab * PRESSA.fator;
+  }
+  function pressaDesliga() {
+    if (!U.pressa) return; U.pressa = false;
+    if (PRESSA.base) { if (window.FX) FX.velocidade = PRESSA.base.fx; if (window.TAB) TAB.velocidade = PRESSA.base.tab; } PRESSA.base = null;
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!P || P.treino || U.pressa || !e.target || !e.target.closest) return;
+    const anim = document.querySelector('.tab-cena, .rolagem, .golpe-chefe, .cm-voa, .voando, .fx-voo');
+    if (anim && e.target.closest('#mao, .mao, .tab-cena, .rolagem, .golpe-chefe')) pressaLiga();
+  }, true);
   function gancho(nome, ...args) {
     const fs = ARC_GANCHOS[nome]; if (!fs || !fs.length) return [];
     const ctx = { P, M: window.MESA, U, Som: typeof Som !== 'undefined' ? Som : null, render: () => render() }, out = [];
