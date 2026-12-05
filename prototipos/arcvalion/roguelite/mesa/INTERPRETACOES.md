@@ -120,3 +120,20 @@ Decisão do autor: "A mecânica do confundir e ameaçar precisa combar: o uso de
 **Medição (robô, 400 Descidas, tudo no máximo; o robô é pouco confiável):** sem a mistura, 28% de vitória; com a mistura, 38%. A diferença é de 10 pontos, o teto pedido. Antes de hoje o robô marcava 8% a 13%: ele trocava de caminho no chefe e zerava o próprio progresso. Com os caminhos juntos no chefe isso acabou.
 
 Números em `MISTURA` (`motor_mesa.js`): `desnorteado: 3`, `atordoado: 5`, `sobraViraValor: 2` (a partir da 2ª Ameaça), `apavorado: 3`, `guardaApavorado: 2`.
+
+## Chefes: BATALHA ou AUDIÊNCIA, e a troca com 4 cartas (05/12/2026)
+
+Decisão do autor: "caso alguém queira mudar a opção inicial, que era usar a espada contra o chefe e lutar, e passar a usar a palavra para ter uma audiência, essa pessoa precisa gastar 4 cartas consecutivas. Aí ninguém faz isso sem querer. Só troca de batalha para audiência e de audiência para batalha quem tiver certeza."
+
+Isto substitui o parágrafo **Chefes** da seção anterior.
+
+- A primeira carta jogada num chefe que conversa escolhe o modo: Espada abre a **BATALHA**, Palavra abre a **AUDIÊNCIA**. O modo fica escrito na carta do chefe.
+- Na BATALHA, carta de Palavra não avança a conversa: só **Confunde** (a próxima Espada bate mais). Na AUDIÊNCIA, carta de Espada não fere: só **Ameaça** (sobe a Urgência, custa Confiança).
+- Para trocar de modo, jogue **4 cartas seguidas do outro tipo** no chefe. As três primeiras Confundem ou Ameaçam como sempre e a carta mostra "troca 1/4, 2/4, 3/4". Na quarta o modo vira e o Confuso acumulado se apaga. Uma carta do tipo do modo atual no meio zera a contagem.
+- O progresso do modo antigo (dano ou barras) fica guardado: quem volta não recomeça do zero.
+- **O Imortal** é a exceção: nele Espada e Palavra andam juntas, sem modo e sem mistura, porque a mecânica dele depende das duas.
+- Vultos comuns e Elites não mudam.
+
+Causa do "não funciona no chefe" (achado em 05/12): a carta do chefe não mostrava o aviso de Confunde/Ameaça antes de jogar nem a etiqueta CONFUSO, e pela regra antiga a confusão no chefe valia metade e muitas vezes arredondava para zero. Agora a carta do chefe mostra o modo, o aviso e a etiqueta.
+
+Medição (robô, 400 Descidas, tudo no máximo; pouco confiável): 27%. O robô não sabe trocar de modo de propósito; a leitura real é do jogador.

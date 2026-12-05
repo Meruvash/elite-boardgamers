@@ -6,7 +6,9 @@ function jogarLuta(P) {
       let melhor = null;
       for (const c of P.mao) { if (!M.podeJogar(P, c)) continue; const ef = M.EF[c.id]; if (!ef.cam) continue;
         for (const a of M.alvosDe(P, c)) { const id = a.esp === 'rei' ? 'rei' : a.v.uid; const pv = M.previa(P, c.uid, id); if (!pv) continue;
-          const nota = pv.chance * 2 + (a.esp === 'portao' ? .5 : 0) + (pv.cam === 'E' ? (pv.min + pv.dados * .35) / Math.max(1, pv.resta) : .4) - (pv.zera ? .5 : 0);
+          let nota = pv.chance * 2 + (a.esp === 'portao' ? .5 : 0) + (pv.cam === 'E' ? (pv.min + pv.dados * .35) / Math.max(1, pv.resta) : .4) - (pv.zera ? .5 : 0);
+          // chefe (05/12/2026): o robô escolhe a batalha e não troca de modo sem querer; confundir vale pouco, ameaçar não vale
+          if (a.esp === 'rei' && pv.mist) nota = pv.mist === 'confunde' ? 0.15 : 0.02; else if (a.esp === 'rei' && pv.abre === 'audiencia') nota -= 1;
           // SABIDO=1: joga do barato para o caro e puxa ícone com ícone (quem sabe combar)
           const sab = process.env.SABIDO === '1' ? 0.35 * M.degrauDe(P, c) + (M.eloDe(P, c) ? 0.35 : 0) - 0.3 * M.CARTA[c.id].custo + (P.mao.some(o => o !== c && M.CARTA[o.id].custo > M.CARTA[c.id].custo) ? 0.3 : 0) : 0;
           if (!melhor || nota + sab > melhor.nota) melhor = { uid: c.uid, alvo: id, nota: nota + sab }; } }
