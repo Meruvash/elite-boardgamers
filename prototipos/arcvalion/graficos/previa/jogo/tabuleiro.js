@@ -187,6 +187,11 @@
       cena.el.addEventListener('pointerdown', sai);
       const mao = cena.el.classList.contains('meio') && document.getElementById('mao');
       if (mao) { mao.addEventListener('pointerdown', sai, { capture: true, once: true }); cena.solta = () => mao.removeEventListener('pointerdown', sai, { capture: true }); }
+      if (mao) cena.el.addEventListener('pointerdown', ev => {   // meio do turno: o toque fora da mão fecha a cena e segue para o alvo embaixo (Vulto, chefe, botão)
+        cena.el.style.pointerEvents = 'none';
+        addEventListener('pointerup', up => { const alvo = document.elementFromPoint(up.clientX, up.clientY), b = alvo && alvo.closest('button, [data-v], [role="button"]');
+          if (b && !b.closest('.tab-cena')) b.click(); }, { once: true, capture: true });
+      }, { capture: true });
       cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
       cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
       Promise.resolve().then(roteiro).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
@@ -333,7 +338,10 @@
     if (reduz() || !TAB.relevante(antes, depois)) return Promise.resolve(false);
     const A = lugarDe(antes), B = lugarDe(depois), saiu = [...A.keys()].some(u => !B.has(u)), chegou = [...B.keys()].some(u => !A.has(u));
     const titulo = opts.titulo || (saiu ? (opts.aliado ? 'Convenceu!' : 'Vulto vencido') : chegou ? 'Chegam Vultos' : 'No tabuleiro');
-    return naFila(() => espera(opts.atraso || 0).then(() => cenaMudanca(antes, depois, { ...opts, titulo })).then(() => true));
+    return naFila(() => espera(opts.atraso || 0).then(() => {
+      if (document.querySelector('#mao .cm.mirando')) return false;   // quem joga rápido já escolheu a próxima carta: a cena não se põe na frente
+      return cenaMudanca(antes, depois, { ...opts, titulo }).then(() => true);
+    }));
   };
   /* compatibilidade com a primeira versão */
   TAB.vitoria = (antes, uid, aliado, atraso = 0) => {
