@@ -154,6 +154,24 @@ O `U.fxFotoFim = null` dentro do gancho pode ficar, mas não faz mais nada. A `<
 
 Testado sobre a 070458 nos dois jeitos, só com os ganchos e com as trocas antigas mais o tabuleiro.js novo: 3 turnos jogando, uma cena por vez, o resumo não abre, nenhum erro. A arte nova dos bairros aparece recortada no hexágono e não colide com os quadradinhos.
 
+### 2h. Mapas por lugar da Descida: chão do tabuleiro, ar animado e subchefe (pedido do autor de 05/12/2026; o ar e o subchefe AGUARDAM aprovação no laboratório)
+
+Laboratório: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/lab/ambiente
+
+1. **Chão do tabuleiro** (pedido do construtor; pode entrar já): o tabuleiro.js usa `TAB.base + (TAB.chao || 'img/mesa/mapa_jornada.webp')` no `.chao`, e o jogo põe `TAB.chao` a cada render.
+2. **Ar animado por lugar** (`lab/ambiente.js`, objeto `AMB`, uns 11 KB):
+   - Um `<canvas>` desenhado em código, sem imagem.
+   - Criptas: cinza caindo. Rio: correnteza de cinza e o feixe do farol varrendo. Salões: gotas que pingam do teto e abrem rodas no chão, e poeira que brilha num facho de luz. Floresta: folhas girando, esporos que sobem piscando e raízes balançando nos cantos. Coração: a Névoa batendo "tum-tum", com brasas subindo no ritmo e a borda escura apertando a cada batida.
+   - Leveza: até ~70 partículas, carimbos pré-desenhados, densidade de pixel no máximo 1,5, pausa com a aba escondida e nada com "Reduzir movimento". Medido: 60 quadros por segundo; testado no Chromium e no WebKit, sem erro.
+   - Integração, depois da aprovação:
+     - (a) o jogo põe `data-lugar="<lugar>"` na `.mesa.playmat` quando `lugarDaFase()` não é null;
+     - (b) carregar `ambiente.js` antes do tabuleiro.js e chamar `AMB.vigiar()` uma vez. Ele se pendura no `depoisDoRender`, põe o canvas na mesa, entre o fundo e as cartas (`isolation: isolate` na mesa e `z-index: -1` no canvas), reaproveita o mesmo canvas a cada render e define `TAB.lugar`. Com isso, a cena do tabuleiro também mostra o ar do lugar sobre o chão.
+3. **Subchefe no mapa** (`lab/subchefe.css`, só CSS):
+   - Um aro de brasa e ouro gira devagar em volta das lajes da fileira do subchefe, e o rótulo vira uma placa de lacre. Na Névoa, o aro fica mais baixo.
+   - Integração: o jogo põe a classe `sub` no botão `.dl` quando `s.sub` (em qualquer vista, menos rocha) e acrescenta o subchefe.css ao estilo.
+
+Pesquisa: para partículas, tsParticles (MIT) e particles.js (MIT, parado) resolvem, mas trazem dezenas de KB de biblioteca para o que aqui são 5 receitas. Partículas em CSS criam um elemento por partícula e pesam no redesenho. Ficou um canvas próprio, com as técnicas de desempenho do guia de canvas da MDN: desenhar fora da tela uma vez e só copiar, sem shadowBlur e um requestAnimationFrame por cena.
+
 ## 3. Só no laboratório (ainda não ligado)
 
 | Melhoria | Função | Observação |

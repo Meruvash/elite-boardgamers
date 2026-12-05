@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcvalion · laboratório: o ar de cada lugar da Descida</title>
+<base href="/jogar/arcvalion-553aded5/r/20261205-070458/">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="/prototipos/arcvalion/graficos/lab/subchefe.css">
+<style>
+  body { margin: 0; min-height: 100vh; background: #0b0810; color: #f3e6c8; font: 16px/1.4 system-ui, sans-serif; }
+  .lab { max-width: 430px; margin: 0 auto; padding: 10px 10px 40px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; } p.nota { margin: 4px 0 10px; color: #cdbb98; font-size: 15px; }
+  .lugares { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .lugares button { flex: 1 1 30%; padding: 9px 6px; border-radius: 10px; border: 1px solid #6a5232; background: #20161c; color: #f3e6c8; font: 700 15px system-ui; }
+  .lugares button.on { background: linear-gradient(#e9c46a, #b98a32); color: #2a1a0a; border-color: #ffe08a; }
+  .demo-mesa { position: relative; height: 430px; border-radius: 14px; overflow: hidden; isolation: isolate; background: #120c10 center / cover no-repeat; box-shadow: inset 0 0 0 1px #4a3a28, 0 6px 20px #000; }
+  .demo-mesa .cartas { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; }
+  .demo-mesa .cartas img { width: 92px; border-radius: 8px; box-shadow: 0 4px 12px #000; }
+  .demo-mesa .rot { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 8px; background: rgba(10,6,12,.6); font: 700 15px system-ui; }
+  .linha { display: flex; gap: 8px; margin: 10px 0; } .linha button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #6a5232; background: #20161c; color: #f3e6c8; font: 700 15px system-ui; }
+  h2 { font-size: 18px; margin: 22px 0 4px; }
+  .dgrade { margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="lab">
+  <h1>O ar de cada lugar da Descida</h1>
+  <p class="nota">Animado em código, sem imagem nova. O fundo aqui é o corte que o jogo já tem; o mapa temático da sessão de arte entra no lugar dele. As cartas ficam por cima do ar.</p>
+  <div class="lugares" id="lugares"></div>
+  <div class="demo-mesa" id="mesa"><span class="rot" id="rot"></span>
+    <div class="cartas"><img src="cartas/jogo/a_palavra_do_cacador.webp" alt=""><img src="cartas/jogo/a_promessa_cumprida.webp" alt=""><img src="cartas/jogo/a_porta_aberta_frente.webp" alt=""></div></div>
+  <div class="linha"><button id="cena">Ver no tabuleiro (fim do turno)</button></div>
+
+  <h2>Subchefe no mapa da Descida</h2>
+  <p class="nota">A fileira do andar 3 é do subchefe: um aro de brasa e ouro gira devagar em volta das lajes, e o rótulo vira uma placa de lacre. Na Névoa o aro continua, mais baixo, para avisar de longe.</p>
+  <div class="dgrade" id="grade"></div>
+</div>
+<script src="/prototipos/arcvalion/graficos/lab/ambiente.js"></script>
+<script src="/prototipos/arcvalion/graficos/lab/tabuleiro.js"></script>
+<script>
+  const NOMES = { criptas: 'Criptas', rio: 'Rio', saloes: 'Salões', floresta: 'Floresta', coracao: 'Coração' };
+  const mesa = document.getElementById('mesa'); let amb = null, lugar = 'criptas';
+  function por(l) {
+    lugar = l; if (amb) amb.desligar();
+    mesa.style.backgroundImage = `linear-gradient(rgba(10,7,12,.15), rgba(10,7,12,.45)), url(img/nevoa/corte_${l}.webp)`;
+    document.getElementById('rot').textContent = NOMES[l];
+    amb = AMB.ligar(mesa, l, { z: -1 });
+    document.querySelectorAll('#lugares button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  }
+  document.getElementById('lugares').innerHTML = AMB.lugares.map(l => `<button data-l="${l}">${NOMES[l]}</button>`).join('');
+  document.getElementById('lugares').onclick = e => { const b = e.target.closest('button'); if (b) por(b.dataset.l); };
+  por('criptas');
+  // a cena do tabuleiro com dados de demonstração
+  const vt = (uid, nome, id, vida, atk) => ({ uid, nome, fort: 0, arte: `cartas/jogo/${id}_vulto.webp`, vida, atk });
+  const bairros = [['celeiro', 'Celeiro'], ['mercado', 'Mercado'], ['forja', 'Forja'], ['muralha', 'Muralha']].map(([id, nome]) => ({ id, nome, integ: 6, max: 6, caido: false, prot: 0 }));
+  document.getElementById('cena').onclick = () => {
+    TAB.lugar = lugar;
+    const antes = { ondas: { campo: { dist: 1, vultos: [vt(1, 'Saqueador de Celeiro', 'a_palavra_do_cacador', 4, 2)] }, muralha: null, portao: { dist: 2, vultos: [vt(2, 'Cobrador dos Lenmark', 'acordo_de_ouro', 6, 3)] } },
+      acamp: [[], [], [], []], bairros, alvo: 2, vida: 10, merc: 1 };
+    const depois = JSON.parse(JSON.stringify(antes)); depois.ondas = { campo: { dist: 0, vultos: [vt(3, 'Mercenário sem Soldo', 'ameaca_velada', 3, 2)] }, muralha: { dist: 1, vultos: [antes.ondas.campo.vultos[0]] }, portao: null };
+    depois.bairros[2].integ = 3; depois.alvo = 1;
+    TAB.invasao(antes, depois, { energia: 5 });
+  };
+  // lajes de demonstração, com as classes do jogo
+  const L = (cls, bg, rot, nv) => `<button class="dl ${cls}" style="background-image:url(img/nevoa/${bg}.webp)">${nv ? '<span class="nv"></span>' : ''}${rot ? `<small>${rot}</small>` : ''}</button>`;
+  document.getElementById('grade').innerHTML =
+    L('revelada t-luta visitada', 'sala_luta', 'Luta') + L('revelada t-bau', 'sala_bau', 'Baú') + L('revelada t-corredor visitada aqui', 'sala_corredor', 'Corredor') + L('rocha', 'laje_nevoa_1', '') +
+    L('revelada t-elite sub pode', 'sala_elite', 'Subchefe') + L('rastro t-x sub', 'laje_nevoa_2', 'Subchefe', 1) + L('visto t-x sub', 'laje_nevoa_3', 'Subchefe', 1) + L('revelada t-elite sub', 'sala_elite', 'Subchefe') +
+    L('visto t-x', 'laje_nevoa_1', 'Luta', 1) + L('visto t-x', 'laje_nevoa_2', '', 1) + L('rastro t-x', 'laje_nevoa_3', 'Mascate', 1) + L('visto t-x', 'laje_nevoa_1', '', 1);
+</script>
+</body>
+</html>
