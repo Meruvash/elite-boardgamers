@@ -38,9 +38,9 @@
     ['.dt .dbar span:last-child', 'defesa', 'Defesa do bairro', 'Quanto do ataque o bairro segura. O monstro só tira o que passar da Defesa.'],
     ['.dt', null, 'Bairro da cidade', 'É o que você protege. Os monstros que chegam ao Portão atacam os bairros.'],
     // ---- luta: embaixo ----
-    ['.orbe', 'acao', 'Energia', 'O número grande é a energia que sobra. Cada carta gasta o número do canto dela. No 1º turno você tem 3; a cada turno, 1 a mais, até 7.'],
+    ['.orbe', 'acao', 'Energia', 'O número grande é a energia que sobra. Cada carta gasta o número do canto dela. Ela cresce a cada turno: 3, 4, 5, 5, 6, 6 e chega a 7.'],
     ['.guarda-sel', 'defesa', 'Guarda', 'Segura o revide dos monstros neste turno, antes de tirar sua Vida.'],
-    ['.embalo', 'embalo', 'Embalo', 'A cada 2 monstros vencidos no mesmo turno, você ganha 1 de energia.'],
+    ['.embalo', 'embalo', 'Embalo', 'A cada 2 monstros vencidos no mesmo turno, você ganha 1 de energia. Somando tudo o que dá energia extra, no máximo 2 por turno.'],
     ['.combo', 'combo', 'Combo', 'Cada carta jogada no turno deixa as próximas mais fortes, até +2.'],
     ['.combo-dica', 'elo', 'Dica de combo', 'Diz o que jogar agora para pagar menos ou bater mais. Toque no ? para ver como funciona.'],
     ['[data-g="brumas"]', 'brumas', 'Brumas (para comprar)', 'As cartas que você ainda vai comprar. No começo de cada turno, você compra delas.'],

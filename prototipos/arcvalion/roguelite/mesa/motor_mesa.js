@@ -33,10 +33,11 @@
   // ENERGIA QUE CRESCE (decisão do autor, 05/12/2026: "Energias pros custos mais elevados aumenta a cada turno").
   // 1º turno da luta: 3; cada turno seguinte, +1; teto 7 (o custo mais alto planejado). Ideia de gênero dos jogos de cartas
   // com recurso crescente por turno. Fica fora do modo antigo (ritmo desligado = o Teste 1 do kit, sem mudança).
-  const RAMPA = { cada: 1, teto: 7 };
+  const RAMPA = { cada: 1, teto: 7, tabela: globalThis.RAMPA_SIM ? String(globalThis.RAMPA_SIM).split(',').map(Number) : [3, 4, 5, 5, 6, 6, 7] };   // decisão do autor (05/12/2026): chega a 7, mais devagar depois do 3º turno   // tabela: energia de cada turno (o último valor se repete)
   function energiaDoTurno(P) {
     if (!P.ritmo) return REGRAS.acoes;
     if (globalThis.SEM_RAMPA || P.treino) return REGRAS.ritmo.acoes;   // no treino as lições contam com 3
+    if (RAMPA.tabela) { const t = RAMPA.tabela; return t[Math.min(t.length, P.rodada || 1) - 1]; }
     return Math.min(RAMPA.teto, REGRAS.ritmo.acoes + RAMPA.cada * Math.max(0, (P.rodada || 1) - 1));
   }
   // BAIRRO COM UM NÚMERO SÓ (decisão do autor, 05/12/2026: "Integridade e defesa do bairro virar um número só").
@@ -135,7 +136,7 @@
     const rf = P.rodadaF; rf.elos = rf.elos || new Set();
     if (elo) { rf.elos.add(elo); rf.nElos = (rf.nElos || 0) + 1; pas.push({ t: 'combo', txt: `Elo de ${NOME_ELO[elo]}: ${CARTA[inst.id].nome} custou 1 a menos.` }); }
     rf.ultimaElem = ICONES(inst.id).join(''); rf.eloLivre = false;
-    if ((rf.nElos || 0) >= eloMax(P) && !rf.corrente) { rf.corrente = true; comprar(P, 1, pas); if (P.leg && P.leg.mel && P.leg.mel.corrente) P.acoes++; pas.push({ t: 'energia', txt: `Corrente completa (${eloMax(P)} elos): +1 carta${P.leg && P.leg.mel && P.leg.mel.corrente ? ' e +1 de energia (Corrente Dourada)' : ''}.` }); }
+    if ((rf.nElos || 0) >= eloMax(P) && !rf.corrente) { rf.corrente = true; comprar(P, 1, pas); if (P.leg && P.leg.mel && P.leg.mel.corrente) P.acoes += ganhaExtra(P, 1); pas.push({ t: 'energia', txt: `Corrente completa (${eloMax(P)} elos): +1 carta${P.leg && P.leg.mel && P.leg.mel.corrente ? ' e +1 de energia (Corrente Dourada)' : ''}.` }); }
   }
   // "Compre 1 carta": 1 carta do descarte, ao acaso (sem descarte, das Brumas)
   function comprar(P, n, pas) { let k = 0; for (let j = 0; j < n; j++) { let c = null; if (P.descarte.length) c = P.descarte.splice(Math.floor(P.r() * P.descarte.length), 1)[0]; else c = tirarDasBrumas(P, pas); if (!c) break; P.mao.push(c); k++; } if (k && pas) pas.push({ t: 'compra', txt: `Comprou ${k} carta${k > 1 ? 's' : ''}.` }); return k; }
@@ -160,7 +161,14 @@
   // O Vulto no verso, com as faces de trás das melhorias encaixadas.
   // Vulto de Brasa (pedido do editor, 04/12/2026): uma parte dos Vultos carrega uma brasa visível; vencê-lo dá energia extra
   // e a carta volta pronta (custo 0 neste turno). Embalo: cada vitória pode devolver energia (REGRAS.ritmo.venceAcao).
-  function marcarBrasa(P, v) { if (P.ritmo && P.r() < (REGRAS.ritmo.brasaChance || 0) + ((P.leg && P.leg.brasaBonus) || 0)) v.brasa = true; if (P.leg && P.leg.atkExtra) v.atkBase += P.leg.atkExtra; if (P.leg && P.leg.fortExtra) v.fort += P.leg.fortExtra; return v; }
+  // TETO DE ENERGIA EXTRA (feedback de jogador, 05/12/2026: bola de neve). Embalo, Brasa, Coroa de Brasa, Corrente e Cinto
+  // somam no máximo EXTRA.max de energia por turno. As cartas que dizem "+N ação" no próprio texto ficam fora do teto.
+  const EXTRA = { max: globalThis.EXTRA_MAX_SIM != null ? +globalThis.EXTRA_MAX_SIM : 2 };
+  function ganhaExtra(P, n) { if (!P.rodadaF) return n; const ja = P.rodadaF.extra || 0, d = Math.max(0, Math.min(n, EXTRA.max - ja)); P.rodadaF.extra = ja + d; return d; }
+  // FORÇA DA PROFUNDEZA: na Descida, os Vultos de cada luta ganham Vida, Ataque e Palavra (encontro.forca), para a luta comum
+  // ficar mais difícil ao descer, como o jogador fica mais forte.
+  function forcaProf(P, v) { const f = P.encontro && P.encontro.forca; if (!f || v.forcaOk) return; v.forcaOk = true; v.vidaBase += f.vida || 0; v.atkBase += f.atk || 0; if (v.palBase && f.pal) for (const k of ['C', 'V', 'U']) v.palBase[k] += f.pal; }
+  function marcarBrasa(P, v) { forcaProf(P, v); if (P.ritmo && P.r() < (REGRAS.ritmo.brasaChance || 0) + ((P.leg && P.leg.brasaBonus) || 0)) v.brasa = true; if (P.leg && P.leg.atkExtra) v.atkBase += P.leg.atkExtra; if (P.leg && P.leg.fortExtra) v.fort += P.leg.fortExtra; return v; }
   function vultoDaCarta(inst) {
     const b = CARTA[inst.id].vulto, criatura = !b.pal;
     let vida = b.vida, atk = b.atk; const pal = b.pal ? { C: b.pal.C || 0, V: b.pal.V || 0, U: b.pal.U || 0 } : null;
@@ -622,7 +630,7 @@
     if (espDe(inst, 'compra') && !(P.rodadaF.espCompra && P.rodadaF.espCompra.has(inst.uid))) { (P.rodadaF.espCompra = P.rodadaF.espCompra || new Set()).add(inst.uid); pas.push({ t: 'efeito', txt: 'Elmo de Vigia:' }); comprar(P, 1, pas); }
     if (venceu && cam === 'P' && espDe(inst, 'vitCompra')) { pas.push({ t: 'efeito', txt: 'O Fio de Ariadne: convenceu, compre 1 carta.' }); comprar(P, espDe(inst, 'vitCompra'), pas); }
     if (venceu && cam === 'P' && espDe(inst, 'vitCuraP')) { const a0 = P.vida; P.vida = Math.min(P.vidaMax || REGRAS.vida, P.vida + espDe(inst, 'vitCuraP')); if (P.vida > a0) pas.push({ t: 'efeito', txt: `O Alívio Vendido: convenceu, +${P.vida - a0} de Vida.` }); }
-    if (venceu && espDe(inst, 'vitAcao')) { P.acoes += espDe(inst, 'vitAcao'); pas.push({ t: 'energia', txt: 'Cinto de Couro Cru: +1 de energia.' }); }
+    if (venceu && espDe(inst, 'vitAcao')) { P.acoes += ganhaExtra(P, espDe(inst, 'vitAcao')); pas.push({ t: 'energia', txt: 'Cinto de Couro Cru: +1 de energia.' }); }
     if (venceu && espDe(inst, 'vitCura')) { const a0 = P.vida; P.vida = Math.min(P.vidaMax || REGRAS.vida, P.vida + espDe(inst, 'vitCura')); if (P.vida > a0) pas.push({ t: 'efeito', txt: `Amuleto de Ervas: +${P.vida - a0} de Vida.` }); }
     if (ef.acao) { P.acoes += ef.acao; pas.push({ t: 'efeito', txt: `+${ef.acao} ação.` }); }
     if (ef.proxima) P.rodadaF.proxima = { ...ef.proxima };
@@ -693,12 +701,12 @@
     }
     tirarDaMesa(P, v);
     if (v.carta) P.mao.push(v.carta); P.vultosVencidos++;
-    if (P.leg && P.leg.mel && P.leg.mel.coroa && !P.rodadaF.coroaUsada) { P.rodadaF.coroaUsada = true; P.acoes++; pas.push({ t: 'energia', txt: 'Coroa de Brasa: o 1º Vulto vencido no turno dá +1 de energia.' }); }
+    if (P.leg && P.leg.mel && P.leg.mel.coroa && !P.rodadaF.coroaUsada) { P.rodadaF.coroaUsada = true; P.acoes += ganhaExtra(P, 1); pas.push({ t: 'energia', txt: 'Coroa de Brasa: o 1º Vulto vencido no turno dá +1 de energia.' }); }
     if (P.ritmo) {
       // Embalo: a cada N vitórias no mesmo turno, +1 de energia (a 2ª, a 4ª...)
       P.rodadaF.vitorias = (P.rodadaF.vitorias || 0) + 1;
       const embalo = REGRAS.ritmo.embaloCada && P.rodadaF.vitorias % REGRAS.ritmo.embaloCada === 0 && P.rodadaF.vitorias / REGRAS.ritmo.embaloCada <= (REGRAS.ritmo.embaloMax ?? 99) ? 1 : 0;
-      const ganho = (REGRAS.ritmo.venceAcao || 0) + embalo + (v.brasa ? REGRAS.ritmo.brasaAcao || 0 : 0);
+      const ganho = ganhaExtra(P, (REGRAS.ritmo.venceAcao || 0) + embalo + (v.brasa ? REGRAS.ritmo.brasaAcao || 0 : 0));
       if (v.brasa && v.carta) v.carta.pronta = P.rodada;
       if (ganho) { P.acoes = Math.min(REGRAS.ritmo.acoesMax || 99, P.acoes + ganho); pas.push({ t: 'energia', n: ganho, brasa: !!v.brasa, txt: v.brasa ? `Brasa! ${v.nome} vencido: +${ganho} de energia, e ${CARTA[v.carta.id].nome} volta pronta (custo 0 neste turno).` : `Embalo: ${P.rodadaF.vitorias} vitórias neste turno, +${ganho} de energia.` }); }
     }
@@ -1330,7 +1338,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { BAIRRO_DEF_VIDA, escudoBairro, RENDICAO, chanceRendicao, RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, chefeReage, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { EXTRA, ganhaExtra, BAIRRO_DEF_VIDA, escudoBairro, RENDICAO, chanceRendicao, RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, chefeReage, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
