@@ -354,3 +354,10 @@ A 141001 copiou o `tabuleiro.js` com o código dos marcos (2t), mas sem `img/mar
 ## Regra combinada com o construtor (05/12/2026)
 
 O que ainda espera o autor, quando mora num arquivo que já está no jogo (como o `tabuleiro.js`), vai atrás de uma chave desligada (`global.TAB_<COISA>_LIGADO` ou equivalente) ou num arquivo à parte. Assim o construtor sempre pode copiar o arquivo mais novo do laboratório sem levar o que não foi aprovado. Ele liga a chave quando o autor aprovar.
+
+## 2w. Placa nova do Vulto, molde "vulto2" (item 9; amostras da sessão de arte, commit c68138a; AGUARDA aprovação do autor)
+
+Prévia à parte: `/prototipos/arcvalion/graficos/previa/vulto2/`. É a mesma prévia do jogo, mas todo Vulto em jogo vira, em rodízio, uma das 3 amostras (Cavaleiro Sem Rosto, O Vigia dos Mil Olhos, Arauto Banido). Isso é só da prévia, feito com `lab/amostra_vulto2.js`; a Palavra e os ícones embaixo da carta continuam os do Vulto original, então podem não bater com o texto.
+- **O que muda na placa**: a ilustração ganha cerca de 20% de altura; o escudo da Vida e a moeda do Ataque descem para a borda de baixo da arte; a caixa de texto fica mais baixa. As caixas do manifesto acompanham (Vida [0.0706, 0.5205, 0.1882, 0.6167], Ataque [0.7926, 0.519, 0.9324, 0.612], marcas [0.2132, 0.5327, 0.7794, 0.6108]).
+- **Conferido em 390×844**: na mesa (cartas de ~110 px) e na carta ampliada, os números vivos caem certinho no escudo e na moeda; o nome e o texto continuam legíveis na ampliada; nenhum erro nem 404.
+- **Se aprovado**: não é código. A sessão de arte (ou a do jogo) gera todas as cartas de Vulto no molde novo pelo kit, com o manifesto novo; o jogo não muda nada, porque já lê as caixas do manifesto.
