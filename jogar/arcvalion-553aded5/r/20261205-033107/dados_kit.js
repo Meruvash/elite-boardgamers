@@ -3544,8 +3544,8 @@
     "habil": "",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Assembleia no Mercado",
@@ -3596,8 +3596,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Malho do Mestre-Ferreiro",
@@ -3637,8 +3637,8 @@
     "habil": "",
     "esp": "+3 Crédito e 1 Espólio raro"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Promessa Diante de Todos",
@@ -3691,8 +3691,8 @@
     "caido_atk": 4,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Carga dos Lanceiros",
@@ -3742,8 +3742,8 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Palavra do Conselho",
@@ -3796,8 +3796,8 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "Golpe Decisivo",
@@ -3838,8 +3838,8 @@
     "habil": "",
     "esp": "+3 Crédito e 1 Espólio raro, +1 Prestígio"
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "O Grande Acordo",
@@ -3893,8 +3893,8 @@
     "caido_atk": 5,
     "habil": ""
    },
-   "arte": false,
-   "leitura": false
+   "arte": true,
+   "leitura": true
   },
   {
    "nome": "O Monge Estudioso",

@@ -435,9 +435,12 @@
       confundir(P, v, ic.C + ic.V + ic.U + qualquer + rol.filter(x => x.f !== 'E').length, pas, false, inst);
     } else if (modo === 'ameaca') {
       const need = rei ? REI_PAL(P) : palV(v), antes = { ...v.prog };
+      const chRend = chanceRendicao(P, v, need, (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1, rei);
       ameacar(P, v, E + rol.filter(x => x.f === 'E').length, need, pas, false, inst);
-      pas.push({ t: 'progresso', cam: 'P', antes, prog: { ...v.prog }, precisa: need });
       venceu = PAL.every(k => v.prog[k] >= need[k]);
+      if (!venceu && chRend > 0 && !(P.treino && P.rendFixo == null)) { const sorte = P.rendFixo != null ? P.rendFixo : Math.floor(P.r() * 100);
+        if (sorte < chRend) { PAL.forEach(k => { v.prog[k] = need[k]; }); venceu = true; v.rendeu = true; pas.push({ t: 'efeito', rend: true, txt: `Rendição pelo medo! ${rei ? P.rei.nome : v.nome} baixa a guarda e aceita o acordo (chance de ${chRend}%).` }); } }
+      pas.push({ t: 'progresso', cam: 'P', antes, prog: { ...v.prog }, precisa: need });
     } else if (cam === 'E') {
       const ganho = E + rol.filter(x => x.f === 'E').length; P._ganho = ganho;
       v.prog.E += ganho;
@@ -512,7 +515,7 @@
       const forja = P.dist[P.merc].id === 'forja' && !P.dist[P.merc].caido && !P.rodadaF.forja ? 1 : 0;
       E += degrauDe(P, inst) * degMult(P) + (P.leg && P.leg.mel && P.leg.mel.lamina && !P.rodadaF.laminaUsada ? P.leg.mel.lamina : 0) + (P.leg && P.leg.aspecto && P.leg.aspecto.id === 'espadachim' && !P.rodadaF.aspUsado ? (P.leg.aspecto.bonus || 1) : 0) + melSoma(inst, 'E') + combo + forja + (P.temCompanheiro ? 1 : 0) + bonusEspada(P, inst, ef, v, MOLDE(inst.id), null, true);
       if (!mist && v.confuso) E += v.confuso * (ef.confusoDobro ? 2 : 1);
-      if (mist === 'ameaca') { const need = rei ? REI_PAL(P) : palV(v), u = x => Math.max(1, Math.ceil(x / MISTURA.danoPorUrgencia)), n = (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1; return { troca: rei ? [(v.troca || 0) + 1, MISTURA.trocaChefe] : null, cam: 'E', mist, dados: nd, uMin: u(E), uMax: u(E + (firme ? Math.floor(nd / 2) : nd)), perdeC: n === 1 ? Math.min(v.prog.C, MISTURA.perdeConfianca) : 0, seq: n, viraValor: n >= MISTURA.sobraViraValor, apavora: n === MISTURA.apavorado, chance: 0, min: 0, max: 0 }; }
+      if (mist === 'ameaca') { const need = rei ? REI_PAL(P) : palV(v), u = x => Math.max(1, Math.ceil(x / MISTURA.danoPorUrgencia)), n = (v.mist && v.mist.rodada === P.rodada ? v.mist.ame : 0) + 1; return { troca: rei ? [(v.troca || 0) + 1, MISTURA.trocaChefe] : null, cam: 'E', mist, dados: nd, uMin: u(E), uMax: u(E + (firme ? Math.floor(nd / 2) : nd)), perdeC: n === 1 ? Math.min(v.prog.C, MISTURA.perdeConfianca) : 0, seq: n, viraValor: n >= MISTURA.sobraViraValor, apavora: n === MISTURA.apavorado, rend: chanceRendicao(P, v, need, n, rei), chance: 0, min: 0, max: 0 }; }
       const total = rei ? P.rei.vida : vidaV(v), feito = mesmo || junto ? v.prog.E : 0, resta = total - feito;
       let chance;
       if (firme) chance = E + Math.floor(nd / 2) >= resta ? 1 : 0;
@@ -813,6 +816,18 @@
     if (extra) pas.push({ t: 'efeito', txt: `Esta carta soma +${extra} ao Confuso.` });
     mt.conf++; v.confuso = (v.confuso || 0) + n + seq;
     pas.push({ t: 'efeito', txt: `Confundir${seq ? ` (${seq + 1}ª seguida, +${seq})` : ''}: ${chefe ? `${v.nome} já estava ferido: a conversa também o confunde` : `${v.nome} já estava ferido e não escuta, mas hesita`}. A próxima Espada nele ganha +${v.confuso}.${v.confuso >= MISTURA.atordoado ? ' Atordoado: ela também dá +1 de energia.' : v.confuso >= MISTURA.desnorteado ? ' Desnorteado: ele não vai revidar.' : ''}` });
+  }
+  // RENDIÇÃO PELO MEDO (pedido do autor, 05/12/2026: "a ameaça precisa ter uma possibilidade de convencer o inimigo, uma vitória
+  // pelas cartas de palavra usando as cartas vermelhas de ameaça. A chance tem que ser pequena, mas tem que existir").
+  // Toda Ameaça que não fecha o acordo rola a chance: 3% na 1ª do turno nesse alvo, 6% na 2ª, 9% na 3ª, até 12%;
+  // +2% se a Urgência já estava cheia antes do golpe. Chefe na Audiência: um terço disso, até 4%. O Rei-Cinza e Koschei não se rendem.
+  // Rendeu: conta como convencido pela Palavra (vira Aliado e deixa a carta).
+  const RENDICAO = { porAmeaca: 3, teto: 12, urgenciaCheia: 2, chefeDiv: 3, chefeTeto: 4 };
+  function chanceRendicao(P, v, need, seq, rei) {
+    if (rei && (!P.rei || P.rei.efeito === 'rei_fases' || P.rei.efeito === 'ovo')) return 0;
+    let c = Math.min(RENDICAO.teto, RENDICAO.porAmeaca * seq) + (v.prog.U >= need.U ? RENDICAO.urgenciaCheia : 0);
+    if (rei) c = Math.min(RENDICAO.chefeTeto, Math.round(c / RENDICAO.chefeDiv));
+    return c;
   }
   function ameacar(P, v, dano, need, pas, chefe, inst) {
     const efi = (inst && EF[inst.id]) || {};
@@ -1269,7 +1284,7 @@
   // Placar final (solo): Prestígio + Crédito/2 − Suspeita acima de 2
   function placar(P) { return P.prestigio + Math.floor(P.credito / 2) - Math.max(0, P.suspeita - 2); }
 
-  G.MESA = { RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
+  G.MESA = { RENDICAO, chanceRendicao, RAMPA, energiaDoTurno, PRECEITO, MISTURA, misturaDe, ESP, espDe, treino, treinoFase, entrarChefeJa, eloMax, ESCADA_MAX, degrauDe, ELO_MAX, eloDe, ICONES, NOME_ELO, revideDe, atkReiMod, caoDeArawn, revideRei, tetoRei, resolverAudiencia, REGRAS, EF, CARTA, MEL, D, rng, face, novaPartida, crescer, avancar, fimDoTurno, comecarTurnoDireto, TEXTO_NOVO, MOLDE, custoDe, baralhoInicial, tentar, previa, intencao, efeito, escolherRecompensa, comprarCartaLoja, comprarMelLoja, removerCartaLoja, fecharLoja, abrirBau, encaixarBau, trocarBau, todasCartas, alvosDe, podeJogar, reforcoDe, vultosNaMesa, guardaAberta,
     NIVEIS, baralhoDe, vidaV, atkV, palV, temPalavra, falta, precoMel, comprarMelhoria, construirTorre, recrutar, podeRecrutar, reabastecer, limiteMao, placar, vultoDaCarta, NOME_IC, FASES };
   if (typeof module !== 'undefined') module.exports = G.MESA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
