@@ -218,7 +218,7 @@ Decisão do autor: durante a cena de "Vulto vencido" (e as outras do meio do tur
 - O aviso embaixo vira "toque numa carta para jogar", logo abaixo do título.
 - Testado em 360×640, 390×844 e 412×915: a cena some e a carta fica `.mirando`, sem erro no console.
 
-## 2k. Etapa 1 da auditoria: barra do topo e modo compacto (AGUARDA aprovação; está na prévia)
+## 2k. Etapa 1 da auditoria: barra do topo e modo compacto (APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
 
 Prévia: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jogo/ (sobre a 20261205-113744).
 1. `lab/barra.css`: colar no fim do estilo.css. A regra `.app .mao .cm.mirando` tem `.app` de propósito, para vencer o `<style id="fx-cartas">` do index.html.
