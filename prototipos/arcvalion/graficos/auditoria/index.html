@@ -56,22 +56,22 @@
 
   <h2>Depois: fluidez e "sensação"</h2>
 
-  <div class="item"><div class="cab"><span class="n">3</span><h3>As telas trocam de uma vez, sem transição</h3><span class="tag alto">impacto alto</span></div>
+  <div class="item"><div class="cab"><span class="n">3</span><h3>As telas trocam de uma vez, sem transição</h3><span class="tag baixo">feito na etapa 2</span></div>
     <p>Da capa para a Descida, da sala para a luta e da luta para o Acampamento, a tela troca seca, de um quadro para o outro. É o que mais faz o jogo parecer "página de site" em vez de jogo.</p>
-    <b class="rot">Solução</b>
+    <b class="rot">Solução</b><p><b>Na etapa 2:</b> a função nativa (View Transitions) redesenha a tela no quadro seguinte, e o jogo lê a tela logo depois de redesenhar. Por isso a transição foi feita de outro jeito, síncrono: uma "foto" da tela que sai se dissolve por cima da nova. O efeito é o mesmo, sem risco.</p>
     <p>Usar a <b>View Transitions API</b>, nativa do navegador e sem biblioteca. Ela já funciona no Chrome e no Edge, no Safari desde a versão 18 e no Firefox desde a 144, e virou padrão comum dos navegadores em outubro de 2025 (<a href="https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available">web.dev</a>). Basta envolver a troca de tela em <code>document.startViewTransition()</code>. Ganhamos uma dissolução com escurecimento entre lugares e, o mais bonito, a laje tocada no mapa da Descida que cresce e vira a sala (<code>view-transition-name</code>). Em navegador antigo, ou com "reduzir movimento" ligado, a troca continua como hoje.</p>
     <p class="suave">Ferramenta: nativa. Custo: pequeno, mas mexe no ponto em que cada tela é desenhada, então vai em ganchos (como o <code>ARC_GANCHOS</code>).</p></div>
 
-  <div class="item"><div class="cab"><span class="n">4</span><h3>As cartas na mão não reagem ao dedo</h3><span class="tag medio">impacto médio</span></div>
+  <div class="item"><div class="cab"><span class="n">4</span><h3>As cartas na mão reagem ao dedo?</h3><span class="tag baixo">já existia</span></div>
     <p>A carta sobe ao ser escolhida, mas não tem peso. Jogos de cartas que encantam, como o Balatro, fazem a carta inclinar seguindo o dedo, ganhar um reflexo de luz e voltar com uma mola (<a href="https://blakecrosley.com/pt-BR/guides/design/balatro">análise do retorno visual do Balatro</a>). Mas com moderação: num jogo mais pensado, efeito demais em cada toque cansa.</p>
-    <b class="rot">Solução</b>
+    <b class="rot">Solução</b><p><b>Correção (05/12, etapa 2):</b> conferindo o código, o jogo já tem isso: a carta inclina seguindo o dedo, ganha um brilho que acompanha o toque, pode ser arrastada até o Vulto, e as raras e exclusivas já têm brilho próprio. Na auditoria eu só toquei nas cartas, sem arrastar. O item sai do plano.</p>
     <p>Inclinação 3D em CSS (<code>perspective</code> + <code>rotateX/Y</code>) presa ao ponto do toque, com um brilho especular feito em gradiente e uma mola ao soltar, usando o motor que o jogo já tem (fx.js, com Web Animations). Um brilho de folha metálica animado só nas cartas raras. <b>Não</b> vamos usar o conhecido <i>pokemon-cards-css</i>: ele é GPL-3.0, uma licença que obrigaria a abrir o código do jogo inteiro (<a href="https://awesome.ecosyste.ms/projects/github.com%2Fsimeydotme%2Fpokemon-cards-css">licença do projeto</a>). A técnica (gradientes e modos de mistura) é conhecida e eu escrevo a nossa versão, com licença MIT.</p>
     <p class="suave">Ferramenta: própria, uns 3 KB. Custo: médio.</p></div>
 
-  <div class="item"><div class="cab"><span class="n">5</span><h3>A rolagem de dados apaga a mesa</h3><span class="tag medio">impacto médio</span></div>
+  <div class="item"><div class="cab"><span class="n">5</span><h3>A rolagem de dados apaga a mesa</h3><span class="tag baixo">feito na etapa 2</span></div>
     <p>Quando o dado rola, a tela inteira escurece muito. Fica um "12" cinza, fantasma, que confunde, e o dado é um desenho plano.</p>
     <figure class="estreita"><img src="img/dado.webp" alt="A rolagem de dados escurecendo a mesa" loading="lazy"><figcaption>Mesa quase preta e o 12 cinza ao lado do dado.</figcaption></figure>
-    <b class="rot">Solução</b>
+    <b class="rot">Solução</b><p><b>Correção (05/12, etapa 2):</b> os dados não são planos: são d20 pintados, com quadros de giro, e são bonitos. Um dado 3D em CSS ficaria pior que a arte. A etapa 2 manteve a arte e mudou o véu (mais leve), o arremesso (da mão, com quiques e sombra) e o dado que não conta (etiqueta "não conta").</p>
     <p>Um dado em 3D de verdade, feito em CSS (um cubo de faces com <code>transform-style: preserve-3d</code>), que rola sobre a mesa sem apagá-la: só um véu leve. O valor sai do dado e voa até o Vulto atingido. Pesquisei a biblioteca pronta <i>dice-box</i>, que tem licença MIT e é bonita, mas depende do BabylonJS: são megabytes para baixar só para um dado (<a href="https://github.com/3d-dice/dice-box">dice-box</a>, <a href="https://forum.babylonjs.com/t/babylon-bundle-size/48068">tamanho do Babylon</a>). Não compensa no celular.</p>
     <p class="suave">Ferramenta: própria, em CSS 3D. Custo: médio.</p></div>
 
