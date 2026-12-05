@@ -368,12 +368,15 @@ Pedido do autor: "usar a palavra precisa servir pra algo quando o inimigo já ti
 
 **O que não muda.** Nenhuma das duas pune por "não vencer". O Vulto atingido e de pé revida no fim do turno, como sempre (salvo Desnorteado ou Apavorado). Vulto sem progresso nenhum: a carta só define o caminho. Trégua Armada e Duas Línguas continuam convertendo o progresso.
 
-**Chefes.** Nos chefes que conversam, Espada e Palavra andam juntas: nenhuma zera a outra. A mistura entra como bônus:
+**Chefes: BATALHA ou AUDIÊNCIA** (decisão do autor, 05/12/2026). Pedido do autor: "caso alguém queira mudar a opção inicial, que era usar a espada contra o chefe e lutar, e passar a usar a palavra para ter uma audiência, essa pessoa precisa gastar 4 cartas consecutivas. Aí ninguém faz isso sem querer."
 
-- Palavra num chefe ferido avança a conversa e também o confunde: 1 de Confuso a cada 2 ícones que entraram, arredondando para baixo.
-- Espada num chefe que já ouvia fere e também ameaça: 1 de Urgência a cada 2 de dano, arredondando para baixo.
+- A primeira carta jogada num chefe que conversa escolhe o modo: Espada abre a **BATALHA**, Palavra abre a **AUDIÊNCIA**. Marque o modo sobre a carta do chefe.
+- Na BATALHA, carta de Palavra não avança a conversa: só **Confunde**. Na AUDIÊNCIA, carta de Espada não fere: só **Ameaça**.
+- **Trocar de modo:** jogue 4 cartas seguidas do outro tipo no chefe. As três primeiras Confundem ou Ameaçam como sempre (conte 1/4, 2/4, 3/4). Na quarta o modo vira e o Confuso acumulado se apaga. Uma carta do tipo do modo atual no meio zera a contagem.
+- O progresso do modo antigo (dano ou barras de Palavra) fica guardado: quem volta não recomeça do zero.
+- Vultos comuns e Elites não mudam: seguem as regras de Confundir e Ameaçar acima.
 
-**Koschei, o Imortal.** Os dois caminhos também andam juntos nele, mas ele não se confunde nem se ameaça: quem guardou a morte longe do corpo não tem medo. A regra do ovo fica igual: complete uma trilha de Palavra para a Espada poder derrubá-lo.
+**Koschei, o Imortal.** É a exceção: nele Espada e Palavra andam juntas, sem modo e sem mistura (ele não se confunde nem se ameaça: quem guardou a morte longe do corpo não tem medo). A regra do ovo fica igual: complete uma trilha de Palavra para a Espada poder derrubá-lo.
 
 **Cruzar os encaixes.** Um Preceito numa carta de Espada passa a servir: quando a carta Ameaça, os ícones do Preceito entram na conversa. Um Espólio de Espada numa carta de Palavra também: quando a carta Confunde, o +Espada dele soma no Confuso. Antes, o encaixe "errado" não fazia nada.
 
