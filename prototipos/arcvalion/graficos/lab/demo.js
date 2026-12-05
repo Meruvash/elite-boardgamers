@@ -36,6 +36,16 @@
       } },
     marcos: { titulo: 'Marcos da Névoa', olhar: 'No alto do tabuleiro, o marco de cada profundeza: Criptas, Rio, Salões, Floresta e o Coração pulsando.',
       async roda() { for (const m of ['criptas', 'rio', 'saloes', 'floresta', 'coracao']) await TAB.invasao(foto({ marco: m }), foto({ marco: m, alvo: 3 }), { passos: [] }); } },
+    explica: { titulo: 'A carta explica o que faz', olhar: 'A carta abre ampliada e, embaixo dela, uma cena curta em laço mostra o efeito. Depois de alguns ciclos, abre outra carta (Espada, depois Palavra).',
+      async roda({ M }) {
+        const P = global.MESA_DEBUG(); const tipos = ['E', 'P', 'EP'];
+        const cartas = tipos.map(t => P.mao.find(i => M.EF[i.id].cam === t)).filter(Boolean);
+        for (const c of (cartas.length ? cartas : P.mao.slice(0, 2))) {
+          const U = (0, eval)('U'); U.insp = c.uid; U.folha = 'inspecionar'; global.render();
+          await dorme(9000);
+          const v = document.getElementById('fechar'); if (v) clica(v); await dorme(700);
+        }
+      } },
     dados: { titulo: 'Dados que ensinam a regra', olhar: 'Na rolagem: a régua de 1 a 20 mostra a faixa que conta e onde cada dado caiu. Os +1 se somam e o total voa até o Vulto.',
       async roda({ M }) {
         // joga uma carta de Espada e depois uma de Palavra, cada uma no primeiro Vulto que ela alcança (e mais uma, se houver)
