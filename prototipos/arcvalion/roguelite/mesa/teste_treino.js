@@ -24,6 +24,10 @@ const vS = M.vultosNaMesa(P).find(x => x.v.nome === 'Saqueador de Celeiro').v, v
 j = joga('palavra_mansa', 'Saqueador de Celeiro'); ok(j.r.modo === 'confunde' && vS.confuso === 2 && vS.prog.E === 4, 'Palavra Mansa confunde: Confuso +2 e o dano fica');
 j = joga('golpe_de_guarda', 'Saqueador de Celeiro'); ok(j.r.venceu && !tem('Saqueador de Celeiro'), 'Golpe com o bônus do Confuso derruba o Saqueador');
 j = joga('carrocas_em_barricada', 'Desertor Assustado'); ok(j.custo === 0 && j.r.modo === 'ameaca' && vD.prog.U === 2 && vD.prog.C === 1 && vD.prog.E === 0, 'Carroças ameaça: Urgência cheia, −1 Confiança, sem dano');
+// "Sozinho" (fim do treino básico): um Vulto e uma Pessoa, cartas do baralho inicial
+M.treinoFase(P, 6); ok(P.acoes === 3 && P.mao.length === 5 && tem('Lobo da Fumaça') && tem('Arauto do Rei-Cinza') && !P.fim, 'sozinho: Lobo no Portão, Arauto na Muralha, 5 cartas, 3 de energia');
+{ const Q = M.treino(); M.treinoFase(Q, 6); for (let t = 0; t < 8 && M.vultosNaMesa(Q).length && !Q.fim; t++) { for (let k = 0; k < 9; k++) { const c = Q.mao.find(x => M.podeJogar(Q, x) && M.alvosDe(Q, x).length); if (!c) break; const al = M.alvosDe(Q, c)[0]; M.tentar(Q, { uid: c.uid, alvo: al.v.uid, reforcos: [] }); if (!M.vultosNaMesa(Q).length) break; } if (M.vultosNaMesa(Q).length && !Q.fim) M.fimDoTurno(Q); }
+  ok(!M.vultosNaMesa(Q).length && Q.fim !== 'derrota' && Q.vida > 0, 'sozinho: jogando qualquer carta que der, a estrada fica limpa sem cair (Vida ' + Q.vida + ')'); }
 // Lição 3: o chefe
 M.treinoFase(P, 3); ok(P.rei && P.rei.vida === 30 && !M.guardaAberta(P) && P.acoes === 3, 'o chefe entra com a guarda fechada');
 j = joga('bolsa_de_viagem', 'Sentinela de Cinza'); ok(j.custo === 0 && j.r.venceu && M.guardaAberta(P), 'Bolsa abre a guarda');

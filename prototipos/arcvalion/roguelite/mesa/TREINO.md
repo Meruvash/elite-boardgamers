@@ -47,3 +47,27 @@ Pedido do autor: "como a gente colocou regras novas no jogo, a gente precisa des
 - Referências de tamanho (em `LEGIBILIDADE.md`): 17 pt é o padrão do iOS; 18 px é o mínimo das diretrizes de acessibilidade do Xbox para celular.
 - **Uma ideia por balão:** com a letra maior, as falas longas foram partidas em duas. O balão agora usa a largura toda (o Corvo foi para a linha do título).
 - Conferido pelo robô em 844, 660 e 600 de altura: 58 a 69 passos, nenhum balão cobre o que precisa ser tocado, nenhum passa de 45% da tela.
+
+## Revisão pelo padrão do Como Jogar (05/12/2026)
+
+Pedido do autor: "fazer uma revisão no Tutorial utilizando as regras do Como Jogar do site, salvas no repositório, para simplificar o Tutorial com linguagem amigável."
+
+Fonte das regras: `docs/padrao/como-jogar.md` (seções "Comece a jogar em N minutos" e "essencial à vista, o resto a um toque") e a lista de vícios de `tools/vicios.py`.
+
+| Regra do Como Jogar | Como ficou no Treino |
+|---|---|
+| A seção promete uma coisa só: jogar o primeiro turno sem ajuda | O treino básico termina com um turno livre (um Vulto e uma Pessoa, cartas do baralho inicial). O Corvo abre dizendo a meta |
+| A ideia do jogo em até 3 frases, com no máximo 4 termos novos | Dois balões: Vultos, Portão, cartas, energia |
+| Passos numerados no ponto de uso | "1. Toque na carta. 2. Toque na Sombra. 3. Encerrar turno", cada um na hora de fazer |
+| Apoio que diminui: exemplo resolvido, complete, a mão do leitor | Na Espada e na Palavra: uma jogada guiada, uma "complete você", e depois o turno livre, com as duas perguntas de checagem (quanto custa, quem está no Portão) |
+| Toda regra que pode acontecer no primeiro turno entra, mesmo rara | Revida e o cadeado do Valor ficaram, em um balão cada |
+| O que só aparece depois vai para "Ainda não precisa saber", com o lugar onde se aprende | Elo, Escada, Combo, Embalo, Corrente, Confundir, Ameaçar e chefes saíram do treino básico e viraram três aulas extras, abertas por um toque na tela final |
+| "Os erros mais caros": 2 ou 3, ditos como regra | Deixar Vulto no Portão; bater e não derrubar; esquecer o cadeado |
+| "Como a partida acaba" em uma linha | "Como a Descida acaba", na tela final |
+| Os mesmos nomes sempre; sem travessão; sem vícios de texto | Conferido nos 61 balões e na tela final |
+
+Números (robô, 844 de altura): o treino básico tinha cerca de 55 balões e hoje tem 22, com 1.750 letras no total (perto de 290 palavras, um minuto e meio de leitura a 200 palavras por minuto). O maior balão tem 119 letras. As aulas extras têm 12, 15 e 12 balões.
+
+No motor: `TREINO[6]` é o turno livre do fim do básico. No jogo: `TR_AULAS` (básico, combos, misturar, chefe) em `index.html`. O presente de 10 Memórias continua sendo do treino básico. As aulas feitas ficam marcadas no aparelho.
+
+O que não segui do padrão, e por quê: a voz do Como Jogar é neutra; aqui o Corvo continua com a voz dele, só mais curta, porque o pedido foi linguagem amigável. Figuras do manual e vídeo não se aplicam: o treino é jogado na própria mesa.

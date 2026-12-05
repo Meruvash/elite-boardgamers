@@ -1220,6 +1220,9 @@
     3: { mao: ['bolsa_de_viagem', 'golpe_de_guarda', 'carrocas_em_barricada', 'investida', 'golpe_de_guarda_2'], dados: [3, 6, 4, 18, 10, 11, 9, 12, 15, 16, 17, 18, 19, 20], chefe: true,
          estrada: { muralha: [['tregua_armada', 3]] } },
     4: { mao: ['bolsa_de_viagem', 'golpe_de_guarda', 'investida', 'carrocas_em_barricada', 'golpe_de_guarda_2'], dados: [] },
+    // "Sozinho" (fim do treino básico): um Vulto e uma Pessoa, as cartas do baralho inicial e dados de verdade
+    6: { mao: ['golpe_de_guarda', 'carrocas_em_barricada', 'o_espelho_do_amanha', 'proposta_selada', 'palavra_mansa'], dados: [], novoTurno: true,
+         estrada: { portao: ['palavra_mansa'], muralha: ['bolsa_de_viagem'] } },
     // Lição "Misturar" (vem depois da 2): um Mercenário que já levou dano (Confundir) e um Arauto que já estava ouvindo (Ameaçar)
     5: { mao: ['palavra_mansa', 'golpe_de_guarda', 'carrocas_em_barricada'], dados: [9, 12, 3, 3, 5, 4, 6], novoTurno: true,
          estrada: { portao: [['investida', 9, { caminho: 'E', prog: { E: 4, C: 0, V: 0, U: 0 } }]], muralha: [['o_espelho_do_amanha', null, { caminho: 'P', prog: { E: 0, C: 2, V: 0, U: 0 } }]] } },
