@@ -233,7 +233,7 @@ Mesma decisão do autor da 2j (mão tocável), aplicada ao caso de quem joga rá
 - Com a cena do meio do turno aberta, um toque fora da mão fecha a cena, e o toque chega ao que está embaixo (`button`, `[data-v]` ou `[role=button]`, achado por `elementFromPoint` no pointerup): Vulto, `#rei`, botão. Um toque só, não dois.
 - Testado: carta escolhida antes da cena (a cena não abre); cena aberta e toque no Vulto (a cena fecha e abre a ficha do Vulto); toque em área vazia (só fecha). Sem erro.
 
-## 2m. Etapa 2 da auditoria: transições entre telas e rolagem de dados (AGUARDA aprovação; está na prévia)
+## 2m. Etapa 2 da auditoria: transições entre telas e rolagem de dados (APROVADO pelo autor em 05/12/2026: pode ir para o jogo)
 
 Prévia: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jogo/ (sobre a 20261205-122009, junto com a etapa 1).
 1. `lab/transicao.js`: carregar depois de todos os tela_*.js e chamar `try { TRANS.ligar(); } catch (e) {}`. Ele envolve o `render` global e, quando a "chave" da tela muda, faz a transição:
