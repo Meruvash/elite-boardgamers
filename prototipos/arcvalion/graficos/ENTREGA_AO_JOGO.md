@@ -361,3 +361,7 @@ Prévia à parte: `/prototipos/arcvalion/graficos/previa/vulto2/`. É a mesma pr
 - **O que muda na placa**: a ilustração ganha cerca de 20% de altura; o escudo da Vida e a moeda do Ataque descem para a borda de baixo da arte; a caixa de texto fica mais baixa. As caixas do manifesto acompanham (Vida [0.0706, 0.5205, 0.1882, 0.6167], Ataque [0.7926, 0.519, 0.9324, 0.612], marcas [0.2132, 0.5327, 0.7794, 0.6108]).
 - **Conferido em 390×844**: na mesa (cartas de ~110 px) e na carta ampliada, os números vivos caem certinho no escudo e na moeda; o nome e o texto continuam legíveis na ampliada; nenhum erro nem 404.
 - **Se aprovado**: não é código. A sessão de arte (ou a do jogo) gera todas as cartas de Vulto no molde novo pelo kit, com o manifesto novo; o jogo não muda nada, porque já lê as caixas do manifesto.
+
+## Vitrine de aprovação (pedido do autor, 05/12/2026)
+
+"Em vez de me direcionar direto para onde eu vou ver as mudanças, você faz eu abrir o jogo inteiro e ficar procurando." A partir de agora o autor aprova pela **vitrine**: `https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/`. Cada mudança tem um botão que abre a prévia com `?demo=<cena>`: o jogo começa sozinho, já na cena da mudança, e uma faixa no alto diz o que olhar, com "Ver de novo" e "Vitrine". As cenas ficam em `lab/demo.js` (`DEMO.CENAS`), e o `demo.js` é só da prévia, não vai para o jogo. Toda entrega nova da sessão de gráficos ganha a sua cena e o seu cartão na vitrine antes de ir para o autor.
