@@ -101,7 +101,8 @@
     el.innerHTML = `<div class="faixa">${texto}</div><div class="pula">toque para pular</div><div class="tab"><div class="chao"></div><svg width="${LARG}" height="${ALT}"></svg><div class="pecas"></div></div>`;
     document.body.appendChild(el);
     const tab = el.querySelector('.tab'), svg = el.querySelector('svg'), pecas = el.querySelector('.pecas');
-    el.querySelector('.chao').style.backgroundImage = `url("${TAB.base}img/mesa/mapa_jornada.webp")`;
+    if (TAB.lugar && global.AMB) { const am = global.AMB.ligar(tab, TAB.lugar, { forca: .85 }); if (am) tab.insertBefore(am.el, svg); }   // o ar do lugar da Descida, sobre o chão
+    el.querySelector('.chao').style.backgroundImage = `url("${TAB.base}${TAB.chao || 'img/mesa/mapa_jornada.webp'}")`;   // TAB.chao: o chão do lugar da Descida (o jogo põe a cada render)
     // cabe na tela: a mesa inclinada inteira, com folga para a faixa de cima
     const esc = Math.min(1.1, (innerWidth - 8) / (LARG + 80), (innerHeight - 90) / (ALT * .92));
     tab.style.transform = `translateY(18px) scale(${esc.toFixed(3)}) rotateX(var(--tilt))`;
