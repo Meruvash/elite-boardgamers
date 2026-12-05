@@ -56,7 +56,7 @@
         ${o && o.vultos.length ? `<div class="pilha">${o.vultos.map((v, k) => vultoCarta(v, e === frenteEsp && k === 0)).join('')}</div><small>${esc(o.carta.nome)}</small>`
           : o ? `<div class="vazio inv"><img src="img/mesa/${o.carta.id}.webp" alt="${esc(o.carta.nome)}"></div><small>sem Vulto → ${esc(P.dist[o.dist].nome)}</small>`
           : `<div class="vazio"><img class="vv" src="img/mesa/verso_invasao.webp" alt=""></div>`}</div>`; }).join('');
-    const acamp = P.dist.map((d, i) => d.acamp.length ? `<div class="acg"><h4>Acampados · ${esc(d.nome)}</h4><div class="acl">${d.acamp.map(v => vultoCarta(v)).join('')}</div><small class="acint">Atacam junto quando uma onda chega ao Portão do ${esc(d.nome)}.</small></div>` : '').join('');
+    const acamp = P.dist.map((d, i) => d.acamp.length ? `<div class="acg"><h4>Acampados · ${esc(d.nome)}</h4><div class="acl">${d.acamp.map(v => vultoCarta(v)).join('')}</div><small class="acint">${(() => { const a = (INT.acamp || [])[i]; if (!a) return `Atacam junto com a onda que chega ao Portão do ${esc(d.nome)}.`; return a.emVoce ? `${IC('ataque')} No fim do turno, atacam você: −${a.dano} de Vida.` : `${IC('ataca_bairro')} No fim do turno, atacam o ${esc(d.nome)}: −${a.dano}${a.cai ? ' e ele CAI' : ''}.`; })()}</small></div>` : '').join('');
     const TORRE_IMG = { balestra: 'torre_balestra', muralha: 'torre_muralha_reforcada', tenda: 'torre_tenda_de_parlamento' };
     const dists = [0, 1, 2, 3].map(i => { const d = P.dist[i], def = M.escudoBairro(d);
       const alvoInv = INT.portao && INT.portao.dist === i;
