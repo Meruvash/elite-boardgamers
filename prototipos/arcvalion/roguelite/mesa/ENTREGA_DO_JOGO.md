@@ -2,7 +2,7 @@
 
 Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É o par do registro da sessão de gráficos (`prototipos/arcvalion/graficos/ENTREGA_AO_JOGO.md`, na main). Atualizado a cada publicação.
 
-**Versão no ar:** 20261205-142852 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
+**Versão no ar:** 20261205-145834 — https://eliteboardgamers.com.br/jogar/arcvalion-553aded5/
 
 ## Protocolo entre as sessões (decisão do autor, 05/12/2026)
 
@@ -59,6 +59,7 @@ Registro da sessão do jogo digital (ramo `claude/arcvalion-roguelite-web`). É 
 | 20261205-141001 | Fluidez (seção 2s): `tabuleiro.js` da main 630540d, que decodifica as artes antes da cena e baixa a barra de Vida do chefe por scaleX |
 | 20261205-141331 | Correção: a 141001 levou por engano o `tabuleiro.js` 630540d, que já trazia os marcos da Névoa (2t, ainda sem aprovação) sem a pasta img/marcos. Agora vai a 4623dc5: chefe e fluidez, sem marcos |
 | 20261205-142852 | Aprovados pelo autor (repassado pela sessão de gráficos): **etapa 4 parte 1** (2p). As fontes vêm do próprio site, em `fontes/` com as licenças OFL; o link do Google Fonts saiu e entraram 2 preloads e `fontes/fontes.css`. Também entraram o `vibra.js`, com `VIBRA.ligar()` depois do SEGURAR, e o `acabamento.css` no fim do `estilo.css`. **Marcos da Névoa** (2t): `img/marcos/`. O `tabuleiro.js` e o `segurar.js` vêm da main 3fe743f (2q a 2v). A queda do chefe agora espera com `TAB.esperar()` (no máximo 14 s), e o observador antigo fica de reserva. Nenhum pedido sai do site |
+| 20261205-145834 | Feedback de jogador, etapa 1, balanceamento (PLANO_FEEDBACK.md, item 3). Rampa `RAMPA.tabela = [3,4,5,5,6,6,7]`. Teto de energia extra `EXTRA.max = 2` por turno (`ganhaExtra`: Embalo, Brasa, Coroa, Corrente e Cinto). Força da Profundeza `FORCA` (+2 de Vida, +0,5 de Ataque e +0,5 na Palavra por Profundeza, aplicada em `marcarBrasa`). Vida a mais nos chefes por Profundeza `CHEFE_PROF_VIDA = [0,22,28,6,0]`. Textos da energia e do Embalo atualizados. Teste `teste_bola_de_neve.js`; medidor `medir_bola_de_neve.js` |
 
 ## Estrutura do código da tela (desde a 20261205-064119)
 
