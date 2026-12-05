@@ -99,8 +99,19 @@ def dados():
             L.append(a); L.append(verso(v, a['id'], grupo))
     L.append(rei())
     L += [chefe(C) for C in K.CHEFES + [K.REI_DESCIDA]] + [chefe(C, True) for C in K.ELITES]
+    L += [subchefe(C) for C in K.SUBCHEFES]
     L.append(sombra_de_treino())
     return L
+
+
+def subchefe(C):
+    # Subchefes da Descida (pedido da sessão do jogo, 05/12/2026): 2 por Profundeza, no andar 3, caem pela Espada ou pela Palavra.
+    c = chefe(dict(C, dificuldade=C['prof'] + 1))
+    a = os.path.join(ILU, 'subchefes', C['id'] + '.png')
+    if os.path.exists(a): c['arte'] = a
+    c.update(fita='SUBCHEFE', fitaSub=f"profundeza {C['prof'] + 1}", tipo='Vulto · Subchefe da Descida', rod='Subchefe da Descida',
+             familia='Subchefe', caminho='Espada ou Palavra', social='Rendição: o subchefe deixa você passar.')
+    return c
 
 
 def sombra_de_treino():
