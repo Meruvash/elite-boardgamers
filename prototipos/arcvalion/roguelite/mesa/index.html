@@ -349,8 +349,8 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
 .vc.golpe { animation: treme .45s ease-out; } @keyframes treme { 20% { transform: translateX(-5px) rotate(-2deg); filter: brightness(1.8); } 50% { transform: translateX(4px) rotate(1deg); } 80% { transform: translateX(-2px); } }
 .fimimg { display: block; width: calc(100% + 28px); margin: -14px -14px 8px; height: 190px; object-fit: cover; border-radius: 16px 16px 0 0; }
-/* as imagens de fim são verticais (1170x2532): o recorte fica na cabeça do mercador na vitória e no portão na derrota, até chegar a arte larga pedida à sessão de arte (05/12/2026) */
-img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="derrota.webp"] { object-position: 50% 45%; }
+/* imagens de fim largas (1600x900, sessão de arte, 05/12/2026): o rosto do Arauto cabe no recorte central */
+img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[src$="derrota_larga.webp"] { object-position: 50% 50%; }
 /* clareza: intenção, frente, prévia, seleção, 3D */
 .int { display: block; margin: 0 0 5px; padding: 4px 7px 4px; border-radius: 7px; font: 900 15px/1.1 var(--f-tit); letter-spacing: .01em; } .int .ic { width: 1.15em; height: 1.15em; vertical-align: -3px; margin-right: 3px; }
 .int small { display: block; font: 600 14px/1.2 var(--f-txt); color: var(--tinta); letter-spacing: 0; }
@@ -2035,10 +2035,10 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
   }
   function fimHTML() {
     const v = P.fim === 'vitoria';
-    if (DR) return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Vitória' : 'A Névoa venceu'}</h2><p>${esc(P.motivo)}</p>
+    if (DR) return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Vitória' : 'A Névoa venceu'}</h2><p>${esc(P.motivo)}</p>
       <div class="mini-stats"><div>Turnos: ${P.rodada}</div><div>Vida: ${Math.max(0, P.vida)}/${P.vidaMax}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Crédito: ${P.credito}</div></div>
       <div class="acoesf fixa"><button class="btn" id="dseguir">${v ? 'Pegar os prêmios' : 'Fim da Descida'}</button></div>`;
-    return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
+    return `<img class="fimimg" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h2 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'Valderren resistiu' : 'Valderren caiu'}</h2><p>${esc(P.motivo)}</p>
       <div class="mini-stats"><div>Rodadas: ${P.rodada}</div><div>Placar: ${M.placar(P)}</div><div>Vultos vencidos: ${P.vultosVencidos}</div><div>Tentativas: ${P.tentativas}</div>
       <div>Vigília: ${M.REGRAS.vigilia[P.vigilia]}</div><div>Suspeita: ${P.suspeita}</div></div>
       <p style="font-size:16px;color:var(--creme2)">Placar = Prestígio ${P.prestigio} + Crédito ÷ 2 (${Math.floor(P.credito / 2)}) − Suspeita acima de 2.</p>
@@ -2205,8 +2205,8 @@ img.fimimg[src$="vitoria.webp"] { object-position: 50% 30%; } img.fimimg[src$="d
     else if (t === 'baralho') h = `<h1>Seu baralho</h1>${dBarra()}<p class="sub">${DR.baralho.length} cartas. Elas ficam com você a Descida inteira; o Mascate e alguns eventos deixam tirar uma.</p>${minhasMelsHTML()}${escolherCartaDoBaralho('data-dver')}<div class="acoesf fixa"><button class="btn" id="d-voltar">Voltar</button></div>`;
     else if (t === 'final') {
       const v = DR.fim === 'vitoria';
-      h = `<img class="fimimg" style="margin:0 0 10px;width:100%;border-radius:12px" src="img/mesa/${v ? 'vitoria' : 'derrota'}.webp" alt=""><h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Névoa recua' : 'A Névoa venceu'}</h1>
-        <p class="sub lore">${v ? esc(DS.PROF[DS.PROF.length - 1].chefe.vitoria) : `Você caiu em ${esc(DS.PROF[DR.prof].nome)}. Outro mercador terá de descer.`}</p>
+      h = `<img class="fimimg" style="margin:0 0 10px;width:100%;border-radius:12px" src="img/mesa/${v ? 'vitoria' : 'derrota'}_larga.webp" alt=""><h1 style="color:${v ? '#8fffd6' : '#ff8a6a'}">${v ? 'A Névoa recua' : 'A Névoa venceu'}</h1>
+        <p class="sub lore">${v ? esc(DS.PROF[DS.PROF.length - 1].chefe.vitoria) : `Você caiu ${esc(DS.PROF[DR.prof].nome.replace(/^(Os|As|O|A) /, (m, a) => ({ O: 'no ', A: 'na ', Os: 'nos ', As: 'nas ' })[a]).replace(/^(?!no |na |nos |nas )/, 'em '))}. Outro mercador terá de descer.`}</p>
         <div class="hist">${DR.historico.map(x => `<div>${esc(DS.PROF[x.prof].nome)} · andar ${x.andar + 1} · ${esc(DS.NO[x.tipo].nome)}: ${x.resultado === 'vitoria' ? 'vitória' : 'derrota'} em ${x.turnos} turnos</div>`).join('')}</div>
         <div class="mini-stats" style="margin-top:8px"><div>Lutas vencidas: ${DR.lutas}</div><div>Cartas no baralho: ${DR.baralho.length}</div></div>
         ${(() => { const L = LG.carregar(), m = LG.entregar(L, DR), p = m.por, nomes = { tentativa: 'Por descer', vultos: 'Vultos vencidos', lutas: 'Lutas', elites: 'Elites', chefes: 'Chefes', fendas: 'Fendas', desvendar: 'Névoa desvendada', fim: 'Descida completa' };
