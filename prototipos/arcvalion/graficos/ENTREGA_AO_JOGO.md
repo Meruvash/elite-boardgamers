@@ -334,3 +334,7 @@ Prévia agora sobre a **140410**.
 - **Dica da cena com a luta acabada**: `TAB.foto` leva `acabou: !!P.fim`. Com a luta acabada, a cena do meio do turno mostra "toque para pular" em vez de "toque numa carta para jogar".
 - **Selo "Ver carta"** lê `window.ARC_SEGURAR.ms` e `.tol` do jogo (com 700 e 10 se não houver).
 - O `tabuleiro.js` do laboratório também já traz a fluidez (2s) e os marcos (2t). A 140410 copiou a versão de antes deles (d261b17).
+
+## 2v. Defeito na 141001: o código dos marcos sem a pasta de arte (05/12/2026; correção de defeito)
+
+A 141001 copiou o `tabuleiro.js` com o código dos marcos (2t), mas sem `img/marcos/`. Toda luta da Descida pedia `img/marcos/marco_*.webp` e recebia 404, e a peça do marco ficava vazia sobre a Névoa. Correção no `lab/tabuleiro.js`: se a arte do marco não carrega, a peça sai e a placa "Névoa" volta ao lugar de antes. Testado com a pasta ausente: a Névoa fica igual à de antes dos marcos. Ainda assim sobram os pedidos 404 no console; para acabar com eles, copiar a pasta (se o autor aprovar a 2t) ou manter o jogo sem ela, com esta proteção.
