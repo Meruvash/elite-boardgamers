@@ -232,3 +232,19 @@ Mesma decisão do autor da 2j (mão tocável), aplicada ao caso de quem joga rá
 - A cena atrasada (`atraso` 1100/1900 ms) não abre se, quando chega a hora, já houver `#mao .cm.mirando`: a pessoa já escolheu a próxima carta. `TAB.mudou` devolve false.
 - Com a cena do meio do turno aberta, um toque fora da mão fecha a cena, e o toque chega ao que está embaixo (`button`, `[data-v]` ou `[role=button]`, achado por `elementFromPoint` no pointerup): Vulto, `#rei`, botão. Um toque só, não dois.
 - Testado: carta escolhida antes da cena (a cena não abre); cena aberta e toque no Vulto (a cena fecha e abre a ficha do Vulto); toque em área vazia (só fecha). Sem erro.
+
+## 2m. Etapa 2 da auditoria: transições entre telas e rolagem de dados (AGUARDA aprovação; está na prévia)
+
+Prévia: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/previa/jogo/ (sobre a 20261205-122009, junto com a etapa 1).
+1. `lab/transicao.js`: carregar depois de todos os tela_*.js e chamar `try { TRANS.ligar(); } catch (e) {}`. Ele envolve o `render` global e, quando a "chave" da tela muda, faz a transição:
+   - chaves: `luta`, `d:` + DU.tela, `acamp`, `j:` + JU.tela, `capa`;
+   - antes do render, copia a `.app` (sem ids, sem canvas, vídeo pausado) num `.trans-foto` fixo, que se dissolve em 520 ms;
+   - a tela nova assenta, e na entrada da luta ela sobe 22 px;
+   - de `d:mapa` para `d:no`, a laje tocada cresce até a tela inteira e some sobre a sala.
+   O render continua síncrono: não usei `document.startViewTransition`, que adiaria o redesenho. Com reduzir movimento (ou `FX.semMovimento`), não faz nada.
+2. `lab/dado.css`: colar no fim do estilo.css. Só CSS sobre o `.rolagem`:
+   - véu mais leve;
+   - arremesso com quiques e sombra (`dadoRolaD`/`dadoRolaE`, 850 ms + 200 ms por dado, que termina antes do número parar);
+   - o dado `.fx-fora` ganha a etiqueta "não conta".
+3. A auditoria foi corrigida: o item 4 (cartas que reagem ao dedo) já existia no jogo e saiu do plano.
+Testado: capa → luta, abertura → sala, mapa → laje → sala, tutorial em 390×600 e quatro turnos seguidos, sem erro e sem `.trans-foto` sobrando.
