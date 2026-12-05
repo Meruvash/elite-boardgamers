@@ -172,6 +172,16 @@ Laboratório: https://eliteboardgamers.com.br/prototipos/arcvalion/graficos/lab/
 
 Pesquisa: para partículas, tsParticles (MIT) e particles.js (MIT, parado) resolvem, mas trazem dezenas de KB de biblioteca para o que aqui são 5 receitas. Partículas em CSS criam um elemento por partícula e pesam no redesenho. Ficou um canvas próprio, com as técnicas de desempenho do guia de canvas da MDN: desenhar fora da tela uma vez e só copiar, sem shadowBlur e um requestAnimationFrame por cena.
 
+### 2i. O mapa do lugar no fundo da luta (pedido do construtor, 083009; acerto de exibição dos mapas que o autor pediu)
+
+Problema: os mapas `mesa_<lugar>.webp` são verticais, com o tema só no alto e no pé. Com `center / cover` numa mesa de uns 350x440, sobrava só o centro escuro, e a névoa roxa do fx.js tingia tudo. As 5 fases ficavam iguais.
+
+Solução (`lab/mesa_lugar.css`, só CSS, sem imagem nova): o alto do mapa entra na largura da mesa, preso em cima; o pé entra preso embaixo, num `::after` que se funde com degradê e tem um véu leve para os textos seguirem legíveis. A névoa roxa e a vinheta ficam mais fracas quando há `data-lugar`. Medido em 390x844 e 390x667: cada fase mostra o seu lugar (farol e cordas no Rio, arcos e ossos nas Criptas, lustre e colunas nos Salões, frutos e raízes na Floresta, o altar no Coração), sem erro.
+
+Integração:
+1. em tela_luta.js, linha 78, trocar o style inline do fundo por ` style="--mapa:url(img/descida/mesa_${lg}.webp)"` (o resto do fundo vem do CSS);
+2. acrescentar o mesa_lugar.css ao estilo.
+
 ## 3. Só no laboratório (ainda não ligado)
 
 | Melhoria | Função | Observação |
