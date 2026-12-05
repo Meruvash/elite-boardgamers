@@ -43,6 +43,18 @@ Lista completa de cerca de 90 símbolos enviada em 05/12, com a regra de desenho
 ### 6. Símbolos de clareza no jogo (lotes 1 a 4, sessão de arte, 05/12/2026)
 50 ícones entraram em `img/ic_<id>.png`. Os que já existiam com o mesmo nome (energia, espada, vida, ataque, defesa, integridade, fortificação, dado, urgência, confiança, valor, confuso, ameaça, muralha, vigília, óleo) foram trocados pela versão nova. Os novos já aparecem na tela: revide e Palavra no aviso do alvo, rendição, "vai andar" e "vai atacar" nas intenções, cadeado nas barras, Batalha e Audiência no chefe, Brumas e Descarte nas pilhas, Relógio, Combo, Embalo, Elo e Escada na dica de combo, Aliado e Suspeita no topo, e todos no modo "O que é?". O marcador de energia ganhou a palavra "energia" dentro dele.
 
+### 7. Beleza (decisão do autor, 05/12/2026)
+"Todos os efeitos de clareza precisam ser bonitos. Tudo que for feio, que não tiver estilizado, bem feito, com gráfico legal, não é pra colocar. Sempre pesquisar a sessão de melhorias gráficas para saber qual é a solução mais eficiente e mais bonita. Não quero ver janelinha preta e palavras com fonte feia."
+
+**Regra a partir daqui:** toda mudança visual passa antes pela sessão "Melhorias gráficas Arquivalho" (`prototipos/arcvalion/graficos/` no ramo dela: `PLANO_GRAFICOS.md`, `CLAREZA_E_BELEZA.md`, `lab/`). O que não estiver no padrão não entra.
+
+**O que mudou:**
+- As caixas pretas (aviso do alvo, bolha do "O que é?", intenções dos monstros) viraram **placas de pergaminho** iguais às caixas de texto das cartas. Têm moldura dourada, título em Cinzel, texto em Source Serif e uma faixa de cor no topo: carmesim para Espada, azul-safira para Palavra.
+- O aviso do alvo ficou em 2 ou 3 linhas curtas, com os ícones no lugar das palavras longas: "⚔ 2–4 · não vence · ↩ −1 ❤"; "Ameaça · +1–2 ⏳ −1 🤝 · 🏳 20%".
+- Os botões do "O que é?" usam os botões dourados do jogo.
+- Saiu a palavra "energia" de dentro do marcador: precisaria de letra abaixo do mínimo para caber.
+- **Efeitos da sessão de gráficos integrados (Etapas 1 e 2):** `fx.js` (MIT) e as 13 trocas do `aplicar_fx.py` dela. São a carta voando em arco, a seta curva no arrasto, o tremor por trauma, o número de dano proporcional, o Vulto se desfazendo em névoa, a mão sem pular (FLIP), os números que pulsam, a energia voando até a carta, o brilho das raras e da exclusiva, o golpe de clímax nas cartas de custo 4 a 7 e o ampliar até a versão de leitura.
+
 ## O que ainda falta
 - Os lotes seguintes de ícones (salas, Oficina, forjas, moedas do Acampamento, Favor) entram quando chegarem.
 - Na tela de 600 px de altura, os bairros ficam atrás da mão; só aparecem rolando.
