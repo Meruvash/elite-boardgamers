@@ -21,7 +21,7 @@ Como integrar o que está na prévia, sem duplicar nada:
 3. Ele pula sozinho as 13 trocas das Etapas 1 e 2 (a versão já tem `fxDepois`) e aplica só as de `TROCAS_BELEZA`.
 4. Se algum trecho do jogo tiver mudado, ele avisa qual em vez de gerar código quebrado.
 
-## 1. No jogo (Etapas 1 e 2, integradas pela sessão do jogo na 20261205-041704; itens 1 a 8 da seção 2 na 050730, faltando as correções da 2d)
+## 1. No jogo (Etapas 1 e 2, integradas pela sessão do jogo na 20261205-041704; itens 1 a 8 da seção 2 na 20261205-050431, com `!P.treino` no descarte e o `#fx-cartas` depois do primeiro `</style>`; faltam 2b, 2c e 2d, já aprovados)
 
 | Melhoria | O que o jogador vê |
 |---|---|
@@ -97,6 +97,9 @@ O que a sessão do jogo precisa fazer (3 linhas e 1 arquivo; o `aplicar_fx.py` j
 | `rolarDados`, `FX.dadoConta(e)` | `FX.dadoConta(e)` | `FX.dadoConta(e, d.cam !== 'E' && x.f === 'X' ? '+1 ★' : '+1', d.cam === 'E' \|\| !FX.PAL[x.f] ? null : FX.PAL[x.f].ic)` (item 14) |
 
 Conferido na prévia (já sobre a 050730): a caixa fecha, as cartas descem pequenas até o Descarte por baixo de tudo e só então abre o "Fim do turno". Nenhuma cópia de carta acima da camada 40 durante o encerramento.
+
+### WebKit (pedido da sessão do jogo, 05/12/2026)
+Jogo no ar (050730) aberto no WebKit do Playwright emulando iPhone 13: `window.FX` existe, rodapé "efeitos gráficos: ligados", leque e ambiente aplicados, nenhum erro no console. O fx.js não usa sintaxe que Safari antigo recuse; `composite: 'add'` e `translate`/`scale`/`rotate` separados só simplificam o efeito onde não há suporte.
 
 ## 3. Só no laboratório (ainda não ligado)
 
