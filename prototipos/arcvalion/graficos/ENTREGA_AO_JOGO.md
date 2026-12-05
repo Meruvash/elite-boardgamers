@@ -132,6 +132,8 @@ Integração: copiar `lab/tabuleiro.js` para a pasta da versão (ao lado do fx.j
 4. `U.fxFotoFim = ...fxFoto()` antes do `M.fimDoTurno(P)`;
 5. no começo do `abrirResumo(pas)`, a cena no lugar do resumo, com `U.ocupado` durante a cena. No fim, ela faz o mesmo que o `fecharInvasao` (`U.invasao = null; U.fxTurnoNovo = true; P.fim → U.folha = 'fim'`), mais `Som.toca('sino')` e os sons da cena (`devastar`, `boom`, `chega`, `reiEntra`).
 
+Ritmo (ajuste do autor, 05/12/2026: "o tempo da animação tem que ser um pouquinho maior para dar tempo da pessoa realmente entender o que aconteceu só olhando"): `TAB.velocidade = .72` e cada frase fica 450 ms a mais. Medido: Vulto vencido em 5,5 s; fim do turno de 9 a 15 s, conforme o que aconteceu (ex.: "Saqueador de Celeiro revida: −1 de Vida → fica mais forte → A estrada anda → Da Névoa desce: Mercenário sem Soldo → Turno novo: energia sobe para 4 → Próximo alvo: Forja"). Tocar pula a qualquer momento.
+
 Testado na prévia sobre a 053640: 3 turnos, 6 cenas no meio do turno e 3 no fim do turno. O resumo não abre, o turno avança, os botões voltam e não há erro no console.
 
 ## 3. Só no laboratório (ainda não ligado)

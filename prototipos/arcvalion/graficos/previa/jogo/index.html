@@ -1557,7 +1557,7 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
  */
 (function (global) {
   'use strict';
-  const TAB = { velocidade: 1, base: '' };
+  const TAB = { velocidade: .72, base: '' };   // ritmo das cenas: abaixo de 1 é mais lento (pedido do autor, 05/12/2026: tempo para entender só olhando)
   const reduz = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const D = ms => ms / (TAB.velocidade || 1);
   const NS = 'http://www.w3.org/2000/svg', R = 29, W = Math.sqrt(3) * R, DY = 1.5 * R, OX = 22, OY = 34, LARG = 390, ALT = 548;
@@ -1709,7 +1709,7 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
       cena.el.addEventListener('pointerdown', sai);
       cena.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D(260) });
       cena.tab.animate([{ translate: '0 30px', scale: '.94' }, { translate: '0 0', scale: '1' }], { duration: D(420), easing: 'cubic-bezier(.2,.9,.3,1.1)', composite: 'add' });
-      Promise.resolve().then(roteiro).catch(e => console.warn('TAB', e)).then(() => espera(700)).then(sai);
+      Promise.resolve().then(roteiro).catch(e => console.warn('TAB', e)).then(() => espera(1300)).then(sai);
     });
   }
   const lugarDe = foto => { const m = new Map(); ORDEM.forEach(z => { const o = foto.ondas[z]; if (o) o.vultos.forEach((v, i) => m.set(v.uid, { z, i, n: o.vultos.length, v })); });
@@ -1728,7 +1728,8 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
   };
 
   // uma frase por vez na faixa de cima, com um respiro para ler
-  const diz = async (cena, txt, ms = 900) => { const f = cena.el.querySelector('.faixa'); f.textContent = txt;
+  // cada frase fica mais um pouco para ser lida (+450 ms)
+  const diz = async (cena, txt, ms = 900) => { ms = ms ? ms + 450 : 0; const f = cena.el.querySelector('.faixa'); f.textContent = txt;
     f.animate([{ opacity: .3, scale: '.96' }, { opacity: 1, scale: '1' }], { duration: D(200) }); await espera(ms); };
 
   /* A cena única: mostra, em ordem, tudo o que mudou entre as duas fotos.
@@ -1752,7 +1753,7 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
       const perdeu = antes.bairros.map((b, i) => depois.bairros[i] && depois.bairros[i].integ < b.integ ? i : -1).filter(i => i >= 0);
       const alvo = perdeu[0] ?? antes.alvo;
       if (doPortao.length && cena.B[alvo]) {
-        diz(cena, `Atacam o ${cena.B[alvo].b.nome}!`, 0);
+        diz(cena, `Atacam o ${cena.B[alvo].b.nome}!`, 0); await espera(550);
         const q = cena.B[alvo].q;
         await Promise.all(doPortao.map(([u], i) => { const p = cena.P.get(u); return p && p.e.animate([{ translate: '0 0' }, { translate: `${(q.x - p.x) * .75}px ${(q.y - p.y) * .75 - 10}px`, offset: .45 }, { translate: '0 0' }],
           { duration: D(560), delay: D(i * 90), easing: 'cubic-bezier(.5,0,.3,1)' }).finished; }));
@@ -1799,14 +1800,14 @@ img.fimimg[src$="vitoria_larga.webp"] { object-position: 50% 35%; } img.fimimg[s
       let andou = false;
       for (const z of ['muralha', 'campo']) {
         const vao = [...A].filter(([u, l]) => l.z === z && B2.get(u) && B2.get(u).z && B2.get(u).z !== z);
-        if (vao.length && !andou) { andou = true; diz(cena, 'A estrada anda', 0); }
+        if (vao.length && !andou) { andou = true; diz(cena, 'A estrada anda', 0); await espera(450); }
         await Promise.all(vao.map(([u], i) => { const p = cena.P.get(u), d = B2.get(u); if (!p) return null;
           const fim = posNoHex(ZONAS[d.z], d.i, d.n), pts = trecho(ZONAS[z], ZONAS[d.z]); pts[pts.length - 1] = fim; return anda(p, pts, i * 70); }));
       }
       // 7) a Névoa solta quem é novo na estrada
       const novos = [...B2].filter(([u, l]) => l.z && !A.has(u));
       if (novos.length) {
-        som('chega'); diz(cena, novos.length > 1 ? 'Da Névoa descem Vultos novos' : `Da Névoa desce: ${novos[0][1].v.nome}`, 0);
+        som('chega'); diz(cena, novos.length > 1 ? 'Da Névoa descem Vultos novos' : `Da Névoa desce: ${novos[0][1].v.nome}`, 0); await espera(450);
         const n0 = centro(...NEVOA);
         await Promise.all(novos.map(([u, l], i) => { const p = cena.figura(l.v, n0.x, n0.y); p.e.animate([{ opacity: 0, filter: 'brightness(.2) blur(4px)' }, { opacity: 1, filter: 'none' }], { duration: D(380), fill: 'backwards', delay: D(i * 120) });
           const fim = posNoHex(ZONAS[l.z], l.i, l.n), pts = trecho(NEVOA, ZONAS[l.z]); pts[pts.length - 1] = fim; return anda(p, pts, 200 + i * 120); }));
