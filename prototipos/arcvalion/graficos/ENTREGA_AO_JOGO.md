@@ -350,3 +350,7 @@ A 141001 copiou o `tabuleiro.js` com o código dos marcos (2t), mas sem `img/mar
 4. **Tabuleiro (2q, 2s, 2t, 2u, 2v)**: `lab/tabuleiro.js` inteiro e a pasta `lab/img/marcos/` em `img/marcos/`.
 5. **Selo (2r, 2u)**: `lab/segurar.js` inteiro (o css não mudou desde a 140410).
 6. Depois de publicar, me avise a versão: eu confiro no ar (fontes sem pedido ao Google, marcos na Descida, vibração na capa do Android).
+
+## Regra combinada com o construtor (05/12/2026)
+
+O que ainda espera o autor, quando mora num arquivo que já está no jogo (como o `tabuleiro.js`), vai atrás de uma chave desligada (`global.TAB_<COISA>_LIGADO` ou equivalente) ou num arquivo à parte. Assim o construtor sempre pode copiar o arquivo mais novo do laboratório sem levar o que não foi aprovado. Ele liga a chave quando o autor aprovar.
