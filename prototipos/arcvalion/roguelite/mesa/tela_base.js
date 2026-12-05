@@ -30,7 +30,8 @@
   // em vez de trocar texto no código. Cada gancho recebe ctx = { P, M, U, Som, render } e roda dentro de try/catch:
   // um erro num gancho nunca para o jogo. Lista: depoisDoRender, antesDoFimDoTurno, fimDoTurno(ctx, passos) (se algum
   // devolver uma Promise, o jogo espera e não abre o resumo), antesDoVoo(ctx, carta, alvo), noImpacto(ctx, info), aoVencer(ctx, vulto, modo).
-  const ARC_GANCHOS = window.ARC_GANCHOS = Object.assign({ depoisDoRender: [], antesDoFimDoTurno: [], fimDoTurno: [], antesDoVoo: [], noImpacto: [], aoVencer: [] }, window.ARC_GANCHOS || {});
+  const ARC_GANCHOS = window.ARC_GANCHOS = window.ARC_GANCHOS || {};   // o tabuleiro.js e o fx.js carregam antes e já penduram aqui: completa, não troca
+  ['depoisDoRender', 'antesDoFimDoTurno', 'fimDoTurno', 'antesDoVoo', 'noImpacto', 'aoVencer'].forEach(k => { if (!Array.isArray(ARC_GANCHOS[k])) ARC_GANCHOS[k] = []; });
   function gancho(nome, ...args) {
     const fs = ARC_GANCHOS[nome]; if (!fs || !fs.length) return [];
     const ctx = { P, M: window.MESA, U, Som: typeof Som !== 'undefined' ? Som : null, render: () => render() }, out = [];
