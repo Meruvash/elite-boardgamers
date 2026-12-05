@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Aplica os efeitos do fx.js (Etapas 1 e 2) numa cópia de uma versão do Arcvalion.
+
+Uso: python3 aplicar_fx.py <pasta-da-versão> <pasta-de-saída> [--unico]
+Com --unico, gera um index.html só, com o fx.js embutido e <base> apontando para a versão do jogo
+no site (/jogar/arcvalion-553aded5/r/<versão>/): a prévia usa as imagens e sons do jogo publicado.
+A pasta de saída recebe o index.html com as trocas e o fx.js; os outros arquivos são copiados
+(ou ligados) pela ferramenta que publica a prévia. Cada troca confere que o trecho original existe uma
+única vez; se o jogo mudou, o script avisa qual troca falhou em vez de gerar uma prévia quebrada.
+É também o "diff" que a sessão do jogo pode aplicar no jogo de verdade.
+"""
+import pathlib
+import shutil
+import sys
+
+AQUI = pathlib.Path(__file__).resolve().parent
+FX = AQUI.parent / 'lab' / 'fx.js'
+
+# (nome, trecho original, trecho novo)
+TROCAS = [
+    ('carrega fx.js',
+     '<script src="vendor/zzfx.micro.min.js">',
+     '<script src="fx.js"></script>\n<script src="vendor/zzfx.micro.min.js">'),
+
+    ('render embrulhado (FLIP + números que mudam + depois)',
+     'function render() {',
+     """function render() {
+    if (!window.FX || !P) return renderBase();
+    const f1 = FX.flipAntes($, '.mao .cm[data-uid]'), f2 = FX.flipAntes($, '.mesa .vc[data-v]', 'v'), f3 = FX.numerosAntes($, ['.orbe b', '.pilhas b']);
+    const r = renderBase();
+    try { f1({ entrada: true }); f2({ entrada: false }); f3(); fxDepois(); } catch (e) { console.warn('fx', e); }
+    return r;
+  }
+  // FX (Etapa 2): o que acontece logo depois de cada redesenho
+  function fxDepois() {
+    $.querySelectorAll('.mao .cm[data-uid]').forEach(b => { const inst = P.mao.find(c => c.uid === +b.dataset.uid), rar = inst && C[inst.id] && C[inst.id].rar;
+      if (rar === 'rara') FX.brilho(b, 'rara'); else if (rar === 'exclusiva') FX.brilho(b, 'exclusiva', { medalhao: [.84, .42, .105] }); });
+    if (U.folha === 'inspecionar' && U.fxDe) { const img = $.querySelector('.zoom img'); if (img) FX.ampliar(U.fxDe, img); U.fxDe = null; }
+    if (U.fxTurnoNovo && !U.invasao && !U.folha) { U.fxTurnoNovo = false;
+      $.querySelectorAll('.mesa .int').forEach((el, i) => FX.intencao(el, i * 120));
+      const o = $.querySelector('.orbe'); if (o) FX.ganharEnergia(o, [...o.querySelectorAll('.pips i.on')]); }
+  }
+  function renderBase() {"""),
+
+    ('energia voa até a carta + marca golpe de clímax',
+     "U.ocupado = true; Som.toca('jogar');\n    voar(cardEl, alvoEl)",
+     "U.ocupado = true; Som.toca('jogar');\n    try { const cn = M.custoDe(P, inst); U.fxClimax = !!alvoEl && cn >= 4; if (window.FX && cn > 0) FX.gastarEnergia($.querySelector('.orbe'), cardEl, cn); } catch (e) {}\n    voar(cardEl, alvoEl)"),
+
+    ('voo da carta em arco',
+     'function voar(cardEl, alvoEl) {',
+     "function voar(cardEl, alvoEl) { if (window.FX) return FX.voar(cardEl, alvoEl, { ms: U.fxClimax ? 520 : 380, escalaFim: .45 }); return voarVelho(cardEl, alvoEl); }\n  function voarVelho(cardEl, alvoEl) {"),
+
+    ('tremor por trauma',
+     'function tremer(forte) {',
+     'function tremer(forte) { if (window.FX) return FX.trauma(forte ? .9 : .4);'),
+
+    ('Vulto vencido se desfaz em névoa (cópia fixa, porque o render tira o Vulto da mesa)',
+     'function posTentativa(r) {',
+     """function posTentativa(r) {
+    if (window.FX) { const ve = $.querySelector(`.mesa .vc[data-v="${r.rei ? 'rei' : r.alvo.uid}"]`) || (r.rei && $.querySelector('#rei'));
+      U.fxRect = ve ? ve.getBoundingClientRect() : null;
+      if (ve && r.venceu && !r.rei) { const rr = U.fxRect, cl = ve.cloneNode(true); cl.removeAttribute('data-v');
+        cl.style.cssText = `position:fixed;left:${rr.left}px;top:${rr.top}px;width:${rr.width}px;height:${rr.height}px;margin:0;z-index:70;pointer-events:none`;
+        document.body.appendChild(cl); FX.dissolver(cl).then(() => cl.remove()); } }"""),
+
+    ('impacto: hit-stop, faíscas, tremor, número proporcional (e clímax no custo 4 a 7)',
+     "if (el && f.txt) { const n = document.createElement('span'); n.className = 'flut ' + f.cls; n.textContent = f.txt; el.appendChild(n); setTimeout(() => n.remove(), 1400); } }",
+     "if (el && f.txt) { if (window.FX) fxImpacto(f, el); else { const n = document.createElement('span'); n.className = 'flut ' + f.cls; n.textContent = f.txt; el.appendChild(n); setTimeout(() => n.remove(), 1400); } } }"),
+
+    ('função do impacto',
+     '  const SEM_MOV = matchMedia(',
+     """  function fxImpacto(f, el) {
+    const vivo = el.classList.contains('vc'), val = Math.abs(parseInt(f.txt, 10)) || 0, pal = f.cls === 'p', venceu = f.cls === 'v';
+    const climax = U.fxClimax; U.fxClimax = false;
+    const R = U.fxRect, pos = R ? { x: R.left + R.width / 2, y: R.top + R.height / 2 } : null;
+    if (vivo && !venceu) {
+      const forca = Math.min(1, val / 10);
+      if (climax) { FX.vinheta(800); FX.onda(el, pal ? '#5b93ff' : '#ff7a4a'); }
+      FX.impacto(el, { forca: climax ? 1 : forca }).then(() => FX.juice(el, .25 + .4 * forca));
+      FX.particulas(el, pal ? 'palavra' : 'faisca', { qtd: 14 + Math.round(forca * 26) * (climax ? 2 : 1), dy: -1, espalha: Math.PI * 1.2 });
+      FX.trauma(pal ? .12 : climax ? .8 : .18 + .5 * forca);
+      FX.numero(el, f.txt, { tipo: pal ? 'palavra' : 'dano', valor: val });
+    } else {
+      if (climax && pos) FX.onda(el, pal ? '#5b93ff' : '#ff7a4a');
+      FX.numero(null, f.txt, { tipo: 'ouro', valor: 25, x: pos ? pos.x : undefined, y: pos ? pos.y : undefined });
+      if (pos) FX.particulas(pos, 'ouro', { qtd: 26 });
+      FX.trauma(climax ? .7 : .3);
+    }
+  }
+  const SEM_MOV = matchMedia("""),
+
+    ('seta curva no arrasto (no lugar do clone da carta)',
+     "voa = el.cloneNode(true); voa.className = 'cm cm-voa'; voa.removeAttribute('data-uid'); voa.style.cssText = `width:${r.width}px`; document.body.appendChild(voa);",
+     "if (window.FX) { const st = FX.seta(el); voa = st.el; voa._seta = st; } else { voa = el.cloneNode(true); voa.className = 'cm cm-voa'; voa.removeAttribute('data-uid'); voa.style.cssText = `width:${r.width}px`; document.body.appendChild(voa); }"),
+
+    ('seta segue o dedo',
+     "voa.style.left = e.clientX + 'px'; voa.style.top = e.clientY + 'px';\n      const s = sob(e);",
+     "const s = sob(e); if (voa._seta) voa._seta.mover(e.clientX, e.clientY, !!s); else { voa.style.left = e.clientX + 'px'; voa.style.top = e.clientY + 'px'; }"),
+
+    ('limpa a seta',
+     "document.querySelectorAll('.cm-voa').forEach(x => x.remove());",
+     "document.querySelectorAll('.cm-voa, .fx-seta').forEach(x => x.remove());"),
+
+    ('guarda a posição da carta para ampliar até a leitura',
+     "U.segurou = true; el.classList.remove('inclina'); U.insp = +el.dataset.uid;",
+     "U.segurou = true; U.fxDe = el.getBoundingClientRect(); el.classList.remove('inclina'); U.insp = +el.dataset.uid;"),
+
+    ('turno novo: intenções e energia animadas',
+     "U.invasao = null; if (P.fim) U.folha = 'fim'; render();",
+     "U.invasao = null; U.fxTurnoNovo = true; if (P.fim) U.folha = 'fim'; render();"),
+]
+
+
+def aplicar(txt):
+    falhas = []
+    for nome, velho, novo in TROCAS:
+        n = txt.count(velho)
+        if n != 1:
+            falhas.append(f'{nome}: trecho encontrado {n} vezes')
+            continue
+        txt = txt.replace(velho, novo)
+    return txt, falhas
+
+
+def main():
+    if len(sys.argv) not in (3, 4):
+        sys.exit(__doc__)
+    ori, dst = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+    unico = len(sys.argv) == 4 and sys.argv[3] == '--unico'
+    dst.mkdir(parents=True, exist_ok=True)
+    txt, falhas = aplicar((ori / 'index.html').read_text(encoding='utf-8'))
+    # a prévia não procura versão nova no site (senão pularia para o jogo sem efeitos)
+    txt = txt.replace('fetch("../../versao.txt?t="', 'false&&fetch("../../versao.txt?t="')
+    if unico:
+        versao = ori.resolve().name
+        fx = FX.read_text(encoding='utf-8')
+        assert '</script' not in fx
+        txt = txt.replace('<script src="fx.js"></script>', '<script>\n' + fx + '\n</script>', 1)
+        txt = txt.replace('<head>', f'<head>\n<base href="/jogar/arcvalion-553aded5/r/{versao}/">\n<!-- PRÉVIA COM EFEITOS (fx.js): usa as imagens e sons da versão {versao} do jogo publicado -->', 1)
+        txt = txt.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+    else:
+        shutil.copy(FX, dst / 'fx.js')
+    (dst / 'index.html').write_text(txt, encoding='utf-8')
+    for f in falhas:
+        print('FALHOU:', f)
+    print(f'{len(TROCAS) - len(falhas)}/{len(TROCAS)} trocas aplicadas')
+    sys.exit(1 if falhas else 0)
+
+
+if __name__ == '__main__':
+    main()

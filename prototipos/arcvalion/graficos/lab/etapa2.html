@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arcvalion · Laboratório, Etapa 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@700;800&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root { --noite:#120d16; --ouro:#ffcf5a; --creme:#f3e6c8; --creme2:#b9a98c; --latao:#e0b25a; --f-tit:"Cinzel",Georgia,serif; --f-ui:"Barlow Semi Condensed","Arial Narrow",sans-serif; --f-num:"Barlow Condensed","Arial Narrow",sans-serif; color-scheme:dark; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body { margin:0; height:100%; background:var(--noite); color:var(--creme); font:600 15px var(--f-ui); overflow:hidden; overscroll-behavior:none; }
+#app { position:relative; height:100%; max-width:480px; margin:0 auto; display:flex; flex-direction:column;
+  background:linear-gradient(rgba(18,13,22,.25),rgba(18,13,22,.88)), url(img/fundo_masmorra.webp) center/cover; overflow:hidden; }
+header { padding:8px 10px 4px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+header h1 { margin:0; font:900 15px var(--f-tit); color:var(--latao); flex:1 0 100%; }
+.chip { border:1px solid #6b5636; background:rgba(30,20,30,.8); color:var(--creme); border-radius:999px; padding:5px 10px; font:700 13px var(--f-ui); text-decoration:none; }
+.chip.on { background:var(--ouro); color:#1a1000; border-color:var(--ouro); }
+.mesa { flex:1; display:flex; justify-content:center; align-items:center; gap:18px; padding:6px; }
+.col { width:38%; max-width:160px; display:flex; flex-direction:column; align-items:stretch; gap:4px; }
+.int { display:block; padding:3px 6px; border-radius:6px; font:800 15px/1.1 var(--f-num); color:#e8d6b0; background:rgba(10,6,12,.8); box-shadow:inset 0 0 0 1px rgba(224,178,90,.35); text-align:center; }
+.int small { display:block; font:600 13px/1.15 var(--f-ui); color:var(--creme2); }
+.int.ataca { color:#fff; background:linear-gradient(#7a1a10,#3a0805); box-shadow:inset 0 0 0 1px #ff7a4a, 0 0 10px rgba(255,80,40,.45); }
+.vc { position:relative; aspect-ratio:340/512; border-radius:10px; background:center/cover; box-shadow:0 10px 24px rgba(0,0,0,.6); transition:box-shadow .15s, scale .15s; }
+.vc.alvo { box-shadow:0 0 0 2px rgba(255,207,90,.5), 0 10px 24px rgba(0,0,0,.6); }
+.vc.sob { box-shadow:0 0 0 3px var(--ouro), 0 0 22px rgba(255,207,90,.8); scale:1.05; }
+.vc.morto { pointer-events:none; }
+.fx-barra { position:absolute; left:6%; right:6%; bottom:-14px; height:9px; border-radius:5px; background:#1b0c0c; box-shadow:0 0 0 1.5px #000, inset 0 1px 2px #000; overflow:hidden; }
+.fx-barra i { position:absolute; inset:0 auto 0 0; width:100%; border-radius:5px; }
+.fx-fantasma { background:#fff2d6; } .fx-cheio { background:linear-gradient(#ff7058,#b5231a); transition:width .12s ease-out; }
+.vida { text-align:center; margin-top:16px; font:800 15px var(--f-num); text-shadow:0 1px 2px #000; }
+.vida b { display:inline-block; }
+.base { position:relative; height:226px; }
+.orbe { position:absolute; left:10px; top:-6px; z-index:4; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; align-content:center;
+  background:radial-gradient(circle at 40% 35%,#ffe9a8,#e0a23a 45%,#7a4a10 80%); box-shadow:0 0 0 2px #3a2205, 0 4px 14px rgba(0,0,0,.7); color:#2a1600; }
+.orbe b { font:900 27px/0.9 var(--f-tit); display:inline-block; } .orbe small { font:800 14px/1 var(--f-num); }
+.pips { position:absolute; bottom:-12px; left:50%; transform:translateX(-50%); display:flex; gap:3px; }
+.pips i { width:9px; height:9px; border-radius:50%; background:#2a1810; box-shadow:inset 0 0 0 1px #6b4a20; }
+.pips i.on { background:#ffcf5a; box-shadow:0 0 6px rgba(255,200,80,.8); }
+.pilha { position:absolute; bottom:22px; width:46px; aspect-ratio:340/512; border-radius:5px; }
+.pilha.monte { left:10px; background:url(img/verso_brumas.webp) center/cover; box-shadow:0 0 0 1px #000, 3px 3px 0 #2a1d2e, 6px 6px 0 #1a1220; }
+.pilha.desc { right:12px; background:#221827; box-shadow:inset 0 0 0 2px #4a3a50; }
+.pilha span { position:absolute; inset:auto -10px -19px; text-align:center; font:700 12px var(--f-ui); color:var(--creme2); white-space:nowrap; }
+.pilha span b { display:inline-block; color:var(--creme); }
+.mao { position:absolute; left:64px; right:64px; bottom:20px; height:150px; display:flex; justify-content:center; align-items:flex-end; }
+.cm { position:relative; flex:none; width:74px; aspect-ratio:340/512; margin:0 -19px; border-radius:7px; background:center/cover; box-shadow:0 6px 14px rgba(0,0,0,.6);
+  transform-origin:50% 120%; transform:translateY(var(--leque-y,0)) rotate(var(--leque-r,0)); transition:transform .18s cubic-bezier(.2,.9,.3,1.2), margin .18s, filter .2s; touch-action:none; }
+.cm.ergue { transform:translateY(-46px) rotate(0) scale(1.32); z-index:5; margin:0 6px; }
+.cm.saiu { opacity:.25; }
+.cm.cara { filter:saturate(.45) brightness(.7); }
+.botoes { display:flex; flex-wrap:wrap; gap:6px; padding:4px 10px 10px; justify-content:center; }
+.botoes button { min-height:40px; padding:0 12px; border-radius:9px; border:1px solid #8a6a3a; background:linear-gradient(#3a2a2e,#241a20); color:#ffe6a6; font:800 14px var(--f-ui); }
+.botoes button.fim { background:linear-gradient(#9a3a1a,#5a1a08); color:#fff2d0; }
+.dica { text-align:center; font:600 13px var(--f-ui); color:#c9b79a; padding:0 12px; min-height:18px; }
+.folha { position:fixed; inset:0; z-index:60; background:rgba(8,5,12,.8); display:grid; place-items:center; }
+.folha img { width:min(78vw,340px); border-radius:16px; box-shadow:0 20px 60px #000; }
+.folha p { position:absolute; bottom:22px; left:0; right:0; text-align:center; color:var(--creme2); margin:0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Laboratório · Etapa 2: continuidade e leitura</h1>
+    <a class="chip" href="index.html">Etapa 1</a>
+    <span class="chip on">Etapa 2</span>
+    <button class="chip" id="b-vel">1×</button>
+  </header>
+  <div class="mesa" id="mesa"></div>
+  <div class="dica" id="dica">Arraste uma carta até um Vulto. Segure para ler a carta. Raras brilham; a Exclusiva tem o medalhão aceso.</div>
+  <div class="base" id="base">
+    <div id="hud"></div>
+    <div class="mao" id="mao"></div>
+  </div>
+  <div class="botoes">
+    <button class="fim" id="t-fim">Encerrar turno</button>
+    <button id="t-7">Energia 7</button>
+    <button id="t-reset">Recomeçar</button>
+  </div>
+</div>
+<script src="fx.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const espera = ms => new Promise(r => setTimeout(r, ms / FX.velocidade));
+  // cartas de amostra (custos e raridades do jogo)
+  const C = {
+    carga_ao_portao: { custo: 1, v: 4 }, avanco_em_linha: { custo: 1, v: 3 }, boa_prosa: { custo: 1, v: 3, pal: true, rar: 'incomum' },
+    ataduras: { custo: 1, v: 0 }, bolsa_de_viagem: { custo: 0, v: 1 }, acordo_de_ouro: { custo: 0, v: 2, pal: true },
+    argumento_em_tres_tempos: { custo: 2, v: 5, pal: true, rar: 'incomum' },
+    golpe_decisivo: { custo: 7, v: 14, rar: 'rara' }, o_grande_acordo: { custo: 7, v: 12, pal: true, rar: 'rara' },
+    o_monge_estudioso: { custo: 0, v: 3, pal: true, rar: 'exclusiva' }
+  };
+  const BARALHO = ['o_monge_estudioso', 'golpe_decisivo', 'boa_prosa', 'carga_ao_portao', 'o_grande_acordo', 'avanco_em_linha', 'ataduras', 'bolsa_de_viagem', 'acordo_de_ouro', 'argumento_em_tres_tempos', 'carga_ao_portao', 'boa_prosa'];
+  let S, uid = 0, ocupado = false;
+  function novo() {
+    S = { turno: 1, energia: 3, energiaTurno: 3, monte: BARALHO.map(id => ({ id, uid: ++uid })), descarte: [], mao: [],
+      vultos: [ { id: 'v1', img: 'ameaca_velada_vulto', vida: 14, max: 14, atk: 3 }, { id: 'v2', img: 'a_palavra_do_cacador_vulto', vida: 18, max: 18, atk: 4 } ] };
+    sorteiaIntencoes();
+  }
+  function sorteiaIntencoes() { S.vultos.forEach(v => v.int = Math.random() < .6 ? { t: 'ataca', n: v.atk + Math.floor(Math.random() * 3) } : { t: 'fort' }); }
+  // ---------- desenho (por innerHTML, como o jogo) ----------
+  const intHTML = v => v.vida <= 0 ? '' : v.int.t === 'ataca' ? `<span class="int ataca">⚔ ${v.int.n}<small>ataca a Muralha</small></span>` : `<span class="int">+1 Fort.<small>depois ataca</small></span>`;
+  function desenhaMesa() {
+    $('#mesa').innerHTML = S.vultos.map(v => `<div class="col">${intHTML(v)}<div class="vc ${v.vida <= 0 ? 'morto' : ''}" data-v="${v.id}" style="background-image:url(img/${v.img}.webp);${v.vida <= 0 ? 'opacity:0' : ''}">
+      <div class="fx-barra"><i class="fx-fantasma" style="width:${v.vida / v.max * 100}%"></i><i class="fx-cheio" style="width:${v.vida / v.max * 100}%"></i></div></div>
+      <div class="vida"><b>${v.vida}</b>/${v.max}</div></div>`).join('');
+    document.querySelectorAll('.vc:not(.morto)').forEach(el => FX.respirar(el));
+  }
+  function desenhaHud() {
+    $('#hud').innerHTML = `<div class="orbe"><b>${S.energia}</b><small>/${S.energiaTurno}</small><span class="pips">${Array.from({ length: S.energiaTurno }, (_, i) => `<i class="${i < S.energia ? 'on' : ''}"></i>`).join('')}</span></div>
+      <div class="pilha monte" id="monte"><span>Brumas <b>${S.monte.length}</b></span></div><div class="pilha desc" id="desc"><span>Descarte <b>${S.descarte.length}</b></span></div>`;
+  }
+  function desenhaMao() {
+    $('#mao').innerHTML = S.mao.map(c => `<div class="cm ${C[c.id].custo > S.energia ? 'cara' : ''}" data-uid="${c.uid}" data-id="${c.id}" style="background-image:url(img/${c.id}.webp)"></div>`).join('');
+    document.querySelectorAll('.cm').forEach(el => { ligar(el); const r = C[el.dataset.id].rar;
+      if (r === 'rara') FX.brilho(el, 'rara'); if (r === 'exclusiva') FX.brilho(el, 'exclusiva', { medalhao: [.84, .42, .105] }); });
+    FX.leque($('#mao'));
+  }
+  // o "render" do jogo, embrulhado: FLIP das cartas + números que mudaram pulsam
+  function render() {
+    const fimFlip = FX.flipAntes($('#mao')), fimNum = FX.numerosAntes(document, ['.orbe b', '.pilha span b', '.vida b']);
+    desenhaHud(); desenhaMao(); fimFlip({ entrada: false }); fimNum();
+  }
+  // ---------- jogar carta ----------
+  function ligar(c) {
+    let ini = null, seta = null, timer = 0, alvo = null;
+    const sob = e => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.closest('.vc:not(.morto)'); };
+    c.addEventListener('pointerdown', e => { if (ocupado) return; ini = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); c.classList.add('ergue'); FX.juice(c, .05);
+      timer = setTimeout(() => { if (!seta) ler(c); }, 420); });
+    c.addEventListener('pointermove', e => { if (!ini) return;
+      if (!seta && ini.y - e.clientY > 24) { clearTimeout(timer);
+        if (C[c.dataset.id].custo > S.energia) { ini = null; c.classList.remove('ergue'); FX.juice($('.orbe'), .5); FX.numero($('.orbe'), 'falta energia', { tipo: 'dano', valor: 0 }); return; }
+        c.classList.add('saiu'); document.querySelectorAll('.vc:not(.morto)').forEach(v => v.classList.add('alvo')); seta = FX.seta(c); }
+      if (!seta) return;
+      const v = sob(e); if (v !== alvo) { alvo && alvo.classList.remove('sob'); alvo = v; alvo && alvo.classList.add('sob'); }
+      seta.mover(e.clientX, e.clientY, !!v); });
+    const solta = e => { clearTimeout(timer); c.classList.remove('ergue'); ini = null; if (!seta) return;
+      seta.fim(); seta = null; document.querySelectorAll('.vc').forEach(v => v.classList.remove('alvo', 'sob'));
+      const v = e.type === 'pointerup' ? alvo : null; alvo = null; c.classList.remove('saiu');
+      if (v) jogar(c, v.dataset.v); };
+    c.addEventListener('pointerup', solta); c.addEventListener('pointercancel', solta);
+  }
+  async function jogar(el, vid) {
+    ocupado = true;
+    const inst = S.mao.find(x => x.uid === +el.dataset.uid), d = C[inst.id], v = S.vultos.find(x => x.id === vid), vel = document.querySelector(`.vc[data-v="${vid}"]`);
+    FX.gastarEnergia($('.orbe'), el, d.custo); await espera(160);   // a carta sai junto com as primeiras bolinhas
+    S.energia -= d.custo;
+    const voo = FX.voar(el, vel, { ms: d.custo >= 4 ? 520 : 380, escalaFim: .45 });
+    await espera(d.custo >= 4 ? 420 : 300);
+    const antes = v.vida, dano = d.pal ? 0 : d.v; v.vida = Math.max(0, v.vida - dano);
+    vel.closest('.col').querySelector('.vida b').textContent = v.vida;
+    const opc = { valor: d.v, tipo: d.pal ? 'palavra' : 'dano', barra: vel.querySelector('.fx-barra'), vidaAntes: antes, vidaDepois: v.vida, vidaMax: v.max };
+    if (d.custo >= 4) FX.climax(vel, opc); else FX.golpe(vel, opc);
+    await voo;
+    S.mao = S.mao.filter(x => x !== inst); S.descarte.push(inst);
+    render();
+    if (v.vida <= 0) { await FX.dissolver(vel); vel.closest('.col').querySelector('.int')?.remove(); }
+    ocupado = false;
+  }
+  function ler(c) {   // segurar: a carta cresce até a versão de leitura, as duas artes se cruzam
+    c.classList.remove('ergue');
+    const origem = c.getBoundingClientRect(), id = c.dataset.id;
+    const f = document.createElement('div'); f.className = 'folha'; f.innerHTML = `<img alt="" src="img/leitura/${id}.webp"><p>Toque para voltar</p>`;
+    document.body.appendChild(f); const img = f.querySelector('img');
+    const vai = () => { f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); FX.ampliar(origem, img, `img/${id}.webp`); };
+    img.complete ? vai() : img.addEventListener('load', vai, { once: true });
+    f.addEventListener('click', async () => { f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }); await FX.reduzir(img, origem); f.remove(); });
+  }
+  // ---------- turno ----------
+  async function comprar(n) {
+    const novas = [];
+    for (let i = 0; i < n; i++) {
+      if (!S.monte.length) {
+        if (!S.descarte.length) break;
+        render(); const k = S.descarte.length;
+        await FX.embaralhar($('#desc'), $('#monte'), k, { verso: 'img/verso_brumas.webp' });
+        S.monte = S.descarte.sort(() => Math.random() - .5); S.descarte = []; render();
+      }
+      const c = S.monte.shift(); S.mao.push(c); novas.push(c.uid);
+    }
+    render();
+    await FX.comprar($('#monte'), novas.map(u => document.querySelector(`.cm[data-uid="${u}"]`)).filter(Boolean));
+  }
+  async function encerrar() {
+    if (ocupado) return; ocupado = true;
+    // 1) a mão vai para o descarte
+    const cartas = [...document.querySelectorAll('.cm')];
+    await FX.descartar(cartas, $('#desc'));
+    S.descarte.push(...S.mao); S.mao = []; render();
+    // 2) cada Vulto anuncia a intenção e age (prévia da Etapa 3)
+    for (const v of S.vultos.filter(x => x.vida > 0)) {
+      const col = document.querySelector(`.vc[data-v="${v.id}"]`).closest('.col');
+      await FX.anunciar(col.querySelector('.int'));
+      const vel = col.querySelector('.vc');
+      if (v.int.t === 'ataca') { await vel.animate([{ translate: '0 0' }, { translate: '0 60px', offset: .35 }, { translate: '0 0' }], { duration: 400 / FX.velocidade, easing: 'cubic-bezier(.7,0,.3,1)', composite: 'add' }).finished; FX.trauma(.3); }
+      else { FX.particulas(vel, 'palavra', { qtd: 10 }); FX.juice(vel, .3); }
+      await espera(150);
+    }
+    // 3) turno novo: energia cresce até 7; intenções novas entram com pop
+    S.turno++; S.energiaTurno = Math.min(7, S.energiaTurno + 1); S.energia = S.energiaTurno; sorteiaIntencoes();
+    desenhaMesa(); document.querySelectorAll('.int').forEach((el, i) => FX.intencao(el, i * 120));
+    render();
+    FX.ganharEnergia($('.orbe'), [...document.querySelectorAll('.pips i')]);
+    await comprar(5);
+    ocupado = false;
+  }
+  $('#t-fim').onclick = encerrar;
+  $('#t-7').onclick = () => { const de = S.energia; S.energia = S.energiaTurno = 7; render(); FX.ganharEnergia($('.orbe'), [...document.querySelectorAll('.pips i')].slice(de)); };
+  $('#t-reset').onclick = async () => { if (ocupado) return; novo(); desenhaMesa(); render(); ocupado = true; await comprar(5); ocupado = false; };
+  $('#b-vel').onclick = () => { FX.velocidade = FX.velocidade === 1 ? 2 : 1; $('#b-vel').textContent = FX.velocidade + '×'; $('#b-vel').classList.toggle('on', FX.velocidade === 2); };
+  FX.tremorAlvo($('#app'));
+  novo(); desenhaMesa(); render();
+  (async () => { ocupado = true; await espera(300); await comprar(5); ocupado = false; })();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arcvalion · Laboratório de efeitos (Etapa 1)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@700;800&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root { --noite:#120d16; --ouro:#ffcf5a; --creme:#f3e6c8; --latao:#e0b25a; --f-tit:"Cinzel",Georgia,serif; --f-ui:"Barlow Semi Condensed","Arial Narrow",sans-serif; --f-num:"Barlow Condensed","Arial Narrow",sans-serif; color-scheme:dark; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body { margin:0; height:100%; background:var(--noite); color:var(--creme); font:600 15px var(--f-ui); overflow:hidden; overscroll-behavior:none; }
+#app { position:relative; height:100%; max-width:480px; margin:0 auto; display:flex; flex-direction:column;
+  background:linear-gradient(rgba(18,13,22,.25),rgba(18,13,22,.85)), url(img/fundo_masmorra.webp) center/cover; overflow:hidden; }
+header { padding:8px 10px 4px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+header h1 { margin:0; font:900 15px var(--f-tit); color:var(--latao); flex:1 0 100%; }
+.chip { border:1px solid #6b5636; background:rgba(30,20,30,.8); color:var(--creme); border-radius:999px; padding:5px 10px; font:700 13px var(--f-ui); }
+.chip.on { background:var(--ouro); color:#1a1000; border-color:var(--ouro); }
+.ouro { margin-left:auto; font:800 20px var(--f-num); color:var(--ouro); display:flex; gap:4px; align-items:center; }
+.mesa { flex:1; display:flex; justify-content:center; align-items:center; gap:14px; padding:6px; perspective:900px; }
+.vc { position:relative; width:31%; max-width:140px; aspect-ratio:340/512; border-radius:10px; background:center/cover; box-shadow:0 10px 24px rgba(0,0,0,.6); transition:box-shadow .15s, scale .15s; }
+.vc.chefe { width:40%; max-width:180px; }
+.vc.alvo { box-shadow:0 0 0 2px rgba(255,207,90,.5), 0 10px 24px rgba(0,0,0,.6); }
+.vc.sob { box-shadow:0 0 0 3px var(--ouro), 0 0 22px rgba(255,207,90,.8); scale:1.05; }
+.vc.morto { pointer-events:none; }
+.fx-barra { position:absolute; left:6%; right:6%; bottom:-14px; height:9px; border-radius:5px; background:#1b0c0c; box-shadow:0 0 0 1.5px #000, inset 0 1px 2px #000; overflow:hidden; transform-origin:50% 50%; }
+.fx-barra i { position:absolute; inset:0 auto 0 0; width:100%; border-radius:5px; }
+.fx-fantasma { background:#fff2d6; }
+.fx-cheio { background:linear-gradient(#ff7058,#b5231a); transition:width .12s ease-out; }
+.vida { position:absolute; bottom:-34px; left:0; right:0; text-align:center; font:800 15px var(--f-num); text-shadow:0 1px 2px #000; }
+.mao { position:relative; height:200px; display:flex; justify-content:center; align-items:flex-end; padding:0 8px 16px; }
+.mao .cm { width:84px; aspect-ratio:340/512; margin:0 -14px; border-radius:7px; background:center/cover; box-shadow:0 6px 14px rgba(0,0,0,.6);
+  transform-origin:50% 120%; transform: translateY(var(--leque-y,0)) rotate(var(--leque-r,0)); transition: transform .18s cubic-bezier(.2,.9,.3,1.2), margin .18s; touch-action:none; cursor:grab; }
+.mao .cm:hover, .mao .cm.ergue { transform: translateY(-46px) rotate(0) scale(1.32); z-index:5; margin:0 6px; }
+.mao .cm.saiu { opacity:.25; }
+.mao.antes .cm { transform:none; margin:0 2px; transition:none; }
+.mao.antes .cm:hover { transform:none; }
+.pilha { position:absolute; bottom:20px; width:44px; aspect-ratio:340/512; border-radius:5px; background:url(img/verso.webp) center/cover; box-shadow:0 0 0 1px #000, 3px 3px 0 #2a1d2e, 6px 6px 0 #1a1220; }
+.pilha.compra { left:10px; } .pilha.descarte { right:16px; background:#221827; box-shadow:inset 0 0 0 2px #4a3a50; }
+.pilha span { position:absolute; inset:auto 0 -18px; text-align:center; font:700 11px var(--f-ui); color:#b9a98c; }
+.botoes { display:flex; flex-wrap:wrap; gap:6px; padding:4px 10px 10px; justify-content:center; }
+.botoes button { min-height:40px; padding:0 12px; border-radius:9px; border:1px solid #8a6a3a; background:linear-gradient(#3a2a2e,#241a20); color:#ffe6a6; font:800 14px var(--f-ui); }
+.dica { text-align:center; font:600 13px var(--f-ui); color:#c9b79a; padding:0 12px 4px; min-height:18px; }
+/* recompensa */
+.recomp { position:absolute; inset:0; z-index:50; background:rgba(10,6,14,.86); display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; perspective:900px; }
+.recomp.on { display:flex; }
+.recomp h2 { margin:0; font:900 22px var(--f-tit); color:var(--ouro); }
+.recomp .linha { display:flex; gap:10px; }
+.recomp .rc { width:100px; aspect-ratio:340/512; border-radius:8px; background:url(img/verso.webp) center/cover; transform-style:preserve-3d; }
+.recomp .rc.fx-revelada { background-image:var(--arte); }
+/* o "antes" (como o jogo está hoje) */
+body.velho .fx-fantasma { display:none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Laboratório de efeitos · Etapa 1</h1>
+    <button class="chip on" id="b-novo">Depois</button>
+    <button class="chip" id="b-velho">Antes (como está)</button>
+    <button class="chip" id="b-vel">1×</button>
+    <a class="chip" href="etapa2.html" style="text-decoration:none">Etapa 2 →</a>
+    <span class="ouro">◈ <b id="ouro">0</b></span>
+  </header>
+  <div class="mesa" id="mesa"></div>
+  <div class="dica" id="dica">Arraste uma carta da mão até um Vulto. Segure a carta para ampliar.</div>
+  <div class="mao" id="mao"><div class="pilha compra" id="compra"><span>Compra</span></div><div class="pilha descarte" id="descarte"><span>Descarte</span></div></div>
+  <div class="botoes">
+    <button id="t-leve">Golpe leve</button>
+    <button id="t-forte">Golpe forte</button>
+    <button id="t-palavra">Palavra</button>
+    <button id="t-chefe">Chefe cai</button>
+    <button id="t-comprar">Nova mão</button>
+    <button id="t-recomp">Recompensa</button>
+    <button id="t-ouro">+35 ouro</button>
+  </div>
+  <div class="recomp" id="recomp"><h2>Escolha uma carta</h2><div class="linha" id="rlinha"></div><button class="chip" id="r-fechar">Fechar</button></div>
+</div>
+<script src="fx.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const MAO = ['carga_ao_portao', 'avanco_em_linha', 'boa_prosa', 'ataduras', 'bolsa_de_viagem', 'acordo_de_ouro', 'argumento_em_tres_tempos'];
+  let modo = 'novo', uid = 0, ouro = 0;
+  const vultos = [
+    { id: 'v1', img: 'ameaca_velada_vulto', vida: 12, max: 12 },
+    { id: 'rei', img: 'koschei', vida: 30, max: 30, chefe: true },
+    { id: 'v2', img: 'a_palavra_do_cacador_vulto', vida: 9, max: 9 }
+  ];
+  // ---------- sons (os mesmos mp3 CC0 do jogo), com variação de altura ±6% ----------
+  const SONS = {}; let ctx = null;
+  function iniciaSom() { if (ctx) return; try { ctx = new AudioContext(); } catch (e) { return; }
+    ['carta_jogar', 'carta_selecionar', 'carta_voltar', 'espada_leve', 'espada_forte', 'espada_vence', 'moedas', 'recompensa_carta', 'vulto_derrota', 'rei_queda']
+      .forEach(n => fetch(`sons/${n}.mp3`).then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a)).then(b => SONS[n] = b).catch(() => {})); }
+  function som(n, vol = 1, varia = .06) { if (!ctx || !SONS[n]) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = SONS[n];
+    s.playbackRate.value = 1 + (Math.random() * 2 - 1) * (modo === 'novo' ? varia : 0); g.gain.value = vol; s.connect(g).connect(ctx.destination); s.start(); }
+  addEventListener('pointerdown', iniciaSom, { once: true });
+
+  // ---------- mesa ----------
+  function desenhaMesa() {
+    $('#mesa').innerHTML = vultos.map(v => `<div class="vc ${v.chefe ? 'chefe' : ''}" data-v="${v.id}" style="background-image:url(img/${v.img}.webp)">
+      <div class="fx-barra"><i class="fx-fantasma" style="width:${v.vida / v.max * 100}%"></i><i class="fx-cheio" style="width:${v.vida / v.max * 100}%"></i></div>
+      <div class="vida"><b>${v.vida}</b>/${v.max}</div></div>`).join('');
+    if (modo === 'novo') document.querySelectorAll('.vc').forEach(el => FX.respirar(el, { amp: el.classList.contains('chefe') ? 1.6 : 1 }));
+  }
+  const elV = id => $(`.vc[data-v="${id}"]`);
+
+  // ---------- golpe: a receita nova x o jeito de hoje ----------
+  async function golpe(id, valor, tipo = 'dano') {
+    const v = vultos.find(x => x.id === id), el = elV(id); if (!v || !el || v.vida <= 0) return;
+    const antes = v.vida; v.vida = Math.max(0, v.vida - (tipo === 'dano' ? valor : 0));
+    el.querySelector('.vida b').textContent = v.vida;
+    if (modo === 'velho') {   // hoje: número flutua (CSS), tremor fixo, barra pula
+      som(valor >= 5 ? 'espada_forte' : 'espada_leve');
+      el.querySelector('.fx-cheio').style.width = v.vida / v.max * 100 + '%';
+      const n = document.createElement('div'); n.textContent = (tipo === 'dano' ? '−' : '+') + valor;
+      n.style.cssText = 'position:absolute;left:50%;top:38%;transform:translateX(-50%);font:900 30px var(--f-tit);color:#ff7a5a;text-shadow:0 2px 0 #2a0805';
+      el.appendChild(n); n.animate([{ opacity: 0, transform: 'translate(-50%,10px) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1.15)', offset: .15 }, { opacity: 0, transform: 'translate(-50%,-46px)' }], 1400).finished.then(() => n.remove());
+      $('#app').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], 300);
+      if (v.vida <= 0) { som('vulto_derrota'); el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }); el.classList.add('morto'); }
+      return;
+    }
+    await FX.golpe(el, { valor, tipo, barra: el.querySelector('.fx-barra'), vidaAntes: antes, vidaDepois: v.vida, vidaMax: v.max,
+      som: f => som(tipo === 'palavra' ? 'carta_selecionar' : f >= .5 ? 'espada_forte' : 'espada_leve', .7 + f * .3) });
+    if (v.vida <= 0) {
+      el.classList.add('morto');
+      if (v.chefe) { som('rei_queda'); FX.trauma(1); FX.particulas(el, 'brasa', { qtd: 60 }); }
+      else som('vulto_derrota');
+      await FX.dissolver(el);
+      if (vultos.every(x => x.vida <= 0)) setTimeout(abrirRecompensa, 500);
+    }
+  }
+
+  // ---------- mão: leque, ampliar ao segurar, arrastar com seta curva ----------
+  function cartaEl(img) { const c = document.createElement('div'); c.className = 'cm'; c.dataset.uid = ++uid; c.dataset.img = img; c.style.backgroundImage = `url(img/${img}.webp)`; ligar(c); return c; }
+  function cartas() { return [...$('#mao').querySelectorAll('.cm')]; }
+  function relayout() { if (modo === 'novo') FX.leque($('#mao')); else cartas().forEach(c => { c.style.removeProperty('--leque-r'); c.style.removeProperty('--leque-y'); }); }
+  function ligar(c) {
+    let ini = null, seta = null, timer = 0, alvo = null;
+    const sob = e => { const t = document.elementFromPoint(e.clientX, e.clientY); const v = t && t.closest('.vc:not(.morto)'); return v; };
+    c.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); c.classList.add('ergue'); if (modo === 'novo') som('carta_selecionar', .5);
+      timer = setTimeout(() => { if (!seta) inspecionar(c); }, 450); });
+    c.addEventListener('pointermove', e => { if (!ini) return;
+      if (!seta && ini.y - e.clientY > 24) { clearTimeout(timer); c.classList.add('saiu');
+        document.querySelectorAll('.vc:not(.morto)').forEach(v => v.classList.add('alvo'));
+        if (modo === 'novo') seta = FX.seta(c); else { seta = { el: c.cloneNode(true) }; seta.el.style.cssText = `position:fixed;width:84px;z-index:99;pointer-events:none;translate:-50% -50%;opacity:.9`; document.body.appendChild(seta.el); } }
+      if (!seta) return;
+      const v = sob(e); if (v !== alvo) { alvo && alvo.classList.remove('sob'); alvo = v; alvo && alvo.classList.add('sob'); if (v && modo === 'novo') som('carta_selecionar', .35, .15); }
+      if (seta.mover) seta.mover(e.clientX, e.clientY, !!v); else { seta.el.style.left = e.clientX + 'px'; seta.el.style.top = e.clientY + 'px'; } });
+    const solta = async e => { clearTimeout(timer); c.classList.remove('ergue'); ini = null; if (!seta) return;
+      seta.fim ? seta.fim() : seta.el.remove(); seta = null; document.querySelectorAll('.vc').forEach(v => v.classList.remove('alvo', 'sob'));
+      const v = e.type === 'pointerup' ? alvo : null; alvo = null;
+      if (!v) { c.classList.remove('saiu'); if (modo === 'novo') { som('carta_voltar', .5); c.animate([{ translate: '0 -30px' }, { translate: '0 0' }], { duration: 260, easing: FX.EASE.salta }); } return; }
+      jogar(c, v.dataset.v); };
+    c.addEventListener('pointerup', solta); c.addEventListener('pointercancel', solta);
+  }
+  async function jogar(c, id) {
+    c.classList.remove('saiu'); som('carta_jogar', .8);
+    const palavra = /prosa|acordo|argumento/.test(c.dataset.img), valor = palavra ? 3 : (/carga|avanco/.test(c.dataset.img) ? 6 : 3);
+    if (modo === 'novo') {
+      const fim = FX.flipAntes($('#mao'));
+      const voo = FX.voar(c, elV(id), { ms: 380, escalaFim: .45 });
+      await new Promise(r => setTimeout(r, 300 / FX.velocidade));   // o golpe acontece no quadro em que a carta chega
+      golpe(id, valor, palavra ? 'palavra' : 'dano');
+      await voo; c.remove(); fim(); relayout();
+      // depois do golpe a carta vai para o descarte (cópia pequena)
+    } else { c.remove(); golpe(id, valor, palavra ? 'palavra' : 'dano'); }
+  }
+  function inspecionar(c) {
+    c.classList.remove('ergue'); const r = c.getBoundingClientRect();
+    const z = document.createElement('div'); z.style.cssText = `position:fixed;inset:0;z-index:60;background:rgba(8,5,12,.75);display:grid;place-items:center`;
+    const g = document.createElement('div'); g.style.cssText = `width:min(70vw,300px);aspect-ratio:340/512;border-radius:14px;background:url(img/${c.dataset.img}.webp) center/cover;box-shadow:0 20px 60px #000`;
+    z.appendChild(g); document.body.appendChild(z);
+    if (modo === 'novo') { const r2 = g.getBoundingClientRect(); g.animate([{ transform: `translate(${r.left + r.width / 2 - (r2.left + r2.width / 2)}px,${r.top + r.height / 2 - (r2.top + r2.height / 2)}px) scale(${r.width / r2.width})` }, { transform: 'none' }], { duration: 280, easing: FX.EASE.sai });
+      z.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+      // inclinação com o dedo (luz que acompanha), como as cartas do Balatro
+      z.addEventListener('pointermove', e => { const b = g.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+        g.style.transform = `perspective(700px) rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`; g.style.filter = `brightness(${1.05 - y * .15})`; }); }
+    z.addEventListener('pointerup', () => setTimeout(() => z.remove(), 0), { once: false });
+    z.addEventListener('click', () => z.remove());
+  }
+  async function novaMao() {
+    const velhas = cartas();
+    if (modo === 'novo') {
+      for (const [i, c] of velhas.entries()) { FX.voar(c, $('#descarte'), { ms: 360, escalaFim: .5, altura: .15 }).then(() => c.remove()); await new Promise(r => setTimeout(r, 50 / FX.velocidade)); }
+      if (velhas.length) { som('carta_voltar', .6); await new Promise(r => setTimeout(r, 380 / FX.velocidade)); }
+    } else velhas.forEach(c => c.remove());
+    const pegar = [...MAO].sort(() => Math.random() - .5).slice(0, 5);
+    const compra = $('#compra').getBoundingClientRect();
+    for (const img of pegar) {
+      const c = cartaEl(img); $('#mao').insertBefore(c, $('#descarte')); relayout();
+      if (modo === 'novo') {
+        const r = c.getBoundingClientRect();
+        som('carta_selecionar', .45, .12);
+        c.animate([{ transform: `translate(${compra.left - r.left}px,${compra.top - r.top}px) rotate(-30deg) scale(.5)`, opacity: .2 },
+          { transform: `translateY(var(--leque-y,0)) rotate(var(--leque-r,0))`, opacity: 1 }], { duration: 340 / FX.velocidade, easing: FX.EASE.sai });
+        cartas().forEach(o => o !== c && o.animate([{ translate: '0 4px' }, { translate: '0 0' }], { duration: 200, composite: 'add' }));
+        await new Promise(r => setTimeout(r, 90 / FX.velocidade));
+      }
+    }
+    relayout();
+  }
+  // ---------- recompensa ----------
+  function abrirRecompensa() {
+    const op = [['carga_ao_portao', 'comum'], ['boa_prosa', 'incomum'], ['argumento_em_tres_tempos', 'rara']];
+    $('#rlinha').innerHTML = op.map(([img]) => `<div class="rc" style="--arte:url(img/${img}.webp)"></div>`).join('');
+    $('#recomp').classList.add('on');
+    const rcs = [...document.querySelectorAll('.rc')];
+    if (modo === 'novo') {
+      $('#recomp').animate([{ opacity: 0 }, { opacity: 1 }], 250);
+      rcs.forEach((c, i) => c.animate([{ transform: 'translateY(80px) scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, delay: i * 90, easing: FX.EASE.salta, fill: 'backwards' }));
+      setTimeout(() => { som('recompensa_carta'); op.forEach(([, r], i) => FX.revelar(rcs[i], r, i * 260)); }, 500);
+    } else rcs.forEach(c => c.classList.add('fx-revelada'));
+  }
+  // ---------- botões ----------
+  const vivo = () => (vultos.find(v => !v.chefe && v.vida > 0) || vultos.find(v => v.vida > 0) || {}).id;
+  $('#t-leve').onclick = () => golpe(vivo(), 2);
+  $('#t-forte').onclick = () => golpe(vivo(), 8);
+  $('#t-palavra').onclick = () => golpe(vivo(), 3, 'palavra');
+  $('#t-chefe').onclick = () => { const r = vultos.find(v => v.chefe); if (r.vida > 0) golpe('rei', r.vida); };
+  $('#t-comprar').onclick = novaMao;
+  $('#t-recomp').onclick = abrirRecompensa;
+  $('#r-fechar').onclick = () => { $('#recomp').classList.remove('on'); vultos.forEach(v => v.vida = v.max); desenhaMesa(); };
+  $('#t-ouro').onclick = () => { const de = ouro; ouro += 35; som('moedas');
+    if (modo === 'novo') { FX.particulas($('.ouro'), 'ouro', { qtd: 30, dy: 1, espalha: Math.PI }); FX.contar($('#ouro'), de, ouro, 700); } else $('#ouro').textContent = ouro; };
+  function trocaModo(m) { modo = m; document.body.classList.toggle('velho', m === 'velho'); $('#b-novo').classList.toggle('on', m === 'novo'); $('#b-velho').classList.toggle('on', m === 'velho');
+    $('#mao').classList.toggle('antes', m === 'velho'); document.getAnimations().forEach(a => a.effect && a.effect.getTiming().iterations === Infinity && a.cancel()); desenhaMesa(); relayout(); }
+  $('#b-novo').onclick = () => trocaModo('novo'); $('#b-velho').onclick = () => trocaModo('velho');
+  $('#b-vel').onclick = () => { FX.velocidade = FX.velocidade === 1 ? 2 : 1; $('#b-vel').textContent = FX.velocidade + '×'; $('#b-vel').classList.toggle('on', FX.velocidade === 2); };
+  FX.tremorAlvo($('#app'));
+  desenhaMesa(); novaMao();
+})();
+</script>
+</body>
+</html>
