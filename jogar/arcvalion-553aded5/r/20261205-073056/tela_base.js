@@ -11,6 +11,10 @@
   // arte da Descida pela Névoa (kit_web/descida, sessão das cartas): salas reveladas, rastros e câmaras dos chefes
   const SALA_IMG = { luta: 'sala_luta', elite: 'sala_elite', bau: 'sala_bau', mascate: 'sala_mascate', santuario: 'sala_santuario', evento: 'sala_misterio', fenda: 'sala_fenda', corredor: 'sala_corredor', entrada: 'sala_escada' };
   const RASTRO_IMG = { luta: 'rastro_garras', elite: 'rastro_marcas', bau: 'rastro_metal', mascate: 'rastro_moedas', santuario: 'rastro_brasa', evento: 'rastro_eco' };
+  // mapa temático de cada Profundeza (pedido do autor, 05/12/2026): o fundo da luta e o chão do tabuleiro animado mudam com a fase.
+  // Enquanto a imagem não chega (KIT_DADOS.mapas_arte), fica o fundo de masmorra de sempre.
+  const LUGARES = ['criptas', 'rio', 'saloes', 'floresta', 'coracao'], MAPAS = (window.KIT_DADOS && window.KIT_DADOS.mapas_arte) || [];
+  const lugarDaFase = () => (typeof DR !== 'undefined' && DR && !DR.fim ? LUGARES[DR.prof] : null);
   const CHEFE_SALA = ['sala_chefe_criptas', 'sala_chefe_rio', 'sala_chefe_rio', 'sala_chefe_criptas', 'sala_chefe_coracao'], CORTE = ['corte_criptas', 'corte_rio', 'corte_saloes', 'corte_floresta', 'corte_coracao'];
   const ICP = { E: 'espada', C: 'confianca', V: 'valor', U: 'urgencia' };
   // cartas renderizadas pela sessão das cartas (kit_web, de kit/cartas.py): frentes, versos de Vulto, Rei-Cinza e melhorias
@@ -26,7 +30,8 @@
   // em vez de trocar texto no código. Cada gancho recebe ctx = { P, M, U, Som, render } e roda dentro de try/catch:
   // um erro num gancho nunca para o jogo. Lista: depoisDoRender, antesDoFimDoTurno, fimDoTurno(ctx, passos) (se algum
   // devolver uma Promise, o jogo espera e não abre o resumo), antesDoVoo(ctx, carta, alvo), noImpacto(ctx, info), aoVencer(ctx, vulto, modo).
-  const ARC_GANCHOS = window.ARC_GANCHOS = Object.assign({ depoisDoRender: [], antesDoFimDoTurno: [], fimDoTurno: [], antesDoVoo: [], noImpacto: [], aoVencer: [] }, window.ARC_GANCHOS || {});
+  const ARC_GANCHOS = window.ARC_GANCHOS = window.ARC_GANCHOS || {};   // o tabuleiro.js e o fx.js carregam antes e já penduram aqui: completa, não troca
+  ['depoisDoRender', 'antesDoFimDoTurno', 'fimDoTurno', 'antesDoVoo', 'noImpacto', 'aoVencer'].forEach(k => { if (!Array.isArray(ARC_GANCHOS[k])) ARC_GANCHOS[k] = []; });
   function gancho(nome, ...args) {
     const fs = ARC_GANCHOS[nome]; if (!fs || !fs.length) return [];
     const ctx = { P, M: window.MESA, U, Som: typeof Som !== 'undefined' ? Som : null, render: () => render() }, out = [];
