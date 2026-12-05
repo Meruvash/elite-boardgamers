@@ -1213,14 +1213,20 @@
     }[c.id];
     return c.id === 'rei_cinza' ? t : c.habil;  // o texto impresso já traz os números e o Revide na hora
   }
+  // Vida a mais por Profundeza só nos chefes (feedback de jogador, 05/12/2026): os chefes das Profundezas 2 e 3 caíam fácil demais
+  const CHEFE_PROF_VIDA = globalThis.CHEFE_PROF_SIM ? String(globalThis.CHEFE_PROF_SIM).split(',').map(Number) : [0, 22, 28, 6, 0];
+  // FORÇA DA PROFUNDEZA (feedback de jogador, 05/12/2026: a luta comum não ficava mais difícil ao descer): Vida, Ataque e Palavra
+  // a mais nos Vultos de cada luta comum, de Elite e de subchefe (os Vultos que vêm com o chefe também).
+  const FORCA = { vida: globalThis.FORCA_VIDA_SIM != null ? +globalThis.FORCA_VIDA_SIM : 2, atk: globalThis.FORCA_ATK_SIM != null ? +globalThis.FORCA_ATK_SIM : 0.5, pal: globalThis.FORCA_PAL_SIM != null ? +globalThis.FORCA_PAL_SIM : 0.5 };
+  const forcaDaProf = R => ({ vida: Math.round(FORCA.vida * R.prof), atk: Math.floor(FORCA.atk * R.prof), pal: Math.floor(FORCA.pal * R.prof) });
   function encontroDe(R) {
     const s = R.mapa[R.pos.a][R.pos.i], P0 = PROF[R.prof];
     const esc = (R.no && R.no.escuro ? 1 : 0) + ONDAS_EXTRA;  // no escuro (sem Óleo), a Névoa aperta: 1 onda a mais
     const escC = (R.no && R.no.escuro ? 1 : 0) + ONDAS_EXTRA_CHEFE;
-    if (s.tipo === 'chefe') { const ch = chefeDe(R), md = modsDoChefe(R, ch.id); return { ira: 3, ondas: 1 + escC, chefe: (c => ({ ...c, vida: Math.max(6, c.vida + md.vida + VIDA_PROF * R.prof + (R.prof === 0 ? VIDA_CHEFE1 : 0) + ((R.densidade || 0) >= 2 ? 5 : 0)), atk: Math.max(1, c.atk + md.atk) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
-    if (s.sub && subDe(R)) { const sb = subDe(R); return { ondas: 1 + esc, chefe: { ...sb, vida: sb.vida + VIDA_SUB_PROF * R.prof }, subchefe: true, nivel: P0.nivel, audiencia: false }; }
-    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { ondas: 1 + escC, chefe: forte(el, VIDA_ELITE), eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
-    return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel };
+    if (s.tipo === 'chefe') { const ch = chefeDe(R), md = modsDoChefe(R, ch.id); return { forca: forcaDaProf(R), ira: 3, ondas: 1 + escC, chefe: (c => ({ ...c, vida: Math.max(6, c.vida + md.vida + VIDA_PROF * R.prof + (R.prof === 0 ? VIDA_CHEFE1 : 0) + (CHEFE_PROF_VIDA[R.prof] || 0) + ((R.densidade || 0) >= 2 ? 5 : 0)), atk: Math.max(1, c.atk + md.atk) }))(ch.id === 'rei_cinza' ? { ...ch, habil: habilDigital(ch, ch.vida) } : forte(ch, VIDA_CHEFE))  /* o Rei-Cinza já tem 3 fases: a Vida dele não dobra */, nivel: P0.nivel, audiencia: !!ch.pal }; }
+    if (s.sub && subDe(R)) { const sb = subDe(R); return { forca: forcaDaProf(R), ondas: 1 + esc, chefe: { ...sb, vida: sb.vida + VIDA_SUB_PROF * R.prof }, subchefe: true, nivel: P0.nivel, audiencia: false }; }
+    if (s.tipo === 'elite') { const el = eliteDe(R); return el ? { forca: forcaDaProf(R), ondas: 1 + escC, chefe: forte(el, VIDA_ELITE), eliteCriatura: true, nivel: P0.nivel, audiencia: false } : { ondas: 4 + esc, elite: true, nivel: P0.nivel }; }
+    return { ondas: 3 + Math.min(1, Math.floor(R.pos.a / 3)) + esc, nivel: P0.nivel, forca: forcaDaProf(R) };
   }
   function iniciarLuta(R, extra = {}) {
     const e = encontroDe(R);

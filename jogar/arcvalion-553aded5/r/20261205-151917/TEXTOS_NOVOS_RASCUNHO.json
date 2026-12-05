@@ -1,0 +1,1081 @@
+{
+ "golpe_de_guarda": {
+  "nome": "Golpe de Guarda",
+  "antes": "Espada +2 contra 1 Vulto. Se ele tiver Fortificação, remova 1 em vez de somar.",
+  "ef": "<b>Espada 2.</b> +1 Guarda.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 4,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "E",
+   "E": 2,
+   "defBonus": 1
+  },
+  "motivo": "Fortificação sai da carta inicial (PLANO 1a/1b); fortEmVez vira +1 Guarda, combina com o nome.",
+  "precisa_decisao": false
+ },
+ "investida": {
+  "nome": "Investida",
+  "antes": "Mova-se para um Distrito vizinho. Espada +4 contra 1 Vulto lá. Se vencer, +1 Esperança.",
+  "ef": "<b>Espada 4.</b> Se vencer: +1 Crédito.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 6,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "E",
+   "E": 4,
+   "vitCred": 1
+  },
+  "motivo": "Mover para Distrito vizinho não decide nada no digital (alcanceLivre); +1 Esperança vira +1 Crédito.",
+  "precisa_decisao": false
+ },
+ "carrocas_em_barricada": {
+  "nome": "Carroças em Barricada",
+  "antes": "Espada +2 contra 1 Vulto. O Distrito onde você está ganha +2 Defesa neste turno.",
+  "ef": "<b>Espada 2.</b> +2 Guarda.",
+  "ap": "+1 Espada, +2 Guarda",
+  "ar": "Vulto: +2 Ataque",
+  "palavras": 4,
+  "muda_efeito": false,
+  "motivo": "Defesa do Distrito: o motor já dá a mesma Guarda (defBonus); só o texto muda.",
+  "precisa_decisao": false
+ },
+ "tregua_armada": {
+  "nome": "Trégua Armada",
+  "antes": "Palavra: +1 ícone à escolha em 1 Pessoa. Se ela estava na Espada, passa para a Palavra sem perder o progresso.",
+  "ef": "<b>Palavra: +1 ícone à escolha.</b> +1 Guarda.",
+  "ap": "Falhou: sem pena",
+  "ar": "Falhou: zera o progresso",
+  "palavras": 7,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "P",
+   "ic": {
+    "T": 1
+   },
+   "defBonus": 1
+  },
+  "motivo": "Pessoa trocando de Espada para Palavra é herança da mesa (PLANO 1); troca vira +1 Guarda (trégua armada).",
+  "precisa_decisao": false
+ },
+ "palavra_mansa": {
+  "nome": "Palavra Mansa",
+  "antes": "Palavra: +1 Confiança ou +1 Urgência em 1 Vulto. No primeiro avanço nele, role 1 dado a mais.",
+  "ef": "<b>Palavra: +1 Confiança ou +1 Urgência.</b> Primeira carta nele: +1 dado.",
+  "ap": "+1 Confiança ou Urgência",
+  "ar": "−1 ícone",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"primeiro avanço\" vira \"primeira carta nele\".",
+  "precisa_decisao": false
+ },
+ "o_espelho_do_amanha": {
+  "nome": "O Espelho do Amanhã",
+  "antes": "Palavra: +2 Urgência em 1 Vulto. Se a Urgência completar, ele não devasta nesta rodada.",
+  "ef": "<b>Palavra: +2 Urgência.</b> Urgência cheia: ele não ataca neste turno.",
+  "ap": "+1 Urgência",
+  "ar": "−1 Urgência",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"devasta nesta rodada\" vira \"não ataca neste turno\".",
+  "precisa_decisao": false
+ },
+ "proposta_selada": {
+  "nome": "Proposta Selada",
+  "antes": "Palavra: +2 Valor em 1 Vulto. Portão: só conta com a Urgência cheia. Se vencer, +2 Crédito.",
+  "ef": "<b>Palavra: +2 Valor.</b> Se vencer: +2 Crédito.",
+  "ap": "+2 Valor",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 7,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"Portão: só conta com a Urgência cheia\" é a regra do cadeado, que vale para toda carta.",
+  "precisa_decisao": false
+ },
+ "ouvir_nas_tavernas": {
+  "nome": "Ouvir nas Tavernas",
+  "antes": "Olhe as 3 próximas cartas das suas Brumas e reordene ou olhe a próxima Invasão. +1 Confiança em 1 Vulto.",
+  "ef": "<b>Palavra: +1 Confiança.</b> Compre 1.",
+  "ap": "+2 dados",
+  "ar": "−2 dados",
+  "palavras": 5,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "P",
+   "ic": {
+    "C": 1
+   },
+   "compra": 1
+  },
+  "motivo": "Olhar Brumas ou Invasão não decide nada no digital; vira Compre 1.",
+  "precisa_decisao": false
+ },
+ "bolsa_de_viagem": {
+  "nome": "Bolsa de Viagem",
+  "antes": "Espada +1 contra 1 Vulto. Ganhe 2 Crédito.",
+  "ef": "<b>Espada 1.</b> +2 Crédito.",
+  "ap": "Pague 2 Crédito: +2 dados",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 4,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito. Ardil sem Prestígio. Ardil: \"leva o Prestígio\" vira \"leva o Crédito\" (Ardil não é usado na Descida).",
+  "precisa_decisao": false
+ },
+ "golpe_de_guarda_2": {
+  "nome": "Golpe de Guarda",
+  "antes": "Espada +2 contra 1 Vulto. Se ele tiver Fortificação, remova 1 em vez de somar.",
+  "ef": "<b>Espada 2.</b> +1 Guarda.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 4,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "E",
+   "E": 2,
+   "defBonus": 1
+  },
+  "motivo": "Igual a golpe_de_guarda.",
+  "precisa_decisao": false
+ },
+ "lamina_de_aluguel": {
+  "nome": "Lâmina de Aluguel",
+  "antes": "Espada +3 contra 1 Vulto.",
+  "ef": "<b>Espada 3.</b>",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 2,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "grito_de_guerra": {
+  "nome": "Grito de Guerra",
+  "antes": "Espada +4 contra 1 Vulto. Se vencer, cada outro Vulto no mesmo Distrito perde 1 Fortificação.",
+  "ef": "<b>Espada 4.</b> Se vencer: os Vultos da onda perdem 1 Fortificação.",
+  "ap": "+2 Espada",
+  "ar": "Vulto: +2 Ataque",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "No digital, \"mesmo Distrito\" é a onda do alvo (a onda anda com o Distrito dela); só o texto muda.",
+  "precisa_decisao": false
+ },
+ "escudo_da_muralha": {
+  "nome": "Escudo da Muralha",
+  "antes": "Espada +2 contra 1 Vulto. O Distrito onde você está ganha +3 Defesa neste turno e você recupera 2 de Vida.",
+  "ef": "<b>Espada 2.</b> +3 Guarda. +2 Vida.",
+  "ap": "+1 Espada, +2 Guarda",
+  "ar": "Vulto: +2 Ataque",
+  "palavras": 6,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; Defesa do Distrito vira Guarda no texto.",
+  "precisa_decisao": false
+ },
+ "conversa_ao_pe_do_fogo": {
+  "nome": "Conversa ao Pé do Fogo",
+  "antes": "Palavra: +2 Confiança e +1 Urgência em 1 Vulto.",
+  "ef": "<b>Palavra: +2 Confiança, +1 Urgência.</b>",
+  "ap": "+1 Confiança",
+  "ar": "−1 ícone",
+  "palavras": 5,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "a_promessa_cumprida": {
+  "nome": "A Promessa Cumprida",
+  "antes": "Palavra: +2 Urgência e +2 Valor em 1 Vulto. A Urgência conta primeiro (portão).",
+  "ef": "<b>Palavra: +2 Urgência, +2 Valor.</b>",
+  "ap": "+2 Valor",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 5,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"a Urgência conta primeiro\" é a regra do cadeado, que vale sempre.",
+  "precisa_decisao": false
+ },
+ "mapa_das_brumas": {
+  "nome": "Mapa das Brumas",
+  "antes": "Olhe as 3 próximas cartas das suas Brumas e ponha 1 no fundo. Depois, +1 Confiança e +1 Urgência em 1 Vulto.",
+  "ef": "<b>Palavra: +1 Confiança, +1 Urgência.</b> Compre 1.",
+  "ap": "+2 dados",
+  "ar": "−2 dados",
+  "palavras": 7,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "P",
+   "ic": {
+    "C": 1,
+    "U": 1
+   },
+   "compra": 1
+  },
+  "motivo": "Olhar as Brumas e pôr 1 no fundo não decide nada no digital; vira Compre 1.",
+  "precisa_decisao": false
+ },
+ "golpe_do_cacador": {
+  "nome": "Golpe do Caçador",
+  "antes": "Remova 1 Fortificação do Vulto. Depois, Espada +4 contra ele.",
+  "ef": "<b>Espada 4.</b> Antes, ele perde 1 Fortificação.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 7,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "carga_ao_portao": {
+  "nome": "Carga ao Portão",
+  "antes": "Espada +5 contra 1 Vulto no Portão ou Acampado. Se vencer, o Distrito recupera 1 de Integridade.",
+  "ef": "<b>Espada 5.</b> Se vencer: +1 Vida.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 6,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "E",
+   "E": 5,
+   "vit_cura": 1
+  },
+  "motivo": "Alvo só no Portão ou Acampado e Integridade do Distrito são herança da mesa; sem restrição de alvo, e a Integridade vira +1 Vida.",
+  "precisa_decisao": false
+ },
+ "a_palavra_do_cacador": {
+  "nome": "A Palavra do Caçador",
+  "antes": "Palavra: +2 Confiança, +1 Urgência e +1 Valor em 1 Vulto (portão no Valor).",
+  "ef": "<b>Palavra: +2 Confiança, +1 Urgência, +1 Valor.</b>",
+  "ap": "+1 ícone à escolha",
+  "ar": "−1 ícone",
+  "palavras": 7,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"portão no Valor\" é a regra do cadeado.",
+  "precisa_decisao": false
+ },
+ "aperto_de_mao_no_portao": {
+  "nome": "Aperto de Mão no Portão",
+  "antes": "Palavra: +2 Urgência e +2 Valor em 1 Vulto. Se completar, +1 Esperança.",
+  "ef": "<b>Palavra: +2 Urgência, +2 Valor.</b> Se vencer: +2 Crédito.",
+  "ap": "+2 ícones à escolha",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 9,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "P",
+   "ic": {
+    "U": 2,
+    "V": 2
+   },
+   "vitCred": 2
+  },
+  "motivo": "+1 Esperança vira +2 Crédito. Ardil sem Prestígio. Ardil: \"leva o Prestígio\" vira \"leva o Crédito\" (Ardil não é usado na Descida).",
+  "precisa_decisao": false
+ },
+ "estocada_rapida": {
+  "nome": "Estocada Rápida",
+  "antes": "Espada +1 contra 1 Vulto. Compre 1 carta.",
+  "ef": "<b>Espada 1.</b> Compre 1.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 4,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "corte_duplo": {
+  "nome": "Corte Duplo",
+  "antes": "Espada +2 contra 1 Vulto. Se você já jogou outra carta de Espada neste turno, Espada +4 em vez disso.",
+  "ef": "<b>Espada 2.</b> Se já jogou Espada: +2 Espada.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito (\"Espada 4 em vez disso\" = +2).",
+  "precisa_decisao": false
+ },
+ "pergunta_certa": {
+  "nome": "Pergunta Certa",
+  "antes": "Palavra: +1 Confiança em 1 Vulto. Se você já jogou uma carta de Espada neste turno, +2 Confiança e +1 Urgência em vez disso.",
+  "ef": "<b>Palavra: +1 Confiança.</b> Se já jogou Espada: +1 Confiança, +1 Urgência.",
+  "ap": "+1 Confiança",
+  "ar": "−1 ícone",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito (\"+2 Confiança e +1 Urgência em vez disso\" = +1 e +1 a mais).",
+  "precisa_decisao": false
+ },
+ "ameaca_velada": {
+  "nome": "Ameaça Velada",
+  "antes": "Espada +2 contra 1 Vulto. Se você já jogou uma carta de Palavra neste turno, Espada +2 a mais.",
+  "ef": "<b>Espada 2.</b> Se já jogou Palavra: +2 Espada.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "folego": {
+  "nome": "Fôlego",
+  "antes": "Espada +1 contra 1 Vulto. Ganhe 1 ação. Esgota.",
+  "ef": "<b>Espada 1.</b> +1 Energia. Esgota.",
+  "ap": "+1 Espada",
+  "ar": "−1 dado",
+  "palavras": 5,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"ação\" vira Energia.",
+  "precisa_decisao": false
+ },
+ "troco_miudo": {
+  "nome": "Troco Miúdo",
+  "antes": "Palavra: +1 Valor em 1 Vulto. Ganhe 1 Crédito.",
+  "ef": "<b>Palavra: +1 Valor.</b> +1 Crédito.",
+  "ap": "Pague 1 Crédito: +1 dado",
+  "ar": "Desvio: leva 1 Crédito",
+  "palavras": 5,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "escudo_erguido": {
+  "nome": "Escudo Erguido",
+  "antes": "Espada +1 contra 1 Vulto. O Distrito ganha +2 Defesa neste turno. A próxima carta de Espada neste turno ganha Espada +2.",
+  "ef": "<b>Espada 1.</b> +2 Guarda. Próxima Espada neste turno: +2 Espada.",
+  "ap": "+2 Guarda",
+  "ar": "Vulto: +2 Ataque",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; Defesa do Distrito vira Guarda no texto.",
+  "precisa_decisao": false
+ },
+ "promessa_de_pao": {
+  "nome": "Promessa de Pão",
+  "antes": "Palavra: +1 Confiança e +1 Valor em 1 Vulto. Se você tem 5 Crédito ou mais, +1 Urgência.",
+  "ef": "<b>Palavra: +1 Confiança, +1 Valor.</b> Se tiver 5 Crédito: +1 Urgência.",
+  "ap": "+1 Valor",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "lenha_na_fogueira": {
+  "nome": "Lenha na Fogueira",
+  "antes": "Palavra: +2 Urgência em 1 Vulto. Conta como 2 cartas para o Combo.",
+  "ef": "<b>Palavra: +2 Urgência.</b> Conta 2 cartas no Combo.",
+  "ap": "+1 Urgência",
+  "ar": "−1 Urgência",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "furia_crescente": {
+  "nome": "Fúria Crescente",
+  "antes": "Espada +2 contra 1 Vulto, e +1 para cada carta de Espada que você já jogou neste turno.",
+  "ef": "<b>Espada 2.</b> +1 por carta de Espada já jogada.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "boa_prosa": {
+  "nome": "Boa Prosa",
+  "antes": "Palavra: +1 ícone à escolha em 1 Vulto para cada carta que você já jogou neste turno (até +3).",
+  "ef": "<b>Palavra: +1 ícone à escolha por carta já jogada.</b> Até 3.",
+  "ap": "+1 ícone à escolha",
+  "ar": "−1 ícone",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "golpe_e_recuo": {
+  "nome": "Golpe e Recuo",
+  "antes": "Espada +3 contra 1 Vulto. Se vencer, ganhe 1 ação e compre 1 carta.",
+  "ef": "<b>Espada 3.</b> Se vencer: +1 Energia e compre 1.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"ação\" vira Energia.",
+  "precisa_decisao": false
+ },
+ "bolsa_cheia": {
+  "nome": "Bolsa Cheia",
+  "antes": "Palavra: +1 Valor em 1 Vulto. Ganhe 2 Crédito. Até o fim do turno, cada carta com Moeda que você jogar dá +1 Crédito.",
+  "ef": "<b>Palavra: +1 Valor.</b> +2 Crédito. Próximas cartas com Valor: +1 Crédito.",
+  "ap": "Pague 2 Crédito: +2 dados",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; o ícone Moeda é o ícone de Valor no digital.",
+  "precisa_decisao": false
+ },
+ "duas_linguas": {
+  "nome": "Duas Línguas",
+  "antes": "Escolha: Espada +3 ou Palavra: +2 ícones à escolha em 1 Vulto. Trocar de caminho com esta carta não zera o progresso.",
+  "ef": "<b>Espada 3 ou Palavra: +2 ícones à escolha.</b> Não zera o progresso.",
+  "ap": "+1 Espada ou ícone",
+  "ar": "−1 ícone",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "fogo_cruzado": {
+  "nome": "Fogo Cruzado",
+  "antes": "Espada +3 contra 1 Vulto e Espada +2 contra outro Vulto da mesma onda ou do mesmo Distrito.",
+  "ef": "<b>Espada 3.</b> Outro Vulto da onda: Espada 2.",
+  "ap": "+2 Espada",
+  "ar": "Vulto: +2 Ataque",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"mesmo Distrito\" sai (no digital é a mesma onda).",
+  "precisa_decisao": false
+ },
+ "lamina_faminta": {
+  "nome": "Lâmina Faminta",
+  "antes": "Espada +3 contra 1 Vulto. Cada vez que vencer um Vulto, esta carta ganha Espada +1 até o fim da partida.",
+  "ef": "<b>Espada 3.</b> Se vencer: esta carta ganha +1 Espada na Descida.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito (\"até o fim da partida\": o bônus é salvo na Descida).",
+  "precisa_decisao": false
+ },
+ "voz_do_arauto": {
+  "nome": "Voz do Arauto",
+  "antes": "Palavra: +2 Confiança e +2 Urgência em 1 Vulto. Até o fim do turno, suas cartas de Palavra custam 1 ação a menos.",
+  "ef": "<b>Palavra: +2 Confiança, +2 Urgência.</b> Neste turno, Palavra custa 1 a menos.",
+  "ap": "+2 ícones à escolha",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito. Ardil sem Prestígio. Ardil: \"leva o Prestígio\" vira \"leva o Crédito\" (Ardil não é usado na Descida).",
+  "precisa_decisao": false
+ },
+ "hora_da_coragem": {
+  "nome": "Hora da Coragem",
+  "antes": "Espada +2 contra 1 Vulto. Até o fim do turno, o Combo não tem teto: cada carta jogada dá +1 na próxima tentativa. Esgota.",
+  "ef": "<b>Espada 2.</b> Combo sem teto neste turno. Esgota.",
+  "ap": "+1 Espada",
+  "ar": "−1 dado",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "martelo_de_cerco": {
+  "nome": "Martelo de Cerco",
+  "antes": "Espada +2 contra 1 Vulto. Se ele tiver Fortificação, remova todas e Espada +2 a mais.",
+  "ef": "<b>Espada 2.</b> Se tiver Fortificação: tira toda e +2 Espada.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "sangue_quente": {
+  "nome": "Sangue Quente",
+  "antes": "Perca 2 de Vida. Espada +3 contra 1 Vulto.",
+  "ef": "<b>Espada 3.</b> Perca 2 Vida.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 5,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "palavra_guardada": {
+  "nome": "Palavra Guardada",
+  "antes": "Palavra: +2 Confiança em 1 Vulto. Fica.",
+  "ef": "<b>Palavra: +2 Confiança.</b> Se não jogar, fica na mão.",
+  "ap": "+1 Confiança",
+  "ar": "−1 ícone",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"Fica\" explicado.",
+  "precisa_decisao": false
+ },
+ "olhar_firme": {
+  "nome": "Olhar Firme",
+  "antes": "Palavra: +2 Urgência em 1 Vulto. Se for a primeira carta do turno, compre 1 carta.",
+  "ef": "<b>Palavra: +2 Urgência.</b> Primeira carta do turno: compre 1.",
+  "ap": "+1 Urgência",
+  "ar": "−1 Urgência",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "pedras_do_caminho": {
+  "nome": "Pedras do Caminho",
+  "antes": "Espada +1 contra 1 Vulto, e +1 para cada carta de Espada no seu descarte (até +4).",
+  "ef": "<b>Espada 1.</b> +1 por Espada no descarte. Até 4.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "moeda_no_chao": {
+  "nome": "Moeda no Chão",
+  "antes": "Espada +2 contra 1 Vulto. Se você tem 5 Crédito ou mais, compre 1 carta.",
+  "ef": "<b>Espada 2.</b> Se tiver 5 Crédito: compre 1.",
+  "ap": "+1 Espada",
+  "ar": "Desvio: leva 1 Crédito",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "carga_de_cavalaria": {
+  "nome": "Carga de Cavalaria",
+  "antes": "Espada +6 contra 1 Vulto. Se vencer, outro Vulto da mesma onda leva Espada +2.",
+  "ef": "<b>Espada 6.</b> Se vencer: outro Vulto da onda, Espada 2.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "desarmar": {
+  "nome": "Desarmar",
+  "antes": "Espada +2 contra 1 Vulto, e ele tem −2 de Ataque até o fim do turno. Se for uma Pessoa, também +1 Confiança.",
+  "ef": "<b>Espada 2.</b> Ele perde 2 Ataque neste turno. Pessoa: +1 Espada.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito do motor: no digital, se_pessoa_ic já vale +1 Espada contra Pessoa (o texto antigo dizia +1 Confiança).",
+  "precisa_decisao": false
+ },
+ "coro_da_taverna": {
+  "nome": "Coro da Taverna",
+  "antes": "Palavra: +1 Confiança e +1 Urgência em 1 Vulto, e +1 ícone à escolha para cada carta de Palavra no seu descarte (até +3).",
+  "ef": "<b>Palavra: +2 ícones à escolha.</b> +1 por Palavra no descarte. Até 3.",
+  "ap": "+1 ícone à escolha",
+  "ar": "−1 ícone",
+  "palavras": 12,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "P",
+   "ic": {
+    "T": 2
+   },
+   "qualquer_por_descarte": "palavra",
+   "max": 3
+  },
+  "motivo": "Não cabe em 12 sem mexer: +1 Confiança e +1 Urgência viram +2 ícones à escolha (um pouco mais forte).",
+  "precisa_decisao": true
+ },
+ "sangria": {
+  "nome": "Sangria",
+  "antes": "Espada +2 contra 1 Vulto. Depois, se quiser, perca 1 de Vida e compre 2 cartas.",
+  "ef": "<b>Espada 2.</b> Se quiser: perca 1 Vida e compre 2.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito (o motor só aceita com Vida acima de 4).",
+  "precisa_decisao": false
+ },
+ "furia_do_sangue": {
+  "nome": "Fúria do Sangue",
+  "antes": "Espada +2 contra 1 Vulto, e +1 para cada 2 de Vida que faltam a você (até +6).",
+  "ef": "<b>Espada 2.</b> +1 Espada para cada 2 Vida perdida. Até 6.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "acordo_de_ouro": {
+  "nome": "Acordo de Ouro",
+  "antes": "Palavra: +1 ícone à escolha em 1 Vulto para cada 3 Crédito que você tem (até +4). O Crédito não é gasto.",
+  "ef": "<b>Palavra: +1 ícone à escolha a cada 3 Crédito.</b> Até 4.",
+  "ap": "+2 ícones à escolha",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"o Crédito não é gasto\" sai (a carta não manda pagar).",
+  "precisa_decisao": false
+ },
+ "finta": {
+  "nome": "Finta",
+  "antes": "Espada +1 contra 1 Vulto. A próxima carta que você jogar neste turno faz Elo com qualquer ícone (custa 1 a menos).",
+  "ef": "<b>Espada 1.</b> A próxima carta faz Elo com qualquer ícone.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito (\"custa 1 a menos\" é o Elo).",
+  "precisa_decisao": false
+ },
+ "meia_palavra": {
+  "nome": "Meia Palavra",
+  "antes": "Palavra: +1 Confiança em 1 Vulto. Coringa: esta carta sempre sobe 1 degrau da Escada, e a Escada continua do custo da carta anterior.",
+  "ef": "<b>Palavra: +1 Confiança.</b> Sempre sobe 1 degrau e não recomeça a Escada.",
+  "ap": "+1 Confiança",
+  "ar": "−1 ícone",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; o detalhe \"continua do custo da carta anterior\" fica para a explicação da Escada.",
+  "precisa_decisao": false
+ },
+ "ataduras": {
+  "nome": "Ataduras",
+  "antes": "Espada +1 contra 1 Vulto. Recupere 1 de Vida, ou 3 se você tem Guarda. Esgota. Sem pena se não vencer.",
+  "ef": "<b>Espada 1.</b> +1 Vida, ou +3 com Guarda. Esgota. Sem pena.",
+  "ap": "+1 Guarda",
+  "ar": "−1 Espada",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"Sem pena\" = errar não custa Vida (frase para o EXPLICA).",
+  "precisa_decisao": false
+ },
+ "parede_de_escudos": {
+  "nome": "Parede de Escudos",
+  "antes": "Espada +1 contra 1 Vulto. O Distrito ganha +2 Defesa neste turno. Se você já tinha Guarda, +3 Defesa a mais. Sem pena se não vencer.",
+  "ef": "<b>Espada 1.</b> +2 Guarda. Se já tinha Guarda: +3 Guarda. Sem pena.",
+  "ap": "+2 Guarda",
+  "ar": "Vulto: +1 Ataque",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; Defesa vira Guarda no texto.",
+  "precisa_decisao": false
+ },
+ "escuta_paciente": {
+  "nome": "Escuta Paciente",
+  "antes": "Palavra: +1 Confiança e +1 Urgência em 1 Vulto. O Distrito ganha +2 Defesa neste turno.",
+  "ef": "<b>Palavra: +1 Confiança, +1 Urgência.</b> +2 Guarda.",
+  "ap": "+1 ícone à escolha",
+  "ar": "−1 ícone",
+  "palavras": 7,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; Defesa do Distrito vira Guarda no texto.",
+  "precisa_decisao": false
+ },
+ "contragolpe": {
+  "nome": "Contragolpe",
+  "antes": "Espada +1 contra 1 Vulto, e +1 para cada ponto de Guarda que você tem agora (até +6).",
+  "ef": "<b>Espada 1.</b> +1 por ponto de Guarda. Até 6.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "espinhos_da_muralha": {
+  "nome": "Espinhos da Muralha",
+  "antes": "Espada +1 contra 1 Vulto. O Distrito ganha +2 Defesa neste turno. No fim deste turno, cada Vulto ou chefe que bater em você perde 2 de Vida (não cai por isso). Sem pena se não vencer.",
+  "ef": "<b>Espada 1.</b> +2 Guarda. Quem te bater perde 2 Vida. Sem pena.",
+  "ap": "+2 Guarda",
+  "ar": "−1 Espada",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Não cabe \"(não cai por isso)\": decidir se o espinho pode derrubar (regra mais simples) ou deixar o detalhe só na explicação.",
+  "precisa_decisao": true
+ },
+ "degrau_por_degrau": {
+  "nome": "Degrau por Degrau",
+  "antes": "Espada +1 contra 1 Vulto. Cada degrau da Escada vale +2 nesta carta, em vez de +1.",
+  "ef": "<b>Espada 1.</b> Cada degrau da Escada vale +2.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "mudanca_de_passo": {
+  "nome": "Mudança de Passo",
+  "antes": "Espada +1 contra 1 Vulto. A próxima carta que você jogar neste turno não recomeça a Escada, mesmo que custe menos.",
+  "ef": "<b>Espada 1.</b> A próxima carta não recomeça a Escada.",
+  "ap": "+1 Espada",
+  "ar": "−1 dado",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "golpe_de_misericordia": {
+  "nome": "Golpe de Misericórdia",
+  "antes": "Espada +3 contra 1 Vulto. Se ele já foi ferido neste turno, Espada +4 a mais.",
+  "ef": "<b>Espada 3.</b> Se ele já foi ferido neste turno: +4 Espada.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "argumento_em_tres_tempos": {
+  "nome": "Argumento em Três Tempos",
+  "antes": "Palavra: +1 Confiança, +1 Urgência e +1 Valor em 1 Vulto. Cada degrau da Escada vale +2 ícones nesta carta, em vez de +1.",
+  "ef": "<b>Palavra: +1 em cada barra.</b> Cada degrau da Escada vale +2.",
+  "ap": "+1 ícone à escolha",
+  "ar": "−1 ícone",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"+1 Confiança, +1 Urgência e +1 Valor\" vira \"+1 em cada barra\".",
+  "precisa_decisao": false
+ },
+ "muralha_viva": {
+  "nome": "Muralha Viva",
+  "antes": "Espada +2 contra 1 Vulto. O Distrito ganha +4 Defesa neste turno. Neste turno a sua Guarda segura o golpe do chefe inteiro, menos 1 (em vez da metade). Sem pena se não vencer.",
+  "ef": "<b>Espada 2.</b> +4 Guarda. Guarda inteira contra o chefe. Sem pena.",
+  "ap": "+3 Guarda",
+  "ar": "Vulto: +2 Ataque",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Não cabe o \"menos 1\": decidir se guarda_cheia passa a segurar o golpe inteiro (motor) ou se o texto fica aproximado.",
+  "precisa_decisao": true
+ },
+ "tempestade_de_aco": {
+  "nome": "Tempestade de Aço",
+  "antes": "Espada +2 contra 1 Vulto e Espada +2 contra cada outro Vulto na estrada.",
+  "ef": "<b>Espada 2.</b> Outros Vultos: Espada 2.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 6,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "mestre_de_armas": {
+  "nome": "Mestre de Armas",
+  "antes": "Espada +2 contra 1 Vulto, e +2 para cada custo diferente entre as cartas que você já jogou neste turno (até +6).",
+  "ef": "<b>Espada 2.</b> +2 por custo diferente já jogado neste turno. Até 6.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "machado_do_carrasco": {
+  "nome": "Machado do Carrasco",
+  "antes": "Espada +5 contra 1 Vulto. No degrau 3 da Escada (o mais alto), Espada +6 a mais.",
+  "ef": "<b>Espada 5.</b> No degrau 3 da Escada: +6 Espada.",
+  "ap": "+3 Espada",
+  "ar": "−3 Espada",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "juramento_publico": {
+  "nome": "Juramento Público",
+  "antes": "Palavra: +2 Confiança, +2 Urgência e +1 Valor em 1 Vulto. Se convencer, ganhe 1 Aliado a mais e recupere 2 de Vida.",
+  "ef": "<b>Palavra: +2 Confiança, +2 Urgência, +1 Valor.</b> Se vencer: +3 Vida.",
+  "ap": "+2 ícones à escolha",
+  "ar": "−2 ícones",
+  "palavras": 11,
+  "muda_efeito": true,
+  "efx_novo": {
+   "cam": "P",
+   "ic": {
+    "C": 2,
+    "U": 2,
+    "V": 1
+   },
+   "vit_cura": 3
+  },
+  "motivo": "Não cabe \"+1 Aliado e +2 Vida\" em 12: o Aliado extra sai e a cura sobe para 3.",
+  "precisa_decisao": true
+ },
+ "isca": {
+  "nome": "Isca",
+  "antes": "Palavra: +1 Confiança em 1 Vulto. Se Confundir, +1 de Confuso a mais.",
+  "ef": "<b>Palavra: +1 Confiança.</b> Se Confundir: +1 Confuso.",
+  "ap": "+1 Confiança",
+  "ar": "−1 ícone",
+  "palavras": 7,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "meias_verdades": {
+  "nome": "Meias Verdades",
+  "antes": "Palavra: +2 ícones à escolha em 1 Vulto. Se Confundir, +2 de Confuso a mais.",
+  "ef": "<b>Palavra: +2 ícones à escolha.</b> Se Confundir: +2 Confuso.",
+  "ap": "+1 ícone à escolha",
+  "ar": "−1 ícone",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "golpe_certeiro": {
+  "nome": "Golpe Certeiro",
+  "antes": "Espada +3 contra 1 Vulto. Se ele está Confuso, o Confuso vale em dobro nesta carta.",
+  "ef": "<b>Espada 3.</b> Confuso vale o dobro nesta carta.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "punho_na_mesa": {
+  "nome": "Punho na Mesa",
+  "antes": "Espada +2 contra 1 Vulto. Se Ameaçar, +1 Urgência a mais.",
+  "ef": "<b>Espada 2.</b> Se Ameaçar: +1 Urgência.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 6,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "ultimato": {
+  "nome": "Ultimato",
+  "antes": "Espada +4 contra 1 Vulto. Se Ameaçar, não tira Confiança e a Urgência que sobra vira Valor.",
+  "ef": "<b>Espada 4.</b> Se Ameaçar: não tira Confiança; Urgência que sobra vira Valor.",
+  "ap": "+1 Espada",
+  "ar": "Vulto: +1 Ataque",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "cerco_paciente": {
+  "nome": "Cerco Paciente",
+  "antes": "Espada +5 contra 1 Vulto. Nesta carta, cada degrau da Escada vale +2.",
+  "ef": "<b>Espada 5.</b> Cada degrau da Escada vale +2.",
+  "ap": "+2 Espada",
+  "ar": "−1 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "elo_final": {
+  "nome": "Elo Final",
+  "antes": "Espada +3 contra 1 Vulto. Se você já fez 2 Elos neste turno, +3.",
+  "ef": "<b>Espada 3.</b> Se já fez 2 Elos: +3 Espada.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 9,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "avanco_em_linha": {
+  "nome": "Avanço em Linha",
+  "antes": "Espada +3 contra 1 Vulto. Ganhe 1 de Guarda para cada carta já jogada neste turno (até 3).",
+  "ef": "<b>Espada 3.</b> +1 Guarda por carta já jogada. Até 3.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "mao_firme": {
+  "nome": "Mão Firme",
+  "antes": "Espada +1 contra 1 Vulto. Role 2 dados a mais.",
+  "ef": "<b>Espada 1.</b> +2 dados.",
+  "ap": "+1 dado",
+  "ar": "−1 dado",
+  "palavras": 4,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "palavra_pesada": {
+  "nome": "Palavra Pesada",
+  "antes": "Palavra: +2 Urgência em 1 Vulto. Role 1 dado a mais.",
+  "ef": "<b>Palavra: +2 Urgência.</b> +1 dado.",
+  "ap": "+1 Urgência",
+  "ar": "−1 Urgência",
+  "palavras": 5,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "trato_fechado": {
+  "nome": "Trato Fechado",
+  "antes": "Palavra: +2 Valor em 1 Vulto. Ao convencer com esta carta, ganhe 3 Crédito e compre 1 carta.",
+  "ef": "<b>Palavra: +2 Valor.</b> Se vencer: +3 Crédito e compre 1.",
+  "ap": "+1 Valor",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "discurso_na_praca": {
+  "nome": "Discurso na Praça",
+  "antes": "Palavra: +2 Urgência, +2 Confiança e +2 Valor em 1 Vulto.",
+  "ef": "<b>Palavra: +2 em cada barra.</b>",
+  "ap": "+2 ícones à escolha",
+  "ar": "−1 ícone",
+  "palavras": 5,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "cumprimento": {
+  "nome": "Cumprimento",
+  "antes": "Palavra: +1 Confiança em 1 Vulto. Se esta for a primeira carta do turno, +1 ícone à escolha.",
+  "ef": "<b>Palavra: +1 Confiança.</b> Primeira carta do turno: +1 ícone à escolha.",
+  "ap": "+1 Confiança",
+  "ar": "−1 ícone",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "deixa_no_ar": {
+  "nome": "Deixa no Ar",
+  "antes": "Palavra: +1 Urgência em 1 Vulto. A próxima carta que você jogar neste turno faz Elo com qualquer ícone (custa 1 a menos).",
+  "ef": "<b>Palavra: +1 Urgência.</b> A próxima carta faz Elo com qualquer ícone.",
+  "ap": "+1 Urgência",
+  "ar": "−1 ícone",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "carta_na_manga": {
+  "nome": "Carta na Manga",
+  "antes": "Palavra: +2 ícones à escolha em 1 Vulto. Esgota.",
+  "ef": "<b>Palavra: +2 ícones à escolha.</b> Esgota.",
+  "ap": "+1 ícone à escolha",
+  "ar": "−1 ícone",
+  "palavras": 6,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "empurrao": {
+  "nome": "Empurrão",
+  "antes": "Espada +1 contra 1 Vulto. Ganhe 1 de Guarda.",
+  "ef": "<b>Espada 1.</b> +1 Guarda.",
+  "ap": "+1 Espada",
+  "ar": "−1 Espada",
+  "palavras": 4,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "provocacao": {
+  "nome": "Provocação",
+  "antes": "Espada +1 contra 1 Vulto. Se Ameaçar, +2 Urgência a mais.",
+  "ef": "<b>Espada 1.</b> Se Ameaçar: +2 Urgência.",
+  "ap": "+1 Espada",
+  "ar": "Vulto: +1 Ataque",
+  "palavras": 6,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "brado_da_muralha": {
+  "nome": "Brado da Muralha",
+  "antes": "Espada +6 contra 1 Vulto e Espada +3 em todos os outros Vultos na estrada.",
+  "ef": "<b>Espada 6.</b> Outros Vultos: Espada 3.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 6,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "assembleia_no_mercado": {
+  "nome": "Assembleia no Mercado",
+  "antes": "Palavra: +4 ícones à escolha em 1 Vulto. Compre 1 carta.",
+  "ef": "<b>Palavra: +4 ícones à escolha.</b> Compre 1.",
+  "ap": "+2 ícones à escolha",
+  "ar": "−2 ícones",
+  "palavras": 7,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "malho_do_mestre_ferreiro": {
+  "nome": "Malho do Mestre-Ferreiro",
+  "antes": "Espada +9 contra 1 Vulto. Nesta carta, cada degrau da Escada vale +2.",
+  "ef": "<b>Espada 9.</b> Cada degrau da Escada vale +2.",
+  "ap": "+2 Espada",
+  "ar": "−2 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "promessa_diante_de_todos": {
+  "nome": "Promessa Diante de Todos",
+  "antes": "Palavra: +3 Urgência, +2 Confiança e +2 Valor em 1 Vulto. Ao convencer com esta carta, compre 1 carta.",
+  "ef": "<b>Palavra: +3 Urgência, +2 Confiança, +2 Valor.</b> Se vencer: compre 1.",
+  "ap": "+2 ícones à escolha",
+  "ar": "−2 ícones",
+  "palavras": 11,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "carga_dos_lanceiros": {
+  "nome": "Carga dos Lanceiros",
+  "antes": "Espada +8 contra 1 Vulto e Espada +4 em todos os outros Vultos na estrada. Ganhe 3 de Guarda.",
+  "ef": "<b>Espada 8.</b> Outros Vultos: Espada 4. +3 Guarda.",
+  "ap": "+3 Espada",
+  "ar": "−2 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "palavra_do_conselho": {
+  "nome": "Palavra do Conselho",
+  "antes": "Palavra: +3 Urgência, +3 Confiança e +3 Valor em 1 Vulto. Role 2 dados a mais.",
+  "ef": "<b>Palavra: +3 em cada barra.</b> +2 dados.",
+  "ap": "+3 ícones à escolha",
+  "ar": "−2 ícones",
+  "palavras": 7,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "golpe_decisivo": {
+  "nome": "Golpe Decisivo",
+  "antes": "Espada +12 contra 1 Vulto. Se ele está Confuso, o Confuso vale em dobro. Ganhe 4 de Guarda.",
+  "ef": "<b>Espada 12.</b> Confuso vale o dobro. +4 Guarda.",
+  "ap": "+3 Espada",
+  "ar": "−2 Espada",
+  "palavras": 8,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "o_grande_acordo": {
+  "nome": "O Grande Acordo",
+  "antes": "Palavra: +4 Urgência, +4 Confiança e +4 Valor em 1 Vulto. Ao convencer com esta carta, ganhe 5 Crédito e compre 2 cartas.",
+  "ef": "<b>Palavra: +4 em cada barra.</b> Se vencer: +5 Crédito e compre 2.",
+  "ap": "+3 ícones à escolha",
+  "ar": "Desvio: leva o Crédito",
+  "palavras": 12,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito.",
+  "precisa_decisao": false
+ },
+ "o_monge_estudioso": {
+  "nome": "O Monge Estudioso",
+  "antes": "Escolha: Espada +3 ou Palavra: +3 ícones à escolha em 1 Vulto. Compre 1 carta. Tem os quatro ícones: faz Elo com qualquer carta.",
+  "ef": "<b>Espada 3 ou Palavra: +3 ícones à escolha.</b> Compre 1.",
+  "ap": "+1 Espada ou ícone",
+  "ar": "−1 ícone",
+  "palavras": 10,
+  "muda_efeito": false,
+  "motivo": "Mesmo efeito; \"faz Elo com qualquer carta\" sai do texto porque vem dos 4 ícones impressos.",
+  "precisa_decisao": false
+ }
+}
